@@ -63,7 +63,9 @@ units:
       patient-need:
         title: Cultures often make too little
         body: |
-          Undifferentiated cells usually make far less of a valuable metabolite than the specialised tissues of the whole plant. To make tissue culture worthwhile, yields must be raised.
+          Undifferentiated plant cells in culture usually make far less of a valuable metabolite than the specialised tissues of the whole plant, because many secondary metabolites are produced only in particular organs, cell types or stages of growth.
+
+          To make tissue culture worthwhile as a supply route (for example when the plant is slow-growing, endangered or variable in quality), the yield must be raised. Each strategy in this topic tackles one cause of low yield: **elicitors** trigger defence pathways, **precursor feeding** supplies building blocks, **genetic transformation** adds or boosts pathway genes, and **selection** keeps the highest-yielding lines.
       design-with-reasons:
         title: Five strategies
         body: |

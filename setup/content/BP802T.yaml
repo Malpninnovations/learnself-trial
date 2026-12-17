@@ -25,7 +25,7 @@ units:
       patient-thread:
         title: Selvam's chest pain
         body: |
-          Selvam (62) has chest pain for 40 minutes with sweating. ECG shows ST elevation: **STEMI**.
+          Selvam, now 62, has chest pain for 40 minutes with sweating. ECG shows ST elevation: **STEMI**.
 
           **Immediate management**: aspirin 300 mg chewed, P2Y12 inhibitor (clopidogrel/ticagrelor), anticoagulant (heparin), oxygen if hypoxic, nitrates and morphine for pain (if no contraindication), **reperfusion**: primary PCI or thrombolysis (tenecteplase/streptokinase) within the time window.
 
@@ -104,7 +104,7 @@ units:
       patient-thread:
         title: Kamala's breathlessness
         body: |
-          Kamala (71) has HFrEF (EF 30%) after an old MI. Guideline-directed therapy ("four pillars"):
+          Kamala, now 71, has HFrEF (EF 30%) after an old MI. Guideline-directed therapy ("four pillars"):
           1. **ARNI** (sacubitril/valsartan) or ACE inhibitor/ARB.
           2. **Evidence-based β-blocker** (bisoprolol, carvedilol, metoprolol succinate), start low, titrate slowly.
           3. **Mineralocorticoid receptor antagonist** (spironolactone, eplerenone).
@@ -184,7 +184,7 @@ units:
       patient-thread:
         title: Kamala's palpitations
         body: |
-          Kamala (71, heart failure) develops AF with fast rate.
+          Kamala (now 71, heart failure) develops AF with fast rate.
           - **Rate control**: β-blocker; digoxin in heart failure; avoid verapamil/diltiazem in HFrEF.
           - **Rhythm control** in selected patients: amiodarone, flecainide (not in structural heart disease), cardioversion, ablation.
           - **Stroke prevention**: assess **CHA₂DS₂-VASc** score (Kamala: age ≥ 75 → 2, female 1, heart failure 1 = 4) → **anticoagulation** with a DOAC (apixaban, rivaroxaban, dabigatran) or warfarin (INR 2–3). Assess bleeding risk (HAS-BLED).
@@ -215,7 +215,9 @@ units:
       normal-flow-map:
         title: Open airways
         body: |
-          Air flows through bronchi kept open by smooth muscle tone (β2-adrenergic relaxation, muscarinic M3 constriction) and clear of excess mucus. Alveoli exchange gases; elastic recoil helps expiration.
+          Air flows through bronchi kept open by a balance of smooth muscle tone: **β₂-adrenergic** stimulation relaxes it, **muscarinic M₃** stimulation contracts it. Mucus and cilia keep the airways clear; alveoli exchange gases; elastic recoil of the lungs drives expiration.
+
+          This balance maps directly onto the inhaler classes: **β₂ agonists** (salbutamol, formoterol) relax the muscle, **antimuscarinics** (ipratropium, tiotropium) block constriction, and **inhaled corticosteroids** reduce the inflammation that narrows the airway. Before reading on: which of these targets matters most in asthma, where inflammation drives the narrowing, and which in COPD, where damaged airways and lost elastic recoil dominate?
       break-point:
         title: Two kinds of obstruction
         body: |
@@ -224,7 +226,7 @@ units:
       patient-thread:
         title: Lakshmi and her grandfather
         body: |
-          **Lakshmi (34, asthma)**: per GINA approach, as-needed **low-dose ICS-formoterol** (or SABA plus ICS) for mild asthma; regular **ICS-LABA** (budesonide-formoterol) for persistent symptoms; add LAMA, biologics (omalizumab, mepolizumab) for severe. Avoid SABA-only treatment.
+          **Lakshmi (now 34, asthma)**: per GINA approach, as-needed **low-dose ICS-formoterol** (or SABA plus ICS) for mild asthma; regular **ICS-LABA** (budesonide-formoterol) for persistent symptoms; add LAMA, biologics (omalizumab, mepolizumab) for severe. Avoid SABA-only treatment.
 
           **Her grandfather (68, COPD from chulha smoke)**: stop exposure, vaccination (influenza, pneumococcal), **LAMA** (tiotropium) or **LAMA-LABA**; add ICS if frequent exacerbations and high eosinophils; pulmonary rehabilitation; exacerbations: bronchodilators, oral prednisolone 5 days, antibiotics if purulent sputum.
       lab-value-link:
@@ -265,7 +267,7 @@ units:
       patient-thread:
         title: Selvam's AKI
         body: |
-          Selvam (62) has diarrhoea for 3 days while taking ramipril, furosemide and ibuprofen for knee pain. Creatinine rose from 1.0 to 2.4 mg/dL.
+          Selvam, now 62, has diarrhoea for 3 days while taking ramipril, furosemide and ibuprofen for knee pain. Creatinine rose from 1.0 to 2.4 mg/dL.
 
           Management: **stop nephrotoxic drugs** (ibuprofen), **hold** ACE inhibitor and diuretic during illness ("sick day rules"), restore fluids, treat the cause, adjust doses of renally cleared drugs, monitor urine output and electrolytes. Dialysis if severe hyperkalaemia, acidosis, fluid overload or uraemia not responding.
       lab-value-link:
@@ -409,7 +411,9 @@ units:
       normal-flow-map:
         title: Balanced brain activity
         body: |
-          Normal brain activity balances **excitation** (glutamate) and **inhibition** (GABA). Neurons fire in organised patterns, not all at once (BP506T).
+          Normal brain activity balances **excitation** (mainly glutamate, through sodium and calcium entry) and **inhibition** (mainly GABA, through chloride entry). Neurons fire in organised patterns, not all at once (BP506T).
+
+          A seizure is a burst of excessive, synchronised firing when this balance tips towards excitation. Most antiepileptic drugs restore the balance in one of three ways: **blocking sodium or calcium channels**, **boosting GABA**, or **reducing glutamate release** (for example levetiracetam acting on the synaptic vesicle protein SV2A). As you read the drug classes, sort each one into one of these three groups.
       break-point:
         title: Seizures
         body: |
@@ -419,7 +423,7 @@ units:
       patient-thread:
         title: Ravi's long-term plan
         body: |
-          Ravi (19) has generalised tonic-clonic seizures, now on **levetiracetam**. Seizure-free for 6 months. Pharmacotherapy principles:
+          Ravi, now 19, has generalised tonic-clonic seizures, now on **levetiracetam**. Seizure-free for 6 months. Pharmacotherapy principles:
           - Choose drug by seizure type, age, sex, comorbidity, interactions, cost.
           - **Monotherapy** at lowest effective dose; titrate slowly.
           - Avoid **valproate** in women who could become pregnant unless no alternative and pregnancy prevention in place.
@@ -448,7 +452,9 @@ units:
       normal-flow-map:
         title: Brain blood supply
         body: |
-          The brain receives about 15% of cardiac output through the carotid and vertebral arteries. Neurons have little energy reserve; minutes without blood flow cause damage.
+          The brain receives about 15% of cardiac output through the two internal carotid and two vertebral arteries, joined at the base of the brain by the **circle of Willis**. Neurons store almost no glucose or oxygen, so minutes without blood flow cause damage.
+
+          Around a blocked artery lies a zone of brain tissue (the **penumbra**) that is short of blood but still alive. Restoring flow quickly can save it, which is why stroke care is measured in minutes ("time is brain"). Think ahead: why must a bleed be ruled out by brain imaging before any clot-dissolving drug is given?
       break-point:
         title: Two types of stroke
         body: |
@@ -487,7 +493,9 @@ units:
       normal-flow-map:
         title: Smooth movement
         body: |
-          The **basal ganglia** fine-tune movement. Dopamine from the **substantia nigra** acts in the striatum to balance acetylcholine and allow smooth, initiated movement.
+          The **basal ganglia** fine-tune movement. Dopamine from the **substantia nigra** acts in the striatum, where it balances the effects of acetylcholine and allows movements to start and flow smoothly.
+
+          When dopamine falls, acetylcholine's effect becomes relatively stronger, and movement becomes slow, stiff and tremulous. This balance explains both treatment approaches: **replace or mimic dopamine** (levodopa, dopamine agonists, MAO-B inhibitors) or **reduce cholinergic activity** (anticholinergics, now used less). It also explains a key safety point: drugs that block dopamine receptors can cause or worsen parkinsonism.
       break-point:
         title: Dopamine loss and drug-induced parkinsonism
         body: |
@@ -497,7 +505,7 @@ units:
       patient-thread:
         title: Selvam's Parkinson's over time
         body: |
-          Selvam (62) started **levodopa/carbidopa** (BP506T). Five years later he has **wearing-off** and dyskinesias.
+          Selvam, now 62, started **levodopa/carbidopa** (BP506T). Five years later he has **wearing-off** and dyskinesias.
 
           Management: smaller, more frequent levodopa doses; add **entacapone**, **MAO-B inhibitor** (rasagiline) or dopamine agonist; **amantadine** for dyskinesia; physiotherapy; treat non-motor symptoms (constipation, depression with SSRIs carefully, hallucinations with quetiapine or pimavanserin, not haloperidol). Advanced: deep brain stimulation.
 
@@ -568,7 +576,9 @@ units:
       normal-flow-map:
         title: Healthy joints
         body: |
-          Synovial joints have smooth **articular cartilage**, a thin **synovial membrane** producing lubricating fluid, and a joint capsule. Cartilage is maintained by a balance of build-up and breakdown.
+          Synovial joints have smooth **articular cartilage**, a thin **synovial membrane** that produces lubricating fluid, and a fibrous joint capsule. Cartilage has no blood supply; it is maintained by a slow balance of build-up and breakdown by chondrocytes.
+
+          The two diseases break this system at different points. In **rheumatoid arthritis** the immune system inflames the synovial membrane, which then erodes cartilage and bone, so treatment targets the immune response. In **osteoarthritis** cartilage wears and repairs poorly, with only low-grade inflammation, so treatment focuses on pain, function and joint load. Keep this difference in mind when you compare their drugs.
       break-point:
         title: Two very different arthritides
         body: |
@@ -605,7 +615,9 @@ units:
       normal-flow-map:
         title: Lung defences
         body: |
-          Airways clear microbes with mucus and cilia; alveolar macrophages and immune cells destroy invaders. TB bacilli survive inside macrophages and may be contained in granulomas (latent infection).
+          The airways clear microbes with mucus and the beating of cilia; alveolar macrophages and other immune cells destroy invaders that reach the alveoli.
+
+          *Mycobacterium tuberculosis* is unusual: it survives inside macrophages, and the body often walls it off in **granulomas**, giving **latent infection** that may reactivate years later if immunity falls (HIV, diabetes, steroids, malnutrition). Its slow growth and hidden location are why TB needs several drugs for months, while most bacterial pneumonias are treated with one or two antibiotics for days.
       break-point:
         title: When defences fail
         body: |
@@ -636,7 +648,9 @@ units:
       normal-flow-map:
         title: Normal defences
         body: |
-          Urine flow, the bladder lining and normal flora protect the urinary tract. In malaria, the spleen and immune system clear parasites; people in endemic areas may have partial immunity.
+          In the urinary tract, regular urine flow flushes bacteria out, and the bladder lining and normal perineal flora resist colonisation. Anything that slows flow or bypasses these defences (a catheter, an enlarged prostate, pregnancy, stones) raises the risk of infection.
+
+          In malaria, the spleen filters infected red cells and the immune system clears parasites; people who grow up in endemic areas may develop partial immunity, while travellers and young children have little. This is one reason severe malaria is more common in non-immune people.
       break-point:
         title: Infection
         body: |
@@ -668,7 +682,9 @@ units:
       normal-flow-map:
         title: The immune system's coordinators
         body: |
-          **CD4⁺ T helper cells** coordinate immune responses against infections and some cancers. Normal CD4 count about 500–1500 cells/mm³.
+          **CD4⁺ T helper cells** coordinate the immune response: they activate B cells to make antibodies, help cytotoxic T cells kill infected cells, and recruit macrophages. A typical adult CD4 count is about 500–1,500 cells/mm³ (laboratory ranges vary).
+
+          HIV infects and destroys CD4⁺ cells, so the whole response weakens, not just one part of it. That is why advanced HIV allows infections that a healthy immune system controls easily (oral candidiasis, *Pneumocystis* pneumonia, reactivated TB). Before reading on: which recorded value would you follow to judge how much immune function a patient has lost, and which to judge whether treatment is controlling the virus?
       break-point:
         title: HIV and AIDS
         body: |
@@ -716,8 +732,8 @@ units:
       patient-thread:
         title: Lakshmi's tiredness
         body: |
-          Lakshmi (34) is tired with heavy periods; Hb 9.2 g/dL, MCV 72 fL, ferritin 8 ng/mL → **iron deficiency anaemia**.
-          - **Oral iron**: ferrous sulfate (or similar) providing about 60–120 mg elemental iron per day or on alternate days (better absorption, fewer side effects), with vitamin C or on an empty stomach if tolerated; continue 3 months after Hb normalises.
+          Lakshmi, now 34, is tired with heavy periods; Hb 9.2 g/dL, MCV 72 fL, ferritin 8 ng/mL → **iron deficiency anaemia**.
+          - **Oral iron**: ferrous sulphate (or similar) providing about 60–120 mg elemental iron per day or on alternate days (better absorption, fewer side effects), with vitamin C or on an empty stomach if tolerated; continue 3 months after Hb normalises.
           - Treat the cause (gynaecological review, deworming).
           - **IV iron** (ferric carboxymaltose) if intolerant, malabsorption or late pregnancy.
           - India's **Anaemia Mukt Bharat** programme provides iron-folic acid prophylaxis.

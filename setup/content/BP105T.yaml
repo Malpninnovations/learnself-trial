@@ -220,10 +220,14 @@ units:
       test:
         title: Checking storage quality
         body: |
-          - **Moisture content** within limits (often below about 10–12%).
-          - **Microbial load** and **aflatoxin** limits.
-          - **Insect infestation** by inspection.
-          - **Constituent assay** over time (stability).
+          Stored crude drugs are checked regularly against pharmacopoeial limits:
+
+          - **Moisture content**: within the monograph limit (often around 10–12%); damp material invites moulds and enzymatic breakdown.
+          - **Microbial load** and **aflatoxins**: aflatoxins are produced by some moulds (*Aspergillus*) on poorly dried, warm, damp material and are toxic even in small amounts.
+          - **Insect infestation**: by inspection for live insects, holes and powder.
+          - **Marker or constituent assay** over time: shows whether the active constituents are being lost during storage.
+
+          If a sample fails, trace the cause back through drying, packing and the storage room's temperature and humidity records before deciding what to do with the lot.
       fix:
         title: Storage problems
         body: |

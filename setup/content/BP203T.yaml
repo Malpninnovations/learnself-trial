@@ -598,7 +598,9 @@ units:
       normal-flow-map:
         title: Open airways, clean lungs
         body: |
-          Healthy airways stay open because their smooth muscle is relaxed and the lining is not inflamed. Cilia and mucus sweep particles out; alveolar macrophages kill inhaled microbes.
+          Healthy airways stay open because their smooth muscle is relaxed and their lining is not inflamed. Cilia and mucus sweep particles upwards and out (the **mucociliary escalator**), and alveolar macrophages kill inhaled microbes.
+
+          Each disease in this topic breaks a different part of this system: in **asthma** the airway lining is inflamed and the muscle over-reacts; in **COPD** smoke damages the cilia and alveolar walls, so mucus collects and air is trapped; in **tuberculosis** the bacteria survive inside the macrophages that should destroy them. As you read on, name the part that fails in each.
       break-point:
         title: Three common lung diseases
         body: |

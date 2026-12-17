@@ -829,7 +829,9 @@ units:
       physiology-backlink:
         title: LDL drives atherosclerosis
         body: |
-          LDL cholesterol entering artery walls drives plaque formation (BP202T). Lowering LDL reduces heart attacks and strokes in proportion to how much it is lowered.
+          LDL particles that enter the artery wall are oxidised and taken up by macrophages, which become foam cells and build a fatty plaque (BP202T, BP203T). A plaque can narrow the artery or rupture and trigger a clot, causing a heart attack or stroke.
+
+          Large trials show that lowering LDL cholesterol reduces these events roughly in proportion to how much it is lowered, which is why LDL is the main treatment target. Recall where cholesterol comes from (the liver makes it, the gut absorbs it) and how the liver clears LDL (LDL receptors). Each drug class in this topic acts on one of these steps.
       mechanism-chain:
         title: Drug classes
         body: |
@@ -1274,7 +1276,9 @@ units:
       physiology-backlink:
         title: Turning immunity up or down
         body: |
-          The immune system (BP403T) must be **suppressed** after organ transplantation and in autoimmune diseases, and sometimes **stimulated** in cancer, chronic infections and low white cell counts.
+          The immune system (BP403T) must sometimes be **suppressed**: after organ transplantation, to prevent rejection, and in autoimmune diseases such as rheumatoid arthritis. At other times it needs **stimulating**: in some cancers, chronic infections, and low white cell counts after chemotherapy.
+
+          Most immunosuppressants act on **T-cell activation** (calcineurin inhibitors such as ciclosporin and tacrolimus), on **cell division** (azathioprine, mycophenolate), or on **inflammatory signals** (corticosteroids, biologics). The price is a higher risk of infection, and with long-term use some cancers, so these drugs need careful monitoring.
       mechanism-chain:
         title: Immunosuppressants
         body: |

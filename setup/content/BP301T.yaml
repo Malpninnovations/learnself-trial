@@ -59,29 +59,53 @@ units:
       run:
         title: A small labelled dataset
         body: |
+          Each row is one (fictional) patient. **Features** are the inputs the model may use; the **label** is the answer you want it to predict.
+
           ```python
+          import numpy as np
           import pandas as pd
+
+          rng = np.random.default_rng(0)                    # fictional patients, fixed seed
+          n = 400
           df = pd.DataFrame({
-            "age": [45, 62, 38, 71, 55, 29],
-            "egfr": [92, 48, 105, 35, 70, 110],
-            "n_drugs": [2, 7, 1, 9, 4, 1],
-            "adr": [0, 1, 0, 1, 0, 0]})     # label: 1 = had an ADR
-          X = df[["age", "egfr", "n_drugs"]]  # features
-          y = df["adr"]                        # label
-          print(X.shape, y.value_counts())
+              "age": rng.integers(20, 90, n),
+              "egfr": rng.normal(80, 25, n).clip(10, 130).round(),    # mL/min/1.73 m²
+              "n_drugs": rng.poisson(4, n),
+          })
+          logit = -4 + 0.03 * (df["age"] - 50) - 0.03 * (df["egfr"] - 80) + 0.45 * df["n_drugs"]
+          df["adr"] = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)   # 1 = had an ADR
+          df.to_csv("adr_dummy.csv", index=False)
+
+          X = df[["age", "egfr", "n_drugs"]]   # features
+          y = df["adr"]                        # label: 1 = had an ADR
+          print(df.head())
+          print(X.shape)                       # (rows, features)
+          print(y.value_counts())              # how many with and without an ADR
           ```
 
-          **Features** are the inputs (age, eGFR, number of drugs); the **label** is the answer you want to predict (ADR yes/no).
+          Look at the label counts first: only about one patient in six had an ADR. When one class is rare, a model can look "accurate" while missing most of the cases you care about, a point you will return to with the confusion matrix.
       modify:
         title: Split before you learn
         body: |
           ```python
+          import pandas as pd
           from sklearn.model_selection import train_test_split
+
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
           X_train, X_test, y_train, y_test = train_test_split(
-              X, y, test_size=0.3, random_state=42, stratify=y)
+              X, y, test_size=0.25, random_state=42, stratify=y)
+
+          print(len(X_train), len(X_test))
+          print(y_train.mean().round(3), y_test.mean().round(3))   # ADR rate in each set
           ```
 
-          The model learns only from the **training set**; the **test set** is kept aside, like an exam paper the student has not seen. Change `test_size` to 0.2 and `random_state` to another number and see how the split changes.
+          The model learns only from the **training set**. The **test set** is kept aside, like an exam paper the student has not seen. `stratify=y` keeps the ADR rate the same in both sets.
+
+          Experiment and note what changes:
+
+          1. Remove `stratify=y` and run with `random_state` 1, 2 and 3. How much does the ADR rate in the test set move?
+          2. Change `test_size` to 0.1. Why is a test set of 40 patients, with only about 6 ADRs, too small to judge a model?
       own-data:
         title: The ML workflow
         body: |
@@ -133,17 +157,63 @@ units:
       modify:
         title: Test on new points
         body: |
-          Generate 20 new points from the same rule and score each model on them. The degree-15 curve, which bent to pass through every noisy training point, usually does **worst** on new data.
+          Score the same three models on **new** data drawn from the same rule:
 
-          - **Underfitting**: too simple; misses the pattern (high **bias**).
-          - **Overfitting**: too complex; memorises noise (high **variance**).
-          - The best model sits between: the **bias-variance trade-off**.
+          ```python
+          import numpy as np
+          from sklearn.preprocessing import PolynomialFeatures
+          from sklearn.linear_model import LinearRegression
+          from sklearn.pipeline import make_pipeline
+
+          rng = np.random.default_rng(0)
+          x = np.linspace(0, 10, 20).reshape(-1, 1)
+          y = 5 + 2 * x.ravel() + rng.normal(0, 2, 20)              # training data
+          x_new = rng.uniform(0, 10, 20).reshape(-1, 1)
+          y_new = 5 + 2 * x_new.ravel() + rng.normal(0, 2, 20)      # new data, same rule
+
+          for deg in (1, 3, 15):
+              m = make_pipeline(PolynomialFeatures(deg), LinearRegression()).fit(x, y)
+              print(f"degree {deg:2d}: train R² {m.score(x, y):.3f}, new-data R² {m.score(x_new, y_new):.3f}")
+          ```
+
+          The degree-15 curve bends to pass close to every noisy training point, and it usually does **worst** on new data.
+
+          - **Underfitting**: too simple, misses the pattern (high **bias**).
+          - **Overfitting**: too complex, memorises the noise (high **variance**).
+          - The best model sits between them: the **bias-variance trade-off**.
+
+          Change the noise from 2 to 0.5 and rerun. Does the gap between training and new-data scores shrink?
       own-data:
         title: Watch the gap
         body: |
-          Plot training score and test score against model complexity (degree 1 to 15). The training score keeps rising; the test score rises, then falls.
+          Plot training and test scores for every degree from 1 to 15:
 
-          The point where the test score peaks is the right complexity. A large gap between training and test performance is the warning sign of overfitting.
+          ```python
+          import numpy as np
+          import matplotlib.pyplot as plt
+          from sklearn.preprocessing import PolynomialFeatures
+          from sklearn.linear_model import LinearRegression
+          from sklearn.pipeline import make_pipeline
+
+          rng = np.random.default_rng(0)
+          x = np.linspace(0, 10, 20).reshape(-1, 1)
+          y = 5 + 2 * x.ravel() + rng.normal(0, 2, 20)
+          x_new = rng.uniform(0, 10, 40).reshape(-1, 1)
+          y_new = 5 + 2 * x_new.ravel() + rng.normal(0, 2, 40)
+
+          degrees = range(1, 16)
+          train, test = [], []
+          for d in degrees:
+              m = make_pipeline(PolynomialFeatures(d), LinearRegression()).fit(x, y)
+              train.append(m.score(x, y)); test.append(m.score(x_new, y_new))
+
+          plt.plot(degrees, train, "o-", label="training")
+          plt.plot(degrees, test, "s-", label="new data")
+          plt.ylim(-1, 1.05); plt.xlabel("Polynomial degree (model complexity)")
+          plt.ylabel("R²"); plt.legend(); plt.show()
+          ```
+
+          The training score keeps rising; the new-data score rises, levels off and then falls. Mark the underfit, good and overfit regions on your plot. A large gap between the two curves is the warning sign of overfitting.
       interpret:
         title: Remedies
         body: |
@@ -185,17 +255,44 @@ units:
       modify:
         title: Reading the coefficients
         body: |
-          Each coefficient is the change in the predicted value for **one unit** increase in that feature, **holding the others constant**.
+          Each coefficient is the change in the prediction for **one unit** increase in that feature, **holding the other features constant**.
 
-          If the force coefficient is 0.30, each extra kN of compression force predicts about 0.30 kg more hardness at the same binder level. State the units every time.
+          ```python
+          import pandas as pd
+          from sklearn.linear_model import LinearRegression
 
-          Change the units of force from kN to N and rerun: the coefficient changes by a factor of 1000, but the predictions do not.
+          df = pd.DataFrame({"force_kN": [5, 8, 10, 12, 15, 18],
+                             "binder_pct": [2, 2, 3, 3, 4, 4],
+                             "hardness_kg": [3.1, 4.2, 5.4, 6.0, 7.6, 8.5]})     # fictional batches
+          m = LinearRegression().fit(df[["force_kN", "binder_pct"]], df["hardness_kg"])
+          print(dict(zip(["force_kN", "binder_pct"], m.coef_.round(3))), round(m.intercept_, 2))
+
+          df["force_N"] = df["force_kN"] * 1000
+          m2 = LinearRegression().fit(df[["force_N", "binder_pct"]], df["hardness_kg"])
+          print(m2.coef_.round(6))
+          print(m.predict(df[["force_kN", "binder_pct"]])[:3].round(2),
+                m2.predict(df[["force_N", "binder_pct"]])[:3].round(2))
+          ```
+
+          Write the force coefficient as a sentence with units: "each extra kN predicts about X kg more hardness at the same binder level". Then compare the two models: the coefficient shrinks 1,000-fold when force is in newtons, but the predictions are identical. A coefficient's size depends on the unit, which is why you cannot compare raw coefficients across features.
       own-data:
         title: Dose and response
         body: |
-          Use the dose-response data from BP201T (log dose against % inhibition). Fit a linear regression with log₂(dose) as the feature and interpret the slope: "each doubling of dose increases inhibition by about 10.6 percentage points."
+          Use the dose-response data from BP201T (% inhibition at doubling doses) and fit **log₂(dose)** as the feature:
 
-          Then add a second feature (for example, body weight) to dummy data and see how the first coefficient changes.
+          ```python
+          import numpy as np
+          from sklearn.linear_model import LinearRegression
+
+          dose = np.array([1, 2, 4, 8, 16])           # fictional doses
+          resp = np.array([12, 21, 33, 45, 58])       # % inhibition
+          X = np.log2(dose).reshape(-1, 1)
+          m = LinearRegression().fit(X, resp)
+          print(f"slope {m.coef_[0]:.1f} points per doubling, intercept {m.intercept_:.1f}")
+          print("Predicted at dose 6:", m.predict(np.log2([[6]])).round(1))
+          ```
+
+          The slope is about **11.6**: each doubling of dose increases inhibition by roughly 11.6 percentage points over this range. Now add a second, fictional feature (for example body weight for five animals) and refit. Does the dose coefficient change? What would it mean if it changed a lot?
       interpret:
         title: Cautions
         body: |
@@ -237,11 +334,27 @@ units:
       own-data:
         title: Plot the residuals
         body: |
-          Plot residuals against predicted values for your hardness or dissolution model. A good model shows a random cloud around zero. Patterns mean trouble:
+          Plot residuals against predicted values. A good model shows a random cloud around zero; a pattern means trouble.
 
-          - a curve → the relationship is not linear;
-          - a funnel (spread grows) → errors larger at high values;
-          - one far point → an outlier or data entry error.
+          ```python
+          import numpy as np
+          import matplotlib.pyplot as plt
+          from sklearn.linear_model import LinearRegression
+
+          rng = np.random.default_rng(3)
+          force = rng.uniform(5, 20, 40).reshape(-1, 1)                  # kN, fictional
+          hardness = 0.02 * force.ravel() ** 2 + 2 + rng.normal(0, 0.3, 40)   # curved truth
+          m = LinearRegression().fit(force, hardness)
+          pred = m.predict(force)
+          resid = hardness - pred
+
+          plt.scatter(pred, resid); plt.axhline(0, color="grey")
+          plt.xlabel("Predicted hardness (kg)"); plt.ylabel("Residual (kg)")
+          plt.title("Residuals of a straight-line fit"); plt.show()
+          print("RMSE:", np.sqrt(np.mean(resid ** 2)).round(2), "kg")
+          ```
+
+          Here the residuals form a **curve**, because the true relationship is curved but the model is a straight line. Other warning patterns: a **funnel** (errors grow at high values) and **one far point** (an outlier or a typing error). Add `force ** 2` as a second feature, refit, and check whether the curve disappears.
       interpret:
         title: Is the error acceptable?
         body: |
@@ -263,31 +376,77 @@ units:
       run:
         title: Predicting dissolution
         body: |
-          A dummy dataset `dissolution.csv` has 60 formulations with features: drug particle size (µm), disintegrant (%), lubricant (%), compression force (kN), and the label: % dissolved at 30 minutes.
+          A fictional dataset of 60 formulations has four features (drug particle size, disintegrant %, lubricant %, compression force) and the label: % dissolved at 30 minutes. It is simulated here so that it follows the patterns you expect from pharmaceutics:
 
           ```python
+          import numpy as np
           import pandas as pd
           from sklearn.model_selection import train_test_split
           from sklearn.linear_model import LinearRegression
-          from sklearn.metrics import mean_squared_error, r2_score
-          df = pd.read_csv("dissolution.csv")
+          from sklearn.metrics import r2_score
+
+          rng = np.random.default_rng(7)
+          n = 60
+          df = pd.DataFrame({
+              "particle_um": rng.uniform(10, 120, n),
+              "disintegrant_pct": rng.uniform(1, 6, n),
+              "lubricant_pct": rng.uniform(0.25, 2, n),
+              "force_kN": rng.uniform(6, 20, n),
+          })
+          df["diss30"] = (85 - 0.15 * df["particle_um"] + 3 * df["disintegrant_pct"]
+                          - 6 * df["lubricant_pct"] - 0.4 * df["force_kN"]
+                          + rng.normal(0, 3, n)).clip(0, 100)
+          df.to_csv("dissolution.csv", index=False)
+
           X, y = df.drop(columns="diss30"), df["diss30"]
           Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=1)
           m = LinearRegression().fit(Xtr, ytr)
-          print(r2_score(yte, m.predict(Xte)))
+          print("Test R²:", round(r2_score(yte, m.predict(Xte)), 3))
+          print(dict(zip(X.columns, m.coef_.round(2))))
           ```
+
+          The raw coefficients are in different units (per µm, per %, per kN), so they cannot be compared directly yet.
       modify:
         title: Scale and compare
         body: |
-          Wrap the model in a pipeline with `StandardScaler()` and print the coefficients again. Now they are comparable: which feature has the largest effect on dissolution?
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.pipeline import make_pipeline
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.linear_model import LinearRegression
 
-          Expected pattern from pharmaceutics: more disintegrant and smaller particles increase dissolution; more magnesium stearate (lubricant) decreases it. Check whether your model agrees.
+          df = pd.read_csv("dissolution.csv")            # made in RUN above
+          X, y = df.drop(columns="diss30"), df["diss30"]
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=1)
+
+          pipe = make_pipeline(StandardScaler(), LinearRegression()).fit(Xtr, ytr)
+          coefs = pd.Series(pipe[-1].coef_, index=X.columns).sort_values()
+          print(coefs.round(2))      # change in % dissolved per 1 SD of each feature
+          ```
+
+          After **standardising**, each coefficient is the change per one standard deviation of that feature, so they can be compared. Which feature has the largest effect?
+
+          Check the signs against pharmaceutics: more disintegrant and smaller particles should increase dissolution, while more magnesium stearate (lubricant) and higher force should decrease it. Then halve the sample size (`n = 30` in RUN) and see whether any sign becomes unreliable.
       own-data:
         title: Estimating a PK parameter
         body: |
-          From BP309P hypothetical plasma data, the elimination phase follows ln C = ln C₀ − k·t. Fit a linear regression of **ln(concentration)** on **time** using only the terminal points: the slope is **−k**, and **t½ = 0.693 ÷ k**.
+          In the elimination phase, ln C = ln C₀ − k·t, so a straight-line fit of **ln(concentration)** against **time** gives a slope of **−k**, and **t½ = 0.693 ÷ k**. Use hypothetical plasma data like those in your BP309P practical:
 
-          This is ML's simplest tool doing a classic pharmacokinetic job.
+          ```python
+          import numpy as np
+          from sklearn.linear_model import LinearRegression
+
+          t = np.array([0.5, 1, 2, 4, 6, 8, 12])                # h
+          c = np.array([4.1, 6.8, 8.2, 6.5, 4.6, 3.2, 1.6])     # mg/L, oral dose (fictional)
+
+          terminal = t >= 4                                     # absorption is over
+          m = LinearRegression().fit(t[terminal].reshape(-1, 1), np.log(c[terminal]))
+          k = -m.coef_[0]
+          print(f"k = {k:.3f} per h, t1/2 = {0.693 / k:.2f} h")
+          ```
+
+          Change `terminal` to include the 2 h point. Why does the half-life change, and why should early points be excluded? This is machine learning's simplest tool doing a classic pharmacokinetic job.
       interpret:
         title: When the model disagrees with science
         body: |
@@ -314,22 +473,60 @@ units:
       run:
         title: Predicting yes or no
         body: |
-          **Classification** predicts a category (ADR yes/no). **Logistic regression** gives a **probability** between 0 and 1 using the S-shaped logistic function:
-
-          p = 1 ÷ (1 + e^−(b₀ + b₁x₁ + …))
+          **Classification** predicts a category (ADR: yes or no). **Logistic regression** gives a **probability** between 0 and 1 using the S-shaped logistic function, p = 1 ÷ (1 + e^−(b₀ + b₁x₁ + …)).
 
           ```python
+          import numpy as np
+          import pandas as pd
+
+          rng = np.random.default_rng(0)                    # fictional patients, fixed seed
+          n = 400
+          df = pd.DataFrame({
+              "age": rng.integers(20, 90, n),
+              "egfr": rng.normal(80, 25, n).clip(10, 130).round(),    # mL/min/1.73 m²
+              "n_drugs": rng.poisson(4, n),
+          })
+          logit = -4 + 0.03 * (df["age"] - 50) - 0.03 * (df["egfr"] - 80) + 0.45 * df["n_drugs"]
+          df["adr"] = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)   # 1 = had an ADR
+          df.to_csv("adr_dummy.csv", index=False)
+          from sklearn.model_selection import train_test_split
           from sklearn.linear_model import LogisticRegression
-          clf = LogisticRegression().fit(X_train, y_train)
-          p = clf.predict_proba(X_test)[:, 1]   # probability of ADR
-          pred = (p >= 0.5).astype(int)
+
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          clf = LogisticRegression(max_iter=1000).fit(X_train, y_train)
+          p = clf.predict_proba(X_test)[:, 1]        # probability of an ADR
+          print(p[:5].round(2))
+          print("Flagged at 0.5:", (p >= 0.5).sum(), "of", len(p))
           ```
+
+          The model outputs a probability for each patient; turning it into "flag" or "don't flag" needs a **threshold** that you choose.
       modify:
         title: Move the threshold
         body: |
-          The default threshold is 0.5. Lower it to 0.3: more patients are flagged, catching more true ADRs but also more false alarms. Raise it to 0.7: fewer false alarms, more missed ADRs.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
 
-          Run your model at thresholds 0.3, 0.5 and 0.7 and count how many patients are flagged each time.
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          from sklearn.linear_model import LogisticRegression
+
+          clf = LogisticRegression(max_iter=1000).fit(X_train, y_train)
+          p = clf.predict_proba(X_test)[:, 1]
+          for thr in (0.1, 0.2, 0.3, 0.5, 0.7):
+              flag = p >= thr
+              caught = (flag & (y_test == 1)).sum()
+              false_alarm = (flag & (y_test == 0)).sum()
+              missed = (~flag & (y_test == 1)).sum()
+              print(f"threshold {thr}: flagged {flag.sum():3d}, ADRs caught {caught}, "
+                    f"missed {missed}, false alarms {false_alarm}")
+          ```
+
+          Before running, predict what happens as the threshold falls. A **lower** threshold flags more patients: more true ADRs are caught, but there are more false alarms. A **higher** threshold means fewer false alarms but more missed ADRs. Which threshold catches at least three-quarters of the ADRs while flagging the fewest patients?
       own-data:
         title: Choose a threshold for a purpose
         body: |
@@ -342,9 +539,26 @@ units:
       interpret:
         title: Reading the coefficients
         body: |
-          Logistic coefficients act on the **log-odds**. e^(coefficient) is an **odds ratio** (BP201T): if the coefficient for "number of drugs" is 0.4, each extra drug multiplies the odds of an ADR by e^0.4 ≈ **1.49**.
+          Logistic coefficients act on the **log-odds**. e^(coefficient) is an **odds ratio** (BP201T):
 
-          A probability of 0.8 does not mean the patient "will" have an ADR; it means that among similar patients, about 8 in 10 did in the training data.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          import numpy as np
+          from sklearn.linear_model import LogisticRegression
+
+          clf = LogisticRegression(max_iter=1000).fit(X_train, y_train)
+          print(pd.Series(np.exp(clf.coef_[0]), index=X.columns).round(2))
+          ```
+
+          If the coefficient for number of drugs is 0.4, each extra drug multiplies the odds of an ADR by e^0.4 ≈ **1.49**. An odds ratio below 1 (as for eGFR here) means higher values go with lower odds.
+
+          Two cautions. First, a predicted probability of 0.8 does not mean this patient "will" have an ADR; it means that about 8 in 10 similar patients in the training data did. Second, these data were simulated with known effects. With real data, check whether your odds ratios make clinical sense before trusting them.
     build:
       title: Threshold explorer
       brief: Train a logistic regression on dummy ADR data, report odds ratios for each feature, and show how flagged patients, missed ADRs and false alarms change across five thresholds.
@@ -360,18 +574,26 @@ units:
       run:
         title: Four boxes
         body: |
-          An ADR model is tested on 200 patients (40 actually had an ADR):
+          An ADR model is tested on 200 patients, 40 of whom actually had an ADR:
 
           | | Predicted ADR | Predicted no ADR |
           |---|---|---|
           | **Actual ADR** | 30 (TP) | 10 (FN) |
           | **Actual no ADR** | 20 (FP) | 140 (TN) |
 
+          scikit-learn builds the same table from lists of actual and predicted labels:
+
           ```python
+          import numpy as np
           from sklearn.metrics import confusion_matrix, classification_report
-          print(confusion_matrix(y_test, pred))
-          print(classification_report(y_test, pred))
+
+          actual = np.array([1] * 40 + [0] * 160)
+          pred = np.array([1] * 30 + [0] * 10 + [1] * 20 + [0] * 140)
+          print(confusion_matrix(actual, pred, labels=[1, 0]))   # rows: actual ADR, no ADR
+          print(classification_report(actual, pred, digits=3))
           ```
+
+          Check that the matrix matches the table. Note that scikit-learn's default ordering is `[0, 1]`, which puts true negatives in the top-left; passing `labels=[1, 0]` makes it match the table above.
       modify:
         title: Calculate the metrics
         body: |
@@ -385,9 +607,21 @@ units:
       own-data:
         title: The accuracy trap
         body: |
-          If only 2% of patients have a rare ADR, a "model" that always predicts **no ADR** is 98% accurate, and useless: it catches none.
+          If only 2% of patients have a rare ADR, a "model" that always predicts **no ADR** is 98% accurate, and useless, because it catches none.
 
-          For rare outcomes, look at **sensitivity, precision and F1**, not accuracy. Build this lazy model on dummy data and show its confusion matrix.
+          ```python
+          import numpy as np
+          from sklearn.metrics import accuracy_score, recall_score, confusion_matrix
+
+          rng = np.random.default_rng(5)
+          actual = (rng.random(1000) < 0.02).astype(int)       # about 20 rare ADRs
+          lazy = np.zeros(1000, dtype=int)                     # always "no ADR"
+          print("Accuracy:", accuracy_score(actual, lazy))
+          print("Sensitivity:", recall_score(actual, lazy, zero_division=0))
+          print(confusion_matrix(actual, lazy, labels=[1, 0]))
+          ```
+
+          Write a function that takes TP, FP, FN and TN and returns accuracy, sensitivity, specificity, precision and F1. Test it on the table in RUN, on this lazy model, and on a third matrix of your own. For rare outcomes, report sensitivity, precision and F1, not accuracy alone.
       interpret:
         title: Which error matters more?
         body: |
@@ -413,43 +647,119 @@ units:
           The **ROC curve** plots **sensitivity** (true positive rate) against **1 − specificity** (false positive rate) for every possible threshold.
 
           ```python
+          import numpy as np
+          import pandas as pd
+
+          rng = np.random.default_rng(0)                    # fictional patients, fixed seed
+          n = 400
+          df = pd.DataFrame({
+              "age": rng.integers(20, 90, n),
+              "egfr": rng.normal(80, 25, n).clip(10, 130).round(),    # mL/min/1.73 m²
+              "n_drugs": rng.poisson(4, n),
+          })
+          logit = -4 + 0.03 * (df["age"] - 50) - 0.03 * (df["egfr"] - 80) + 0.45 * df["n_drugs"]
+          df["adr"] = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)   # 1 = had an ADR
+          df.to_csv("adr_dummy.csv", index=False)
+          from sklearn.model_selection import train_test_split
+          from sklearn.linear_model import LogisticRegression
           from sklearn.metrics import roc_curve, roc_auc_score
           import matplotlib.pyplot as plt
+
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
+          p = LogisticRegression(max_iter=1000).fit(X_train, y_train).predict_proba(X_test)[:, 1]
+
           fpr, tpr, thr = roc_curve(y_test, p)
-          plt.plot(fpr, tpr); plt.plot([0,1],[0,1],"--")
-          plt.xlabel("False positive rate"); plt.ylabel("Sensitivity"); plt.show()
-          print(roc_auc_score(y_test, p))
+          plt.plot(fpr, tpr, label="logistic regression")
+          plt.plot([0, 1], [0, 1], "--", color="grey", label="chance")
+          plt.xlabel("False positive rate (1 − specificity)"); plt.ylabel("Sensitivity")
+          plt.legend(); plt.show()
+          print("AUC:", round(roc_auc_score(y_test, p), 3))
           ```
+
+          Each point on the curve is one threshold. A curve that bulges towards the top-left corner separates the classes well.
       modify:
         title: Reading AUC
         body: |
-          **AUC** (area under the ROC curve) is the probability that the model ranks a randomly chosen patient with the outcome above one without it.
+          **AUC** (area under the ROC curve) is the probability that the model ranks a randomly chosen patient who had the outcome above one who did not. It does not depend on any one threshold.
 
           - 0.5: no better than chance (the diagonal line)
           - 0.7–0.8: acceptable
           - 0.8–0.9: good
-          - above 0.9: excellent (check for leakage!)
+          - above 0.9: excellent, but check for data leakage
 
-          Shuffle the labels and recompute AUC: it should drop to about 0.5.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          import numpy as np
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.metrics import roc_auc_score
+
+          clf = LogisticRegression(max_iter=1000).fit(X_train, y_train)
+          print("Real labels:", round(roc_auc_score(y_test, clf.predict_proba(X_test)[:, 1]), 3))
+
+          y_shuffled = np.random.default_rng(1).permutation(y_train.to_numpy())
+          clf_s = LogisticRegression(max_iter=1000).fit(X_train, y_shuffled)
+          print("Shuffled labels:", round(roc_auc_score(y_test, clf_s.predict_proba(X_test)[:, 1]), 3))
+          ```
+
+          Training on shuffled labels destroys any real pattern, so the AUC should drop to about 0.5. This is a quick check that a good score is not an accident of the code.
       own-data:
         title: k-nearest neighbours
         body: |
           **kNN** classifies a new patient by looking at the **k most similar** patients in the training data and taking a vote.
 
           ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
           from sklearn.neighbors import KNeighborsClassifier
           from sklearn.pipeline import make_pipeline
           from sklearn.preprocessing import StandardScaler
-          knn = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).fit(X_train, y_train)
+          from sklearn.metrics import roc_auc_score
+
+          for k in (1, 5, 25, 75):
+              knn = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)).fit(X_train, y_train)
+              auc = roc_auc_score(y_test, knn.predict_proba(X_test)[:, 1])
+              print(f"k = {k:2d}: train acc {knn.score(X_train, y_train):.2f}, test AUC {auc:.3f}")
           ```
 
-          Try k = 1, 5 and 25. k = 1 overfits (copies the nearest neighbour's noise); very large k underfits.
+          With k = 1 the model copies its single nearest neighbour, noise included, so it fits the training data perfectly and generalises poorly. A very large k smooths away real differences. Which k gives the best test AUC here, and is it close to logistic regression's?
       interpret:
         title: Why scaling matters for kNN
         body: |
-          kNN measures distance. Without scaling, a feature measured in large numbers (platelet count, 150 000–450 000) swamps one in small numbers (creatinine, 0.6–1.2), so "similar" just means "similar platelet count". Always scale first.
+          kNN measures **distance**. Without scaling, a feature with large numbers dominates: in real data, a platelet count of 150,000–450,000 per µL would swamp a creatinine of 0.6–1.2 mg/dL, so "similar" would just mean "similar platelet count".
 
-          Compare the AUC of logistic regression and kNN on the same test set and explain which you would trust and why.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          from sklearn.neighbors import KNeighborsClassifier
+          from sklearn.pipeline import make_pipeline
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.metrics import roc_auc_score
+
+          X_train2, X_test2 = X_train.assign(egfr=X_train["egfr"] * 1000), X_test.assign(egfr=X_test["egfr"] * 1000)
+          raw = KNeighborsClassifier(n_neighbors=25).fit(X_train2, y_train)
+          scaled = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=25)).fit(X_train2, y_train)
+          for name, m in [("unscaled", raw), ("scaled", scaled)]:
+              print(name, round(roc_auc_score(y_test, m.predict_proba(X_test2)[:, 1]), 3))
+          ```
+
+          Here eGFR has been multiplied by 1,000 to exaggerate the effect. Compare the two AUCs, then compare the best kNN with logistic regression on the same test set. Which would you trust for a pharmacist's alert, and why? Consider performance, how easily the result can be explained, and how stable it is.
     build:
       title: ROC comparison
       brief: Plot ROC curves for logistic regression and kNN on the same dummy clinical dataset, report AUCs, and show the effect of scaling and of k on kNN.
@@ -469,27 +779,70 @@ units:
       run:
         title: A flowchart learned from data
         body: |
-          A **decision tree** asks a series of yes/no questions: "Is eGFR below 45? → Is the patient on more than 6 drugs? → high ADR risk."
+          A **decision tree** asks a series of yes/no questions, for example "Is eGFR below 45? → Is the patient on more than 6 drugs? → high ADR risk."
 
           ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          import matplotlib.pyplot as plt
           from sklearn.tree import DecisionTreeClassifier, plot_tree
+
           tree = DecisionTreeClassifier(max_depth=3, random_state=0).fit(X_train, y_train)
-          plot_tree(tree, feature_names=X.columns, class_names=["no ADR","ADR"], filled=True)
+          plt.figure(figsize=(12, 6))
+          plot_tree(tree, feature_names=list(X.columns), class_names=["no ADR", "ADR"], filled=True)
+          plt.show()
           ```
 
-          At each node the tree picks the split that best separates the classes, measured by **Gini impurity** or **entropy**.
+          At each node, the tree chooses the split that best separates the two classes, measured by **Gini impurity** (or entropy). Each box shows the rule, the number of training patients reaching it and how they divide between the classes.
       modify:
         title: Depth controls complexity
         body: |
-          Train trees with `max_depth` = 2, 4 and no limit. Compare training and test accuracy.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
 
-          A very deep tree can end with leaves holding one patient each: perfect training accuracy, poor test accuracy (overfitting). Limits such as `max_depth` and `min_samples_leaf` keep trees general.
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          from sklearn.tree import DecisionTreeClassifier
+
+          for depth in (1, 2, 3, 5, None):
+              t = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X_train, y_train)
+              print(f"max_depth {str(depth):4s}: leaves {t.get_n_leaves():3d}, "
+                    f"train acc {t.score(X_train, y_train):.2f}, test acc {t.score(X_test, y_test):.2f}")
+          ```
+
+          Predict the pattern before running. A tree with no depth limit grows until its leaves hold one or a few patients: near-perfect training accuracy, worse test accuracy (overfitting). Now add `min_samples_leaf=20` to the unlimited tree. How many leaves remain, and what happens to the test accuracy?
       own-data:
         title: Follow one patient's path
         body: |
-          Pick one test patient and trace the path from the root to a leaf. Write the rule in plain words, for example: "eGFR 38 (below 45) and 8 drugs (above 6) → high risk; 9 of 11 similar training patients had an ADR."
+          `export_text` prints the tree as rules you can read and check:
 
-          This **decision path** is why trees are popular in healthcare: the reasoning can be read and checked.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          from sklearn.tree import DecisionTreeClassifier, export_text
+
+          tree = DecisionTreeClassifier(max_depth=3, min_samples_leaf=10, random_state=0).fit(X_train, y_train)
+          print(export_text(tree, feature_names=list(X.columns)))
+
+          patient = X_test.iloc[[0]]
+          print(patient)
+          print("Predicted ADR probability:", tree.predict_proba(patient)[0, 1].round(2))
+          ```
+
+          Trace this patient from the root to a leaf, and write the rule in plain words, for example: "eGFR 38 (below 45) and 8 drugs (above 6), so high risk: 9 of 11 similar training patients had an ADR." Do the same for two more test patients. This readable **decision path** is one reason trees are popular in healthcare: a pharmacist can check the reasoning.
       interpret:
         title: Feature importance
         body: |
@@ -513,25 +866,73 @@ units:
       run:
         title: Many trees vote
         body: |
-          An **ensemble** combines many models. A **random forest** builds hundreds of trees, each on a random sample of patients (**bagging**) and using a random subset of features at each split. The forest takes a **majority vote** (classification) or average (regression).
+          An **ensemble** combines many models. A **random forest** grows hundreds of trees, each on a random sample of patients (**bagging**) and with a random subset of features considered at each split. For classification the trees vote; for regression their predictions are averaged.
 
           ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
           from sklearn.ensemble import RandomForestClassifier
+          from sklearn.metrics import roc_auc_score
+
           rf = RandomForestClassifier(n_estimators=300, max_depth=6, random_state=0).fit(X_train, y_train)
-          print(rf.score(X_test, y_test))
+          print("Test accuracy:", round(rf.score(X_test, y_test), 3))
+          print("Test AUC:", round(roc_auc_score(y_test, rf.predict_proba(X_test)[:, 1]), 3))
           ```
       modify:
         title: Compare with one tree
         body: |
-          Compare test accuracy and AUC of a single deep tree and the random forest. The forest is usually more accurate and **much more stable**: random errors of individual trees cancel out.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
 
-          Change `n_estimators` from 10 to 300: performance improves, then levels off.
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          from sklearn.tree import DecisionTreeClassifier
+          from sklearn.ensemble import RandomForestClassifier
+          from sklearn.metrics import roc_auc_score
+
+          def auc(m): return round(roc_auc_score(y_test, m.predict_proba(X_test)[:, 1]), 3)
+
+          for seed in (0, 1, 2):
+              tree = DecisionTreeClassifier(random_state=seed, max_features=2).fit(X_train, y_train)
+              print("single deep tree, seed", seed, auc(tree))
+          for n in (10, 50, 300):
+              rf = RandomForestClassifier(n_estimators=n, max_depth=6, random_state=0).fit(X_train, y_train)
+              print("forest of", n, "trees", auc(rf))
+          ```
+
+          The single trees change noticeably with the seed; the forest is more accurate and **much more stable**, because the random errors of individual trees cancel out. Performance improves as trees are added, then levels off. More trees cost time but do not cause overfitting in the way a deeper single tree does.
       own-data:
-        title: ADR risk stratification
+        title: ADR risk bands
         body: |
-          Use the forest's probabilities to place patients in **low, medium and high** risk bands (for example below 0.2, 0.2–0.5, above 0.5). Count how many real ADRs fall in each band.
+          Use the forest's probabilities to place test patients into **low, medium and high** risk bands, then count the real ADRs in each:
 
-          A useful stratification puts most ADRs in the high band while keeping it small enough for pharmacists to review.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+
+          df = pd.read_csv("adr_dummy.csv")                 # made in RUN above
+          X, y = df[["age", "egfr", "n_drugs"]], df["adr"]
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.25, random_state=42, stratify=y)
+          from sklearn.ensemble import RandomForestClassifier
+
+          rf = RandomForestClassifier(n_estimators=300, max_depth=6, random_state=0).fit(X_train, y_train)
+          risk = pd.Series(rf.predict_proba(X_test)[:, 1], index=X_test.index)
+          band = pd.cut(risk, [0, 0.2, 0.5, 1], labels=["low", "medium", "high"], include_lowest=True)
+          summary = pd.DataFrame({"band": band, "adr": y_test}).groupby("band", observed=False)["adr"].agg(["count", "sum"])
+          summary.columns = ["patients", "actual ADRs"]
+          print(summary)
+          ```
+
+          A useful stratification puts most ADRs in the high band while keeping that band small enough for pharmacists to review. Move the cut-offs (for example 0.15 and 0.4) and decide which version you would recommend to a pharmacy manager, and why.
       interpret:
         title: Strengths and limits of trees
         body: |
@@ -557,35 +958,84 @@ units:
       run:
         title: Finding groups without labels
         body: |
-          **Unsupervised learning** looks for structure in data with no answers given. **Clustering** puts similar items in the same group.
+          **Unsupervised learning** looks for structure in data with no answers given. **Clustering** puts similar items in the same group. **K-means** works like this:
 
-          **K-means**:
-          1. Choose k (the number of clusters).
-          2. Place k centres at random.
+          1. Choose k, the number of clusters.
+          2. Place k centres.
           3. Assign each point to its nearest centre.
           4. Move each centre to the mean of its points.
-          5. Repeat 3–4 until nothing changes.
+          5. Repeat steps 3 and 4 until nothing changes.
+
+          The compounds below are **fictional**, simulated from three property profiles:
 
           ```python
+          import numpy as np
+          import pandas as pd
           from sklearn.cluster import KMeans
           from sklearn.preprocessing import StandardScaler
-          Xs = StandardScaler().fit_transform(drugs[["logP","mol_wt","hbd","hba"]])
+
+          rng = np.random.default_rng(11)
+          profiles = [(1.0, 250, 3, 5), (3.5, 420, 1, 6), (5.8, 620, 4, 11)]   # logP, MW, HBD, HBA
+          rows = []
+          for logp, mw, hbd, hba in profiles:
+              for _ in range(14):
+                  rows.append([logp + rng.normal(0, 0.6), mw + rng.normal(0, 40),
+                               max(0, round(hbd + rng.normal(0, 1))), max(0, round(hba + rng.normal(0, 1.5)))])
+          compounds = pd.DataFrame(rows, columns=["logP", "mol_wt", "hbd", "hba"]).round(2)
+          compounds.index = [f"C{i:02d}" for i in range(1, len(compounds) + 1)]
+          compounds.to_csv("compounds.csv")
+
+          Xs = StandardScaler().fit_transform(compounds)
           km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(Xs)
-          drugs["cluster"] = km.labels_
+          compounds["cluster"] = km.labels_
+          print(compounds.groupby("cluster").mean().round(1))
           ```
       modify:
         title: Choosing k
         body: |
-          - **Elbow method**: plot inertia (within-cluster spread) against k from 1 to 10; choose the "elbow" where improvement slows.
+          ```python
+          import pandas as pd
+          import matplotlib.pyplot as plt
+          from sklearn.cluster import KMeans
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.metrics import silhouette_score
+
+          compounds = pd.read_csv("compounds.csv", index_col=0)     # made in RUN above
+          Xs = StandardScaler().fit_transform(compounds[["logP", "mol_wt", "hbd", "hba"]])
+
+          ks, inertia, sil = range(2, 9), [], []
+          for k in ks:
+              km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(Xs)
+              inertia.append(km.inertia_); sil.append(silhouette_score(Xs, km.labels_))
+              print(k, round(km.inertia_, 1), round(sil[-1], 3))
+          plt.plot(list(ks), inertia, "o-"); plt.xlabel("k"); plt.ylabel("Inertia"); plt.show()
+          ```
+
+          - **Elbow method**: inertia (within-cluster spread) always falls as k rises; choose the "elbow" where the improvement slows.
           - **Silhouette score** (−1 to 1): how well each point fits its own cluster compared with the next nearest; higher is better.
 
-          Compute both for k = 2 to 8 and pick a k that is supported by both and makes practical sense.
+          Pick a k supported by both. Then rerun RUN with only two profiles: do the methods still point to the right answer?
       own-data:
-        title: Grouping drugs by properties
+        title: Describe the groups and test Lipinski
         body: |
-          Using a dummy table of 40 drugs with log P, molecular weight, hydrogen bond donors and acceptors, cluster them and look at each group. You might find a cluster of small polar drugs, one of large lipophilic drugs, and so on.
+          Describe each cluster in words, then check it against **Lipinski's rule of five** for oral drug-likeness (molecular weight ≤ 500, log P ≤ 5, H-bond donors ≤ 5, H-bond acceptors ≤ 10):
 
-          Compare clusters with **Lipinski's rule of five** (molecular weight ≤ 500, log P ≤ 5, H-bond donors ≤ 5, acceptors ≤ 10): do the rule-breakers cluster together?
+          ```python
+          import pandas as pd
+          from sklearn.cluster import KMeans
+          from sklearn.preprocessing import StandardScaler
+
+          compounds = pd.read_csv("compounds.csv", index_col=0)
+          Xs = StandardScaler().fit_transform(compounds[["logP", "mol_wt", "hbd", "hba"]])
+          compounds["cluster"] = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(Xs)
+
+          violations = ((compounds["mol_wt"] > 500).astype(int) + (compounds["logP"] > 5)
+                        + (compounds["hbd"] > 5) + (compounds["hba"] > 10))
+          compounds["ro5_violations"] = violations
+          print(compounds.groupby("cluster")[["logP", "mol_wt", "ro5_violations"]].mean().round(1))
+          ```
+
+          Do the rule-breakers cluster together? Give each cluster a short descriptive name (for example "small and polar"). With real compounds you would take properties from a database such as PubChem, not invent them.
       interpret:
         title: Naming clusters honestly
         body: |
@@ -607,20 +1057,63 @@ units:
       run:
         title: The case
         body: |
-          A dummy dataset of 300 anonymised patients with type 2 diabetes attending a community pharmacy: age, BMI, HbA1c, number of medicines, missed refills per year, and whether HbA1c improved after 6 months.
+          A fictional, anonymised dataset of 300 adults with type 2 diabetes attending a community pharmacy: age, BMI, HbA1c, number of medicines, missed refills per year, HbA1c after 6 months, and whether HbA1c improved.
 
-          Questions:
+          ```python
+          import numpy as np
+          import pandas as pd
+
+          rng = np.random.default_rng(21)
+          n = 300
+          d = pd.DataFrame({
+              "age": rng.integers(30, 80, n),
+              "bmi": rng.normal(27, 4, n).round(1),
+              "hba1c": rng.normal(8.4, 1.2, n).round(1),          # %
+              "n_meds": rng.poisson(4, n) + 1,
+              "missed_refills": rng.poisson(2, n),
+          })
+          change = -0.6 + 0.25 * d["missed_refills"] + 0.04 * (d["bmi"] - 27) + rng.normal(0, 0.6, n)
+          d["hba1c_6m"] = (d["hba1c"] + change).round(1)
+          d["improved"] = (d["hba1c_6m"] < d["hba1c"]).astype(int)
+          d.to_csv("diabetes_pharmacy.csv", index=False)
+          print(d.describe().round(1))
+          ```
+
+          Three questions guide the case:
+
           1. Can patients be **grouped** to tailor counselling? (clustering)
           2. Can we **predict** who will not improve? (classification)
-          3. Can we **estimate** next HbA1c? (regression)
+          3. Can we **estimate** the next HbA1c? (regression)
       modify:
         title: Build each part
         body: |
-          - **Cluster** on scaled BMI, HbA1c, medicine count and missed refills; choose k; name the groups (for example "young, poor adherence", "older, many medicines").
-          - **Classify** "not improved" with logistic regression and a random forest; compare AUC.
-          - **Regress** 6-month HbA1c with linear regression; report RMSE in % HbA1c units.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.cluster import KMeans
+          from sklearn.linear_model import LogisticRegression, LinearRegression
+          from sklearn.ensemble import RandomForestClassifier
+          from sklearn.metrics import roc_auc_score, mean_squared_error
 
-          Keep one test set for all three and never tune on it.
+          d = pd.read_csv("diabetes_pharmacy.csv")            # made in RUN above
+          feats = ["age", "bmi", "hba1c", "n_meds", "missed_refills"]
+          train, test = train_test_split(d, test_size=0.25, random_state=0)   # one test set for all
+
+          scaler = StandardScaler().fit(train[["bmi", "hba1c", "n_meds", "missed_refills"]])
+          km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(scaler.transform(train[["bmi", "hba1c", "n_meds", "missed_refills"]]))
+          print(train.assign(group=km.labels_).groupby("group")[feats].mean().round(1))
+
+          for m in (LogisticRegression(max_iter=1000), RandomForestClassifier(300, max_depth=5, random_state=0)):
+              m.fit(train[feats], 1 - train["improved"])                  # predict "not improved"
+              print(type(m).__name__, "AUC", round(roc_auc_score(1 - test["improved"], m.predict_proba(test[feats])[:, 1]), 3))
+
+          reg = LinearRegression().fit(train[feats], train["hba1c_6m"])
+          rmse = mean_squared_error(test["hba1c_6m"], reg.predict(test[feats])) ** 0.5
+          print("6-month HbA1c RMSE:", round(rmse, 2), "% points")
+          ```
+
+          Name each patient group from its averages (for example "many missed refills"). Then compare the two classifiers and decide whether the RMSE is small enough to be useful. Keep one test set for all three parts and never tune on it.
       own-data:
         title: Turn results into action
         body: |

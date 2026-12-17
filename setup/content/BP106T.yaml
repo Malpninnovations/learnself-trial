@@ -303,9 +303,9 @@ units:
       interpret:
         title: Reading the result
         body: |
-          Assay result = (sample titre − blank titre) × molarity × equivalent mass ÷ sample weight × 100.
+          Assay (%) = (sample titre − blank titre) × molarity of titrant × equivalent mass ÷ sample weight × 100, with the volume and mass units made consistent.
 
-          Subtracting the blank is essential: without it, impurities in the solvent are counted as drug.
+          Subtracting the **blank** (the same titration without the sample) is essential: without it, basic or acidic impurities in the solvent, and any water, are counted as drug. Non-aqueous solvents also expand noticeably with temperature, so if the titrant was standardised at a different temperature its strength must be corrected. Check your answer against the monograph limits, and if it is above 100%, look first for a missing blank correction.
       judge-and-investigate:
         title: A drifting end point
         body: |
@@ -394,7 +394,13 @@ units:
       judge-and-investigate:
         title: When the end point is unclear
         body: |
-          A sluggish or purple end point suggests wrong pH (check the buffer), an old indicator, or interfering metals (iron, copper). Re-check pH with paper, prepare fresh indicator, and consider masking.
+          A sluggish or wrong-coloured end point usually has one of three causes:
+
+          1. **Wrong pH**: metal–EDTA complexes and metal–indicator colours both depend on pH. Check the buffer with indicator paper.
+          2. **Old or degraded indicator**: indicators such as Eriochrome Black T deteriorate in solution. Prepare it fresh.
+          3. **Interfering metals** (iron, copper): they bind the indicator too strongly and "block" it, so the colour never changes sharply. Use a **masking agent** suited to the interfering metal, or remove it first.
+
+          Change one thing at a time and record what you changed, so the investigation itself is a reliable record.
     build:
       title: EDTA assay protocol card
       brief: Make a protocol card for the calcium gluconate and magnesium sulphate assays with pH, buffer, indicator and colour change.

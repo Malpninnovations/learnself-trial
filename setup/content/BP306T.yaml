@@ -314,7 +314,9 @@ units:
       patient-need:
         title: A defective tablet is a quality failure
         body: |
-          Broken, chipped or split tablets may contain the wrong dose, look unacceptable to patients, and can signal a process out of control. Each defect has typical causes, so it can be prevented.
+          Broken, chipped, capped or split tablets may contain the wrong dose, look unacceptable to patients, and signal a process that is out of control. For a patient, a capped tablet that has lost its top layer is a tablet with less drug in it.
+
+          Each defect has typical causes in the formulation (too little binder, too much fine powder, wrong moisture) or the process (compression speed, punch condition), so most can be prevented. As you read about each defect, note one formulation cause, one process cause and one remedy, the way a production pharmacist would investigate it.
       design-with-reasons:
         title: Common defects
         body: |
@@ -369,7 +371,7 @@ units:
         body: |
           | Test | Typical limit |
           |---|---|
-          | **Uniformity of weight** (20 tablets) | ≤ 80 mg: ±10%; 80–250 mg: ±7.5%; > 250 mg: ±5% (not more than 2 outside, none at twice the limit) |
+          | **Uniformity of weight** (20 tablets) | ≤ 80 mg: ±10%; more than 80 and less than 250 mg: ±7.5%; 250 mg or more: ±5% (not more than 2 outside, none at twice the limit) |
           | **Friability** | Weight loss not more than **1%** |
           | **Disintegration** | Uncoated: within **15 min**; film-coated: within **30 min** |
           | **Enteric-coated** | No disintegration in 0.1 M HCl for **2 h**; then disintegrate in phosphate buffer pH 6.8 within **60 min** |
@@ -458,7 +460,9 @@ units:
       patient-need:
         title: Defects can change performance
         body: |
-          A cracked enteric coat lets acid reach the drug; a thin or uneven film may fail to mask taste or protect from moisture. Coating defects are therefore quality failures, not just cosmetic problems.
+          A coating does a job: an **enteric coat** keeps acid away from an acid-sensitive drug (or protects the stomach from the drug), a **film coat** masks taste and protects from moisture and light, and a **modified-release coat** controls how fast the drug comes out.
+
+          So a coating defect can be a performance failure, not just a cosmetic one: a cracked enteric coat lets acid reach the drug, and a thin or uneven modified-release coat may release too much drug too early ("dose dumping"). For each defect in this topic, ask what it would mean for the patient taking that tablet.
       design-with-reasons:
         title: Common coating defects
         body: |

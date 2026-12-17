@@ -26,15 +26,29 @@ units:
       modify:
         title: Data quality dimensions
         body: |
-          Healthcare data quality is judged by:
-          - **Completeness** (missing lab values, missing doses).
-          - **Accuracy** (wrong units, typos).
-          - **Consistency** (same patient, different birth dates).
-          - **Timeliness** (old data may not reflect current practice).
-          - **Representativeness** (rural patients, women, elderly included?).
-          - **Provenance** (where did the data come from, with what consent?).
+          Healthcare data quality is judged by **completeness**, **accuracy**, **consistency**, **timeliness**, **representativeness** and **provenance** (where the data came from, with what consent).
 
-          Modify a dummy dataset by introducing 20% missing values in one column and see how model accuracy and bias change.
+          See what missing data can do to a model. Here, values go missing mostly for older patients, which is common when follow-up is harder:
+
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.metrics import roc_auc_score
+
+          rng = np.random.default_rng(41)
+          n = 2000
+          d = pd.DataFrame({"age": rng.integers(20, 90, n), "n_meds": rng.poisson(4, n)})
+          d["missed_refill"] = (rng.random(n) < 1 / (1 + np.exp(-(-2 + 0.03 * (d.age - 55) + 0.3 * d.n_meds)))).astype(int)
+
+          drop = (d.age > 65) & (rng.random(n) < 0.5)            # about 20% of rows, mostly older people
+          for name, data in [("complete", d), ("with missing rows dropped", d[~drop])]:
+              m = LogisticRegression(max_iter=1000).fit(data[["age", "n_meds"]], data["missed_refill"])
+              print(f"{name:26s} n={len(data):4d}  share aged 65+: {(data.age > 65).mean():.2f}  "
+                    f"AUC on all patients: {roc_auc_score(d.missed_refill, m.predict_proba(d[['age', 'n_meds']])[:, 1]):.3f}")
+          ```
+
+          Overall performance may barely change, but the training data no longer represent older patients well. Repeat with values missing **at random** instead and compare. Missing data are a fairness question as well as a statistics question.
       own-data:
         title: A data quality report
         body: |
@@ -62,18 +76,54 @@ units:
           - **Validation set**: used to tune settings and choose between models.
           - **Test set**: kept aside until the end for an honest estimate of performance.
 
-          **Cross-validation** (e.g. 5-fold): split training data into 5 parts, train on 4 and validate on 1, rotate, and average results; gives a more stable estimate with small datasets.
+          **Cross-validation** (for example 5-fold) splits the training data into five parts, trains on four and validates on the fifth, rotates, and averages the results. It gives a more stable estimate with small datasets.
 
-          Run: split a dataset 60/20/20, train a model, and report validation and test performance separately.
+          ```python
+          import numpy as np
+          from sklearn.datasets import make_classification
+          from sklearn.model_selection import train_test_split, cross_val_score
+          from sklearn.linear_model import LogisticRegression
+
+          X, y = make_classification(n_samples=600, n_features=8, n_informative=4, random_state=0)   # fictional
+          X_tmp, X_test, y_tmp, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
+          X_train, X_val, y_train, y_val = train_test_split(X_tmp, y_tmp, test_size=0.25, random_state=0)  # 60/20/20
+
+          for C in (0.01, 0.1, 1, 10):
+              m = LogisticRegression(C=C, max_iter=1000).fit(X_train, y_train)
+              print(f"C={C}: validation accuracy {m.score(X_val, y_val):.3f}")
+          best = LogisticRegression(C=1, max_iter=1000).fit(X_train, y_train)    # chosen on validation only
+          print("5-fold CV on training:", cross_val_score(best, X_train, y_train, cv=5).mean().round(3))
+          print("Test (look once, at the end):", round(best.score(X_test, y_test), 3))
+          ```
       modify:
         title: Drift and leakage
         body: |
-          - **Data drift**: input data change over time (new patient population, new lab equipment, new formulations).
+          - **Data drift**: the inputs change over time (a new patient population, new lab equipment, new formulations).
           - **Concept drift**: the relationship between inputs and outcome changes (new treatment guidelines).
-          - **Performance degradation** follows; monitor metrics monthly.
-          - **Data leakage**: information from the outcome or the future sneaks into training (e.g. using "discharge medication" to predict admission diagnosis, or scaling with statistics from the whole dataset including test). Leakage gives falsely excellent results.
+          - **Data leakage**: information from the outcome or the future sneaks into training, giving falsely excellent results.
 
-          Modify: deliberately include a leaking variable and observe the suspiciously high accuracy; then remove it.
+          Add a leaking variable on purpose and watch the score:
+
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.metrics import roc_auc_score
+
+          rng = np.random.default_rng(2)
+          n = 1000
+          d = pd.DataFrame({"age": rng.integers(20, 90, n), "n_meds": rng.poisson(4, n)})
+          d["readmitted"] = (rng.random(n) < 1 / (1 + np.exp(-(-2 + 0.02 * (d.age - 55) + 0.25 * d.n_meds)))).astype(int)
+          d["followup_clinic_booked"] = np.where(d.readmitted == 1, rng.random(n) < 0.9, rng.random(n) < 0.1).astype(int)   # recorded AFTER readmission
+
+          for cols in (["age", "n_meds"], ["age", "n_meds", "followup_clinic_booked"]):
+              Xtr, Xte, ytr, yte = train_test_split(d[cols], d["readmitted"], test_size=0.3, random_state=0)
+              p = LogisticRegression(max_iter=1000).fit(Xtr, ytr).predict_proba(Xte)[:, 1]
+              print(cols, "AUC", round(roc_auc_score(yte, p), 3))
+          ```
+
+          The leaking column is recorded **after** the outcome, so it would not exist at the moment of prediction. The suspiciously high AUC disappears when you remove it. Write one more example of leakage from pharmacy data.
       own-data:
         title: Documentation for reproducibility
         body: |
@@ -164,13 +214,30 @@ units:
     type: [T10, T8]
     learn:
       run:
-        title: Machines that dispense
+        title: Machines that dispense, data that show adherence
         body: |
-          **Automated dispensing systems**: pharmacy robots that pick and pack medicines, **automated dispensing cabinets** on wards, unit-dose packaging machines, IV compounding robots, barcode verification. AI adds: image recognition to verify tablets, prediction of ward needs, optimisation of picking routes.
+          **Automated dispensing systems** include pharmacy robots that pick and pack medicines, **automated dispensing cabinets** on wards, unit-dose packaging machines, IV compounding robots and barcode verification. AI adds image recognition to verify tablets, prediction of ward needs and optimised picking routes.
 
-          **Adherence monitoring**: smart pill bottles and blister packs, refill data analysis, mobile app reminders, ingestible sensors, and AI models predicting who is likely to stop treatment.
+          **Adherence monitoring** uses smart bottles and blister packs, refill records, reminder apps and models that predict who may stop treatment. A common refill measure is the **proportion of days covered (PDC)**: the share of days in a period on which the patient had medicine available.
 
-          Run: analyse a dummy dataset of refill dates to compute **proportion of days covered (PDC)** for 100 patients and flag those below 80%.
+          ```python
+          import pandas as pd
+
+          refills = pd.DataFrame({"patient": ["P1"] * 4 + ["P2"] * 3,
+                                  "date": pd.to_datetime(["2026-01-01", "2026-01-31", "2026-03-15", "2026-04-14",
+                                                          "2026-01-05", "2026-02-04", "2026-03-06"]),
+                                  "days_supply": [30] * 7})                     # fictional refill records
+          period_start, period_end = pd.Timestamp("2026-01-01"), pd.Timestamp("2026-04-30")
+          for pid, g in refills.groupby("patient"):
+              covered = set()
+              for _, r in g.iterrows():
+                  covered.update(pd.date_range(r.date, periods=r.days_supply))
+              days = pd.date_range(period_start, period_end)
+              pdc = len(covered.intersection(days)) / len(days)
+              print(pid, f"PDC {pdc:.0%}", "flag (<80%)" if pdc < 0.8 else "")
+          ```
+
+          Check P1's gap between the second and third refills by hand. PDC shows that medicine was **collected**, not that it was **taken**.
       modify:
         title: Predicting non-adherence
         body: |
@@ -198,18 +265,49 @@ units:
       run:
         title: Forecasting demand
         body: |
-          Pharmacies and manufacturers must predict demand to avoid stock-outs and expiry waste. Methods:
-          - **Naive** (next month = last month).
-          - **Moving average** (average of last n periods).
-          - **Exponential smoothing** (more weight on recent data; Holt–Winters adds trend and seasonality).
-          - **Regression-based** (demand vs time, season, price, disease outbreaks).
-          - **ARIMA** and machine learning models (random forest, gradient boosting) for complex patterns.
+          Pharmacies and manufacturers must predict demand to avoid both stock-outs and expiry waste. Common methods: **naive** (next month = last month), **moving average**, **exponential smoothing** (Holt–Winters adds trend and seasonality), **regression** on time, season and other drivers, and **ARIMA** or machine learning models for complex patterns.
 
-          Run: forecast monthly demand for paracetamol syrup in a district using 3 years of dummy data with a seasonal monsoon fever peak.
+          Three years of fictional monthly demand for paracetamol syrup in a district, with a monsoon fever peak:
+
+          ```python
+          import numpy as np
+          import pandas as pd
+          import matplotlib.pyplot as plt
+
+          rng = np.random.default_rng(4)
+          months = pd.date_range("2023-01-01", periods=36, freq="MS")
+          season = 1 + 0.45 * np.exp(-((months.month - 8.5) / 1.6) ** 2)          # peak in Aug-Sep
+          demand = (2000 * season * (1 + 0.01 * np.arange(36)) * rng.normal(1, 0.06, 36)).round()
+          s = pd.Series(demand, index=months, name="bottles")
+          s.to_csv("syrup_demand.csv")
+          s.plot(marker="o"); plt.ylabel("Bottles per month"); plt.show()
+          ```
+
+          Describe the pattern before choosing a method: is there a trend, a season, or both?
       modify:
         title: Compare forecasting methods
         body: |
-          Fit a moving average, Holt–Winters and a regression with month dummies. Compare **MAPE** (mean absolute percentage error) on the last 6 months held out. Add a variable (rainfall or dengue cases) and see if accuracy improves. Use the forecast to set reorder levels (BP706T).
+          Hold out the last 6 months and compare methods by **MAPE** (mean absolute percentage error):
+
+          ```python
+          import numpy as np
+          import pandas as pd
+          from statsmodels.tsa.holtwinters import ExponentialSmoothing
+
+          s = pd.read_csv("syrup_demand.csv", index_col=0, parse_dates=True)["bottles"]   # made in RUN above
+          train, test = s[:-6], s[-6:]
+          mape = lambda f: (np.abs(test.values - f) / test.values).mean() * 100
+
+          naive = np.repeat(train.iloc[-1], 6)
+          moving_avg = np.repeat(train.iloc[-3:].mean(), 6)
+          seasonal_naive = train.iloc[-12:-6].values                    # same months last year
+          hw = ExponentialSmoothing(train, trend="add", seasonal="mul", seasonal_periods=12).fit().forecast(6).values
+
+          for name, f in [("naive", naive), ("3-month average", moving_avg), ("same month last year", seasonal_naive), ("Holt-Winters", hw)]:
+              print(f"{name:22s} MAPE {mape(f):5.1f}%")
+          ```
+
+          Which method handles the monsoon peak? Then use the best forecast to set a reorder level (BP706T), for example forecast demand during the supplier's lead time plus safety stock. A more complex method is worth using only if it is clearly more accurate on held-out data.
       own-data:
         title: Supply chain risk model
         body: |
@@ -246,10 +344,29 @@ units:
         title: Epidemiological regression
         body: |
           - **Linear regression**: continuous outcomes (prevalence %).
-          - **Logistic regression**: individual risk (disease yes/no) with **odds ratios**.
-          - **Poisson regression**: counts or rates (cases per 100,000), with population as offset.
+          - **Logistic regression**: individual risk (disease yes/no), giving **odds ratios**.
+          - **Poisson regression**: counts or rates (cases per 100,000), with population as an **offset**.
 
-          Modify: add or remove predictors, check for **confounding** (age adjustment), and test interactions (urban × obesity).
+          Fit a Poisson model to fictional district counts:
+
+          ```python
+          import numpy as np
+          import pandas as pd
+          import statsmodels.api as sm
+          import statsmodels.formula.api as smf
+
+          rng = np.random.default_rng(8)
+          n = 30
+          dist = pd.DataFrame({"pop": rng.integers(800_000, 4_000_000, n), "urban_pct": rng.uniform(15, 70, n),
+                               "obesity_pct": rng.uniform(15, 40, n), "age60_pct": rng.uniform(8, 16, n)})
+          rate = np.exp(-6.5 + 0.01 * dist.urban_pct + 0.03 * dist.obesity_pct + 0.05 * dist.age60_pct)
+          dist["cases"] = rng.poisson(rate * dist["pop"])
+          m = smf.glm("cases ~ urban_pct + obesity_pct + age60_pct", data=dist,
+                      family=sm.families.Poisson(), offset=np.log(dist["pop"])).fit()
+          print(np.exp(m.params).round(3))       # rate ratios per 1-point increase
+          ```
+
+          Each exponentiated coefficient is a **rate ratio**. Remove `age60_pct` and see how the obesity effect changes: when an omitted variable is linked to both, that is **confounding**. Then add an interaction (`urban_pct * obesity_pct`).
       own-data:
         title: Your district analysis
         body: |
@@ -280,13 +397,34 @@ units:
 
           Run: model weekly dengue cases in a city using lagged rainfall and temperature (dummy data), and forecast the next 8 weeks.
       modify:
-        title: Case studies to explore
+        title: Case studies and lag choice
         body: |
-          - **COVID-19 vaccination hesitancy**: survey and social media analysis identified concerns by region and age, guiding communication.
-          - **Diabetes prevalence forecasting**: projections using age, obesity and urbanisation trends support planning of screening and drug supply.
-          - **Antibiotic resistance trends**: ICMR AMRSN data show rising resistance in *E. coli* and *Klebsiella*; models forecast future resistance to guide stewardship (BP706T).
+          Case studies to explore:
 
-          Modify the dengue model by adding a lag of 2 vs 4 weeks for rainfall and compare accuracy.
+          - **COVID-19 vaccination hesitancy**: surveys and social media analysis identified concerns by region and age, guiding communication.
+          - **Diabetes prevalence forecasting**: projections from age, obesity and urbanisation trends support planning of screening and drug supply.
+          - **Antibiotic resistance trends**: ICMR's AMR surveillance network data are used to follow resistance in *E. coli* and *Klebsiella* and to guide stewardship (BP706T).
+
+          For dengue, rainfall affects cases only after mosquitoes breed, so the **lag** matters. Compare lags on fictional weekly data:
+
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.linear_model import LinearRegression
+
+          rng = np.random.default_rng(6)
+          weeks = 156
+          rain = np.clip(60 * np.sin(2 * np.pi * (np.arange(weeks) - 20) / 52) + 50 + rng.normal(0, 15, weeks), 0, None)
+          cases = np.clip(10 + 0.6 * np.roll(rain, 4) + rng.normal(0, 8, weeks), 0, None)   # true lag: 4 weeks
+          d = pd.DataFrame({"rain": rain, "cases": cases})
+          for lag in (0, 2, 4, 6):
+              x = d["rain"].shift(lag)
+              ok = x.notna()
+              r2 = LinearRegression().fit(x[ok].to_frame(), d.cases[ok]).score(x[ok].to_frame(), d.cases[ok])
+              print(f"rainfall lag {lag} weeks: R² {r2:.2f}")
+          ```
+
+          Which lag fits best, and is it the one built into the simulation? With real data, the best lag also depends on temperature and the local mosquito species.
       own-data:
         title: Vaccination forecasting exercise
         body: |

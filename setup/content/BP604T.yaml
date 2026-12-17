@@ -13,24 +13,59 @@ units:
       run:
         title: Turning a herb into numbers
         body: |
-          Machine learning (ML) needs data as a **table**: rows = samples, columns = **features**, plus a **label** to predict. For crude drugs, features can be:
+          Machine learning needs data as a **table**: rows are samples, columns are **features**, and one column is the **label** to predict. For crude drugs, features can be **morphological** (length, colour as RGB values), **microscopic** (calcium oxalate crystals present, trichome counts), **phytochemical** (total ash, extractive values, marker content) or **chromatographic** (HPTLC peak areas at set Rf values).
 
-          - **Morphological**: length, colour (RGB values), fracture type (coded 0/1).
-          - **Microscopic**: presence of calcium oxalate crystals, stomata type, trichome counts.
-          - **Phytochemical**: ash values, extractive values, marker content.
-          - **Chromatographic**: HPTLC peak areas at set Rf values, HPLC fingerprints.
+          A fictional dataset of 60 turmeric samples, with the label "authentic" (0) or "adulterated" (1):
 
-          Label: "authentic" or "adulterated". Run a simple **classifier** (decision tree, logistic regression, k-nearest neighbours) in Orange or Python on a dummy dataset of 60 turmeric samples.
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.tree import DecisionTreeClassifier
+          from sklearn.metrics import confusion_matrix
+
+          rng = np.random.default_rng(4)
+          n = 60
+          adult = (rng.random(n) < 0.35).astype(int)
+          df = pd.DataFrame({
+              "length_mm": rng.normal(45, 8, n) - 3 * adult,
+              "colour_r": rng.normal(205, 12, n) + 15 * adult,          # brighter if dyed
+              "total_ash_pct": rng.normal(6.5, 0.8, n) + 1.5 * adult,
+              "marker_peak_area": rng.normal(1200, 150, n) - 450 * adult,
+              "label": adult,
+          })
+          df.to_csv("turmeric_dummy.csv", index=False)
+          X, y = df.drop(columns="label"), df["label"]
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+          tree = DecisionTreeClassifier(max_depth=3, random_state=0).fit(Xtr, ytr)
+          print(confusion_matrix(yte, tree.predict(Xte), labels=[1, 0]))
+          ```
+
+          The confusion matrix (rows: actually adulterated, actually authentic) is the first thing to read: how many adulterated samples were caught, and how many were missed?
       modify:
         title: Change one thing
         body: |
-          Modify one element and record the change in accuracy:
-          - Remove the chromatographic features and keep only morphology.
-          - Change the classifier (decision tree → random forest).
-          - **Scale** the features (standardise to mean 0, SD 1).
-          - Change the train/test split (70/30 vs 80/20).
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.tree import DecisionTreeClassifier
+          from sklearn.ensemble import RandomForestClassifier
+          from sklearn.metrics import recall_score
 
-          Always evaluate on **test data** the model never saw during training.
+          df = pd.read_csv("turmeric_dummy.csv")            # made in RUN above
+          y = df["label"]
+          feature_sets = {"all": ["length_mm", "colour_r", "total_ash_pct", "marker_peak_area"],
+                          "morphology only": ["length_mm", "colour_r"]}
+          for name, cols in feature_sets.items():
+              Xtr, Xte, ytr, yte = train_test_split(df[cols], y, test_size=0.3, random_state=0, stratify=y)
+              for model in (DecisionTreeClassifier(max_depth=3, random_state=0),
+                            RandomForestClassifier(200, random_state=0)):
+                  model.fit(Xtr, ytr)
+                  print(f"{name:16s} {type(model).__name__:22s} accuracy {model.score(Xte, yte):.2f}, "
+                        f"adulterants caught {recall_score(yte, model.predict(Xte)):.2f}")
+          ```
+
+          Change one element at a time and record the effect: remove the chromatographic feature, change the classifier, or change the split to 80/20. Which single feature loss hurts most? Always evaluate on test samples the model never saw during training.
       own-data:
         title: Build your own small dataset
         body: |
@@ -54,17 +89,54 @@ units:
       run:
         title: Predicting a number
         body: |
-          **Regression** predicts a continuous value. Example: predict **curcumin yield (%)** from harvest month, rainfall, soil pH, drying temperature and rhizome age. Run a **linear regression** in a spreadsheet or Python and read the coefficients: which factors raise or lower yield?
+          **Regression** predicts a continuous value, for example **curcumin yield (%)** from harvest month, rainfall, soil pH, drying temperature and rhizome age. The data below are fictional:
 
-          AI also helps **prioritise** which plants or extracts to screen first (from literature mining and activity predictions), and **predict herb–drug interactions** using databases (e.g. known CYP3A4 or P-gp inhibitors such as St John's wort, grapefruit, piperine).
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.linear_model import LinearRegression
+
+          rng = np.random.default_rng(8)
+          n = 80
+          d = pd.DataFrame({
+              "rainfall_mm": rng.uniform(600, 1600, n),
+              "soil_ph": rng.uniform(5.5, 7.5, n),
+              "drying_temp_c": rng.uniform(40, 80, n),
+              "rhizome_age_m": rng.uniform(7, 10, n),
+          })
+          d["curcumin_pct"] = (1.0 + 0.0006 * d["rainfall_mm"] - 0.012 * (d["drying_temp_c"] - 50)
+                               + 0.15 * d["rhizome_age_m"] + rng.normal(0, 0.25, n))
+          d.to_csv("curcumin_dummy.csv", index=False)
+
+          m = LinearRegression().fit(d.drop(columns="curcumin_pct"), d["curcumin_pct"])
+          print(pd.Series(m.coef_, index=d.columns[:-1]).round(4))
+          ```
+
+          Read each coefficient with its unit: which factors raise or lower yield? Soil pH was given no effect when the data were simulated; does its coefficient come out close to zero?
+
+          AI is also used to **prioritise** which plants or extracts to screen first, and to flag possible **herb–drug interactions** from known effects on CYP enzymes and P-glycoprotein.
       modify:
-        title: Improve the model
+        title: Improve the model, measured honestly
         body: |
-          - Add an interaction term (temperature × drying time).
-          - Try a non-linear model (random forest regression).
-          - Remove an irrelevant feature and see if the **test error** (RMSE) falls.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import cross_val_score
+          from sklearn.linear_model import LinearRegression
+          from sklearn.ensemble import RandomForestRegressor
 
-          Use **cross-validation** (e.g. 5-fold) to get a stable estimate of performance.
+          d = pd.read_csv("curcumin_dummy.csv")            # made in RUN above
+          y = d["curcumin_pct"]
+          options = {
+              "all features, linear": (LinearRegression(), d.drop(columns="curcumin_pct")),
+              "without soil pH, linear": (LinearRegression(), d.drop(columns=["curcumin_pct", "soil_ph"])),
+              "all features, random forest": (RandomForestRegressor(300, random_state=0), d.drop(columns="curcumin_pct")),
+          }
+          for name, (model, X) in options.items():
+              rmse = -cross_val_score(model, X, y, cv=5, scoring="neg_root_mean_squared_error")
+              print(f"{name:28s} RMSE {rmse.mean():.3f} ± {rmse.std():.3f} % curcumin")
+          ```
+
+          **5-fold cross-validation** fits the model five times, each time testing on a different fifth of the data, and averages the error. Try adding an interaction term (`d["temp_x_age"] = d["drying_temp_c"] * d["rhizome_age_m"]`). Does a more complex model always lower the error? Here the true relationship is linear, so the random forest has no advantage to offer.
       own-data:
         title: A herb-drug interaction screen
         body: |
@@ -92,16 +164,49 @@ units:
       run:
         title: Molecules as numbers
         body: |
-          To model molecules, convert structures (drawn or as **SMILES** strings, e.g. aspirin: CC(=O)Oc1ccccc1C(=O)O) into **descriptors**:
+          To model molecules, structures (drawn, or written as **SMILES** strings, e.g. aspirin `CC(=O)Oc1ccccc1C(=O)O`) are converted into **descriptors**: molecular weight, **log P**, hydrogen-bond donors (**HBD**) and acceptors (**HBA**), **TPSA**, rotatable bonds, aromatic rings, and **fingerprints** (bit strings marking which substructures are present).
 
-          - Molecular weight (MW), **log P**, hydrogen-bond donors (**HBD**) and acceptors (**HBA**), **TPSA** (topological polar surface area), rotatable bonds, aromatic rings.
-          - **Fingerprints**: binary bit-strings showing presence of substructures (e.g. Morgan/ECFP).
+          With **RDKit** (in Google Colab: `pip install rdkit`) the calculation looks like this:
 
-          Run: use **RDKit** in Google Colab or SwissADME to compute descriptors for 30 drugs. Save as a table with one row per molecule.
+          ```python
+          from rdkit import Chem
+          from rdkit.Chem import Descriptors, Crippen, rdMolDescriptors
+
+          mol = Chem.MolFromSmiles("CC(=O)Oc1ccccc1C(=O)O")          # aspirin
+          print(round(Descriptors.MolWt(mol), 1),                    # about 180.2
+                round(Crippen.MolLogP(mol), 2),                      # calculated log P
+                rdMolDescriptors.CalcNumHBD(mol), rdMolDescriptors.CalcNumHBA(mol),
+                round(rdMolDescriptors.CalcTPSA(mol), 1))
+          ```
+
+          Do the same for 30 drugs and save one row per molecule. Calculated log P (here Crippen's method) is an estimate and can differ from measured values and from other tools; record which method you used.
       modify:
-        title: Build a QSAR model
+        title: Build and compare QSAR models
         body: |
-          **QSAR** relates descriptors to activity. Take a public dataset of, say, 100 compounds with measured **pIC₅₀** (−log IC₅₀) against one target (from ChEMBL). Fit a model (multiple linear regression, then random forest). Modify: change descriptor sets (only physicochemical vs fingerprints), remove outliers, and compare **R²** and **RMSE** on a held-out test set.
+          **QSAR** relates descriptors to activity, often **pIC₅₀** (−log₁₀ of IC₅₀ in mol/L). Practise the workflow on a fictional descriptor table before using a real ChEMBL series:
+
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.linear_model import LinearRegression
+          from sklearn.ensemble import RandomForestRegressor
+          from sklearn.metrics import r2_score, mean_squared_error
+
+          rng = np.random.default_rng(12)
+          n = 100
+          q = pd.DataFrame({"logP": rng.normal(3, 1, n), "tpsa": rng.normal(80, 25, n),
+                            "hbd": rng.integers(0, 5, n), "mw": rng.normal(380, 60, n)})
+          q["pIC50"] = 5 + 0.5 * q["logP"] - 0.01 * q["tpsa"] + rng.normal(0, 0.4, n)
+
+          Xtr, Xte, ytr, yte = train_test_split(q.drop(columns="pIC50"), q["pIC50"], test_size=0.25, random_state=1)
+          for m in (LinearRegression(), RandomForestRegressor(300, random_state=0)):
+              p = m.fit(Xtr, ytr).predict(Xte)
+              print(type(m).__name__, "test R²", round(r2_score(yte, p), 2),
+                    "RMSE", round(mean_squared_error(yte, p) ** 0.5, 2), "log units")
+          ```
+
+          Modify one thing at a time: drop `tpsa`, add five columns of random noise as extra "descriptors", or remove the two most extreme pIC₅₀ values. Which change hurts the external test set most? Remember that IC₅₀ in nM must be converted to mol/L (× 10⁻⁹) before taking −log.
       own-data:
         title: Curate before modelling
         body: |
@@ -134,9 +239,23 @@ units:
       modify:
         title: Virtual screening and optimisation
         body: |
-          **Virtual screening**: filter a large library (e.g. 10,000 molecules) by drug-likeness, then an ML activity model, then docking, keeping the top 1%.
+          **Virtual screening** filters a large library in stages, for example drug-likeness, then an ML activity model, then docking, keeping only the top fraction. A funnel on a fictional library of 10,000 molecules:
 
-          **Lead optimisation**: change one group on a lead (add F, swap phenyl for pyridyl) and check how predicted potency, solubility and hERG risk move. Modify the threshold for "active" and see how many hits survive.
+          ```python
+          import numpy as np
+          import pandas as pd
+
+          rng = np.random.default_rng(3)
+          lib = pd.DataFrame({"mw": rng.normal(420, 110, 10_000), "logP": rng.normal(3.2, 1.6, 10_000),
+                              "hbd": rng.poisson(2, 10_000), "hba": rng.poisson(6, 10_000),
+                              "pred_activity": rng.random(10_000)})      # probability from an ML model
+          druglike = lib[(lib.mw <= 500) & (lib.logP <= 5) & (lib.hbd <= 5) & (lib.hba <= 10)]
+          for thr in (0.5, 0.8, 0.95):
+              hits = druglike[druglike.pred_activity >= thr]
+              print(f"threshold {thr}: {len(druglike)} drug-like -> {len(hits)} predicted actives")
+          ```
+
+          Move the "active" threshold and watch how many hits survive for docking. In **lead optimisation** you change one group at a time on a lead (add F, swap phenyl for pyridyl) and check how predicted potency, solubility and hERG risk move together. Improving one property often worsens another.
       own-data:
         title: Your optimisation table
         body: |
@@ -164,15 +283,56 @@ units:
       run:
         title: Formulation variables as data
         body: |
-          Formulation has many variables: drug load, binder %, disintegrant %, lubricant %, compression force, granulation water, coating thickness. Responses (outputs): hardness, disintegration time, dissolution at 30 min, release profile.
+          A formulation has many inputs (drug load, binder %, disintegrant %, lubricant %, compression force) and several responses (hardness, disintegration time, % dissolved at 30 min). A model fitted to a design-of-experiments dataset can suggest settings worth testing:
 
-          Run: fit a regression or **artificial neural network** (ANN) on a dummy design-of-experiments dataset (e.g. 20 tablet batches) to predict % dissolved at 30 min from formulation variables. Use the model to find variable settings predicted to give ≥ 85% release.
+          ```python
+          import itertools
+          import numpy as np
+          import pandas as pd
+          from sklearn.linear_model import LinearRegression
+          from sklearn.preprocessing import PolynomialFeatures
+          from sklearn.pipeline import make_pipeline
+
+          rng = np.random.default_rng(2)
+          levels = {"binder_pct": [2, 4], "disint_pct": [2, 5, 8], "lub_pct": [0.5, 1.5], "force_kN": [8, 16]}
+          doe = pd.DataFrame(list(itertools.product(*levels.values())), columns=levels)   # 24 fictional batches
+          doe["diss30"] = (78 - 2.0 * doe.binder_pct + 2.5 * doe.disint_pct - 6 * doe.lub_pct
+                           - 0.5 * doe.force_kN + rng.normal(0, 2, len(doe)))
+
+          model = make_pipeline(PolynomialFeatures(2), LinearRegression()).fit(doe[list(levels)], doe["diss30"])
+          grid = pd.DataFrame(list(itertools.product(np.linspace(2, 4, 5), np.linspace(2, 8, 7),
+                                                     np.linspace(0.5, 1.5, 5), np.linspace(8, 16, 5))), columns=levels)
+          grid["pred"] = model.predict(grid)
+          print(grid[grid.pred >= 85].sort_values("pred").head())     # settings predicted to give at least 85%
+          ```
+
+          The suggestions lie **inside** the tested ranges on purpose. A prediction is a hypothesis: the next step is to make that batch and test it.
       modify:
-        title: Release profile modelling
+        title: Fit release kinetic models
         body: |
-          Fit drug release data to kinetic models: **zero-order** (Q = k₀t), **first-order** (ln(100 − Q) = −k₁t), **Higuchi** (Q = kH√t), **Korsmeyer–Peppas** (Mt/M∞ = k·tⁿ; n ≈ 0.45 Fickian diffusion, 0.45–0.89 anomalous, ≈ 0.89 case II for cylinders). Compare R² across models.
+          Fit dissolution data to common models and compare the fit:
 
-          ML can also predict **solubility enhancement** (e.g. which polymer for a solid dispersion) from drug and polymer descriptors.
+          - **Zero-order**: Q = k₀t
+          - **First-order**: ln(100 − Q) = ln 100 − k₁t
+          - **Higuchi**: Q = k_H√t
+          - **Korsmeyer–Peppas**: Mt/M∞ = k·tⁿ, fitted to the first 60% released; for cylinders n ≈ 0.45 suggests Fickian diffusion, 0.45–0.89 anomalous transport, and ≈ 0.89 case II transport.
+
+          ```python
+          import numpy as np
+
+          t = np.array([0.5, 1, 2, 3, 4, 6, 8])                 # h
+          Q = np.array([14, 22, 33, 41, 48, 59, 68])             # % released (fictional matrix tablet)
+
+          def r2(y, p): return 1 - ((y - p) ** 2).sum() / ((y - y.mean()) ** 2).sum()
+          k0 = (t @ Q) / (t @ t);                       print("zero-order R²", round(r2(Q, k0 * t), 3))
+          k1 = np.polyfit(t, np.log(100 - Q), 1)[0];    print("first-order R²", round(r2(np.log(100 - Q), np.polyval(np.polyfit(t, np.log(100 - Q), 1), t)), 3))
+          kh = (np.sqrt(t) @ Q) / (np.sqrt(t) @ np.sqrt(t)); print("Higuchi R²", round(r2(Q, kh * np.sqrt(t)), 3))
+          early = Q <= 60
+          n, logk = np.polyfit(np.log(t[early]), np.log(Q[early] / 100), 1)
+          print("Korsmeyer-Peppas n =", round(n, 2))
+          ```
+
+          Change the data to a faster, nearly linear profile and see which model now fits best. A high R² for one model is consistent with a mechanism; it does not prove it.
       own-data:
         title: Your release dataset
         body: |
@@ -196,9 +356,25 @@ units:
       run:
         title: Regression on stability data
         body: |
-          Stability studies (ICH Q1A) store batches at long-term (e.g. 30 °C/75% RH for India's Zone IVb) and accelerated (40 °C/75% RH) conditions and test assay, impurities and dissolution at set times (0, 3, 6, 9, 12, 18, 24 months).
+          Stability studies (ICH Q1A) store batches at long-term conditions (for India's Zone IVb, 30 °C/75% RH) and accelerated conditions (40 °C/75% RH), and test assay, impurities and dissolution at set times. Shelf life is estimated (ICH Q1E) as the time where the **lower one-sided 95% confidence limit** of the mean regression line meets the specification:
 
-          Run: plot assay (% label claim) against time for three batches; fit **linear regression**; find where the **lower 95% confidence limit** of the mean line crosses the specification (e.g. 90%). That time is the estimated **shelf life** (ICH Q1E approach).
+          ```python
+          import numpy as np
+          import statsmodels.api as sm
+
+          t = np.array([0, 3, 6, 9, 12])                         # months
+          assay = np.array([100.2, 99.1, 98.3, 97.0, 96.2])      # % label claim (fictional)
+          fit = sm.OLS(assay, sm.add_constant(t)).fit()
+          print("slope % per month:", round(fit.params[1], 3))
+
+          months = np.arange(0, 48, 0.25)
+          pred = fit.get_prediction(sm.add_constant(months)).summary_frame(alpha=0.10)  # 90% two-sided = 95% one-sided
+          lower = pred["mean_ci_lower"].to_numpy()
+          print("Mean line reaches 90%:", round((fit.params[0] - 90) / -fit.params[1], 1), "months")
+          print("Lower 95% bound reaches 90%:", months[lower < 90][0], "months")
+          ```
+
+          The confidence bound reaches the limit **earlier** than the mean line, so the estimated shelf life is shorter than the simple "where the line crosses 90%" answer.
       modify:
         title: Change the model
         body: |
@@ -210,7 +386,16 @@ units:
       own-data:
         title: Your stability worksheet
         body: |
-          Using dummy data (assay at 0, 3, 6, 9, 12 months: 100.2, 99.1, 98.3, 97.0, 96.2%), fit a line: slope ≈ −0.34% per month. Compute where the lower confidence bound reaches 90% (the point estimate alone would give about 30 months). Report the proposed shelf life limited to the extrapolation rules (generally not more than twice the real-time data, up to 12 months beyond, per ICH Q1E).
+          Using the fictional data in RUN (assay 100.2, 99.1, 98.3, 97.0, 96.2% at 0–12 months), the slope is about −0.34% per month. The mean line alone would cross 90% at about 30 months, but the lower confidence bound reaches 90% sooner.
+
+          Now add two more batches of your own invention (for example one degrading slightly faster) and work through the ICH Q1E steps in your notebook:
+
+          1. Fit each batch separately and note the slopes.
+          2. Decide whether the batches can be **pooled** (ICH Q1E tests slopes and intercepts with a significance level of 0.25).
+          3. Estimate the shelf life from the pooled or the worst batch, as appropriate.
+          4. Apply the extrapolation limits: generally not more than twice the real-time data available, and not more than 12 months beyond it.
+
+          With 12 months of real-time data, what is the longest shelf life you could propose, whatever the regression says? Write the answer with the rule that sets it.
       interpret:
         title: Practical limits of extrapolation
         body: |
@@ -234,18 +419,52 @@ units:
       run:
         title: Data from the shop floor
         body: |
-          Modern plants collect data automatically: **SCADA**, **PLC** logs, sensors (temperature, pressure, power consumption, NIR for blend uniformity), electronic batch records (eBMR), LIMS for lab results.
+          Modern plants collect data automatically: **SCADA** and **PLC** logs, sensors (temperature, pressure, NIR for blend uniformity), electronic batch records and **LIMS** for laboratory results. **CQAs** (critical quality attributes) include assay, content uniformity, dissolution and hardness; **CPPs** (critical process parameters) include granulation time, inlet air temperature, compression force and blending time.
 
-          **CQAs** (critical quality attributes): assay, content uniformity, dissolution, hardness.
-          **CPPs** (critical process parameters): granulation time, inlet air temperature, compression force, blending time.
+          ```python
+          import numpy as np
+          import pandas as pd
 
-          Run: compute a **correlation matrix** between CPPs and CQAs for 50 dummy tablet batches; find which parameters vary together with dissolution.
+          rng = np.random.default_rng(6)
+          n = 50
+          b = pd.DataFrame({
+              "gran_time_min": rng.normal(8, 1.2, n),
+              "inlet_air_c": rng.normal(60, 3, n),
+              "force_kN": rng.normal(14, 2, n),
+              "blend_time_min": rng.normal(15, 2, n),
+          })
+          b["hardness_kg"] = 4 + 0.35 * b.force_kN + rng.normal(0, 0.4, n)
+          b["diss30"] = 90 - 1.8 * (b.force_kN - 14) - 1.2 * (b.gran_time_min - 8) + rng.normal(0, 2.5, n)
+          b["pass"] = (b.diss30 >= 85).astype(int)
+          b.to_csv("batches_dummy.csv", index=False)
+          print(b.corr().round(2)[["hardness_kg", "diss30"]])
+          ```
+
+          Which CPPs vary together with dissolution in these 50 fictional batches? Note that blending time shows almost no correlation, because no effect was built into the simulation.
       modify:
         title: Logistic regression for pass/fail
         body: |
-          **Logistic regression** predicts the probability that a batch passes (1) or fails (0) from CPPs. Fit the model, then modify: add or remove a CPP, change the decision threshold (0.5 vs 0.3), balance the classes (few fails). Compare **sensitivity** for detecting failing batches.
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.metrics import recall_score
 
-          **Feature importance** (coefficients, random forest importance) shows which CPPs most affect outcome.
+          b = pd.read_csv("batches_dummy.csv")              # made in RUN above
+          cpps = ["gran_time_min", "inlet_air_c", "force_kN", "blend_time_min"]
+          fail = 1 - b["pass"]                              # model the rare event: failure
+          Xtr, Xte, ytr, yte = train_test_split(b[cpps], fail, test_size=0.3, random_state=0, stratify=fail)
+          for weights in (None, "balanced"):
+              m = LogisticRegression(max_iter=1000, class_weight=weights).fit(Xtr, ytr)
+              p = m.predict_proba(Xte)[:, 1]
+              for thr in (0.5, 0.3):
+                  print(f"class_weight={weights}, threshold {thr}: failing batches caught "
+                        f"{recall_score(yte, p >= thr, zero_division=0):.2f}")
+          print(pd.Series(m.coef_[0], index=cpps).round(2))
+          ```
+
+          Modify one thing at a time: remove compression force, change the threshold, or switch class weighting. Compare **sensitivity for failing batches**, the number that matters when a missed failure means a bad batch reaches patients.
       own-data:
         title: Predictive maintenance idea
         body: |
@@ -304,22 +523,52 @@ units:
       run:
         title: Many wavelengths, one answer
         body: |
-          **Chemometrics** applies statistics to chemical data. A UV or NIR spectrum has hundreds of absorbance values: too many correlated variables for simple regression.
+          **Chemometrics** applies statistics to chemical data. A UV or NIR spectrum has hundreds of absorbance values that are strongly correlated with one another, too many for ordinary regression. **PCA** reduces them to a few components that capture most of the variation; **PLS regression** predicts a concentration from whole spectra.
 
-          - **PCA** (principal component analysis): reduces many variables to a few components that capture most variation; used to see groupings and outliers.
-          - **PLS regression** (partial least squares): predicts concentration from whole spectra.
-          - **PCR** (principal component regression).
+          A fictional NIR dataset of 40 blends with known paracetamol content:
 
-          Run: load a dummy NIR dataset of 40 paracetamol blends with known content; build a PLS model; report **RMSEP** (root mean square error of prediction) on a test set.
+          ```python
+          import numpy as np
+          from sklearn.cross_decomposition import PLSRegression
+          from sklearn.model_selection import train_test_split
+          from sklearn.metrics import mean_squared_error
+
+          rng = np.random.default_rng(10)
+          wl = np.linspace(1100, 2500, 300)                                  # nm
+          band = lambda c, w: np.exp(-((wl - c) / w) ** 2)
+          content = rng.uniform(70, 90, 40)                                  # % w/w
+          spectra = (np.outer(content, band(1650, 40)) / 100 + np.outer(100 - content, band(2100, 60)) / 100
+                     + rng.normal(0, 0.004, (40, 300)) + rng.normal(0, 0.02, (40, 1)))   # noise + baseline shift
+          np.save("nir_X.npy", spectra); np.save("nir_y.npy", content)
+
+          Xtr, Xte, ytr, yte = train_test_split(spectra, content, test_size=0.25, random_state=0)
+          pls = PLSRegression(n_components=3).fit(Xtr, ytr)
+          rmsep = mean_squared_error(yte, pls.predict(Xte).ravel()) ** 0.5
+          print("RMSEP:", round(rmsep, 2), "% w/w")
+          ```
+
+          **RMSEP** (root mean square error of prediction) on test samples is the honest measure of how well the calibration predicts.
       modify:
-        title: Pre-processing and component choice
+        title: Pre-processing and number of components
         body: |
-          Modify the model:
-          - **Pre-processing**: mean centring, standard normal variate (SNV), first/second derivative, Savitzky–Golay smoothing.
-          - **Number of PLS components**: too few → underfitting; too many → overfitting (fits noise).
-          - **Wavelength selection**: remove noisy regions.
+          ```python
+          import numpy as np
+          from scipy.signal import savgol_filter
+          from sklearn.cross_decomposition import PLSRegression
+          from sklearn.model_selection import cross_val_score
 
-          Use cross-validation to pick the number of components where error is lowest.
+          X, y = np.load("nir_X.npy"), np.load("nir_y.npy")     # made in RUN above
+          snv = (X - X.mean(axis=1, keepdims=True)) / X.std(axis=1, keepdims=True)
+          deriv = savgol_filter(X, 15, 2, deriv=1, axis=1)
+
+          for name, data in [("raw", X), ("SNV", snv), ("1st derivative", deriv)]:
+              for k in (1, 2, 3, 5, 8):
+                  rmse = -cross_val_score(PLSRegression(k), data, y, cv=5,
+                                          scoring="neg_root_mean_squared_error").mean()
+                  print(f"{name:15s} {k} components: RMSECV {rmse:.2f}")
+          ```
+
+          Too few components underfit; too many start fitting noise. Pick the number where the cross-validated error stops falling. Which pre-processing step best removes the baseline shift built into these spectra? Then try deleting the 2,300–2,500 nm region (a noisy region in many real spectra) and compare.
       own-data:
         title: Your multicomponent UV analysis
         body: |
@@ -344,12 +593,30 @@ units:
       run:
         title: AI on chromatograms
         body: |
-          Chromatographic data can be modelled to:
-          - **Deconvolute overlapping peaks** (fitting Gaussian or exponentially modified Gaussian shapes).
-          - **Integrate** peaks consistently (automated baseline correction).
-          - **Classify samples** as genuine or counterfeit from fingerprints or spectra.
+          Chromatographic data can be modelled to **deconvolute overlapping peaks**, **integrate** peaks consistently, and **classify samples** as genuine or counterfeit from their fingerprints. A fictional dataset of HPLC fingerprints (peak areas at 12 retention times) from 30 genuine and 20 counterfeit tablets:
 
-          Run: with a dummy dataset of HPLC fingerprints (peak areas at 12 retention times) from 30 genuine and 20 counterfeit tablets, train a classifier (PLS-DA or random forest) and report the confusion matrix.
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.ensemble import RandomForestClassifier
+          from sklearn.metrics import confusion_matrix
+
+          rng = np.random.default_rng(14)
+          ref = rng.uniform(50, 400, 12)                                   # reference peak areas
+          genuine = ref * rng.normal(1, 0.06, (30, 12))
+          fake = ref * rng.normal(1, 0.06, (20, 12))
+          fake[:, [2, 7]] *= 0.4; fake[:, 10] *= 2.0                       # differences in three peaks
+          X = np.vstack([genuine, fake]); y = np.array([0] * 30 + [1] * 20)   # 1 = counterfeit
+          np.save("hplc_X.npy", X); np.save("hplc_y.npy", y)
+
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+          rf = RandomForestClassifier(300, random_state=0).fit(Xtr, ytr)
+          print(confusion_matrix(yte, rf.predict(Xte), labels=[1, 0]))   # rows: actual fake, actual genuine
+          print("Most important peaks:", np.argsort(rf.feature_importances_)[::-1][:3])
+          ```
+
+          Check that the "most important peaks" match the ones that were altered (2, 7 and 10). A model that relies on peaks you cannot explain deserves suspicion.
       modify:
         title: Handling noise and variability
         body: |
@@ -363,7 +630,23 @@ units:
       own-data:
         title: Your HPLC and TLC data
         body: |
-          Use chromatograms from BP609P-14 (TLC) and BP609P-16 (HPLC). Export peak tables, check retention time variation across runs, and calculate **system suitability** (resolution, tailing, plates). Build a simple rule or model to flag "suspicious" samples whose fingerprint differs from reference by more than a set similarity threshold (e.g. correlation < 0.95).
+          Use your chromatograms from BP609P-14 (TLC) and BP609P-16 (HPLC). Export the peak tables, check how much retention times vary across runs, and calculate **system suitability** (resolution, tailing factor, theoretical plates).
+
+          Then build a simple similarity rule that flags "suspicious" samples whose fingerprint differs from the reference:
+
+          ```python
+          import numpy as np
+
+          reference = np.array([120, 340, 85, 60, 210, 45])        # peak areas of the reference standard
+          samples = {"T1": [118, 352, 80, 63, 205, 47],
+                     "T2": [125, 160, 82, 58, 215, 44],             # one major peak much lower
+                     "T3": [119, 338, 88, 140, 208, 46]}            # an extra-large peak
+          for name, s in samples.items():
+              r = np.corrcoef(reference, s)[0, 1]
+              print(name, round(r, 3), "suspicious" if r < 0.95 else "consistent")
+          ```
+
+          Replace these fictional numbers with your own peak areas. Is a correlation threshold of 0.95 strict enough? Try a sample where every peak is half the reference: why does correlation miss it, and what extra check (for example the total area or the assay) would catch it?
       interpret:
         title: Limits of AI in analytical decisions
         body: |

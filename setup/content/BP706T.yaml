@@ -228,7 +228,7 @@ units:
       case:
         title: Ward round on a medical ward
         body: |
-          On a medical ward, Selvam (62, Parkinson's, admitted with pneumonia) has a medication chart showing levodopa/carbidopa four times daily, ceftriaxone, and a new order for **metoclopramide** for nausea. The clinical pharmacist notices metoclopramide blocks dopamine and can worsen Parkinson's.
+          On a medical ward, Selvam (now 62, Parkinson's, admitted with pneumonia) has a medication chart showing levodopa/carbidopa four times daily, ceftriaxone, and a new order for **metoclopramide** for nausea. The clinical pharmacist notices metoclopramide blocks dopamine and can worsen Parkinson's.
       roleplay:
         title: Making an intervention
         body: |
@@ -260,7 +260,7 @@ units:
       case:
         title: A pharmaceutical care plan
         body: |
-          Ravi's grandmother Kamala (71) has diabetes, hypertension, heart failure and early Alzheimer's. She takes 11 medicines. Her sugar is uncontrolled, she feels dizzy, and she skips the evening dose of furosemide because of night-time urination.
+          Ravi's grandmother Kamala, now 71, has diabetes, hypertension, heart failure and early Alzheimer's. She takes 11 medicines. Her sugar is uncontrolled, she feels dizzy, and she skips the evening dose of furosemide because of night-time urination.
 
           **Pharmaceutical care** process: (1) assess the patient's drug-related needs, (2) identify **drug-related problems (DRPs)**, (3) set goals, (4) develop a care plan, (5) implement, (6) follow up and evaluate outcomes.
       roleplay:
@@ -382,7 +382,7 @@ units:
       case:
         title: Why Ravi stopped his tablets
         body: |
-          Ravi (19) was started on levetiracetam after seizures. After two months he stopped: he felt fine, the tablets made him irritable, and he was embarrassed to take them at college. He had a seizure in the exam hall.
+          Ravi, now 19, was started on levetiracetam after seizures. After two months he stopped: he felt fine, the tablets made him irritable, and he was embarrassed to take them at college. He had a seizure in the exam hall.
 
           **Adherence**: the extent to which a person's behaviour (taking medication, diet, lifestyle) corresponds with agreed recommendations from a health provider. WHO estimates that in chronic diseases only about **50%** of patients adhere in many settings.
       roleplay:
@@ -418,7 +418,7 @@ units:
       case:
         title: First inhaler
         body: |
-          Lakshmi (34) is newly prescribed a salbutamol inhaler and a budesonide inhaler for asthma. She is anxious, speaks Tamil, and has 5 minutes before her bus. What must she know, and how will the pharmacist make sure she has understood?
+          Lakshmi, now 34, is newly prescribed a salbutamol inhaler and a budesonide inhaler for asthma. She is anxious, speaks Tamil, and has 5 minutes before her bus. What must she know, and how will the pharmacist make sure she has understood?
       roleplay:
         title: Counselling with teach-back
         body: |

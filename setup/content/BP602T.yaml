@@ -709,11 +709,28 @@ units:
     type: [T10, T5]
     learn:
       run:
-        title: Software does the curve fitting
+        title: What the software calculates
         body: |
-          PK software fits models to data and calculates parameters quickly and consistently. Options include **Phoenix WinNonlin** (industry standard), **PKSolver** (free Excel add-in), **R packages** (PKNCA, nlmixr2), **Monolix**, **NONMEM** (population PK), **Simcyp** and **GastroPlus** (physiologically based PK, PBPK), and PCI-recommended simulation software.
+          PK software fits models to data and calculates parameters quickly and consistently. Options include **Phoenix WinNonlin** (an industry standard), **PKSolver** (a free Excel add-in), R packages (**PKNCA**, **nlmixr2**), **Monolix** and **NONMEM** (population PK), and **Simcyp** and **GastroPlus** (physiologically based PK, PBPK).
 
-          Run an NCA on a given dataset in PKSolver: enter time and concentration, dose, route; get AUC, Cmax, tmax, t½, CL, Vd, MRT.
+          To understand what a non-compartmental analysis (NCA) does, reproduce its core steps on fictional oral data:
+
+          ```python
+          import numpy as np
+
+          t = np.array([0, 0.5, 1, 2, 4, 6, 8, 12])               # h
+          c = np.array([0, 4.1, 6.8, 8.2, 6.5, 4.6, 3.2, 1.6])    # mg/L after a 500 mg oral dose
+
+          cmax, tmax = c.max(), t[c.argmax()]
+          auc_0_t = np.trapezoid(c, t) if hasattr(np, "trapezoid") else np.trapz(c, t)   # linear trapezoids
+          term = t >= 4                                            # terminal phase
+          lam_z = -np.polyfit(t[term], np.log(c[term]), 1)[0]
+          auc_inf = auc_0_t + c[-1] / lam_z
+          print(f"Cmax {cmax} mg/L at {tmax} h; t1/2 {np.log(2) / lam_z:.2f} h")
+          print(f"AUC0-t {auc_0_t:.1f}, AUC0-inf {auc_inf:.1f} mg·h/L; CL/F {500 / auc_inf:.1f} L/h")
+          ```
+
+          Enter the same data in PKSolver and compare the outputs with these values. Small differences usually come from the AUC method or the choice of terminal points.
       modify:
         title: Change one thing
         body: |
@@ -724,9 +741,31 @@ units:
 
           Compare results with your hand calculations from earlier topics. Note which parameters are sensitive to each choice.
       own-data:
-        title: Your own simulation
+        title: Simulate two dosing regimens
         body: |
-          Use the fitted parameters to **simulate** a multiple-dose regimen: e.g. 400 mg every 8 h vs 600 mg every 12 h. Plot steady-state profiles, read Cmax,ss and Cmin,ss, and decide which regimen keeps levels inside the therapeutic window. In BP608P-11 you calculate PK parameters with in-silico methods.
+          Use parameters like those you fitted to **simulate** two multiple-dose regimens and compare their steady-state profiles. The values here are illustrative, for a fictional drug with a one-compartment model and first-order absorption:
+
+          ```python
+          import numpy as np
+          import matplotlib.pyplot as plt
+
+          ka, k, V, F = 1.2, 0.17, 40.0, 0.9            # 1/h, 1/h, L, fraction absorbed
+          def conc(dose, tau, hours=96, dt=0.1):
+              t = np.arange(0, hours, dt); c = np.zeros_like(t)
+              for start in np.arange(0, hours, tau):
+                  s = t >= start; tt = t[s] - start
+                  c[s] += F * dose * ka / (V * (ka - k)) * (np.exp(-k * tt) - np.exp(-ka * tt))
+              return t, c
+
+          for dose, tau in [(400, 8), (600, 12)]:
+              t, c = conc(dose, tau)
+              last = t >= 96 - tau                       # final dosing interval, close to steady state
+              print(f"{dose} mg every {tau} h: Cmax,ss {c[last].max():.1f}, Cmin,ss {c[last].min():.1f} mg/L")
+              plt.plot(t, c, label=f"{dose} mg q{tau}h")
+          plt.xlabel("Time (h)"); plt.ylabel("Concentration (mg/L)"); plt.legend(); plt.show()
+          ```
+
+          Both regimens give the same daily dose (1,200 mg). Which keeps concentrations inside a therapeutic window that your teacher gives you, and what is the trade-off in peak-to-trough swing? In BP608P-11 you calculate PK parameters with in-silico methods. These are learning simulations, never dosing advice.
       interpret:
         title: Garbage in, garbage out
         body: |

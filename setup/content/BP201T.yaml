@@ -13,52 +13,84 @@ units:
       run:
         title: Four kinds of data
         body: |
-          Every number in pharmacy belongs to one of four **scales of measurement**:
+          Every variable in pharmacy belongs to one of four **scales of measurement**, and the scale decides which summaries make sense:
 
           | Scale | What it tells you | Pharmacy example |
           |---|---|---|
-          | Nominal | Categories, no order | Blood group, dosage form |
+          | Nominal | Categories with no order | Blood group, dosage form |
           | Ordinal | Ordered categories, gaps not equal | Pain score (mild, moderate, severe) |
           | Interval | Equal gaps, no true zero | Temperature in °C |
           | Ratio | Equal gaps and a true zero | Tablet weight, plasma concentration |
 
-          Load a small table in Python and look at it:
-
           ```python
           import pandas as pd
-          df = pd.DataFrame({"form": ["tablet","syrup","tablet"],
-                             "pain": ["mild","severe","moderate"],
-                             "weight_mg": [498, 0, 502]})
+
+          df = pd.DataFrame({
+              "form": ["tablet", "syrup", "tablet", "capsule"],          # nominal
+              "pain": ["mild", "severe", "moderate", "mild"],             # ordinal
+              "temp_c": [22.5, 24.0, 21.8, 23.1],                         # interval
+              "weight_mg": [498, 502, 505, 499],                          # ratio
+          })
           print(df.dtypes)
           ```
+
+          pandas stores text columns as `object` and numbers as `int64` or `float64`. It cannot tell from the values alone that "severe" is more than "mild"; you have to tell it.
       modify:
         title: Tell Python what the data really is
         body: |
-          Pandas guesses `object` for text, which hides the order in pain scores. Make it explicit:
-
           ```python
-          df["pain"] = pd.Categorical(df["pain"], categories=["mild","moderate","severe"], ordered=True)
-          print(df["pain"].max())   # severe
+          import pandas as pd
+
+          df = pd.DataFrame({"pain": ["mild", "severe", "moderate", "mild", "moderate"],
+                             "blood_group": ["A", "O", "B", "O", "AB"]})
+
+          print(df["pain"].max())        # alphabetical: 'severe' only by luck of spelling
+
+          df["pain"] = pd.Categorical(df["pain"],
+                                      categories=["mild", "moderate", "severe"], ordered=True)
+          print(df["pain"].max())        # severe, now because of the defined order
+          print(df["pain"].value_counts().sort_index())
           ```
 
-          Now Python knows that severe is "more" than mild. Change the category order and see how `max()` changes. The scale you choose decides which statistics are allowed: a mean of blood groups means nothing, a median pain score does.
+          Predict the output, then experiment:
+
+          1. Put the categories in the wrong order (`["severe", "mild", "moderate"]`) and check `max()` again. The result is now wrong, with no error.
+          2. Code blood groups as numbers (A = 1, B = 2, AB = 3, O = 4) and calculate the mean. Python gives an answer, but what would a mean blood group of 2.6 mean?
+
+          The scale, not the software, decides which statistics are allowed.
       own-data:
-        title: Where pharmacy data comes from
+        title: Data sources and their scales
         body: |
-          List one dataset you could get from each source, and its scales:
+          Pharmacy data come from several sources. Complete this table in a notebook, adding at least two rows of your own:
 
-          - **Clinical trials**: blood pressure before and after treatment (ratio), adverse event yes/no (nominal).
-          - **Pharmacovigilance**: ADR reports, seriousness grade (ordinal).
-          - **Quality control**: tablet weights, assay % (ratio).
-          - **PK studies**: plasma concentration over time (ratio).
+          ```python
+          import pandas as pd
 
-          Make a table in a notebook with columns source, variable, scale, and fill six rows.
+          sources = pd.DataFrame([
+              ("Clinical trial", "Systolic BP after 8 weeks", "ratio", "mmHg"),
+              ("Clinical trial", "Adverse event (yes/no)", "nominal", "-"),
+              ("Pharmacovigilance", "Seriousness (non-serious/serious/fatal)", "ordinal", "-"),
+              ("Quality control", "Assay (% of label claim)", "ratio", "%"),
+              ("PK study", "Plasma concentration", "ratio", "mg/L"),
+              ("Stability study", "Storage temperature", "interval", "°C"),
+          ], columns=["source", "variable", "scale", "unit"])
+
+          print(sources)
+          print(sources["scale"].value_counts())
+          ```
+
+          For each row you add, also note who collects the data and one way it could go wrong (a missing unit, a different method between sites, a self-reported value). Knowing where data come from is the first step in judging how far to trust them.
       interpret:
         title: Why the scale matters
         body: |
-          The scale limits the analysis. Nominal data → counts and percentages. Ordinal → median and ranks. Interval and ratio → mean, SD and most tests. Ratios ("twice as much") only make sense on a ratio scale: 40 °C is not twice as hot as 20 °C, but 10 mg is twice 5 mg.
+          The scale limits what you can calculate:
 
-          Write two sentences on which summary you would use for each column of your table and why.
+          - **Nominal**: counts and percentages, the mode.
+          - **Ordinal**: the median and ranks; a mean assumes equal gaps that do not exist.
+          - **Interval and ratio**: the mean, SD and most tests.
+          - **Ratios** ("twice as much") only on a **ratio** scale: 10 mg is twice 5 mg, but 40 °C is not twice as hot as 20 °C, because 0 °C is not "no temperature".
+
+          For each variable in your table, write the summary you would report and why. Then consider a pain score recorded as 0–10. Many studies report its mean. Write one sentence on the argument for that choice and one on the argument against it. Deciding the scale is a judgement, and good reports state the choice openly.
     build:
       title: Data dictionary
       brief: Create a data dictionary for a dummy QC or ADR dataset listing each variable, its scale, units, allowed values and the summary statistic you would use.
@@ -173,42 +205,78 @@ units:
         body: |
           ```python
           import pandas as pd
-          df = pd.DataFrame({"tablet": range(1, 11),
-                             "weight_mg": [498,502,500,497,505,499,501,503,496,499],
-                             "hardness_kg": [5.1,5.4,4.9,5.0,5.6,5.2,5.0,5.3,4.8,5.1]})
-          print(df[["weight_mg","hardness_kg"]].describe())
+
+          df = pd.DataFrame({
+              "tablet": range(1, 11),
+              "weight_mg": [498, 502, 500, 497, 505, 499, 501, 503, 496, 499],
+              "hardness_kg": [5.1, 5.4, 4.9, 5.0, 5.6, 5.2, 5.0, 5.3, 4.8, 5.1],
+          })
+          print(df[["weight_mg", "hardness_kg"]].describe().round(2))
           ```
 
-          `describe()` gives count, mean, SD, minimum, quartiles and maximum for every numeric column.
+          `describe()` gives, for each numeric column, the **count**, **mean**, **standard deviation** (std, using n − 1), **minimum**, the **quartiles** (25%, 50% = median, 75%) and the **maximum**. Check the count first: it tells you whether every tablet has a value. The `tablet` column is left out on purpose, since the mean of tablet numbers means nothing.
       modify:
-        title: Group and filter
+        title: Group, filter and compare
         body: |
-          Add a column for the press (A or B) and summarise by group:
-
           ```python
-          df["press"] = ["A","A","A","A","A","B","B","B","B","B"]
-          print(df.groupby("press")["weight_mg"].agg(["mean","std","min","max"]))
+          import numpy as np
+          import pandas as pd
+
+          df = pd.DataFrame({
+              "weight_mg": [498, 502, 500, 497, 505, 499, 501, 503, 496, 499],
+              "press": ["A"] * 5 + ["B"] * 5,
+          })
+          print(df.groupby("press")["weight_mg"].agg(["count", "mean", "std", "min", "max"]).round(2))
           print(df[df["weight_mg"] > 502])
+
+          w = df["weight_mg"].to_numpy()
+          print(np.std(w), np.std(w, ddof=1))   # population vs sample SD
           ```
 
-          Change the grouping or the threshold and see how the answers change. NumPy does the same maths on arrays: `np.mean`, `np.std(x, ddof=1)`.
+          Predict which press has the larger spread, then run. Now experiment:
+
+          1. Change one press A weight to 530 and rerun. Which statistics change a lot (mean, SD, max) and which barely move (median)?
+          2. Explain why the two NumPy SD values differ. pandas uses `ddof=1` (the sample SD) by default; `np.std` does not unless you ask.
       own-data:
-        title: Use your own lab values
+        title: Summarise your class practical
         body: |
-          Enter the class results from a practical (for example the RBC counts or haemoglobin values from Semester I, without names) into a CSV file and load it:
+          Use your class results from a Semester I practical (no names), or this fictional set. The CSV is created in code so the cell runs anywhere:
 
           ```python
-          df = pd.read_csv("class_hb.csv")
-          print(df["hb_g_dl"].describe())
+          import io
+          import pandas as pd
+
+          csv_text = """id,section,hb_g_dl
+          S01,A,12.8
+          S02,A,10.9
+          S03,A,14.6
+          S04,A,
+          S05,B,13.1
+          S06,B,11.6
+          S07,B,12.9
+          S08,B,15.2
+          """
+          df = pd.read_csv(io.StringIO(csv_text))     # pd.read_csv("class_hb.csv") for a real file
+          print(df.isna().sum())
+          print(df["hb_g_dl"].describe().round(2))
+          print(df.groupby("section")["hb_g_dl"].agg(["count", "median", "mean"]).round(2))
           ```
 
-          Note how many values are missing (`df.isna().sum()`) and decide how to handle them before summarising.
+          Notice that `count` is 7, not 8: pandas skipped the missing value without warning. Decide whether to report it as missing or follow up the result, and say so in your notes before summarising.
       interpret:
         title: Say what the numbers mean
         body: |
-          A table of numbers is not an answer. Write it in words: "Mean tablet weight was 500.0 mg (SD 2.8 mg, range 496–505 mg); all ten tablets were within ±5% of the target."
+          A table of numbers is not an answer. Turn it into a sentence that states **n**, the **centre**, the **spread** and the **units**, then what it means for the question:
 
-          Always state n, the centre, the spread and the units, and say what the result means for the question you were asked.
+          > "Mean tablet weight was 500.0 mg (SD 2.8 mg, range 496–505 mg, n = 10); all ten tablets were within ±5% of the average."
+
+          Now write the same kind of sentence for your class haemoglobin data, and answer:
+
+          1. Should you report the mean (SD) or the median (IQR)? Look at whether one value is far from the rest.
+          2. How many results were missing, and could they change the conclusion?
+          3. Which number in `describe()` did you **not** report, and why?
+
+          Choosing what to report, and saying so, is the difference between a summary and a printout.
     build:
       title: Class data summary
       brief: Load an anonymised class dataset, produce a descriptive table and one plot per variable, and write a three-sentence interpretation.
@@ -384,6 +452,7 @@ units:
         body: |
           ```python
           import numpy as np, matplotlib.pyplot as plt
+          from scipy import stats
           k = np.arange(0, 9)
           plt.bar(k, stats.poisson.pmf(k, 2))
           plt.xlabel("Serious ADRs in a month"); plt.ylabel("Probability"); plt.show()
@@ -409,39 +478,77 @@ units:
       run:
         title: Simulate a population
         body: |
-          A **population** is everyone of interest (all tablets in a batch, all adults with hypertension in Tamil Nadu). A **sample** is the part you measure.
+          A **population** is everything you want to know about, such as all 100,000 tablets in a batch. A **sample** is the part you actually measure. Simulation lets you see both:
 
           ```python
           import numpy as np
-          rng = np.random.default_rng(1)
-          batch = rng.normal(500, 3, 100000)      # whole batch
-          sample = rng.choice(batch, 20, replace=False)
-          print(batch.mean(), sample.mean())
+
+          rng = np.random.default_rng(1)                 # fixed seed: same results each run
+          batch = rng.normal(500, 3, 100_000)            # whole batch, mg (fictional)
+          sample = rng.choice(batch, 20, replace=False)  # 20 tablets tested
+
+          print(f"Population mean {batch.mean():.2f} mg")
+          print(f"Sample mean     {sample.mean():.2f} mg")
           ```
 
-          The sample mean is close to, but not exactly, the population mean. That gap is **sampling error**.
+          The sample mean is close to, but not exactly, the population mean. That gap is **sampling error**. In real life you never see the population mean; simulation shows you the truth so you can study how well samples estimate it.
       modify:
-        title: Sampling methods
+        title: Compare sampling methods
         body: |
-          - **Simple random**: every unit equally likely (random numbers).
-          - **Systematic**: every k-th tablet from the line.
-          - **Stratified**: sample within groups (each ward, each press) in proportion.
-          - **Cluster**: pick whole groups (some villages, some PHCs).
-          - **Convenience**: whoever is easy to reach (often biased).
+          Common methods: **simple random** (every unit equally likely), **systematic** (every k-th unit), **stratified** (sample within each group in proportion), **cluster** (whole groups, such as some PHCs) and **convenience** (whoever is easy to reach, often biased).
 
-          Change the code to take a stratified sample from two presses with different means and compare it with a simple random sample.
+          ```python
+          import numpy as np
+
+          rng = np.random.default_rng(2)
+          press_a = rng.normal(498, 2, 50_000)
+          press_b = rng.normal(504, 2, 50_000)
+          batch = np.concatenate([press_a, press_b])
+          print(f"True mean {batch.mean():.2f} mg")
+
+          simple = rng.choice(batch, 20, replace=False)
+          stratified = np.concatenate([rng.choice(press_a, 10, replace=False),
+                                       rng.choice(press_b, 10, replace=False)])
+          startup = press_a[:20]                       # only the first tablets from press A
+          for name, s in [("simple", simple), ("stratified", stratified), ("start-up only", startup)]:
+              print(f"{name:14s} {s.mean():.2f}")
+          ```
+
+          Run it several times with different seeds. Which method is always off in the same direction? Then change the presses to 70% and 30% of the batch and adjust the stratified sample to match.
       own-data:
-        title: Spot the bias
+        title: Plan a survey and spot the bias
         body: |
-          **Bias** is a systematic error that a larger sample does not fix. Examples: surveying only patients who visit a city pharmacy (selection bias); asking patients to recall side effects from months ago (recall bias); measuring only the first tablets from the press (sampling at start-up).
+          **Bias** is a systematic error that a larger sample does not fix. Common types: **selection bias** (surveying only patients at one city pharmacy), **recall bias** (asking about side effects from months ago), **non-response bias** (only interested people reply) and **measurement bias** (a cuff that reads 5 mmHg high).
 
-          For a survey you might run in your college (sleep, self-medication), list two possible biases and how you would reduce them.
+          Plan a short survey you could run in your college on **self-medication with painkillers**. Write down:
+
+          1. The population, and how you would get a list of it.
+          2. Your sampling method, and how many students per year and section.
+          3. Two possible biases, and one practical step to reduce each one.
+
+          Then use this fictional result to see non-response at work:
+
+          ```python
+          invited, replied, self_med_yes = 400, 120, 72
+          print(f"Response rate {replied / invited:.0%}")
+          print(f"Self-medication among responders {self_med_yes / replied:.0%}")
+          ```
+
+          Why might the 60% figure not describe all 400 students?
       interpret:
         title: Error versus bias
         body: |
-          Sampling error is random and shrinks as the sample grows. Bias pushes every estimate the same way and does not shrink. A huge biased sample is precisely wrong.
+          **Sampling error** is random: it differs from sample to sample and shrinks as the sample grows. **Bias** pushes every estimate in the same direction and does **not** shrink with a bigger sample. A huge biased sample gives an answer that is precise and wrong.
 
-          Write one sentence for each: what reduces sampling error, and what reduces bias.
+          Check this with the simulation: increase the start-up-only sample from 20 to 2,000 tablets. Its mean becomes very stable, but it stays near press A's mean, not the true batch mean.
+
+          Write one sentence for each:
+
+          1. What reduces sampling error?
+          2. What reduces bias?
+          3. In your self-medication survey, which matters more, and why?
+
+          Then name one real pharmacy decision (batch release, a drug-use survey) where a biased sample could lead to a wrong action.
     build:
       title: Sampling simulator
       brief: Simulate a batch with two presses, draw simple random, stratified and start-up-only samples 1000 times each, and plot how far each method's mean lands from the truth.
@@ -515,6 +622,8 @@ units:
 
           ```python
           from scipy import stats
+          new_drug = [14, 18, 11, 16, 20, 13, 17, 15]    # fall in systolic BP, mmHg (fictional)
+          standard = [10, 12, 9, 14, 11, 8, 13, 10]
           t, p = stats.ttest_ind(new_drug, standard)
           print(round(t, 2), round(p, 3))
           ```
@@ -577,7 +686,9 @@ units:
         title: Always draw the scatter plot
         body: |
           ```python
+          import numpy as np
           import matplotlib.pyplot as plt
+          dose = np.array([1, 2, 4, 8, 16]); resp = np.array([12, 21, 33, 45, 58])
           plt.scatter(np.log2(dose), resp)
           plt.xlabel("log2 dose"); plt.ylabel("% inhibition"); plt.show()
           ```
@@ -623,7 +734,10 @@ units:
         title: Plot points, line and residuals
         body: |
           ```python
+          import numpy as np
           import matplotlib.pyplot as plt
+          x = np.array([1, 2, 3, 4, 5, 6]); y = np.array([.11, .20, .31, .39, .50, .61])
+          b, a = np.polyfit(x, y, 1)
           plt.scatter(x, y); plt.plot(x, a + b*x)
           plt.xlabel("Concentration (µg/mL)"); plt.ylabel("Absorbance"); plt.show()
           plt.scatter(x, y - (a + b*x)); plt.axhline(0); plt.show()
@@ -689,40 +803,92 @@ units:
       run:
         title: The case
         body: |
-          A dummy dataset `bp_trial.csv` has 60 patients: age, baseline systolic BP, group (new or standard drug) and BP after 8 weeks. Load it and describe it:
+          A fictional trial compares a new antihypertensive with a standard drug in 60 adults. For each patient we have age, baseline systolic BP, group, and systolic BP after 8 weeks. The data are simulated in code so everyone gets the same dataset:
 
           ```python
+          import numpy as np
           import pandas as pd
-          df = pd.read_csv("bp_trial.csv")
+
+          rng = np.random.default_rng(42)
+          n = 60
+          df = pd.DataFrame({
+              "age": rng.integers(35, 75, n),
+              "sbp_base": rng.normal(152, 10, n).round(),
+              "group": np.repeat(["new", "standard"], n // 2),
+          })
+          effect = np.where(df["group"] == "new", 14, 10)       # true average falls (mmHg)
+          df["sbp_8wk"] = (df["sbp_base"] - effect - 0.1 * (df["age"] - 55)
+                           + rng.normal(0, 6, n)).round()
           df["fall"] = df["sbp_base"] - df["sbp_8wk"]
-          print(df.groupby("group")["fall"].describe())
+          df.to_csv("bp_trial.csv", index=False)
+
+          print(df.head())
+          print(df.groupby("group")["fall"].describe().round(1))
           ```
+
+          Describe the data before testing anything: group sizes, mean and SD of the fall, and any odd values.
       modify:
         title: Test, correlate, regress
         body: |
           ```python
+          import pandas as pd
           from scipy import stats
           import statsmodels.formula.api as smf
-          a = df[df.group=="new"].fall; b = df[df.group=="standard"].fall
-          print(stats.ttest_ind(a, b))
-          print(stats.pearsonr(df.age, df.fall))
+
+          df = pd.read_csv("bp_trial.csv")                # made in RUN
+          a = df.loc[df["group"] == "new", "fall"]
+          b = df.loc[df["group"] == "standard", "fall"]
+
+          print(stats.ttest_ind(a, b))                    # difference between groups
+          print(stats.pearsonr(df["age"], df["fall"]))    # age vs fall
           model = smf.ols("fall ~ group + age + sbp_base", data=df).fit()
-          print(model.summary())
+          print(model.params.round(2))
+          print(model.conf_int().round(2))
           ```
 
-          scikit-learn's `LinearRegression` gives the same coefficients; Statsmodels adds p-values and CIs, which you need for interpretation.
+          Each line answers a different question. Experiment:
+
+          1. Remove `age` and `sbp_base` from the model. How much does the group coefficient change?
+          2. In RUN, change the true effect of the new drug from 14 to 11 mmHg, regenerate the data and rerun. What happens to the p-value?
+
+          scikit-learn's `LinearRegression` gives the same coefficients, but Statsmodels also reports confidence intervals and p-values, which you need for interpretation.
       own-data:
-        title: Your own question
+        title: Ask one question first
         body: |
-          Choose one question the dataset can answer (does the effect depend on age? on baseline BP?). Write it down **before** running anything. Then run only the analysis that answers it.
+          Choose **one** question the trial data can answer, and write it in a Markdown cell **before** running any code. For example:
 
-          Deciding the question first protects you from testing everything until something comes out "significant" by chance.
+          - Does the benefit of the new drug differ with age?
+          - Do patients with a higher baseline BP have a larger fall?
+
+          Then run only the analysis that answers it. For the first question, an **interaction** term tests whether the group effect changes with age:
+
+          ```python
+          import pandas as pd
+          import statsmodels.formula.api as smf
+
+          df = pd.read_csv("bp_trial.csv")
+          m = smf.ols("fall ~ group * age + sbp_base", data=df).fit()
+          print(m.params.round(3))
+          print(m.pvalues.round(3))
+          ```
+
+          The `group[T.standard]:age` row is the interaction. Deciding the question first protects you from testing everything until something looks "significant" by chance.
       interpret:
-        title: Reading the output summary
+        title: Reading the model output
         body: |
-          In `model.summary()` look for: each **coefficient** (the change in fall per unit, with units), its **95% CI**, its **p-value**, and **R²**.
+          Print `model.summary()` and find, for each predictor: the **coefficient** (change in BP fall per unit, with units), its **95% CI**, its **p-value**, and the model's **R²**.
 
-          Example sentence: "After adjusting for age and baseline BP, the new drug lowered systolic BP by 4.1 mmHg more than the standard drug (95% CI 0.6 to 7.6, p = 0.02)." Every number in that sentence comes from the output; none of it is the computer's opinion.
+          Write the main result as one sentence using only numbers from your output, for example:
+
+          > "After adjusting for age and baseline BP, the standard drug lowered systolic BP by X mmHg less than the new drug (95% CI A to B, p = P)."
+
+          Then answer:
+
+          1. Is the difference large enough to matter to a patient, as well as statistically significant?
+          2. What does R² tell you, and what does it not tell you?
+          3. These data were simulated. What would a real trial need (randomisation, blinding, more patients, longer follow-up) before you trusted a similar result?
+
+          Every number in your sentence comes from the output; the judgement about what it means is yours.
     build:
       title: Case notebook
       brief: Complete a notebook on a dummy trial dataset that states one question, runs the matching analysis, and explains each number in the output summary in plain words.
@@ -738,27 +904,71 @@ units:
       run:
         title: The structure
         body: |
-          A short statistical report has: **Question**, **Data** (source, n, variables, missing values), **Methods** (which tests and why, α, software and version), **Results** (tables, figures, effect sizes with CI and p-values), **Interpretation** and **Limitations**.
+          A short statistical report has six parts. Create a Markdown heading for each in a new notebook:
 
-          Open a Jupyter notebook and create a Markdown heading for each part.
+          1. **Question**: one sentence, written before the analysis.
+          2. **Data**: source, n, variables with units, missing values.
+          3. **Methods**: which tests and why, α, software and version.
+          4. **Results**: tables and figures, effect sizes with 95% CI and p-values.
+          5. **Interpretation**: what the results mean for the question.
+          6. **Limitations**: what could make the conclusion wrong.
+
+          ```python
+          import sys, numpy, pandas, scipy
+          print("Python", sys.version.split()[0])
+          print("numpy", numpy.__version__, "| pandas", pandas.__version__, "| scipy", scipy.__version__)
+          ```
+
+          Paste the versions into the Methods section: someone repeating your work needs to know them, because results can change slightly between versions.
       modify:
-        title: Tables and figures that stand alone
+        title: Tables that stand on their own
         body: |
-          Each table and figure needs a title, units and n. Round sensibly (mean BP 142.3 mmHg, not 142.28571). Report p-values as exact values (p = 0.03), not just "p < 0.05", and never "p = 0.000".
+          Each table and figure needs a title, units and n. Turn a raw printout into a clean table:
 
-          Rewrite a messy `describe()` output into a clean table with 2–3 meaningful columns.
+          ```python
+          import pandas as pd
+
+          df = pd.DataFrame({"group": ["new"] * 5 + ["standard"] * 5,
+                             "fall": [15.2, 12.8, 18.1, 9.6, 14.3, 10.4, 8.9, 12.2, 7.5, 11.1]})
+          raw = df.groupby("group")["fall"].describe()
+          print(raw)                                    # too many columns and decimals
+
+          clean = df.groupby("group")["fall"].agg(n="count", mean="mean", sd="std").round(1)
+          clean.columns = ["n", "Mean fall (mmHg)", "SD (mmHg)"]
+          print(clean)
+          ```
+
+          Change the rounding to 4 decimals and to 0 decimals. Which is honest for BP measured to the nearest mmHg? Report p-values as exact values (p = 0.03) rather than only "p < 0.05", and write very small ones as "p < 0.001", never "p = 0.000".
       own-data:
-        title: Reproducible work
+        title: Make it reproducible
         body: |
-          Someone else should get the same result from your notebook. Fix random seeds, keep the raw data unchanged, and do all cleaning in code. Restart the kernel and **Run All** before submitting: if it fails, the report is not reproducible.
+          Someone else should get exactly your results from your notebook. Check your case notebook against this list:
 
-          Note any data you excluded and why.
+          - Random numbers use a fixed **seed** (`np.random.default_rng(42)`).
+          - The raw data file is **never edited by hand**; all cleaning is in code.
+          - Every exclusion is listed with its reason and the number of rows affected.
+          - File paths are relative (`"bp_trial.csv"`), not your own computer's folders.
+
+          ```python
+          import numpy as np
+          print(np.random.default_rng(42).normal(size=3).round(3))   # same three numbers every time
+          print(np.random.default_rng().normal(size=3).round(3))     # different each run
+          ```
+
+          Finally, choose **Restart kernel and Run All**. If any cell fails, or a number changes, the report is not yet reproducible. Fix it before submitting.
       interpret:
         title: Honest conclusions
         body: |
-          Conclusions must match the evidence: say "associated with" for observational data, state limitations (small sample, missing data, possible bias), and do not hide non-significant results. A report that overclaims can lead to wrong decisions about medicines.
+          Conclusions must match the evidence. Check your report for these points:
 
-          End with one plain-language sentence a patient could understand.
+          - Use "associated with" for **observational** data; only a randomised comparison supports "caused".
+          - State the **limitations**: small sample, missing data, possible bias, simulated or single-site data.
+          - Report **non-significant** results too. "No significant difference" is not proof of "no difference": it may mean the study was too small.
+          - Give the **size** of an effect with its confidence interval, not only the p-value.
+
+          End your report with one plain-language sentence a patient could understand, for example: "In this small simulated study, the new tablet lowered blood pressure a little more than the usual tablet, but a larger real study is needed."
+
+          Then swap reports with a classmate and mark any sentence that claims more than the numbers show.
     build:
       title: Two-page report
       brief: Write a two-page statistical report from the case notebook following the Question-Data-Methods-Results-Interpretation-Limitations structure, with one table and one figure.

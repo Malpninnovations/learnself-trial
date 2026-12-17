@@ -154,7 +154,24 @@ units:
       own-data:
         title: Build your own network
         body: |
-          For one herb and one disease (e.g. turmeric and rheumatoid arthritis), build a compound–target–disease network. Record the number of compounds, targets, overlapping genes, top five hub genes and top three enriched pathways. Save files and settings so the analysis can be repeated.
+          For one herb and one disease (for example turmeric and rheumatoid arthritis), build a compound–target–disease network with the online tools, and record: the number of compounds, targets, overlapping genes, the top five hub genes and the top three enriched pathways. Save every file and setting so the analysis can be repeated.
+
+          Before using real outputs, practise the two core steps, the **overlap** and the **hub ranking**, on fictional placeholder lists:
+
+          ```python
+          from collections import Counter
+
+          herb_targets = {"T1", "T2", "T3", "T4", "T5", "T6", "T7"}        # predicted targets of the herb
+          disease_genes = {"T2", "T3", "T5", "T7", "T9", "T10"}             # genes linked to the disease
+          overlap = herb_targets & disease_genes
+          print("Overlap:", sorted(overlap), len(overlap))
+
+          ppi = [("T2", "T3"), ("T2", "T5"), ("T2", "T7"), ("T3", "T5"), ("T5", "T7"), ("T7", "T9")]
+          degree = Counter(g for edge in ppi for g in edge if g in overlap)
+          print("Hubs by degree:", degree.most_common(3))
+          ```
+
+          Replace the placeholders with your exported gene symbols. Note how changing the target probability cut-off changes the overlap and the hubs.
       interpret:
         title: Reading networks and libraries carefully
         body: |
@@ -192,7 +209,26 @@ units:
       own-data:
         title: Your own virtual screen
         body: |
-          Screen a small library (e.g. 200 compounds from an Indian plant database) against one target using docking or pharmacophore matching. Include known actives and **decoys** (inactive look-alikes). Record how many actives rank in the top 10% (enrichment factor). This tells you if your screen works before trusting new hits.
+          Screen a small library (for example 200 compounds from an Indian plant database) against one target using docking or pharmacophore matching. Include **known actives** and **decoys** (inactive look-alikes) so you can test whether the screen works before trusting any new hit.
+
+          The **enrichment factor** at the top x% compares the actives found there with what random picking would find:
+
+          EF = (actives in top x% ÷ compounds in top x%) ÷ (all actives ÷ all compounds)
+
+          ```python
+          import numpy as np
+
+          rng = np.random.default_rng(1)
+          n, n_act = 200, 10
+          is_active = np.array([1] * n_act + [0] * (n - n_act))
+          score = rng.normal(-6.5, 1.0, n) - 1.2 * is_active      # fictional docking scores, kcal/mol (lower = better)
+          order = np.argsort(score)                               # best first
+          top = order[: int(0.10 * n)]                            # top 10%
+          ef = (is_active[top].sum() / len(top)) / (n_act / n)
+          print("Actives in top 10%:", is_active[top].sum(), "EF10% =", round(ef, 1))
+          ```
+
+          An EF of 1 means no better than chance; the maximum here is 10. Replace the simulated scores with your screen's results. If the known actives do not rank near the top, fix the screen before ranking any new natural products.
       interpret:
         title: Limits of AI and big data
         body: |

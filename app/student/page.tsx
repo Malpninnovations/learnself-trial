@@ -3,6 +3,8 @@ import { requireRole, OUTCOME_SHORT } from "@/lib/session";
 import { studentContext, collegeName } from "@/lib/student";
 import { supabaseServer } from "@/lib/supabase/server";
 import { KIND_LABEL, directory } from "@/lib/personal";
+import MirrorMeter from "@/components/MirrorMeter";
+import Icon from "@/components/Icon";
 import { type MirrorCard, NEXT_BUTTON, nextHref, hasButton } from "@/lib/mirror";
 
 export const dynamic = "force-dynamic";
@@ -54,11 +56,15 @@ export default async function StudentHome() {
 
   return (
     <Shell me={me} college={college}>
-      <h1>Hi, {ctx.full_name.split(" ")[0]}</h1>
-      <p className="lede">{ctx.learnself_id ? <span className="code">{ctx.learnself_id}</span> : <span className="note">LearnSelf ID not assigned yet (your college sets it)</span>} · Batch {ctx.batch} · Section {ctx.section} · Semester {ctx.semester}</p>
-      <nav className="tabs mode" aria-label="Mode">
-        <a href="/student/academic">Academic mode</a>
-        <a href="/student/personal">Personal mode</a>
+      <div className="hello">
+        <div>
+          <h1>Hi, {ctx.full_name.split(" ")[0]}</h1>
+          <p className="lede">{ctx.learnself_id ? <span className="code">{ctx.learnself_id}</span> : <span className="note">LearnSelf ID not assigned yet (your college sets it)</span>} · Batch {ctx.batch} · Section {ctx.section} · Semester {ctx.semester}</p>
+        </div>
+      </div>
+      <nav className="tabs mode portals" aria-label="Mode">
+        <a href="/student/academic" className="p-academic"><span className="pi"><Icon name="academic" /></span><span className="pt"><b>Academic mode</b><small>Your subjects, lessons, labs and builds</small></span></a>
+        <a href="/student/personal" className="p-personal"><span className="pi"><Icon name="personal" /></span><span className="pt"><b>Personal mode</b><small>Your projects, teams and the Arena</small></span></a>
       </nav>
       <div className="grid2">
         <div className="panel feed">
@@ -106,7 +112,7 @@ export default async function StudentHome() {
           <div className="panel">
             <h3>My mirror so far</h3>
             {Object.keys(counts).length === 0 ? <p className="note">Your mirror fills in as you learn, do your labs and build. There are no extra quizzes.</p> :
-              <p>{Object.entries(counts).map(([k, n]) => <span key={k} className={`out ${k}`} style={{ marginRight: 6 }}>{OUTCOME_SHORT[k]} {n}</span>)}</p>}
+              <MirrorMeter counts={counts} />}
             <a href="/student/mirror">Open my mirror</a>
           </div>
         </div>

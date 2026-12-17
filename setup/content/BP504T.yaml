@@ -279,7 +279,7 @@ units:
         body: |
           Emulsifying agents:
           - **Natural**: acacia, tragacanth, gelatin, lecithin, wool fat.
-          - **Surfactants**: anionic (sodium lauryl sulfate), cationic (cetrimide), non-ionic (**Spans**, **Tweens**).
+          - **Surfactants**: anionic (sodium lauryl sulphate), cationic (cetrimide), non-ionic (**Spans**, **Tweens**).
           - **Finely divided solids**: bentonite, magnesium hydroxide.
 
           **HLB system**: high HLB (8–18) surfactants favour **o/w**; low HLB (3–6) favour **w/o**. Each oil has a **required HLB**. Blend two surfactants to match it: HLB(mix) = f₁·HLB₁ + f₂·HLB₂.

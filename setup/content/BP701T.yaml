@@ -15,25 +15,45 @@ units:
         body: |
           **Biostatistics** applies statistics to biological, medical and pharmaceutical data. Every analysis starts by naming the **variables**:
 
-          - **Qualitative (categorical)**: **nominal** (blood group, gender, drug brand) or **ordinal** (pain: mild/moderate/severe).
-          - **Quantitative (numerical)**: **discrete** (number of ADRs, tablets) or **continuous** (weight, blood glucose, drug concentration).
-          - **Dependent** (outcome) and **independent** (factor) variables.
+          - **Qualitative (categorical)**: **nominal** (blood group, sex, drug brand) or **ordinal** (pain: mild, moderate, severe).
+          - **Quantitative (numerical)**: **discrete** (number of ADRs, number of tablets) or **continuous** (weight, blood glucose, drug concentration).
+          - **Dependent** (outcome) and **independent** (explanatory) variables.
 
-          Data collection methods: experiments, surveys and questionnaires, interviews, observation, medical records, registries, instruments.
+          Data can come from experiments, surveys, interviews, observation, medical records, registries and instruments.
 
-          Run: open a dummy dataset of 50 patients (age, sex, BP, drug, response) and label the type of every column.
+          ```python
+          import pandas as pd
+
+          d = pd.DataFrame({"age": [56, 43, 61], "sex": ["M", "F", "F"], "sbp": [148, 132, 156],
+                            "drug": ["amlodipine", "telmisartan", "amlodipine"],
+                            "response": ["good", "partial", "none"], "adr_count": [0, 1, 2]})
+          print(d.dtypes)
+          ```
+
+          pandas only knows numbers and text. Write beside each column its type in the list above, and which variable is the outcome.
       modify:
         title: Cleaning before analysis
         body: |
-          **Data preprocessing** steps:
-          - Check for **missing values** (blank cells) and decide: remove, follow up, or impute with a justified method.
-          - Find **impossible values** (age 250, negative weight) and data entry errors.
-          - Make **units consistent** (mg/dL vs mmol/L).
-          - Standardise categories ("M", "Male", "male" → one code).
-          - Remove **duplicates**.
-          - Detect **outliers** (box plot) and investigate, not delete automatically.
+          Work through a fictional dataset step by step, logging every change:
 
-          Modify the dataset step by step and record each change in a **cleaning log**.
+          ```python
+          import pandas as pd
+
+          d = pd.DataFrame({"id": [1, 2, 2, 3, 4, 5, 6],
+                            "sex": ["M", "Male", "Male", "female", "F", "m", "F"],
+                            "age": [56, 43, 43, 250, 61, None, 38],
+                            "glucose": [110, 6.1, 6.1, 1100, 128, 96, 102],      # mg/dL, but one value in mmol/L
+                            "unit": ["mg/dL", "mmol/L", "mmol/L", "mg/dL", "mg/dL", "mg/dL", "mg/dL"]})
+          log = [("start", len(d))]
+          d = d.drop_duplicates(); log.append(("remove duplicate rows", len(d)))
+          d["sex"] = d["sex"].str.upper().str[0]                               # one code: M or F
+          d.loc[d.unit == "mmol/L", "glucose"] *= 18                           # convert to mg/dL (approx. factor)
+          d.loc[d.unit == "mmol/L", "unit"] = "mg/dL"
+          d.loc[~d.age.between(0, 120), "age"] = None                          # impossible age -> missing, then check source
+          print(d); print(log)
+          ```
+
+          Notice what the code does **not** fix: a glucose of 1,100 mg/dL is possible in a severe hyperglycaemic emergency, but far more likely to be a typing error for 110. Decide what you would do, and why you would check the source record rather than deleting it.
       own-data:
         title: Your own dataset
         body: |

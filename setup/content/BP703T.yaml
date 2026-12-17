@@ -13,21 +13,64 @@ units:
       run:
         title: PK data as a regression problem
         body: |
-          Recall PK parameters: **Cmax**, **tmax**, **AUC**, **clearance (CL)**, half-life (BP602T). For a one-compartment IV drug, **ln C** falls linearly with time, so **linear regression** of ln C on t gives slope −k and intercept ln C₀.
+          Recall the PK parameters from BP602T: **Cmax**, **tmax**, **AUC**, **clearance (CL)** and half-life. For a one-compartment drug given as an IV bolus, **ln C** falls in a straight line with time, so a linear regression of ln C on t gives a slope of −k and an intercept of ln C₀.
 
-          Run: in a spreadsheet or Python, fit ln C vs t for a dummy dataset (C = 20, 14.1, 10, 7.07, 5 mg/L at 0, 2, 4, 6, 8 h). Slope ≈ −0.173 h⁻¹ → t½ ≈ 4 h.
+          ```python
+          import numpy as np
+          from sklearn.linear_model import LinearRegression
+
+          t = np.array([0, 2, 4, 6, 8]).reshape(-1, 1)          # h
+          c = np.array([20, 14.1, 10, 7.07, 5])                 # mg/L (fictional)
+          m = LinearRegression().fit(t, np.log(c))
+          k = -m.coef_[0]
+          print(f"k = {k:.3f} per h, t1/2 = {np.log(2) / k:.1f} h, C0 = {np.exp(m.intercept_):.1f} mg/L")
+          ```
+
+          The slope is about −0.173 h⁻¹, so the half-life is about 4 h: the concentration halves every 4 hours, which you can also see directly in the data (20 → 10 → 5).
       modify:
-        title: Multiple regression for dose adjustment
+        title: Multiple regression for clearance
         body: |
-          Clearance varies between patients. Fit a **multiple regression**: CL = b₀ + b₁·(creatinine clearance) + b₂·(weight) + b₃·(age), using a dummy dataset of 100 patients on vancomycin or gentamicin.
+          Clearance varies between patients. Fit **CL = b₀ + b₁·CrCl + b₂·weight + b₃·age** on a fictional dataset of 100 patients on an aminoglycoside-like drug:
 
-          Modify one thing at a time: remove age; log-transform CL; add an interaction (age × renal function). Compare **R²** and **RMSE** on a test set.
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.linear_model import LinearRegression
+          from sklearn.metrics import r2_score, mean_squared_error
+
+          rng = np.random.default_rng(9)
+          n = 100
+          p = pd.DataFrame({"crcl": rng.uniform(15, 120, n), "weight": rng.normal(62, 10, n),
+                            "age": rng.integers(20, 85, n)})
+          p["cl"] = 0.5 + 0.045 * p.crcl + 0.01 * p.weight + rng.normal(0, 0.5, n)      # L/h
+          p.to_csv("cl_dummy.csv", index=False)
+
+          for cols in (["crcl", "weight", "age"], ["crcl", "weight"], ["weight", "age"]):
+              Xtr, Xte, ytr, yte = train_test_split(p[cols], p["cl"], test_size=0.25, random_state=0)
+              m = LinearRegression().fit(Xtr, ytr); pred = m.predict(Xte)
+              print(cols, "R²", round(r2_score(yte, pred), 2), "RMSE", round(mean_squared_error(yte, pred) ** 0.5, 2), "L/h")
+          ```
+
+          Change one thing at a time: remove age, remove creatinine clearance, or try `np.log(p["cl"])` as the outcome. Which predictor can the model not do without, and does that match what you know about renal elimination?
       own-data:
         title: Interpreting coefficients clinically
         body: |
-          Suppose the fitted model is: CL (L/h) = 0.5 + 0.045 × CrCl (mL/min) + 0.01 × weight (kg).
+          Suppose the fitted model is: **CL (L/h) = 0.5 + 0.045 × CrCl (mL/min) + 0.01 × weight (kg)**.
 
-          For a 60 kg patient with CrCl 40 mL/min: CL = 0.5 + 1.8 + 0.6 = **2.9 L/h**. If the target AUC is 400 mg·h/L per day, daily dose = AUC × CL = 400 × 2.9 = **1160 mg/day** (round to a practical regimen). Interpretation: each 10 mL/min drop in CrCl lowers CL by 0.45 L/h, so doses must fall in renal impairment.
+          For a fictional 60 kg patient with CrCl 40 mL/min: CL = 0.5 + 1.8 + 0.6 = **2.9 L/h**. If the target AUC is 400 mg·h/L over 24 h, the daily dose = AUC × CL = 400 × 2.9 = **1,160 mg/day**, which would then be rounded to a practical regimen.
+
+          ```python
+          def daily_dose(crcl, weight, target_auc=400):
+              cl = 0.5 + 0.045 * crcl + 0.01 * weight      # illustrative model only
+              return cl, target_auc * cl
+
+          for crcl in (90, 60, 40, 20):
+              cl, dose = daily_dose(crcl, 60)
+              print(f"CrCl {crcl}: CL {cl:.2f} L/h, daily dose {dose:.0f} mg")
+          ```
+
+          Interpretation: each 10 mL/min fall in CrCl lowers CL by 0.45 L/h, so the dose needed for the same exposure falls in renal impairment. This is a classroom model with invented coefficients; real dosing uses validated tools, current guidelines and drug-level monitoring.
       interpret:
         title: Error metrics and limits
         body: |
@@ -49,16 +92,46 @@ units:
       run:
         title: See the curve bend
         body: |
-          Run a linear regression of steady-state phenytoin level on daily dose using dummy data from 30 patients. Plot residuals against dose: they will be negative in the middle and strongly positive at high doses, a sign the true relationship is **curved** (Michaelis–Menten, BP602T).
+          Phenytoin's metabolism is saturable, so the steady-state level rises more steeply than the dose (Michaelis–Menten kinetics, BP602T). Fit a straight line to fictional data from 30 patients and look at the residuals:
+
+          ```python
+          import numpy as np
+          import matplotlib.pyplot as plt
+
+          rng = np.random.default_rng(5)
+          vmax, km = 500, 4.0                                   # mg/day, mg/L (illustrative)
+          dose = rng.uniform(200, 450, 30)                      # mg/day
+          css = km * dose / (vmax - dose) * rng.normal(1, 0.08, 30)   # mg/L
+          np.save("phenytoin_dose.npy", dose); np.save("phenytoin_css.npy", css)
+
+          b, a = np.polyfit(dose, css, 1)
+          resid = css - (a + b * dose)
+          plt.scatter(dose, resid); plt.axhline(0, color="grey")
+          plt.xlabel("Daily dose (mg)"); plt.ylabel("Residual (mg/L)"); plt.show()
+          ```
+
+          The residuals are negative in the middle and strongly positive at high doses: the true relationship is **curved**, and a straight line under-predicts exactly where toxicity occurs.
       modify:
         title: Try better models
         body: |
-          Modify the approach:
-          - Fit the **Michaelis–Menten** equation directly (nonlinear regression).
-          - Transform variables (log-log).
-          - Try a flexible ML model (random forest, gradient boosting).
+          ```python
+          import numpy as np
+          from scipy.optimize import curve_fit
+          from sklearn.ensemble import RandomForestRegressor
 
-          Compare RMSE on a held-out test set and, more importantly, check predictions at **high doses**, where toxicity occurs.
+          dose, css = np.load("phenytoin_dose.npy"), np.load("phenytoin_css.npy")   # made in RUN above
+          mm = lambda d, vmax, km: km * d / (vmax - d)
+          (vmax, km), _ = curve_fit(mm, dose, css, p0=[550, 5])
+          b, a = np.polyfit(dose, css, 1)
+          rf = RandomForestRegressor(300, random_state=0).fit(dose.reshape(-1, 1), css)
+
+          print(f"Fitted Vmax {vmax:.0f} mg/day, Km {km:.1f} mg/L")
+          for d in (300, 400, 470):            # 470 mg/day is beyond the highest dose in the data
+              print(d, "linear", round(a + b * d, 1), "| Michaelis-Menten", round(mm(d, vmax, km), 1),
+                    "| random forest", round(rf.predict([[d]])[0], 1))
+          ```
+
+          Compare the three predictions at 470 mg/day, outside the data. The random forest cannot predict above the highest level it has seen; the straight line rises too slowly; only the mechanistic model follows the steep rise. Which would you trust for a dose increase near the toxic range?
       own-data:
         title: Your evaluation table
         body: |
@@ -92,16 +165,30 @@ units:
       modify:
         title: Disproportionality analysis
         body: |
-          **Signal detection** asks: is a reaction reported **more often than expected** for this drug? Build a 2 × 2 table:
+          **Signal detection** asks whether a reaction is reported **more often than expected** for a drug. Build a 2 × 2 table:
 
           | | Reaction of interest | Other reactions |
           |---|---|---|
           | Drug of interest | a | b |
           | All other drugs | c | d |
 
-          **Reporting odds ratio** ROR = (a/b)/(c/d). **Proportional reporting ratio** PRR = [a/(a + b)]/[c/(c + d)].
+          **Reporting odds ratio** ROR = (a/b) ÷ (c/d). **Proportional reporting ratio** PRR = [a/(a + b)] ÷ [c/(c + d)].
 
-          Example: a = 30, b = 970, c = 300, d = 98,700. ROR = (30/970)/(300/98,700) ≈ 0.0309/0.00304 ≈ **10.2** → a possible signal.
+          ```python
+          import math
+
+          def ror_prr(a, b, c, d):
+              ror = (a / b) / (c / d)
+              se = math.sqrt(1/a + 1/b + 1/c + 1/d)              # SE of ln(ROR)
+              lo, hi = math.exp(math.log(ror) - 1.96 * se), math.exp(math.log(ror) + 1.96 * se)
+              prr = (a / (a + b)) / (c / (c + d))
+              return ror, lo, hi, prr
+
+          ror, lo, hi, prr = ror_prr(30, 970, 300, 98_700)
+          print(f"ROR {ror:.1f} (95% CI {lo:.1f} to {hi:.1f}), PRR {prr:.1f}")
+          ```
+
+          With a = 30, b = 970, c = 300, d = 98,700, ROR ≈ **10.2**, a possible signal. Now change a to 3 and b to 997. The ROR stays high, but how wide is the confidence interval, and why do many systems also require at least 3 cases?
       own-data:
         title: Your own signal screen
         body: |
@@ -125,21 +212,50 @@ units:
       run:
         title: Predicting yes or no
         body: |
-          **Logistic regression** predicts the **probability** of a binary outcome (ADR yes/no) from predictors (age, dose, kidney function, number of drugs, interacting drugs). Output: log-odds = b₀ + b₁x₁ + …; probability = 1/(1 + e^(−log-odds)). Coefficients convert to **odds ratios** (OR = e^b).
+          **Logistic regression** predicts the **probability** of a binary outcome from predictors: log-odds = b₀ + b₁x₁ + …, probability = 1 ÷ (1 + e^(−log-odds)). Coefficients convert to **odds ratios** (OR = e^b).
 
-          Run: fit a logistic model on a dummy dataset of 500 patients predicting **acute kidney injury** with vancomycin (predictors: baseline creatinine, dose, concurrent piperacillin-tazobactam, age).
+          A fictional dataset of 500 patients on IV vancomycin, predicting **acute kidney injury (AKI)** from baseline creatinine, daily dose, concurrent piperacillin-tazobactam and age:
+
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.linear_model import LogisticRegression
+
+          rng = np.random.default_rng(13)
+          n = 500
+          v = pd.DataFrame({"creat_mg_dl": rng.normal(1.0, 0.3, n).clip(0.4), "dose_g_day": rng.normal(2.5, 0.7, n).clip(1),
+                            "pip_tazo": (rng.random(n) < 0.35).astype(int), "age": rng.integers(18, 90, n)})
+          logit = -2.6 + 1.2 * (v.creat_mg_dl - 1) + 0.6 * (v.dose_g_day - 2.5) + 0.9 * v.pip_tazo + 0.02 * (v.age - 55)
+          v["aki"] = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)
+          v.to_csv("vanco_dummy.csv", index=False)
+
+          clf = LogisticRegression(max_iter=1000).fit(v.drop(columns="aki"), v["aki"])
+          print("AKI rate:", v.aki.mean().round(3))
+          print(pd.Series(np.exp(clf.coef_[0]), index=v.columns[:-1]).round(2))   # odds ratios
+          ```
+
+          The odds ratios were built into the simulation, so you can check whether the model recovers them. Real associations of this kind come from published studies, not from a class dataset.
       modify:
         title: Confusion matrix and threshold
         body: |
-          At a probability threshold of 0.5, compare predictions with outcomes:
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.metrics import confusion_matrix, roc_auc_score
 
-          - **Sensitivity (recall)** = TP/(TP + FN): proportion of real ADRs caught.
-          - **Specificity** = TN/(TN + FP).
-          - **Precision (PPV)** = TP/(TP + FP).
-          - **Accuracy** = (TP + TN)/total.
-          - **AUC-ROC**: overall discrimination (0.5 = chance, 1.0 = perfect).
+          v = pd.read_csv("vanco_dummy.csv")                       # made in RUN above
+          Xtr, Xte, ytr, yte = train_test_split(v.drop(columns="aki"), v["aki"], test_size=0.3,
+                                                random_state=0, stratify=v["aki"])
+          p = LogisticRegression(max_iter=1000).fit(Xtr, ytr).predict_proba(Xte)[:, 1]
+          print("AUC", round(roc_auc_score(yte, p), 3))
+          for thr in (0.5, 0.3, 0.1):
+              tn, fp, fn, tp = confusion_matrix(yte, p >= thr, labels=[0, 1]).ravel()
+              print(f"threshold {thr}: sensitivity {tp / (tp + fn):.2f}, specificity {tn / (tn + fp):.2f}, "
+                    f"precision {tp / max(tp + fp, 1):.2f}, alerts {tp + fp}")
+          ```
 
-          Lower the threshold to 0.3: sensitivity rises, specificity falls. Decide which matters more clinically (missing an ADR vs extra monitoring).
+          At 0.5 the model may flag almost nobody, because AKI is uncommon. As the threshold falls, sensitivity rises and specificity falls. Decide which threshold you would choose for an alert that prompts extra creatinine monitoring, and write one sentence on why.
       own-data:
         title: Worked metrics
         body: |
@@ -176,7 +292,27 @@ units:
       modify:
         title: Covariates that change response
         body: |
-          Fit regression models for BP reduction with covariates; add interaction terms (drug class × age; drug class × renin). Modify: include or exclude genotype data (dummy CYP2D6 status for metoprolol). Note which covariates change the predicted best drug for a patient.
+          Fit a model for blood pressure reduction with an **interaction** between drug class and age. The fictional data are simulated so that the calcium-channel blocker (CCB) works better in older patients and the ACE inhibitor in younger ones:
+
+          ```python
+          import numpy as np
+          import pandas as pd
+          import statsmodels.formula.api as smf
+
+          rng = np.random.default_rng(17)
+          n = 300
+          h = pd.DataFrame({"age": rng.integers(30, 80, n), "drug": rng.choice(["ACEi", "CCB"], n),
+                            "baseline_sbp": rng.normal(158, 10, n)})
+          h["fall"] = (10 + 0.1 * (h.baseline_sbp - 158) + np.where(h.drug == "CCB", 0.15, -0.10) * (h.age - 55)
+                       + rng.normal(0, 5, n))
+          m = smf.ols("fall ~ drug * age + baseline_sbp", data=h).fit()
+          print(m.params.round(3))
+
+          new = pd.DataFrame({"age": [40, 70, 40, 70], "drug": ["ACEi", "ACEi", "CCB", "CCB"], "baseline_sbp": 160})
+          print(new.assign(predicted_fall=m.predict(new).round(1)))
+          ```
+
+          The `drug[T.CCB]:age` term shows how the CCB's advantage changes with each year of age. Remove the interaction (`drug + age`) and compare the predictions for a 40-year-old and a 70-year-old. These effects are invented for practice; real treatment choice follows current guidelines.
       own-data:
         title: A personalised recommendation table
         body: |
@@ -200,21 +336,71 @@ units:
       run:
         title: Classifying responders and risk
         body: |
-          **Risk stratification** places patients into risk groups (low, medium, high) to target care. Examples: diabetes risk from age, BMI, waist, family history, fasting glucose (similar to the **Indian Diabetes Risk Score**); cardiovascular risk scores.
+          **Risk stratification** places patients in groups (low, medium, high) to target care. Examples are diabetes risk from age, waist, family history and activity (as in the **Indian Diabetes Risk Score**) and cardiovascular risk scores. **Responder classification** predicts whether a patient will respond to a treatment, for example reaching HbA1c below 7%.
 
-          **Responder classification**: predict whether a patient will respond (e.g. ≥ 50% symptom reduction) to an antidepressant, or achieve HbA1c < 7% on a regimen.
+          A widely used teaching dataset is the **Pima Indians Diabetes dataset**. Despite its name, it comes from Akimel O'odham (Pima) women in Arizona, USA, not from India, so it does not represent Indian patients. Practise first on a fictional dataset generated here:
 
-          Run: fit logistic regression for type 2 diabetes risk using a public dataset (e.g. the Pima Indians Diabetes dataset, widely used for teaching).
+          ```python
+          import numpy as np
+          import pandas as pd
+          from sklearn.linear_model import LogisticRegression
+
+          rng = np.random.default_rng(23)
+          n = 800
+          r = pd.DataFrame({"age": rng.integers(25, 75, n), "waist_cm": rng.normal(88, 11, n),
+                            "family_history": (rng.random(n) < 0.3).astype(int),
+                            "sex": rng.choice(["F", "M"], n)})
+          logit = -2.2 + 0.04 * (r.age - 45) + 0.05 * (r.waist_cm - 88) + 0.8 * r.family_history
+          r["diabetes"] = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)
+          r.to_csv("risk_dummy.csv", index=False)
+
+          clf = LogisticRegression(max_iter=1000).fit(r[["age", "waist_cm", "family_history"]], r["diabetes"])
+          print("Prevalence:", r.diabetes.mean().round(3), "| odds ratios:", np.exp(clf.coef_[0]).round(2))
+          ```
       modify:
         title: Evaluate the classifier properly
         body: |
-          Report: AUC-ROC, sensitivity, specificity, PPV, NPV, **calibration** (do predicted risks match observed rates? Plot predicted vs observed in deciles), and performance by subgroup (men vs women, age groups).
+          Report discrimination **and** calibration. A model can rank patients well (high AUC) yet give risks that are systematically too high or too low.
 
-          Modify: compare logistic regression with a decision tree; change threshold for "high risk"; handle class imbalance.
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.metrics import roc_auc_score
+
+          r = pd.read_csv("risk_dummy.csv")                                 # made in RUN above
+          feats = ["age", "waist_cm", "family_history"]
+          tr, te = train_test_split(r, test_size=0.3, random_state=0, stratify=r["diabetes"])
+          p = LogisticRegression(max_iter=1000).fit(tr[feats], tr["diabetes"]).predict_proba(te[feats])[:, 1]
+          print("AUC", round(roc_auc_score(te["diabetes"], p), 3))
+
+          te = te.assign(pred=p, band=pd.qcut(p, 5, labels=False))
+          print(te.groupby("band")[["pred", "diabetes"]].mean().round(3))   # predicted vs observed, by fifth
+          ```
+
+          In a well-calibrated model the two columns are close in every band. Then modify: compare with a decision tree (`DecisionTreeClassifier(max_depth=3)`), change the "high risk" threshold, and note how sensitivity and specificity move.
       own-data:
         title: Fairness check
         body: |
-          Split your test-set results by sex and age group. Record sensitivity in each. If sensitivity is 85% in men but 65% in women, the model may under-serve women. Note possible reasons (fewer women in training data, different risk factor patterns) and how to fix them (more representative data, recalibration).
+          Split the test-set results by sex and age group and compare sensitivity in each:
+
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.linear_model import LogisticRegression
+
+          r = pd.read_csv("risk_dummy.csv")
+          feats = ["age", "waist_cm", "family_history"]
+          tr, te = train_test_split(r, test_size=0.3, random_state=0, stratify=r["diabetes"])
+          p = LogisticRegression(max_iter=1000).fit(tr[feats], tr["diabetes"]).predict_proba(te[feats])[:, 1]
+          te = te.assign(flag=p >= 0.3, age_group=pd.cut(te.age, [0, 44, 59, 120], labels=["<45", "45-59", "60+"]))
+
+          for col in ("sex", "age_group"):
+              pos = te[te.diabetes == 1]
+              print(pos.groupby(col, observed=True)["flag"].agg(["count", "mean"]).rename(columns={"mean": "sensitivity"}).round(2))
+          ```
+
+          If sensitivity were 85% in men but 65% in women, the model would under-serve women. Look at your numbers and the `count` column: with few positive cases in a group, the sensitivity estimate itself is uncertain. Note possible causes of any gap (fewer cases in training, different risk-factor patterns, a waist cut-off that suits one sex) and one fix (more representative data, recalibration by group).
       interpret:
         title: Ethical implications
         body: |
@@ -238,18 +424,42 @@ units:
       run:
         title: What is in an EHR
         body: |
-          **Electronic health records (EHR)** contain demographics, diagnoses (ICD codes), medications (orders, administration), lab results, vital signs, procedures, clinical notes (free text), imaging reports, discharge summaries. India's **Ayushman Bharat Digital Mission (ABDM)** creates health IDs (ABHA) and standards for linking records.
+          **Electronic health records (EHR)** contain demographics, diagnoses (ICD codes), medication orders and administration, laboratory results, vital signs, procedures, clinical notes, imaging reports and discharge summaries. India's **Ayushman Bharat Digital Mission (ABDM)** provides health IDs (ABHA) and standards for linking records.
 
-          **Clinical decision support systems (CDSS)** use rules or models to help clinicians: drug–drug interaction alerts, dose checks in renal impairment, allergy alerts, sepsis early warning, antibiotic recommendations.
+          **Clinical decision support systems (CDSS)** use rules or models to help clinicians: interaction alerts, renal dose checks, allergy alerts, sepsis early warning.
 
-          Run: examine a dummy EHR extract (tables for patients, admissions, drugs, labs) and link them by patient ID.
+          EHR data live in separate tables joined by an ID. A fictional extract:
+
+          ```python
+          import pandas as pd
+
+          patients = pd.DataFrame({"pid": [1, 2, 3, 4], "age": [72, 45, 81, 58], "weight_kg": [60, 82, 52, 70]})
+          labs = pd.DataFrame({"pid": [1, 2, 3, 4], "crcl_ml_min": [28, 95, 22, 48]})
+          orders = pd.DataFrame({"pid": [1, 1, 2, 3, 4, 4],
+                                 "drug": ["metformin", "atorvastatin", "metformin", "gentamicin", "metformin", "amlodipine"]})
+          ehr = orders.merge(patients, on="pid").merge(labs, on="pid")
+          ehr.to_csv("ehr_dummy.csv", index=False)
+          print(ehr)
+          ```
+
+          Check that every order found its patient and lab result. A missing match in a real system means the CDSS cannot check that order at all.
       modify:
-        title: Rule-based versus model-based CDSS
+        title: Rule-based alerts and alert fatigue
         body: |
-          - **Rule-based**: "IF CrCl < 30 AND drug = metformin THEN alert." Transparent, easy to validate, but rigid.
-          - **Model-based**: predicts risk (e.g. probability of AKI in 48 h) and alerts above a threshold. Flexible but needs validation and monitoring.
+          A **rule-based** CDSS is transparent and easy to validate but rigid; a **model-based** one predicts risk and alerts above a threshold, which is more flexible but needs validation and monitoring.
 
-          Modify a rule set for renal dosing alerts: change thresholds and count how many alerts fire in the dummy dataset. Too many alerts cause **alert fatigue** (clinicians override most alerts).
+          ```python
+          import pandas as pd
+
+          ehr = pd.read_csv("ehr_dummy.csv")                    # made in RUN above
+          renal_rules = {"metformin": 30, "gentamicin": 60}     # alert if CrCl below this (illustrative values)
+          for scale in (1.0, 1.5):                              # try a stricter rule set
+              alerts = ehr[ehr.apply(lambda r: r.drug in renal_rules and r.crcl_ml_min < renal_rules[r.drug] * scale, axis=1)]
+              print(f"thresholds x{scale}: {len(alerts)} alert(s)")
+              print(alerts[["pid", "drug", "crcl_ml_min"]].to_string(index=False))
+          ```
+
+          Raise and lower the thresholds and count the alerts. Stricter rules catch more borderline cases but fire more often, and clinicians override most alerts when there are too many (**alert fatigue**). The thresholds here are for practice only; real renal dosing rules come from the product information and hospital policy.
       own-data:
         title: Design a pharmacy CDSS rule
         body: |
@@ -283,7 +493,24 @@ units:
       own-data:
         title: Readmission risk score
         body: |
-          Create a points-based readmission score from your model (e.g. age > 65: 2 points; ≥ 5 medications: 2; previous admission in 6 months: 3; HbA1c > 9%: 1). Calculate scores for 10 dummy patients, assign risk groups, and compare predicted vs actual readmission rates in each group.
+          Turn a model into a points-based score that staff can use without a computer, for example: age > 65: 2 points; ≥ 5 medicines: 2; admission in the previous 6 months: 3; HbA1c > 9%: 1.
+
+          ```python
+          import numpy as np
+          import pandas as pd
+
+          rng = np.random.default_rng(31)
+          n = 400
+          pts = pd.DataFrame({"age": rng.integers(30, 90, n), "n_meds": rng.poisson(4, n),
+                              "prior_adm": (rng.random(n) < 0.25).astype(int), "hba1c": rng.normal(8, 1.5, n)})
+          pts["score"] = 2 * (pts.age > 65) + 2 * (pts.n_meds >= 5) + 3 * pts.prior_adm + 1 * (pts.hba1c > 9)
+          risk = 0.05 + 0.04 * pts["score"]                               # fictional true risk
+          pts["readmitted"] = (rng.random(n) < risk).astype(int)
+          pts["group"] = pd.cut(pts.score, [-1, 2, 5, 8], labels=["low", "medium", "high"])
+          print(pts.groupby("group", observed=True)["readmitted"].agg(["count", "mean"]).round(2))
+          ```
+
+          Compare the observed readmission rate in each group. Does the rate rise from low to high? Then calculate the score by hand for three patients and check that you get the same answer as the code.
       interpret:
         title: Limits and accountability
         body: |

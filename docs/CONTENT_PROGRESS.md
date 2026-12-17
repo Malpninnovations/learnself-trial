@@ -11,6 +11,8 @@ Rules for every topic:
 - A build brief, misconceptions, and evidence hints (lab refs like BP109P-9).
 - Patients are fictional and recur across subjects: Selvam (56, auto driver, Madurai: hypertension → angina → heart failure, later diabetes);
   Lakshmi (19, hostel student: iron-deficiency anaemia); Ravi (8: haemophilia A); Kamala (62, retired teacher: osteoporosis, glaucoma).
+  From Semester V onwards the same patients reappear years later (Selvam 62, Lakshmi 34, Ravi 19, Kamala 71); write the
+  later age as "Selvam, now 62," so students see the time jump.
 - Educational only: no dosing advice for real patients.
 - Every file is a DRAFT until a pharmacy teacher marks it reviewed.
 
@@ -82,6 +84,12 @@ Rules for every topic:
 **Semester VIII complete:** 5 subjects, 67 topics, 284 blocks; practicals for BP807P (12, linked to BP804T) and BP808P (17, linked to BP805T) added. Electives BP806T and BP809P, and Research Project BP810RP, have no Learn content.
 
 **All 8 semesters drafted:** 49 theory subjects, 757 topics, 3283 blocks. Next step: faculty review packs.
+
+**Content review (22 Nov 2026):** all 49 subjects audited; 191 blocks improved in 20 subjects (all 64 RUN/MODIFY/OWN-DATA/INTERPRET
+topics rewritten with runnable, self-contained code on fictional data; 5 factual errors corrected; patient time-jump markers added).
+Still DRAFT. Faculty review items, syllabus gaps (Semesters II–VIII need the official syllabus) and next steps: `docs/CONTENT_REVIEW_REPORT.md`.
+To load only the 20 changed subjects into an existing database, run in the SQL editor, in order:
+`setup/content/load_content_review_nov2026_part1.sql`, `_part2.sql`, `_part3.sql` (safe to re-run; topics keep their IDs, so student work stays linked).
 All drafts await faculty review, which will happen once all 8 semesters are written.
 
 Loading a semester into an existing college: paste `setup/curriculum/update_curriculum.sql` first, then the

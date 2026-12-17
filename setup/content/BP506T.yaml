@@ -309,7 +309,7 @@ units:
       dose-response:
         title: Ravi's plan
         body: |
-          Ravi (19) had a single tonic-clonic seizure. After a second one, his neurologist starts **levetiracetam** 500 mg twice daily, increasing as needed. Counselling: take every day, do not stop suddenly, avoid sleep deprivation and alcohol, no driving until seizure-free for the period set by law, and carry a seizure card.
+          Ravi, now 19, had a single tonic-clonic seizure. After a second one, his neurologist starts **levetiracetam** 500 mg twice daily, increasing as needed. Counselling: take every day, do not stop suddenly, avoid sleep deprivation and alcohol, no driving until seizure-free for the period set by law, and carry a seizure card.
 
           **Therapeutic drug monitoring** is useful for phenytoin (10–20 mg/L), carbamazepine and valproate.
     build:
@@ -344,9 +344,9 @@ units:
       prototype:
         title: Selvam and Kamala
         body: |
-          **Selvam** (62, Parkinson's) starts **levodopa/carbidopa** 100/25 mg three times daily. After 5 years he develops "wearing-off" before each dose and jerky movements (**dyskinesias**) at peak.
+          **Selvam** (now 62, Parkinson's) starts **levodopa/carbidopa** 100/25 mg three times daily. After 5 years he develops "wearing-off" before each dose and jerky movements (**dyskinesias**) at peak.
 
-          **Kamala** (71, mild Alzheimer's) starts **donepezil** 5 mg at night, increased to 10 mg after 4–6 weeks. Watch for nausea, diarrhoea, slow heart rate (fainting) and vivid dreams.
+          **Kamala** (now 71, mild Alzheimer's) starts **donepezil** 5 mg at night, increased to 10 mg after 4–6 weeks. Watch for nausea, diarrhoea, slow heart rate (fainting) and vivid dreams.
       class-differences:
         title: Comparing options
         body: |
@@ -439,7 +439,7 @@ units:
       prototype:
         title: Lakshmi's treatment
         body: |
-          **Lakshmi** (34, depression, PHQ-9 score 17) starts **sertraline** 50 mg daily along with psychotherapy. Counselling: benefit takes 2–4 weeks; early nausea, headache and restlessness usually settle; continue at least 6–12 months after recovery; do not stop suddenly (discontinuation symptoms); report any worsening or suicidal thoughts at once.
+          **Lakshmi** (now 34, depression, PHQ-9 score 17) starts **sertraline** 50 mg daily along with psychotherapy. Counselling: benefit takes 2–4 weeks; early nausea, headache and restlessness usually settle; continue at least 6–12 months after recovery; do not stop suddenly (discontinuation symptoms); report any worsening or suicidal thoughts at once.
 
           **Anxiety**: SSRIs/SNRIs are first-line long-term; **buspirone** (5-HT1A partial agonist); benzodiazepines only short-term; **propranolol** for performance anxiety symptoms.
       class-differences:
