@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+*.log
+__pycache__/
+.pytest_cache/
+setup/output/
+.DS_Store
+docs/reference/

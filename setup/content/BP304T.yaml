@@ -1,0 +1,986 @@
+# BP304T General Pharmacology (PCI 2026, Sem III). DRAFT for faculty review.
+# Patients are fictional. Doses and numbers are teaching examples, not dosing advice for real patients.
+code: BP304T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to pharmacology
+  hours: 8
+  topics:
+  - title: Definition, history, branches and sources of drugs, ICD and INN
+    type: [T9, T3]
+    learn:
+      rule-and-reason:
+        title: What pharmacology covers
+        body: |
+          **Pharmacology** is the study of drugs and how they interact with living systems. A **drug** (WHO) is any substance used to modify or explore physiological systems or disease states for the benefit of the recipient.
+
+          **Branches**: **pharmacokinetics** (what the body does to the drug), **pharmacodynamics** (what the drug does to the body), **pharmacotherapeutics**, **clinical pharmacology**, **toxicology**, **pharmacogenomics**, **pharmacovigilance**.
+
+          **History in brief**: Oswald Schmiedeberg set up modern experimental pharmacology; Paul Ehrlich proposed the "magic bullet" and receptor idea; J.N. Langley described a "receptive substance"; Otto Loewi showed chemical neurotransmission (acetylcholine, 1921).
+
+          **Sources**: plants (morphine, digoxin, artemisinin), animals (heparin), minerals (magnesium sulphate, iron), microbes (penicillin), synthetic chemistry (paracetamol), biotechnology (recombinant insulin, monoclonal antibodies).
+      scenario-judgement:
+        title: Names matter
+        body: |
+          A patient shows you three strips: "Dolo 650", "Calpol 500" and "Paracetamol 500 mg". She asks if they are three different medicines.
+
+          They share one **International Nonproprietary Name (INN)**: paracetamol (WHO assigns INNs). **Brand names** differ by company. INN **stems** tell you the class:
+
+          | Stem | Class | Example |
+          |---|---|---|
+          | -olol | β-blockers | atenolol |
+          | -pril | ACE inhibitors | ramipril |
+          | -sartan | ARBs | telmisartan |
+          | -statin | HMG-CoA reductase inhibitors | atorvastatin |
+          | -prazole | proton pump inhibitors | pantoprazole |
+          | -mab | monoclonal antibodies | adalimumab |
+
+          Explain to her why taking two brands of paracetamol together risks overdose.
+      mock-audit:
+        title: Coding a diagnosis
+        body: |
+          The **International Classification of Diseases (ICD)**, now **ICD-11** from WHO, gives every disease a code used for records, statistics and insurance. Example: essential hypertension, type 2 diabetes and tuberculosis each have specific codes.
+
+          Audit five dummy prescriptions: does each list the diagnosis, the INN (generic name) of each drug, strength, dose, frequency and duration? Mark missing items. Prescribing by INN with a clear diagnosis reduces errors and supports rational use.
+    build:
+      title: INN stem quiz
+      brief: Create a 20-question quiz matching brand names to INNs and INN stems to drug classes, using medicines from your local pharmacy, with answers and one safety point about duplicate brands.
+    misconceptions:
+      - Different brand names always mean different medicines
+      - Pharmacology is only about what drugs do to the body
+    evidence:
+      look_for: [names branches correctly, uses INN stems, spots duplicate therapy]
+
+  - title: Generic medicines, essential medicines and rational drug use
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Three linked ideas
+        body: |
+          - **Generic medicine**: a product with the same active ingredient, strength, dosage form and route as the innovator product, shown to be **bioequivalent**, usually sold under its INN at lower cost.
+          - **Essential medicines**: those that satisfy the priority health needs of the population, chosen for public health relevance, efficacy, safety and cost-effectiveness. WHO publishes a Model List; India has the **National List of Essential Medicines (NLEM)**, revised periodically (NLEM 2022 lists 384 medicines). Prices of NLEM medicines are controlled under the **Drugs (Prices Control) Order** by the NPPA.
+          - **Rational drug use (WHO)**: patients receive medicines appropriate to their clinical needs, in doses meeting their individual requirements, for an adequate period, at the lowest cost to them and their community.
+      scenario-judgement:
+        title: Spot the irrational use
+        body: |
+          Decide what is irrational in each, and why:
+
+          1. Antibiotics prescribed for a 2-day viral cold.
+          2. A "tonic" with eight vitamins and minerals given to every patient.
+          3. Two NSAIDs prescribed together.
+          4. An injection given when an oral tablet would work as well.
+          5. A fixed-dose combination of an antibiotic with an antidiarrhoeal.
+
+          Common causes: patient demand, lack of time, incentives, poor information. Effects: resistance, side effects, wasted money.
+      mock-audit:
+        title: India's initiatives
+        body: |
+          Review how these support access and rational use:
+
+          - **Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)**: Jan Aushadhi Kendras sell quality generics at low prices.
+          - **Free Drugs Service Initiative** under the National Health Mission.
+          - **Tamil Nadu Medical Services Corporation (TNMSC)**: since 1995, a model for pooled procurement of essential generics and free supply in government hospitals.
+          - **Kerala and Rajasthan** free medicine schemes; **NLEM-based price control**; the ban on many irrational fixed-dose combinations.
+          - **National Action Plan on AMR** and the Kerala and other state antibiotic stewardship programmes.
+
+          Visit or research one Jan Aushadhi Kendra and compare prices of five common medicines with branded equivalents.
+      case:
+        title: Lakshmi's prescription
+        body: |
+          Lakshmi, 19, receives a prescription for a branded iron "tonic" with 12 ingredients costing ₹180 a bottle. The NLEM includes **ferrous salt + folic acid tablets**, which treat her iron-deficiency anaemia and cost a fraction of that.
+
+          The pharmacist, within the rules on substitution, explains the options to her and, where needed, contacts the prescriber. Rational use protects both her health and her pocket.
+    build:
+      title: Price comparison survey
+      brief: Compare the cost of ten NLEM medicines at a Jan Aushadhi Kendra and a private pharmacy, calculate monthly cost differences for one chronic patient, and write recommendations for rational use.
+    misconceptions:
+      - Generic medicines are lower quality than branded ones
+      - More medicines in a prescription mean better treatment
+    evidence:
+      look_for: [defines rational use, identifies irrational practices, uses NLEM]
+
+  - title: Routes of drug administration
+    type: [T3, T4]
+    learn:
+      physiology-backlink:
+        title: Barriers between drug and target
+        body: |
+          A drug must reach its site of action. Each route faces different barriers: the gut wall and **first-pass metabolism** in the liver (oral), the skin's **stratum corneum** (topical), the alveolar membrane (inhalation), or none at all (intravenous).
+
+          The route therefore decides how fast a drug acts, how much reaches the blood (**bioavailability**), and which side effects appear.
+      mechanism-chain:
+        title: Main routes compared
+        body: |
+          | Route | Advantages | Disadvantages | Example |
+          |---|---|---|---|
+          | **Oral** | Safe, cheap, convenient | Slow; first-pass; food effects; needs swallowing | Paracetamol tablet |
+          | **Sublingual** | Fast; avoids first-pass | Small doses only | Glyceryl trinitrate |
+          | **Rectal** | Useful if vomiting or unconscious | Irregular absorption; acceptability | Diazepam rectal solution |
+          | **Topical / transdermal** | Local action; steady levels (patches) | Skin irritation; only potent lipophilic drugs for patches | Nicotine patch |
+          | **Inhalation** | Direct to lungs; low systemic dose | Technique-dependent | Salbutamol inhaler |
+          | **Intravenous** | 100% bioavailable; immediate; titratable | Irreversible; infection, phlebitis | Emergency drugs |
+          | **Intramuscular** | Faster than oral; depot forms | Painful; limited volume | Vaccines |
+          | **Subcutaneous** | Self-injection possible; slow, steady | Small volumes | Insulin |
+          | **Intrathecal** | Bypasses blood-brain barrier | Specialist only; serious risks | Spinal anaesthesia |
+      prototype:
+        title: One drug, several routes
+        body: |
+          **Morphine** shows how route changes everything: oral morphine has low bioavailability (about 20–40%) due to first-pass metabolism, so oral doses are much higher than IV doses; IV acts in minutes; subcutaneous suits palliative care at home; intrathecal needs tiny doses.
+
+          A pharmacist converting a patient from IV to oral must adjust the dose, not copy it.
+      class-differences:
+        title: Special forms and limits
+        body: |
+          - **Intradermal**: tiny volumes (BCG vaccine, tuberculin test).
+          - **Intra-articular**: corticosteroid into a joint.
+          - **Intra-arterial**: specialist uses only.
+          - **Maximum volumes** for IM injection are limited (roughly up to 2 mL in the deltoid and larger in the gluteal or thigh muscles in adults) to avoid pain and tissue damage.
+
+          Some drugs must **never** be given by a particular route: vincristine intrathecally is fatal; potassium chloride must never be given as an undiluted IV push.
+      dose-response:
+        title: Route shapes the curve
+        body: |
+          Plot plasma concentration against time for the same drug IV, IM and oral: IV peaks instantly and highest; IM peaks within about 30–60 minutes; oral peaks later and lower.
+
+          The same dose by different routes gives different peak levels and therefore different effects and toxicity. In BP309P-7 you explore routes in a simulation, including maximum volumes for laboratory animals.
+    build:
+      title: Route selection chart
+      brief: Make a decision chart for choosing a route for five patients (unconscious, vomiting child, asthma attack, chronic pain at home, needle phobia), justifying each choice with absorption and first-pass reasoning.
+    misconceptions:
+      - The same dose works by any route
+      - Injections always work better than tablets
+    evidence:
+      lab: [BP309P-7]
+      look_for: [compares routes by barrier and onset, adjusts dose across routes]
+
+- n: 2
+  title: Pharmacokinetics
+  hours: 7
+  topics:
+  - title: Drug absorption, membrane transporters, bioavailability and bioequivalence
+    type: [T5, T3]
+    learn:
+      estimate:
+        title: How much gets in?
+        body: |
+          A weak acid (aspirin, pKa about 3.5) is in the stomach (pH about 2) and the small intestine (pH about 6.5). Estimate where it is mostly **un-ionised** (and therefore crosses membranes more easily), and why most absorption still happens in the intestine.
+      calculate-with-units:
+        title: Bioavailability
+        body: |
+          Mechanisms of absorption: **passive diffusion** (most drugs; lipid-soluble, un-ionised forms), **facilitated diffusion**, **active transport** (against a gradient, via carriers such as **SLC/OATP** uptake transporters), **efflux** by **P-glycoprotein** (pumps drugs back into the gut), and **endocytosis**.
+
+          **Bioavailability (F)** = fraction of the dose reaching systemic circulation unchanged.
+
+          F = (AUC oral ÷ AUC IV) × (Dose IV ÷ Dose oral)
+
+          Example: 100 mg oral gives AUC 40 mg·h/L; 50 mg IV gives AUC 40 mg·h/L → F = (40 ÷ 40) × (50 ÷ 100) = **0.5 (50%)**.
+      plausibility-check:
+        title: Factors and checks
+        body: |
+          F must be between 0 and 1 for oral drugs. Factors that lower it: poor solubility, degradation in acid, **first-pass metabolism**, P-gp efflux, food interactions (tetracyclines with milk), fast GI transit, formulation problems.
+
+          Answer to the estimate: aspirin is mostly un-ionised in the stomach, but the **intestine's huge surface area** and longer contact time mean most absorption happens there anyway.
+      plot-first:
+        title: Bioequivalence
+        body: |
+          Plot plasma concentration against time for a generic (test) and the innovator (reference). Two products are **bioequivalent** when the **90% confidence interval** of the test/reference ratio for **AUC** and **Cmax** lies within **80–125%** (standard criteria used by CDSCO and other regulators).
+
+          Read Cmax, Tmax and AUC from the curves. Bioequivalence is why a pharmacist can substitute a quality generic with confidence.
+    build:
+      title: Bioavailability worksheet
+      brief: Calculate absolute bioavailability for three dummy drugs, read Cmax, Tmax and AUC from test and reference curves, and judge bioequivalence using the 80-125% rule.
+    misconceptions:
+      - Bioavailability is the same as the amount in the tablet
+      - Bioequivalent means identical in every excipient
+    evidence:
+      lab: [BP309P-14]
+      look_for: [calculates F with dose correction, applies 80-125% rule, names absorption barriers]
+
+  - title: Drug distribution, volume of distribution and plasma protein binding
+    type: [T5, T3]
+    learn:
+      estimate:
+        title: Where does the drug go?
+        body: |
+          An adult has about 3 L of plasma, 15 L of extracellular fluid and 42 L of total body water. A drug that stays in plasma would have a small apparent volume; one that soaks into tissues would have a very large one.
+
+          Estimate whether digoxin (binds heart and muscle tissue strongly) has a volume of distribution nearer 10 L or 500 L.
+      calculate-with-units:
+        title: Apparent volume of distribution
+        body: |
+          **Vd = amount of drug in the body ÷ plasma concentration** (usually Dose ÷ C₀ after IV).
+
+          Example: 500 mg IV, initial plasma concentration 10 mg/L → **Vd = 50 L**.
+
+          Typical values: **warfarin** about 8 L (highly albumin-bound, stays in plasma); **digoxin** about 500 L (tissue-bound). Vd is "apparent": it can exceed body volume.
+
+          **Loading dose = Vd × target concentration ÷ F**. For digoxin with Vd 500 L, target 1 µg/L and F 0.7: about **714 µg** (in practice given in divided doses).
+      plausibility-check:
+        title: Protein binding and storage
+        body: |
+          - **Albumin** binds mainly acidic drugs (warfarin, phenytoin, NSAIDs); **α1-acid glycoprotein** binds basic drugs (lidocaine). Only **free** drug acts and is eliminated.
+          - Displacement interactions matter mainly for highly bound drugs with narrow margins; most are short-lived because more free drug is also cleared.
+          - **Storage sites**: fat (thiopentone redistributes from brain to fat, ending its effect), bone (tetracyclines, lead), and the retina (chloroquine).
+          - **Barriers**: blood-brain barrier, placenta (lipid-soluble drugs cross).
+
+          Check: Vd smaller than plasma volume is impossible.
+      plot-first:
+        title: Low albumin, same dose
+        body: |
+          Plot free phenytoin concentration against total concentration at normal and low albumin. With low albumin (cirrhosis, nephrotic syndrome, elderly), the free fraction rises, so a "normal" total level may hide toxicity.
+
+          This is why some labs report or calculate **free** phenytoin in patients with low albumin.
+    build:
+      title: Vd and loading dose calculator
+      brief: Calculate Vd and loading doses for three drugs from dummy data, explain each result in terms of tissue or protein binding, and show how low albumin changes free phenytoin.
+    misconceptions:
+      - Volume of distribution is a real physical volume
+      - Protein-bound drug is the active form
+    evidence:
+      look_for: [calculates Vd and loading dose with units, explains free fraction]
+
+  - title: Drug biotransformation - phase I and II, cytochrome P450, first-pass, enterohepatic cycling and prodrugs
+    type: [T3, T1]
+    learn:
+      physiology-backlink:
+        title: Making drugs easier to remove
+        body: |
+          The kidneys excrete water-soluble substances well but reabsorb lipid-soluble ones. **Biotransformation**, mainly in the **liver**, converts lipid-soluble drugs into more polar, excretable metabolites.
+
+          **Microsomal** enzymes (in the smooth endoplasmic reticulum): cytochrome P450 (CYP), UDP-glucuronosyltransferase. **Non-microsomal** enzymes: monoamine oxidase, esterases, alcohol dehydrogenase, xanthine oxidase.
+      mechanism-chain:
+        title: Phase I and phase II
+        body: |
+          - **Phase I** (functionalisation): **oxidation** (mainly CYP), **reduction**, **hydrolysis**: adds or exposes a group (–OH, –NH₂, –COOH). Products may be inactive, active or toxic.
+          - **Phase II** (conjugation): attaches a polar group: **glucuronidation** (the commonest), **sulphation**, **acetylation**, **methylation**, **glutathione** conjugation. Products are usually inactive and water-soluble.
+
+          **CYP3A4** handles about half of all marketed drugs; others: CYP2D6, CYP2C9, CYP2C19, CYP1A2.
+      prototype:
+        title: Paracetamol, the textbook case
+        body: |
+          At normal doses, **paracetamol** is mostly glucuronidated and sulphated (phase II). A small fraction is oxidised by CYP2E1 to the toxic **NAPQI**, which **glutathione** neutralises.
+
+          In overdose, phase II pathways saturate, more NAPQI forms, glutathione runs out, and liver cells die. **N-acetylcysteine** restores glutathione: an antidote designed from the metabolic pathway.
+      class-differences:
+        title: First-pass, enterohepatic cycling and prodrugs
+        body: |
+          - **First-pass metabolism**: drug absorbed from the gut passes through the liver before reaching the circulation. High first-pass drugs: **glyceryl trinitrate** (given sublingually), **lidocaine** (not given orally), **propranolol** (oral dose much higher than IV).
+          - **Enterohepatic cycling**: glucuronides excreted in bile are split by gut bacteria and the drug is reabsorbed, prolonging action (some oral contraceptives, morphine metabolites).
+          - **Prodrugs**: inactive until metabolised: **enalapril** → enalaprilat, **levodopa** → dopamine, **clopidogrel** (activated by CYP2C19), **codeine** → morphine (CYP2D6), valaciclovir → aciclovir.
+      dose-response:
+        title: Induction and inhibition change exposure
+        body: |
+          - **Inducers** (rifampicin, carbamazepine, phenytoin, smoking for CYP1A2) increase enzyme amount over days → lower levels of other drugs → possible treatment failure.
+          - **Inhibitors** (clarithromycin, ketoconazole, fluconazole, grapefruit juice for CYP3A4) act quickly → higher levels → toxicity (for example, simvastatin + clarithromycin → muscle damage).
+
+          Draw a concentration-time curve for simvastatin alone and with clarithromycin to show the higher exposure.
+    build:
+      title: Metabolism map for five drugs
+      brief: Draw the main metabolic pathway for paracetamol, codeine, clopidogrel, enalapril and simvastatin, marking phase I and II steps, the CYP enzyme involved, and one clinically important interaction.
+    misconceptions:
+      - Metabolism always inactivates drugs
+      - Enzyme induction takes effect after the first dose
+    evidence:
+      look_for: [separates phase I and II, explains NAPQI, gives prodrug and interaction examples]
+
+  - title: Drug excretion and elimination kinetics
+    type: [T5, T3]
+    learn:
+      estimate:
+        title: How long does it last?
+        body: |
+          A drug has a half-life of 6 hours. Estimate how much of a single dose remains after 24 hours, and how many doses (given every half-life) are needed to reach a steady level.
+      calculate-with-units:
+        title: First-order kinetics
+        body: |
+          **Routes of excretion**: kidney (glomerular filtration, tubular secretion, reabsorption), bile and faeces, lungs (anaesthetic gases, alcohol), breast milk, sweat and saliva.
+
+          Most drugs follow **first-order kinetics**: a constant **fraction** is removed per unit time.
+
+          - k = CL ÷ Vd; t½ = 0.693 ÷ k = 0.693 × Vd ÷ CL
+          - Example: CL 5 L/h, Vd 50 L → k = **0.1 h⁻¹**, t½ = **6.9 h**
+
+          After 4 half-lives (24 h for t½ = 6 h) about **6%** remains. With repeated dosing, **steady state** is reached after about **4–5 half-lives**.
+      plausibility-check:
+        title: Zero-order and urine pH
+        body: |
+          **Zero-order kinetics**: a constant **amount** is removed per unit time because elimination is saturated: **ethanol**, high-dose **phenytoin**, and **aspirin** in overdose. Small dose increases can cause large rises in levels, so these are dangerous to adjust.
+
+          **Urine pH** changes excretion of weak acids and bases: alkalinising urine traps weak acids (aspirin, phenobarbital) in ionised form and speeds their removal (used in salicylate poisoning). Check: if your calculated half-life is shorter than the time for one blood sample, recheck units.
+      plot-first:
+        title: Plot ln C against time
+        body: |
+          Plot plasma concentration on a **log scale** against time: first-order elimination gives a **straight line** with slope −k (BP301T regression). Zero-order elimination gives a straight line on a **linear** scale.
+
+          In BP309P-14 you calculate Cmax, Tmax, k, t½, Vd, clearance, AUC and AUMC from hypothetical data. In kidney impairment, renally cleared drugs (gentamicin, metformin, DOACs) have lower clearance and need dose changes.
+    build:
+      title: PK parameter set
+      brief: From a hypothetical plasma concentration-time table, calculate k, half-life, Vd, clearance and AUC (trapezoidal rule), plot both linear and log graphs, and predict time to steady state.
+    misconceptions:
+      - Half-life is the time for the whole drug to leave the body
+      - Doubling the dose doubles the duration of action
+    evidence:
+      lab: [BP309P-14]
+      look_for: [calculates k and half-life with units, separates first and zero order, uses log plot]
+
+- n: 3
+  title: Pharmacodynamics
+  hours: 10
+  topics:
+  - title: Mechanisms of drug action and the dose-response relationship
+    type: [T3, T5]
+    learn:
+      physiology-backlink:
+        title: Drugs work on the body's own machinery
+        body: |
+          Drugs do not create new functions; they **increase or decrease** existing ones: stimulation, depression, irritation, replacement (insulin, levothyroxine) or killing invading cells (antibiotics, anticancer drugs).
+
+          Most drugs act on proteins the body already uses: receptors, enzymes, ion channels and transporters.
+      mechanism-chain:
+        title: Four main targets, plus non-target actions
+        body: |
+          | Target | Example |
+          |---|---|
+          | **Receptors** | Salbutamol on β₂-adrenoceptors |
+          | **Enzymes** | Aspirin on cyclo-oxygenase; atorvastatin on HMG-CoA reductase |
+          | **Ion channels** | Amlodipine on L-type Ca²⁺ channels; lidocaine on Na⁺ channels |
+          | **Transporters** | Omeprazole on the proton pump; fluoxetine on the serotonin transporter |
+
+          Some act by **physical or chemical** means: antacids neutralise acid, osmotic laxatives hold water, chelators bind metals.
+      prototype:
+        title: The graded dose-response curve
+        body: |
+          Plot effect against **log dose**: an S-shaped (sigmoid) curve.
+
+          - **Emax**: maximum effect (**efficacy**).
+          - **EC₅₀ / ED₅₀**: dose giving 50% of Emax (**potency**: a lower EC₅₀ means more potent).
+
+          Furosemide is more **efficacious** than hydrochlorothiazide (higher maximum diuresis). Bumetanide is more **potent** than furosemide (smaller dose for the same effect) but similar in efficacy. Efficacy usually matters more clinically.
+      class-differences:
+        title: Quantal curves and therapeutic index
+        body: |
+          A **quantal** dose-response curve shows the percentage of a population responding (all-or-none) at each dose.
+
+          **Therapeutic index (TI)** = TD₅₀ ÷ ED₅₀ (in animals often LD₅₀ ÷ ED₅₀). A **narrow TI** means toxic and effective doses are close: **digoxin, lithium, warfarin, phenytoin, aminoglycosides**: these need monitoring. Benzodiazepines alone have a wide margin.
+      dose-response:
+        title: Read the curves
+        body: |
+          From two given log dose-response curves (drug A: EC₅₀ 1 mg, Emax 100%; drug B: EC₅₀ 10 mg, Emax 60%), state which is more potent, which more efficacious, and which you would choose for a patient needing a strong effect.
+
+          In BP309P-10 you record dose-response curves of two agonists on an isolated tissue simulation.
+    build:
+      title: Potency versus efficacy poster
+      brief: Draw graded and quantal dose-response curves for two drugs, label EC50, Emax and therapeutic index, and explain with one real example each why efficacy and potency are different.
+    misconceptions:
+      - A more potent drug is always a better drug
+      - The therapeutic index is the same in every patient
+    evidence:
+      lab: [BP309P-10, BP309P-13]
+      look_for: [separates potency from efficacy, names narrow TI drugs]
+
+  - title: Receptor theories, receptor classification and regulation, agonists and antagonists
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Locks for the body's own keys
+        body: |
+          **Receptors** are proteins that recognise specific chemical messengers (neurotransmitters, hormones) and convert binding into a cellular response. Drugs mimic or block these messengers.
+
+          **Affinity**: how strongly a drug binds. **Intrinsic activity (efficacy)**: how well it activates the receptor once bound.
+      mechanism-chain:
+        title: Theories and the four receptor families
+        body: |
+          **Theories**: **occupation theory** (Clark: response proportional to receptors occupied), **rate theory** (Paton: response depends on the rate of binding), **two-state model** (receptors exist in resting and active forms; drugs shift the balance), **induced fit**.
+
+          | Family | Speed | Example |
+          |---|---|---|
+          | **Ligand-gated ion channels** | Milliseconds | Nicotinic ACh, GABA-A |
+          | **G protein-coupled receptors** | Seconds | Muscarinic, adrenergic, opioid |
+          | **Kinase-linked receptors** | Minutes to hours | Insulin, cytokine receptors |
+          | **Nuclear receptors** | Hours to days | Steroid, thyroid hormone receptors |
+      prototype:
+        title: Opioid receptors show every type
+        body: |
+          At the μ-opioid receptor:
+
+          - **Full agonist**: morphine (high intrinsic activity).
+          - **Partial agonist**: buprenorphine (submaximal effect even at full occupancy; can block a full agonist).
+          - **Antagonist**: naloxone (affinity, no intrinsic activity; reverses overdose).
+
+          **Inverse agonists** reduce the receptor's baseline (constitutive) activity, as many H₁ antihistamines do.
+      class-differences:
+        title: Spare receptors and regulation
+        body: |
+          **Spare receptors**: a full response occurs when only a fraction of receptors is occupied (common in smooth muscle and some neurotransmitter systems), so an irreversible antagonist first shifts the curve right before reducing the maximum.
+
+          **Regulation**:
+          - **Down-regulation / desensitisation** with continued agonist use (β₂-agonist overuse in asthma).
+          - **Up-regulation** after long blockade: stopping a **β-blocker** suddenly causes rebound tachycardia and angina; taper instead.
+      dose-response:
+        title: Antagonists change the curve differently
+        body: |
+          - **Competitive (reversible) antagonist** (atropine on ACh): shifts the agonist curve **to the right**, same maximum (surmountable).
+          - **Non-competitive / irreversible antagonist**: lowers the **maximum**.
+
+          In BP309P-12 you see d-tubocurarine shift the acetylcholine curve on an isolated tissue simulation; in BP309P-11 physostigmine (an anticholinesterase) shifts it **left** (potentiation).
+    build:
+      title: Receptor family chart
+      brief: Make a chart of the four receptor families with speed, mechanism and two drugs each, and draw agonist curves in the presence of a competitive and an irreversible antagonist.
+    misconceptions:
+      - Antagonists have no affinity for the receptor
+      - Stopping a beta-blocker suddenly is harmless
+    evidence:
+      lab: [BP309P-11, BP309P-12]
+      look_for: [classifies drug by intrinsic activity, explains curve shifts, describes up-regulation]
+
+  - title: Signal transduction mechanisms
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: From binding to response
+        body: |
+          A drug binding outside the cell must change what happens inside. **Signal transduction** is the chain of events from receptor to response, often with **amplification**: one activated receptor triggers many second messenger molecules.
+      mechanism-chain:
+        title: The main pathways
+        body: |
+          | Pathway | Second messenger | Effect | Receptor examples |
+          |---|---|---|---|
+          | **Gs** → adenylyl cyclase ↑ | cAMP ↑ → protein kinase A | Heart rate and force ↑ | β₁, β₂, D₁, H₂ |
+          | **Gi** → adenylyl cyclase ↓ | cAMP ↓ | Inhibition | M₂, α₂, opioid |
+          | **Gq** → phospholipase C | IP₃ (Ca²⁺ release) + DAG (PKC) | Smooth muscle contraction, secretion | α₁, M₃, H₁, AT₁ |
+          | **Ion channel** | Direct ion flow | Fast depolarisation or hyperpolarisation | Nicotinic, GABA-A |
+          | **Tyrosine kinase** | Phosphorylation cascades | Growth, glucose uptake | Insulin receptor |
+          | **JAK-STAT** | STAT proteins to nucleus | Gene expression | Cytokine receptors |
+          | **Nuclear receptor** | Direct gene transcription | Protein synthesis changes | Glucocorticoid, thyroid |
+      prototype:
+        title: Salbutamol in an asthma attack
+        body: |
+          Salbutamol binds **β₂-receptors** on airway smooth muscle → **Gs** → adenylyl cyclase → **cAMP** ↑ → protein kinase A → reduced intracellular Ca²⁺ and myosin activity → **bronchodilation** in minutes.
+
+          The same pathway in the heart (β₁) explains why high doses cause palpitations: receptor selectivity is relative, not absolute.
+      class-differences:
+        title: Drugs acting inside the chain
+        body: |
+          Some drugs bypass receptors and act on the messengers themselves:
+
+          - **Theophylline** inhibits phosphodiesterase → cAMP stays high (bronchodilation).
+          - **Sildenafil** inhibits PDE-5 → cGMP ↑ (vasodilation).
+          - **Imatinib** blocks a specific tyrosine kinase in chronic myeloid leukaemia.
+          - **Glucocorticoids** act on nuclear receptors, so their effects take hours.
+      dose-response:
+        title: Speed of response follows the pathway
+        body: |
+          Plot time to effect for four drugs: a neuromuscular blocker (ion channel: seconds), salbutamol (GPCR: minutes), insulin on glucose uptake (kinase: minutes to hours), prednisolone on inflammation (nuclear receptor: hours). The receptor family predicts how fast a patient will feel the effect, which guides counselling ("this steroid inhaler will not relieve an attack").
+    build:
+      title: Signal pathway comic
+      brief: Draw a comic strip for one Gs, one Gq and one nuclear receptor drug, from binding to final effect, and add the time scale and one counselling message for each.
+    misconceptions:
+      - All receptors work through cAMP
+      - Steroid inhalers relieve an asthma attack immediately
+    evidence:
+      look_for: [matches receptor to G protein and messenger, links pathway to onset time]
+
+  - title: Factors modifying drug action, tolerance, dependence and combined drug effects
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: Same dose, different patients
+        body: |
+          The same dose can give very different effects because people differ in **body size and composition**, **age** (neonates and elderly clear many drugs slowly), **sex**, **pregnancy**, **genetics**, **disease** (kidney, liver, heart failure), **diet**, **other drugs**, **time of day** and **psychological factors** (placebo and nocebo effects).
+      mechanism-chain:
+        title: Altered responses
+        body: |
+          - **Tolerance**: a larger dose is needed for the same effect after repeated use (opioids, nitrates). **Cross-tolerance** between related drugs (alcohol and benzodiazepines).
+          - **Tachyphylaxis**: rapid tolerance after a few doses, for example ephedrine and tyramine, which release noradrenaline until stores are depleted.
+          - **Idiosyncrasy**: genetically determined abnormal reaction: haemolysis with primaquine in G6PD deficiency; prolonged apnoea after succinylcholine with pseudocholinesterase deficiency.
+          - **Dependence**: **psychological** (craving) and **physical** (withdrawal syndrome on stopping); **addiction** is compulsive use despite harm.
+      prototype:
+        title: Kamala on several medicines
+        body: |
+          Kamala, 62, has lower muscle mass, slightly reduced kidney function (eGFR 52), takes timolol eye drops for glaucoma and has started a sleeping tablet. Each factor changes her response: less clearance of renally excreted drugs, more sensitivity to sedatives (falls), and systemic absorption of timolol (slow pulse).
+
+          The pharmacist reviews her medicines as a whole, not one at a time.
+      class-differences:
+        title: Combined effects
+        body: |
+          | Type | Meaning | Example |
+          |---|---|---|
+          | **Additive** | Effect equals the sum | Paracetamol + ibuprofen for pain |
+          | **Synergism** | Effect greater than the sum | Sulfamethoxazole + trimethoprim (sequential blockade) |
+          | **Potentiation** | One drug with no effect increases another's | Carbidopa + levodopa; probenecid + penicillin |
+          | **Antagonism** | One reduces the other | Physiological (adrenaline vs histamine in anaphylaxis), receptor (naloxone vs morphine), chemical (protamine vs heparin) |
+      dose-response:
+        title: Tolerance shifts the curve
+        body: |
+          Draw the dose-response curve for morphine at the start of treatment and after weeks of use: with tolerance the curve shifts **right** (more drug for the same analgesia). Tolerance to constipation develops much less, so laxatives continue throughout opioid therapy.
+
+          Nitrate tolerance is prevented by a daily **nitrate-free interval**, a dosing rule built directly from this concept.
+    build:
+      title: Patient factor checklist
+      brief: Create a one-page checklist of factors modifying drug action, apply it to two fictional patients (a newborn and an elderly person on five medicines), and identify one combined drug effect in each.
+    misconceptions:
+      - Tolerance and dependence are the same as addiction
+      - Synergism and additive effects mean the same thing
+    evidence:
+      look_for: [separates tolerance, tachyphylaxis and idiosyncrasy, classifies combined effects]
+
+  - title: Adverse drug reactions and their types
+    type: [T8, T3]
+    learn:
+      case:
+        title: Three reactions
+        body: |
+          - A man on warfarin develops large bruises after starting a new antibiotic.
+          - A woman starting carbamazepine develops fever, mouth ulcers and peeling skin three weeks later.
+          - A patient on long-term prednisolone breaks a bone after a minor fall.
+
+          An **adverse drug reaction (ADR)** (WHO) is a response to a drug that is noxious and unintended and occurs at doses normally used in humans.
+      roleplay:
+        title: Reporting an ADR
+        body: |
+          Role-play a pharmacist talking to a patient who developed a rash after starting an antibiotic. Steps:
+
+          1. Listen and record the timeline (start date, onset of rash, other medicines).
+          2. Advise the patient to see the doctor; stop the suspected drug only on medical advice unless the reaction is severe.
+          3. Report it to the **Pharmacovigilance Programme of India (PvPI)** using the suspected ADR reporting form, the ADR PvPI mobile app or the helpline.
+          4. Record the allergy clearly so it is not repeated.
+      apply-tool:
+        title: Classify the ADR
+        body: |
+          | Type | Meaning | Example |
+          |---|---|---|
+          | **A** (augmented) | Predictable, dose-related | Bleeding with warfarin; hypoglycaemia with sulfonylureas |
+          | **B** (bizarre) | Unpredictable, not dose-related | Anaphylaxis to penicillin; Stevens-Johnson syndrome with carbamazepine (higher risk with HLA-B*15:02) |
+          | **C** (chronic) | Long-term use | Osteoporosis with corticosteroids |
+          | **D** (delayed) | Appears later | Teratogenicity, carcinogenicity |
+          | **E** (end of use) | Withdrawal | Rebound after stopping β-blockers |
+          | **F** (failure) | Unexpected loss of effect | Contraceptive failure with rifampicin |
+
+          Causality can be assessed with the **WHO-UMC system** or the **Naranjo scale**.
+      reflect:
+        title: Why reporting matters
+        body: |
+          Clinical trials include a few thousand patients; rare reactions (1 in 10 000) only appear after a drug is widely used. Spontaneous reports from pharmacists and doctors led to warnings and withdrawals of many medicines.
+
+          Reflect: why do health professionals under-report ADRs (time, fear of blame, uncertainty), and how could your future pharmacy encourage reporting?
+    build:
+      title: ADR report practice
+      brief: Complete a PvPI suspected ADR reporting form for a fictional case, classify the reaction by type, apply the Naranjo scale, and write the counselling note for the patient.
+    misconceptions:
+      - Only overdoses cause adverse reactions
+      - An ADR must be certain before it is reported
+    evidence:
+      look_for: [classifies ADR type, completes report fields, explains under-reporting]
+
+  - title: Drug interactions - pharmacokinetic and pharmacodynamic
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: When two drugs meet
+        body: |
+          A **drug interaction** occurs when the effect of one drug is changed by another drug, food, herb or drink. Most interactions are predictable from pharmacokinetics (what the body does to each drug) or pharmacodynamics (what each drug does to the body).
+      mechanism-chain:
+        title: Pharmacokinetic interactions
+        body: |
+          | Stage | Example | Result |
+          |---|---|---|
+          | **Absorption** | Tetracycline or ciprofloxacin + antacids, iron, milk | Chelation → less absorbed |
+          | **Distribution** | Displacement from albumin (rarely important alone) | Transient rise in free drug |
+          | **Metabolism: induction** | Rifampicin + oral contraceptive | Contraceptive failure |
+          | **Metabolism: inhibition** | Clarithromycin + simvastatin | Muscle damage (rhabdomyolysis) |
+          | **Excretion** | Thiazide or NSAID + lithium | Lithium toxicity |
+          | **Excretion** | Probenecid + penicillin | Higher penicillin levels (used deliberately) |
+      prototype:
+        title: Warfarin, the interaction magnet
+        body: |
+          **Warfarin** has a narrow therapeutic index, is highly protein-bound and is metabolised by CYP2C9 and others. Its effect rises with metronidazole, fluconazole and cotrimoxazole (enzyme inhibition), and with aspirin and NSAIDs (pharmacodynamic: bleeding). It falls with rifampicin and carbamazepine (induction) and with large changes in vitamin K intake (green leafy vegetables).
+
+          Every new medicine for a patient on warfarin needs an interaction check and often an extra **INR** test.
+      class-differences:
+        title: Pharmacodynamic interactions
+        body: |
+          - **Additive sedation**: alcohol + benzodiazepines or opioids (breathing depression).
+          - **QT prolongation**: two QT-prolonging drugs together (some macrolides, antipsychotics, antiarrhythmics).
+          - **Serotonin syndrome**: SSRI + tramadol or linezolid.
+          - **Hyperkalaemia**: ACE inhibitor + potassium-sparing diuretic or potassium supplements.
+          - **Opposing effects**: NSAIDs reduce the effect of antihypertensives and diuretics.
+      dose-response:
+        title: How big is the change?
+        body: |
+          An inhibitor that doubles a drug's AUC is like doubling the dose. Plot simvastatin's concentration-time curve alone and with a strong CYP3A4 inhibitor (AUC can rise many-fold).
+
+          Management options: **avoid** the combination, **adjust the dose**, **separate the timing** (antacids and ciprofloxacin by at least 2 hours), or **monitor** (INR, potassium, lithium levels).
+    build:
+      title: Interaction checker cards
+      brief: Make ten interaction cards from common Indian prescriptions, each stating the mechanism (PK or PD stage), the expected effect, and the management option (avoid, adjust, separate or monitor).
+    misconceptions:
+      - Herbal products and foods do not cause drug interactions
+      - All interactions mean the drugs must never be used together
+    evidence:
+      look_for: [classifies interaction by mechanism, chooses management option]
+
+- n: 4
+  title: Drug discovery, new drug evaluation and recent trends in pharmacology
+  hours: 12
+  topics:
+  - title: Drug discovery and preclinical evaluation of new drugs
+    type: [T9, T11]
+    learn:
+      rule-and-reason:
+        title: From idea to medicine
+        body: |
+          Developing a new medicine usually takes **10–15 years** and only a small fraction of candidates reach patients.
+
+          1. **Target identification and validation**: a protein linked to disease.
+          2. **Hit finding**: high-throughput screening, virtual screening, natural products.
+          3. **Lead optimisation**: medicinal chemists improve potency, selectivity and drug-like properties.
+          4. **Preclinical evaluation**: pharmacology (efficacy models), pharmacokinetics and metabolism, **safety pharmacology**, **toxicology**, formulation.
+          5. **Clinical trials**: Phase I (safety, healthy volunteers), Phase II (dose-finding in patients), Phase III (large efficacy trials), then marketing approval and **Phase IV** (post-marketing surveillance).
+
+          In India, permission for clinical trials and new drugs is granted by the **CDSCO** under the **New Drugs and Clinical Trials Rules, 2019**.
+      scenario-judgement:
+        title: Why so many fail
+        body: |
+          Discuss why a candidate might be stopped at each stage:
+
+          - Preclinical: liver toxicity in two animal species.
+          - Phase I: very short half-life in humans.
+          - Phase II: no better than placebo.
+          - Phase III: rare but serious heart rhythm problem.
+
+          Decide at which stage each failure would most likely be detected, and how earlier testing (in vitro, in silico) could have caught it.
+      mock-audit:
+        title: Ethics of animal work
+        body: |
+          Animal studies in India are regulated by the **CCSEA** (Committee for Control and Supervision of Experiments on Animals) through Institutional Animal Ethics Committees. The guiding **3Rs** are **Replacement** (use non-animal methods where possible), **Reduction** (fewer animals) and **Refinement** (less suffering); CCSEA guidance extends these principles further, as you study in BP309P-4.
+
+          Audit a fictional protocol: are the number of animals justified, humane end-points defined, and alternatives considered? List the gaps.
+    build:
+      title: Drug development timeline
+      brief: Draw a timeline from target to Phase IV for one real medicine, marking what is tested at each stage, typical duration, and where the 3Rs apply.
+    misconceptions:
+      - Animal tests alone prove a drug is safe for humans
+      - Phase IV means the drug is no longer monitored
+    evidence:
+      lab: [BP309P-3, BP309P-4]
+      look_for: [orders development stages, explains failure points, applies 3Rs]
+
+  - title: Human-relevant screening techniques and in vitro and in silico evaluation
+    type: [T7, T10]
+    learn:
+      question-and-limit:
+        title: Why move beyond animals?
+        body: |
+          Animal results do not always predict human responses, and many regulators now accept **New Approach Methodologies** (NAMs) for specific questions. Each method answers a narrow question and has limits.
+      choose-method:
+        title: Matching method to question
+        body: |
+          | Question | Human-relevant method | OECD guideline |
+          |---|---|---|
+          | Does it irritate skin? | **Reconstructed human epidermis (RhE)** test | TG 439 |
+          | Is it corrosive to skin? | RhE corrosion test | TG 431 |
+          | Does it irritate the eye? | **Reconstructed human cornea-like epithelium (RhCE)** test | TG 492 |
+          | Is it a skin sensitiser? | **Direct Peptide Reactivity Assay (DPRA)**: measures binding to model peptides | TG 442C |
+          | How does a whole organ respond? | **Organ-on-a-chip**: human cells in microfluidic channels mimicking lung, liver, gut | (emerging) |
+
+          Note: the syllabus lists DPRA under corrosivity, but internationally DPRA is used for **skin sensitisation**; corrosion is tested with RhE (TG 431).
+      replicate:
+        title: Running an RhE irritation test
+        body: |
+          In outline: apply the test substance to the surface of the reconstructed tissue, expose for a set time, rinse, incubate, then measure cell viability with the **MTT assay** (living cells convert yellow MTT to purple formazan). Each run includes a **negative control** (saline) and a **positive control** (a known irritant), in replicate tissues.
+
+          A viability of **50% or less** classifies the substance as an irritant under TG 439.
+      interpret:
+        title: In vitro and in silico, pros and cons
+        body: |
+          | | Advantages | Limitations |
+          |---|---|---|
+          | **In vitro** | Human cells; fast; fewer animals; mechanistic | Lack whole-body metabolism, immune and organ interactions |
+          | **In silico** (QSAR, docking, ADMET prediction) | Very fast, cheap; screens millions of molecules | Only as good as training data; uncertain for new chemistry |
+          | **Organ-on-chip** | Human tissue interactions, flow, mechanical forces | Expensive; still being validated |
+      judge-and-investigate:
+        title: Conflicting results
+        body: |
+          A cosmetic ingredient is non-irritant by RhE but causes redness in a small human patch test. Possible reasons: different exposure time or concentration, the substance needed metabolic activation, impurities in one batch, or the RhE model's limits.
+
+          Next steps: check batch purity, repeat with controls, and combine evidence (weight of evidence) rather than trusting one test.
+    build:
+      title: NAMs selection table
+      brief: For six safety questions about a new topical formulation, choose the human-relevant test and OECD guideline, explain the read-out, and list one limitation of each.
+    misconceptions:
+      - In vitro tests can answer every safety question
+      - In silico predictions are always reliable
+    evidence:
+      lab: [BP309P-16, BP309P-17]
+      look_for: [matches test to question, notes DPRA purpose, weighs evidence]
+
+  - title: Chronopharmacology and chronotherapeutics
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: The body's clock
+        body: |
+          The **suprachiasmatic nucleus** in the hypothalamus is the master clock, set by light, controlling **circadian rhythms** (about 24 hours). Other rhythms: **ultradian** (shorter, such as pulsatile hormone release) and **infradian** (longer, such as the menstrual cycle).
+
+          Examples: **cortisol** peaks in the early morning; **melatonin** rises at night; blood pressure surges after waking; airway tone and inflammation worsen at night; cholesterol synthesis is highest at night.
+      mechanism-chain:
+        title: Diseases follow the clock
+        body: |
+          - **Myocardial infarction and stroke** are commonest in the early morning (BP surge, platelet activation).
+          - **Asthma** symptoms often peak around 4 a.m.
+          - **Rheumatoid arthritis** stiffness is worst in the morning.
+          - **Acid secretion** peaks at night.
+
+          **Chronopharmacology** studies how drug effects vary with time; **chronokinetics**, how absorption, metabolism and excretion vary with time.
+      prototype:
+        title: Steroids in the morning
+        body: |
+          Long-term **prednisolone** is usually given as a **single morning dose**, matching the natural cortisol peak. This causes less suppression of the body's own hypothalamic-pituitary-adrenal axis than evening dosing.
+
+          Short-acting **simvastatin** works better taken in the **evening**, when cholesterol synthesis is highest; long-acting atorvastatin can be taken at any time.
+      class-differences:
+        title: Chronotherapeutic formulations
+        body: |
+          Some products are designed to release the drug at a particular time:
+
+          - Delayed-release antihypertensive or anti-anginal products taken at bedtime to cover the early-morning surge.
+          - Night-time theophylline or long-acting bronchodilators for nocturnal asthma.
+          - Evening H₂-blocker doses for nocturnal acid.
+
+          These require pulsatile or delayed-release designs (BP306T).
+      dose-response:
+        title: Same dose, different time
+        body: |
+          Sketch a plasma concentration curve of a drug given at 8 a.m. versus 8 p.m. if absorption is slower at night (reduced gastric emptying and blood flow). The peak is lower and later at night.
+
+          The future of chronotherapy includes personalised dosing times based on individual body clocks. Discuss two drugs your family members take whose timing might matter.
+    build:
+      title: Medicine timing guide
+      brief: Make a one-page guide of eight commonly used medicines with the recommended time of day, the circadian reason, and a counselling sentence for each.
+    misconceptions:
+      - The time of day never affects how a drug works
+      - All statins must be taken at night
+    evidence:
+      look_for: [links disease timing to rhythm, explains morning steroid dosing]
+
+  - title: Pharmacogenomics, gene therapy, biosimilars and precision medicine
+    type: [T3, T1]
+    learn:
+      physiology-backlink:
+        title: Genes shape drug response
+        body: |
+          Variations (**polymorphisms**) in genes for drug-metabolising enzymes, transporters, receptors and immune proteins make some people respond differently. **Pharmacogenomics** studies these variations to choose the right drug and dose for each person, a key part of **precision medicine**.
+      mechanism-chain:
+        title: Important examples
+        body: |
+          | Gene | Drug | Effect of variant |
+          |---|---|---|
+          | **CYP2C19** (poor metaboliser) | Clopidogrel (prodrug) | Less activation → higher risk of stent clotting |
+          | **CYP2D6** (ultrarapid metaboliser) | Codeine | More morphine → toxicity, especially in children |
+          | **HLA-B*15:02** | Carbamazepine | Stevens-Johnson syndrome risk (found in some South and Southeast Asian populations) |
+          | **HLA-B*57:01** | Abacavir | Hypersensitivity |
+          | **TPMT** | Azathioprine | Bone marrow suppression |
+          | **NAT2** (slow acetylator) | Isoniazid | Higher levels, more neuropathy |
+          | **CYP2C9 / VKORC1** | Warfarin | Different dose needs |
+      prototype:
+        title: Testing before prescribing
+        body: |
+          A patient of Southeast Asian descent needs carbamazepine for epilepsy. Where the test is available and recommended, **HLA-B*15:02 screening** is done first; a positive result means another antiepileptic is chosen.
+
+          This is pharmacogenomics in daily practice: a one-time test that prevents a potentially fatal skin reaction.
+      class-differences:
+        title: Gene therapy and biosimilars
+        body: |
+          - **Gene therapy**: introducing, replacing or editing genes to treat disease, often with viral vectors (AAV, lentivirus). Examples: gene therapy for spinal muscular atrophy; **CAR-T cell therapy**, in which a patient's T cells are engineered to attack cancer (India has developed its own CAR-T therapy).
+          - **Biosimilars**: biological products highly similar to an approved reference biologic (insulin, trastuzumab, adalimumab), with no clinically meaningful differences in safety and efficacy. In India they are approved under CDSCO's **Similar Biologics** guidelines. They are not identical "generics" because biologics are large, complex and made in living cells.
+      dose-response:
+        title: One dose does not fit all
+        body: |
+          Plot plasma concentration of a CYP2D6 substrate in poor, normal and ultrarapid metabolisers given the same dose: three very different curves.
+
+          Precision medicine aims to move each patient onto the right curve by choosing the drug and dose from their genes, biomarkers and clinical features. Barriers in India include test cost, access, and limited data on Indian populations.
+    build:
+      title: Pharmacogenomic alert cards
+      brief: Create alert cards for six drug-gene pairs with the variant, consequence, recommended action and whether testing is commonly available in India.
+    misconceptions:
+      - Biosimilars are exact copies like small-molecule generics
+      - Genetic tests are needed before every prescription
+    evidence:
+      look_for: [matches gene to drug effect, distinguishes biosimilar from generic]
+
+- n: 5
+  title: Toxicology
+  hours: 8
+  topics:
+  - title: Introduction to toxicology, classification of poisons and antidotes
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: The dose makes the poison
+        body: |
+          **Toxicology** studies the harmful effects of chemicals on living organisms. Paracelsus' principle still holds: everything can be toxic at a high enough dose.
+
+          **Branches**: clinical, forensic, environmental, occupational, regulatory, veterinary and food toxicology.
+      mechanism-chain:
+        title: Classifying poisons
+        body: |
+          **By action**:
+          - **Corrosives**: strong acids, alkalis (toilet cleaners).
+          - **Irritants**: metals, some plant toxins.
+          - **Neurotoxic**: organophosphates, opioids, sedatives.
+          - **Cardiotoxic**: **yellow oleander seeds** (a common self-poisoning in South India), digoxin.
+          - **Asphyxiants**: carbon monoxide, cyanide.
+          - **Hepatotoxic**: paracetamol overdose, *Amanita* mushrooms.
+
+          **By lethal dose**: the **Globally Harmonised System (GHS)** sorts chemicals into acute toxicity categories, Category 1 being the most toxic (oral LD₅₀ ≤ 5 mg/kg).
+      prototype:
+        title: Paracetamol overdose and N-acetylcysteine
+        body: |
+          After a large paracetamol overdose, the patient may feel almost well for 24 hours while NAPQI is destroying liver cells. A **4-hour plasma paracetamol level** plotted on a treatment nomogram guides the decision; **N-acetylcysteine** is most protective when started within about 8 hours.
+
+          The lesson: absence of early symptoms does not mean safety.
+      class-differences:
+        title: Types of antidotes
+        body: |
+          | Type | How it works | Examples |
+          |---|---|---|
+          | **Physical** | Binds poison in the gut | Activated charcoal |
+          | **Chemical / chelating** | Combines with poison | Dimercaprol, CaNa₂EDTA, succimer (DMSA) for metals; desferrioxamine for iron |
+          | **Receptor antagonist** | Blocks the poison's receptor | Naloxone (opioids), flumazenil (benzodiazepines), atropine (organophosphates) |
+          | **Metabolic** | Blocks toxic metabolism or restores defences | N-acetylcysteine (paracetamol), fomepizole or ethanol (methanol) |
+          | **Specific antibodies** | Bind the poison | Digoxin-specific Fab (digoxin, oleander), anti-snake venom |
+      dose-response:
+        title: Dose and outcome
+        body: |
+          Draw a quantal dose-response curve for a poison showing the effective dose and lethal dose ranges. Note how factors such as age, liver disease, alcohol use and co-ingested drugs shift the curve left (more toxicity at lower doses).
+
+          Reflect on why medicines at home should be kept locked away from children.
+    build:
+      title: Antidote quick-reference card
+      brief: Create a pocket card listing twelve poisons common in India with the matching antidote, its type, and one key administration point.
+    misconceptions:
+      - Natural substances are not poisonous
+      - No early symptoms after paracetamol overdose means no harm
+    evidence:
+      look_for: [classifies poison and antidote types, explains paracetamol timing]
+
+  - title: General principles of treatment of acute poisoning, including heavy metals
+    type: [T8, T3]
+    learn:
+      case:
+        title: A child and a bottle of iron tablets
+        body: |
+          A 3-year-old swallowed several of his mother's iron tablets an hour ago and is vomiting. The family brings him to a primary health centre.
+
+          Iron is dangerous in children: it corrodes the gut, then causes shock, acidosis and liver damage. The general principles below guide every poisoning, including this one.
+      roleplay:
+        title: Phone advice from the pharmacy
+        body: |
+          A worried caller says her father drank some liquid from an unlabelled bottle in the farm shed. Role-play the pharmacist's response:
+
+          1. Keep calm; ask what, how much, when, and how he is now.
+          2. Call **108** for an ambulance if he is drowsy, breathing poorly, fitting or vomiting repeatedly.
+          3. Do **not** make him vomit; do not give milk or home remedies.
+          4. Take the bottle or label to the hospital.
+          5. Contact a **poison information centre** for expert advice.
+      apply-tool:
+        title: The steps of management
+        body: |
+          1. **Stabilise**: airway, breathing, circulation (ABC); check glucose; manage seizures.
+          2. **Assess**: history, examination, **toxidromes** (patterns: cholinergic, anticholinergic, opioid, sympathomimetic).
+          3. **Decontaminate**: remove from source; wash skin and eyes; **activated charcoal** if useful and within about an hour; whole bowel irrigation for iron or packets; gastric lavage only rarely.
+          4. **Enhance elimination**: urinary alkalinisation (salicylates), haemodialysis (methanol, lithium, severe salicylate poisoning).
+          5. **Antidote** where one exists.
+          6. **Supportive care** and psychiatric assessment after intentional poisoning.
+
+          **Heavy metals**: lead (succimer, CaNa₂EDTA), arsenic and mercury (dimercaprol or DMSA), iron (desferrioxamine).
+      reflect:
+        title: Prevention
+        body: |
+          Many poisonings in India involve pesticides, household chemicals, kerosene, plants and medicines. Prevention saves more lives than treatment: child-resistant packaging, locked storage, banning highly toxic pesticides, and safe storage of agricultural chemicals.
+
+          If someone you know is in distress or has thoughts of self-harm, encourage them to seek help; Tele-MANAS (14416) offers free support. Reflect on one prevention message you could give at a pharmacy counter.
+    build:
+      title: Poisoning first-response poster
+      brief: Design a bilingual poster for a pharmacy showing what to do and what not to do in suspected poisoning, emergency numbers, and three prevention messages for homes and farms.
+    misconceptions:
+      - Inducing vomiting is the first step in poisoning
+      - Every poison has a specific antidote
+    evidence:
+      look_for: [orders management steps, matches metal to chelator, emphasises prevention]
+
+  - title: Preclinical toxicity testing as per OECD - acute, sub-acute, chronic and carcinogenicity studies
+    type: [T9, T7]
+    learn:
+      rule-and-reason:
+        title: Why standard guidelines?
+        body: |
+          **OECD Test Guidelines** are internationally agreed methods, so data from one country are accepted in others (Mutual Acceptance of Data). In India, the **New Drugs and Clinical Trials Rules, 2019** set the non-clinical data required, aligned with OECD and ICH guidance.
+
+          | Study | Duration | OECD TG |
+          |---|---|---|
+          | **Acute oral toxicity** | Single dose, observe 14 days | 420 (fixed dose), 423 (acute toxic class), 425 (up-and-down) |
+          | **Sub-acute (repeated dose)** | 28 days | 407 |
+          | **Sub-chronic** | 90 days | 408 |
+          | **Chronic** | Usually 12 months (rodents) | 452 |
+          | **Carcinogenicity** | Most of the lifespan (about 2 years in rats) | 451 |
+          | **Combined chronic toxicity / carcinogenicity** | Long term | 453 |
+      scenario-judgement:
+        title: Choosing the study
+        body: |
+          Decide which study or studies are needed:
+
+          1. A new drug for a single-day indication (a bowel preparation).
+          2. A drug intended for lifelong use in hypertension.
+          3. A new chemical in a pesticide factory where workers are exposed for years.
+
+          Explain how the intended duration of human use drives the duration of animal studies.
+      mock-audit:
+        title: Up-and-down procedure in software
+        body: |
+          The **OECD TG 425 up-and-down procedure** doses animals one at a time: if an animal survives, the next gets a higher dose; if it dies, the next gets a lower dose. Statistical software estimates the **LD₅₀** with far fewer animals than older methods.
+
+          In BP309P-15 you run a computer simulation. Audit your simulated study: was the starting dose justified, was the dose progression factor correct, and were observation periods and humane end-points recorded?
+    build:
+      title: Toxicity study planner
+      brief: For a new oral drug intended for chronic use, plan the toxicity studies required with OECD guideline numbers, durations, species and key end-points, and explain the reduction in animal use from modern methods.
+    misconceptions:
+      - LD50 is the most important result of toxicology
+      - A drug tested for 28 days is safe for lifelong use
+    evidence:
+      lab: [BP309P-15]
+      look_for: [matches study to guideline and duration, explains up-and-down method]
+
+  - title: Genotoxicity, teratogenicity and safety pharmacology
+    type: [T9, T7]
+    learn:
+      rule-and-reason:
+        title: Hidden harms
+        body: |
+          Some harms do not show up as illness during short tests: damage to DNA (**genotoxicity**), harm to the unborn child (**teratogenicity**), and effects on vital organ functions at therapeutic doses (**safety pharmacology**).
+
+          - **Genotoxicity** (ICH S2(R1) battery): bacterial reverse mutation (**Ames test**, OECD TG 471); in vitro **micronucleus** (TG 487) or **chromosomal aberration** (TG 473); in vivo micronucleus (TG 474).
+          - **Developmental and reproductive toxicity** (ICH S5): fertility, **prenatal developmental toxicity** (TG 414, usually in rats and rabbits), and pre/post-natal development.
+          - **Safety pharmacology** (ICH S7A core battery): **central nervous system**, **cardiovascular** and **respiratory** functions; ICH S7B for **QT prolongation** risk (hERG potassium channel assay).
+      scenario-judgement:
+        title: Reading results
+        body: |
+          1. A compound is positive in the Ames test but negative in the in vivo micronucleus test. What next? (Weigh evidence; further tests to clarify relevance.)
+          2. A drug blocks the hERG channel in vitro at concentrations close to human therapeutic levels. What risk does this signal? (QT prolongation and torsades de pointes; needs a thorough clinical QT assessment.)
+          3. Skeletal malformations appear in rabbit fetuses but not rats. Can the drug be used in pregnancy? (Caution; human relevance must be assessed; labelling and pregnancy-prevention measures.)
+      mock-audit:
+        title: Software-based genotoxicity and teratogenicity
+        body: |
+          In BP309P-16 and BP309P-17 you use software to count micronuclei and chromosomal aberrations and to predict teratogenicity.
+
+          Audit your output: Were enough cells scored? Were positive and negative controls within expected ranges? Is the prediction tool's applicability domain appropriate for your molecule? Record any limitations alongside the result.
+    build:
+      title: Safety package summary
+      brief: Summarise the genotoxicity, developmental toxicity and safety pharmacology studies required for a new oral drug, with guideline references, what each detects, and how a positive result would affect development.
+    misconceptions:
+      - A single positive genotoxicity test always ends development
+      - Safety pharmacology studies only the drug's intended target
+    evidence:
+      lab: [BP309P-16, BP309P-17]
+      look_for: [names standard battery, interprets hERG signal, checks controls]

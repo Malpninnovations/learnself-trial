@@ -1,0 +1,738 @@
+# BP802T Clinical Pharmacotherapeutics (PCI 2026, Sem VIII). DRAFT for faculty review.
+# Treatment targets and regimens follow major guidelines at the time of writing; always check current Indian and international guidelines.
+code: BP802T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Cardiovascular diseases
+  hours: 5
+  topics:
+  - title: Ischaemic heart disease - stable angina and myocardial infarction
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Oxygen supply and demand
+        body: |
+          The heart muscle needs a steady oxygen supply through the **coronary arteries**, mostly during diastole. Demand rises with heart rate, contractility and wall tension (blood pressure). Normally supply matches demand.
+      break-point:
+        title: When supply fails
+        body: |
+          **Atherosclerosis** narrows coronary arteries (risk factors: smoking, diabetes, hypertension, high LDL, obesity, family history, sedentary life).
+          - **Stable angina**: chest pain on exertion, relieved by rest or nitrates (fixed narrowing).
+          - **Acute coronary syndrome**: plaque rupture + thrombus → unstable angina, **NSTEMI**, **STEMI** (complete occlusion, myocardial necrosis).
+
+          Clinical features: crushing central chest pain radiating to arm/jaw, sweating, breathlessness; atypical in diabetics, elderly and women.
+      patient-thread:
+        title: Selvam's chest pain
+        body: |
+          Selvam (62) has chest pain for 40 minutes with sweating. ECG shows ST elevation: **STEMI**.
+
+          **Immediate management**: aspirin 300 mg chewed, P2Y12 inhibitor (clopidogrel/ticagrelor), anticoagulant (heparin), oxygen if hypoxic, nitrates and morphine for pain (if no contraindication), **reperfusion**: primary PCI or thrombolysis (tenecteplase/streptokinase) within the time window.
+
+          **Long-term (secondary prevention)**: aspirin + P2Y12 inhibitor (dual antiplatelet for about 12 months), **high-intensity statin**, **β-blocker**, **ACE inhibitor/ARB**, lifestyle and cardiac rehab. Stable angina: sublingual GTN, β-blocker or calcium channel blocker, long-acting nitrates, ranolazine if needed.
+      lab-value-link:
+        title: Lab and monitoring values
+        body: |
+          - **Troponin I/T** rise confirms myocardial injury (peaks 12–24 h).
+          - **ECG** changes (ST elevation/depression, Q waves).
+          - **Lipids** (LDL target often < 55–70 mg/dL in very high-risk patients per current guidelines).
+          - Monitor **heart rate and BP** on β-blockers (target HR about 55–60 at rest in angina), **potassium and creatinine** on ACE inhibitors, bleeding signs on antiplatelets.
+
+          Pharmacist counselling: carry GTN, how to use it (sit down, 1 spray/tablet, repeat after 5 min, call emergency if no relief after second), adherence to antiplatelets.
+    build:
+      title: Post-MI discharge plan
+      brief: Write a pharmacist discharge plan for a post-MI patient listing each secondary prevention drug, its purpose, monitoring and counselling points.
+    misconceptions:
+      - Chest pain that goes away with rest needs no medical review
+      - Stopping dual antiplatelet therapy early is safe once the patient feels well
+    evidence:
+      look_for: [explains supply-demand mismatch, sequences acute and secondary therapy, links labs to monitoring]
+
+  - title: Hypertension
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: What sets blood pressure
+        body: |
+          Blood pressure = **cardiac output × peripheral resistance**. Regulated by the **sympathetic nervous system**, the **renin–angiotensin–aldosterone system (RAAS)**, kidney sodium and water handling, and vascular tone (nitric oxide, endothelin).
+      break-point:
+        title: Raised pressure, silent damage
+        body: |
+          **Hypertension**: persistently raised BP (often defined as ≥ 140/90 mmHg in Indian practice; some guidelines use ≥ 130/80). Most is **primary (essential)**; secondary causes include kidney disease, endocrine disorders, drugs (NSAIDs, steroids, oral contraceptives).
+
+          Usually symptomless ("silent killer") until damage: **stroke**, **MI**, **heart failure**, **kidney disease**, **retinopathy**. Hypertensive emergency: very high BP with acute organ damage.
+      patient-thread:
+        title: Lakshmi's father
+        body: |
+          Lakshmi's father (58, diabetic) has BP 158/96 on two visits. Plan:
+          - **Lifestyle**: salt < 5 g/day, weight loss, exercise, limit alcohol, stop smoking, DASH-style diet.
+          - **Drugs**: first-line classes: **ACE inhibitors/ARBs** (preferred in diabetes and CKD), **calcium channel blockers** (amlodipine), **thiazide-like diuretics** (chlorthalidone, indapamide). β-blockers for specific indications (post-MI, heart failure). Most patients need **two drugs**, often as single-pill combinations (India Hypertension Control Initiative protocols use amlodipine-based steps).
+          - Target: usually < 130/80 mmHg if tolerated.
+      lab-value-link:
+        title: What to monitor
+        body: |
+          - **Home BP** readings (proper technique, BP606T/BP706T).
+          - **Creatinine and potassium** 1–2 weeks after starting or increasing ACE inhibitors/ARBs or diuretics.
+          - **Sodium** (thiazides cause hyponatraemia, especially in elderly).
+          - **Glucose and uric acid** (thiazides).
+          - Ankle oedema with amlodipine; dry cough with ACE inhibitors (switch to ARB).
+          - Never combine ACE inhibitor + ARB.
+    build:
+      title: Hypertension treatment algorithm
+      brief: Draw a stepwise hypertension treatment algorithm with drug choices by comorbidity, and write a monitoring and counselling sheet for a diabetic patient.
+    misconceptions:
+      - People with high blood pressure always feel symptoms
+      - Antihypertensives can be stopped once BP is normal
+    evidence:
+      look_for: [explains BP regulation, chooses drugs by comorbidity, plans lab monitoring]
+
+  - title: Heart failure
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: The heart as a pump
+        body: |
+          **Cardiac output** = heart rate × stroke volume. Stroke volume depends on **preload** (filling), **contractility** and **afterload** (resistance). Normally the heart adjusts output to the body's needs.
+      break-point:
+        title: Failing pump, harmful compensation
+        body: |
+          **Heart failure**: the heart cannot pump enough blood for the body's needs, or does so only at high filling pressures. Types: **HFrEF** (reduced ejection fraction ≤ 40%), **HFmrEF** (41–49%), **HFpEF** (≥ 50%).
+
+          Compensation (**RAAS** and **sympathetic** activation) causes salt and water retention, vasoconstriction and remodelling, which worsen failure over time.
+
+          Symptoms: breathlessness (on exertion, lying flat, at night), ankle swelling, fatigue, raised JVP, crackles.
+      patient-thread:
+        title: Kamala's breathlessness
+        body: |
+          Kamala (71) has HFrEF (EF 30%) after an old MI. Guideline-directed therapy ("four pillars"):
+          1. **ARNI** (sacubitril/valsartan) or ACE inhibitor/ARB.
+          2. **Evidence-based β-blocker** (bisoprolol, carvedilol, metoprolol succinate), start low, titrate slowly.
+          3. **Mineralocorticoid receptor antagonist** (spironolactone, eplerenone).
+          4. **SGLT2 inhibitor** (dapagliflozin, empagliflozin).
+
+          Plus **loop diuretics** (furosemide) for congestion; digoxin or ivabradine in selected patients. Avoid NSAIDs, non-dihydropyridine CCBs, pioglitazone.
+      lab-value-link:
+        title: Monitoring
+        body: |
+          - **Daily weight**: gain of > 2 kg in 3 days suggests fluid retention.
+          - **Potassium and creatinine** (MRA + ACEi/ARNI risk hyperkalaemia).
+          - **Sodium** (diuretics).
+          - **BNP/NT-proBNP** for diagnosis and prognosis.
+          - **Digoxin levels** if used (0.5–0.9 ng/mL), watch low potassium.
+          - BP and heart rate during β-blocker titration.
+    build:
+      title: Heart failure titration chart
+      brief: Create a titration and monitoring chart for the four pillars of HFrEF therapy plus diuretics, including lab checks and patient self-monitoring advice.
+    misconceptions:
+      - Beta-blockers should never be used in heart failure
+      - Diuretics alone improve survival in heart failure
+    evidence:
+      look_for: [explains compensatory mechanisms, lists four pillars, plans potassium and weight monitoring]
+
+  - title: Hyperlipidaemia
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Lipid transport
+        body: |
+          Lipids travel in **lipoproteins**: **chylomicrons** (dietary fat), **VLDL** (liver triglycerides), **LDL** (delivers cholesterol to tissues; cleared by liver LDL receptors), **HDL** (reverse cholesterol transport). The liver makes cholesterol via **HMG-CoA reductase** and regulates LDL receptors (PCSK9 degrades them).
+      break-point:
+        title: Too much LDL
+        body: |
+          High **LDL cholesterol** drives atherosclerosis (BP802T IHD). Causes: diet, obesity, diabetes, hypothyroidism, nephrotic syndrome, drugs, **familial hypercholesterolaemia** (genetic LDL receptor defects). High triglycerides (> 500 mg/dL) risk **pancreatitis**. Indians often have high triglycerides, low HDL and small dense LDL.
+      patient-thread:
+        title: Ravi's uncle
+        body: |
+          Ravi's uncle (48, smoker, diabetic) has LDL 168 mg/dL. Risk is high, so treat to a low LDL target.
+          - **Lifestyle**: reduce saturated and trans fats, increase fibre, exercise, stop smoking.
+          - **Statins** first-line (atorvastatin 40–80 mg or rosuvastatin 20–40 mg for high intensity).
+          - Add **ezetimibe** if target not reached; **PCSK9 inhibitors** or **bempedoic acid** for very high risk.
+          - High triglycerides: control diabetes and alcohol, **fenofibrate**, omega-3 (icosapent ethyl).
+      lab-value-link:
+        title: Monitoring
+        body: |
+          - **Lipid profile** at baseline and 6–12 weeks after starting or changing therapy (aim for ≥ 50% LDL reduction and target).
+          - **ALT** at baseline (routine repeat only if symptoms).
+          - **CK** if muscle pain (myopathy; rhabdomyolysis rare; risk with fibrates (gemfibrozil), macrolides, azoles).
+          - Glucose (statins slightly raise diabetes risk, but benefit outweighs).
+          - Counsel: take simvastatin at night (short-acting); atorvastatin/rosuvastatin any time; report muscle pain.
+    build:
+      title: Lipid management case
+      brief: Assess cardiovascular risk for a case, choose statin intensity and add-on therapy to reach an LDL target, and write a monitoring and counselling plan.
+    misconceptions:
+      - Thin people cannot have high cholesterol
+      - Statins should be stopped once cholesterol is normal
+    evidence:
+      look_for: [explains LDL role, selects statin intensity, plans lipid and CK monitoring]
+
+  - title: Arrhythmias
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: The heart's electrical system
+        body: |
+          Impulses start in the **SA node** (60–100 beats/min), spread through the atria, pause in the **AV node**, then travel through the His–Purkinje system to the ventricles. The cardiac action potential depends on Na⁺, Ca²⁺ and K⁺ channels; the ECG records this (P wave, QRS, T wave, QT interval).
+      break-point:
+        title: Rhythm problems
+        body: |
+          Mechanisms: abnormal **automaticity**, **triggered activity**, **re-entry**.
+          - **Atrial fibrillation (AF)**: irregularly irregular rhythm; risk of **stroke** from atrial clots.
+          - **Supraventricular tachycardia (SVT)**.
+          - **Ventricular tachycardia/fibrillation**: life-threatening.
+          - **Bradyarrhythmias** and heart block.
+          - **Drug-induced QT prolongation** → torsades de pointes (macrolides, fluoroquinolones, antipsychotics, ondansetron, hydroxychloroquine).
+      patient-thread:
+        title: Kamala's palpitations
+        body: |
+          Kamala (71, heart failure) develops AF with fast rate.
+          - **Rate control**: β-blocker; digoxin in heart failure; avoid verapamil/diltiazem in HFrEF.
+          - **Rhythm control** in selected patients: amiodarone, flecainide (not in structural heart disease), cardioversion, ablation.
+          - **Stroke prevention**: assess **CHA₂DS₂-VASc** score (Kamala: age ≥ 75 → 2, female 1, heart failure 1 = 4) → **anticoagulation** with a DOAC (apixaban, rivaroxaban, dabigatran) or warfarin (INR 2–3). Assess bleeding risk (HAS-BLED).
+      lab-value-link:
+        title: Monitoring
+        body: |
+          - **ECG**: rate, QTc (> 500 ms high risk).
+          - **Potassium and magnesium** (low levels promote arrhythmias).
+          - **Thyroid function** (AF can be caused by hyperthyroidism; amiodarone affects thyroid).
+          - **INR** for warfarin; **renal function** for DOAC dosing.
+          - Amiodarone: thyroid, liver, lung, eye checks; many interactions (warfarin, digoxin).
+    build:
+      title: AF management plan
+      brief: Calculate CHA2DS2-VASc and HAS-BLED for a case, choose rate control and anticoagulation, and list monitoring and interaction checks.
+    misconceptions:
+      - Atrial fibrillation is harmless if the patient feels fine
+      - All QT-prolonging drugs can be safely combined
+    evidence:
+      look_for: [explains conduction and mechanisms, scores stroke risk, plans anticoagulation monitoring]
+
+- n: 2
+  title: Respiratory system
+  hours: 2
+  topics:
+  - title: Asthma and chronic obstructive pulmonary disease
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Open airways
+        body: |
+          Air flows through bronchi kept open by smooth muscle tone (β2-adrenergic relaxation, muscarinic M3 constriction) and clear of excess mucus. Alveoli exchange gases; elastic recoil helps expiration.
+      break-point:
+        title: Two kinds of obstruction
+        body: |
+          - **Asthma**: chronic **airway inflammation** (eosinophils, IgE, Th2 cytokines) with **variable, reversible** airflow obstruction; triggers include allergens, infections, cold air, exercise, smoke, NSAIDs/β-blockers in some. Symptoms: wheeze, cough (often at night), chest tightness.
+          - **COPD**: **persistent, progressive** airflow limitation from chronic bronchitis and emphysema; main causes **smoking** and **biomass fuel smoke** (common in rural Indian kitchens). Symptoms: chronic cough, sputum, breathlessness; **exacerbations**.
+      patient-thread:
+        title: Lakshmi and her grandfather
+        body: |
+          **Lakshmi (34, asthma)**: per GINA approach, as-needed **low-dose ICS-formoterol** (or SABA plus ICS) for mild asthma; regular **ICS-LABA** (budesonide-formoterol) for persistent symptoms; add LAMA, biologics (omalizumab, mepolizumab) for severe. Avoid SABA-only treatment.
+
+          **Her grandfather (68, COPD from chulha smoke)**: stop exposure, vaccination (influenza, pneumococcal), **LAMA** (tiotropium) or **LAMA-LABA**; add ICS if frequent exacerbations and high eosinophils; pulmonary rehabilitation; exacerbations: bronchodilators, oral prednisolone 5 days, antibiotics if purulent sputum.
+      lab-value-link:
+        title: Tests and monitoring
+        body: |
+          - **Spirometry**: FEV1/FVC < 0.70 after bronchodilator = COPD; **reversibility** (≥ 12% and 200 mL) supports asthma.
+          - **Peak flow** diary for asthma.
+          - **Blood eosinophils** guide ICS in COPD and biologics in asthma.
+          - **Oxygen saturation**; target 88–92% in COPD with CO₂ retention.
+          - **Inhaler technique** check at every visit (BP504T); rinse mouth after ICS.
+    build:
+      title: Asthma and COPD action plans
+      brief: Write a written asthma action plan with green, yellow and red zones and a COPD self-management plan, including inhaler technique checks.
+    misconceptions:
+      - Asthma and COPD are the same disease
+      - Reliever inhalers alone are enough for persistent asthma
+    evidence:
+      look_for: [distinguishes reversible and fixed obstruction, chooses inhaler regimens, uses spirometry]
+
+- n: 3
+  title: Renal system
+  hours: 3
+  topics:
+  - title: Acute kidney injury
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: How kidneys filter
+        body: |
+          Kidneys receive about 20–25% of cardiac output, filter about **125 mL/min** (GFR), reabsorb most water and solutes, and excrete wastes, drugs, excess potassium and acid. They also regulate BP (renin), make erythropoietin and activate vitamin D.
+      break-point:
+        title: Sudden loss of function
+        body: |
+          **Acute kidney injury (AKI)**: rapid fall in kidney function over hours to days (rise in creatinine ≥ 0.3 mg/dL in 48 h or ≥ 1.5× baseline, or low urine output).
+          - **Pre-renal**: low perfusion (dehydration, bleeding, heart failure, NSAIDs + ACEi + diuretics "triple whammy").
+          - **Renal (intrinsic)**: acute tubular necrosis (ischaemia, aminoglycosides, contrast, vancomycin), interstitial nephritis (PPIs, β-lactams), glomerulonephritis, snake bite.
+          - **Post-renal**: obstruction (stones, enlarged prostate).
+      patient-thread:
+        title: Selvam's AKI
+        body: |
+          Selvam (62) has diarrhoea for 3 days while taking ramipril, furosemide and ibuprofen for knee pain. Creatinine rose from 1.0 to 2.4 mg/dL.
+
+          Management: **stop nephrotoxic drugs** (ibuprofen), **hold** ACE inhibitor and diuretic during illness ("sick day rules"), restore fluids, treat the cause, adjust doses of renally cleared drugs, monitor urine output and electrolytes. Dialysis if severe hyperkalaemia, acidosis, fluid overload or uraemia not responding.
+      lab-value-link:
+        title: Labs to watch
+        body: |
+          - **Serum creatinine and urea** (creatinine lags behind the injury).
+          - **Potassium** (hyperkalaemia > 6 mmol/L with ECG changes is an emergency: calcium gluconate, insulin-glucose, salbutamol, binders).
+          - **Bicarbonate** (acidosis), sodium.
+          - **Urine output** (< 0.5 mL/kg/h for 6 h).
+          - Pharmacist role: renal dose adjustment (estimated GFR is unreliable in changing function; use clinical judgement), avoid contrast and nephrotoxins.
+    build:
+      title: AKI medication review
+      brief: Review a medication list for a patient with AKI, identify causative and renally cleared drugs, propose holds and dose changes, and write sick day rules advice.
+    misconceptions:
+      - Creatinine rises immediately when the kidneys are injured
+      - NSAIDs are always safe for the kidneys in short courses
+    evidence:
+      look_for: [classifies AKI causes, identifies nephrotoxic drugs, monitors potassium]
+
+  - title: Chronic kidney disease and renal replacement therapy
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Kidney roles beyond filtering
+        body: |
+          Healthy kidneys keep fluid, electrolytes (Na⁺, K⁺, phosphate, calcium) and acid–base in balance, excrete urea and drugs, produce **erythropoietin** (red cells) and **active vitamin D** (calcitriol), and control BP through renin.
+      break-point:
+        title: Slow progressive loss
+        body: |
+          **CKD**: abnormal kidney structure or function for > 3 months; staged by **eGFR** (G1 ≥ 90 … G5 < 15 mL/min/1.73 m²) and **albuminuria** (A1–A3). Main causes in India: **diabetes**, **hypertension**, chronic glomerulonephritis, and CKD of unknown aetiology in some farming regions.
+
+          Complications: hypertension, **anaemia**, **mineral and bone disorder** (high phosphate, low calcium, high PTH), **hyperkalaemia**, **metabolic acidosis**, fluid overload, uraemia, drug accumulation.
+      patient-thread:
+        title: A diabetic patient's kidneys
+        body: |
+          A 55-year-old diabetic with eGFR 38 and high albuminuria:
+          - Control BP and glucose; **ACE inhibitor or ARB** (reduce albuminuria); **SGLT2 inhibitor** (slows progression); **finerenone** in selected diabetic CKD.
+          - Treat anaemia: iron, **erythropoiesis-stimulating agents** (epoetin) to Hb about 10–11.5 g/dL.
+          - Phosphate binders (calcium carbonate, sevelamer), active vitamin D, sodium bicarbonate for acidosis.
+          - **Renal replacement therapy** in end-stage disease: **haemodialysis**, **peritoneal dialysis**, **kidney transplant** (with immunosuppressants: tacrolimus, mycophenolate, steroids). India's Pradhan Mantri National Dialysis Programme provides dialysis access.
+      lab-value-link:
+        title: Monitoring and dosing
+        body: |
+          - **eGFR and urine albumin–creatinine ratio** regularly.
+          - **Potassium**, **bicarbonate**, **calcium, phosphate, PTH**, **Hb**, ferritin and transferrin saturation.
+          - **Drug dosing**: adjust renally cleared drugs (metformin: reduce below eGFR 45, stop below 30; many antibiotics, gabapentin, enoxaparin); avoid NSAIDs; check dialysability of drugs for dialysis patients.
+          - **Tacrolimus levels** after transplant.
+    build:
+      title: CKD pharmaceutical care plan
+      brief: Prepare a care plan for a stage 3b-4 CKD patient addressing progression, anaemia, mineral bone disorder, potassium and drug dose adjustments, with monitoring schedule.
+    misconceptions:
+      - CKD always causes symptoms in early stages
+      - All drugs are removed by dialysis
+    evidence:
+      look_for: [stages CKD, manages complications, adjusts renal doses]
+
+- n: 4
+  title: Endocrine system
+  hours: 3
+  topics:
+  - title: Diabetes mellitus
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Glucose balance
+        body: |
+          After meals, insulin from pancreatic β cells moves glucose into muscle and fat and stops liver glucose output; between meals, glucagon raises glucose. Incretins (GLP-1) boost insulin after meals. Fasting glucose normally 70–99 mg/dL; HbA1c < 5.7%.
+      break-point:
+        title: When regulation fails
+        body: |
+          - **Type 1**: autoimmune destruction of β cells; absolute insulin deficiency; risk of **diabetic ketoacidosis (DKA)**.
+          - **Type 2**: insulin resistance + progressive β-cell failure; strongly linked to obesity (especially central), inactivity, genetics; very common in India, often at lower BMI.
+          - **Gestational diabetes**.
+
+          Complications: **microvascular** (retinopathy, nephropathy, neuropathy), **macrovascular** (MI, stroke, peripheral arterial disease), diabetic foot, infections; acute: hypoglycaemia, DKA, hyperosmolar state.
+      patient-thread:
+        title: Lakshmi's father again
+        body: |
+          He (58, type 2, hypertension, eGFR 65) has HbA1c 8.6% on metformin 1 g twice daily.
+          - Individualised target HbA1c < 7%.
+          - Add **SGLT2 inhibitor** (cardiorenal benefit) or **GLP-1 receptor agonist** (weight loss, CV benefit) or DPP-4 inhibitor/sulfonylurea (cost) depending on needs.
+          - Insulin (basal glargine 10 units at night, titrate) if very high or symptomatic.
+          - Also: statin, BP control (ACEi/ARB), foot care, eye and kidney screening, vaccination, smoking cessation.
+      lab-value-link:
+        title: Monitoring
+        body: |
+          - **HbA1c** every 3 months until stable, then 6 months.
+          - **Self-monitored glucose** (fasting, post-meal) or CGM on insulin.
+          - **Kidney**: eGFR, urine ACR yearly; **lipids**; **eye exam** yearly; **foot exam**; **B12** on long-term metformin.
+          - Hypoglycaemia education (rule of 15, BP506T), sick-day rules (pause SGLT2 inhibitors and metformin when dehydrated), insulin injection technique and storage.
+    build:
+      title: Diabetes treatment intensification case
+      brief: For a type 2 diabetes case, choose the next drug based on comorbidities and cost, set targets, and write a monitoring and self-care counselling plan.
+    misconceptions:
+      - Type 2 diabetes only affects overweight people
+      - Once on insulin, diet does not matter
+    evidence:
+      look_for: [explains types and complications, individualises drug choice, plans HbA1c and organ monitoring]
+
+  - title: Thyroid disorders
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: The thyroid axis
+        body: |
+          TRH → TSH → thyroid hormones **T4** and **T3** (need iodine) → negative feedback on pituitary and hypothalamus (BP506T). Thyroid hormones set metabolic rate, heat production, heart rate and development.
+      break-point:
+        title: Too little or too much
+        body: |
+          - **Hypothyroidism**: most often **Hashimoto's** autoimmune thyroiditis; also iodine deficiency, post-radioiodine or surgery, drugs (amiodarone, lithium). Symptoms: tiredness, weight gain, cold intolerance, constipation, dry skin, menstrual changes, depression. Lab: **high TSH, low free T4**.
+          - **Hyperthyroidism**: **Graves' disease** (TSH-receptor antibodies), toxic nodules, thyroiditis. Symptoms: weight loss, heat intolerance, palpitations, tremor, anxiety, eye signs in Graves'. Lab: **low TSH, high free T4/T3**.
+      patient-thread:
+        title: Two patients at the counter
+        body: |
+          - A 30-year-old woman newly on **levothyroxine** 50 μg: take on an empty stomach with water 30–60 min before breakfast, separate from calcium/iron by 4 hours, do not stop, TSH check in 6–8 weeks; dose increases in pregnancy.
+          - A 35-year-old with Graves' on **carbimazole** + propranolol: report sore throat or fever immediately (agranulocytosis), avoid pregnancy without planning (switch to PTU in first trimester), regular thyroid tests; long-term options radioiodine or surgery.
+      lab-value-link:
+        title: Reading thyroid tests
+        body: |
+          - **TSH** is the best screening test (normal about 0.4–4.0 mIU/L; lab ranges vary).
+          - Subclinical hypothyroidism: high TSH, normal FT4 (treat in some cases, e.g. pregnancy or TSH > 10).
+          - On treatment: target TSH in reference range (or lower in thyroid cancer).
+          - Over-treatment risks atrial fibrillation and bone loss in the elderly.
+          - Biotin supplements can interfere with some thyroid immunoassays.
+    build:
+      title: Thyroid lab interpretation set
+      brief: Interpret six sets of TSH and FT4 results, classify each thyroid state, and write counselling for levothyroxine and carbimazole users.
+    misconceptions:
+      - A normal TSH means the levothyroxine dose can be stopped
+      - High TSH means the thyroid is overactive
+    evidence:
+      look_for: [interprets TSH and FT4 correctly, explains feedback, gives safe counselling]
+
+- n: 5
+  title: Nervous system
+  hours: 5
+  topics:
+  - title: Epilepsy
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Balanced brain activity
+        body: |
+          Normal brain activity balances **excitation** (glutamate) and **inhibition** (GABA). Neurons fire in organised patterns, not all at once (BP506T).
+      break-point:
+        title: Seizures
+        body: |
+          **Epilepsy**: tendency to recurrent unprovoked seizures. Causes: genetic, structural (head injury, stroke, tumour), infections (**neurocysticercosis** is a common cause in India), metabolic, unknown. Provoked seizures (low glucose, low sodium, alcohol withdrawal, drugs) need the cause treated, not lifelong antiepileptics.
+
+          Seizure types: focal, generalised (tonic-clonic, absence, myoclonic). **Status epilepticus** is an emergency.
+      patient-thread:
+        title: Ravi's long-term plan
+        body: |
+          Ravi (19) has generalised tonic-clonic seizures, now on **levetiracetam**. Seizure-free for 6 months. Pharmacotherapy principles:
+          - Choose drug by seizure type, age, sex, comorbidity, interactions, cost.
+          - **Monotherapy** at lowest effective dose; titrate slowly.
+          - Avoid **valproate** in women who could become pregnant unless no alternative and pregnancy prevention in place.
+          - Consider withdrawal after ≥ 2 seizure-free years with specialist advice.
+          - Status epilepticus: benzodiazepine → second-line IV (levetiracetam, valproate, fosphenytoin).
+      lab-value-link:
+        title: Monitoring
+        body: |
+          - **Seizure diary** (frequency, triggers).
+          - **Drug levels** for phenytoin, carbamazepine, valproate when toxicity or non-adherence suspected.
+          - **Sodium** (carbamazepine, oxcarbazepine), **LFTs and platelets** (valproate), **CBC**.
+          - **HLA-B*1502** before carbamazepine in at-risk groups.
+          - Bone health (vitamin D) with enzyme inducers; contraception interactions; mood changes with levetiracetam.
+    build:
+      title: Epilepsy care plan
+      brief: Prepare an epilepsy care plan for a young adult covering drug choice, titration, monitoring, lifestyle, driving and pregnancy counselling.
+    misconceptions:
+      - Every seizure means a person has epilepsy
+      - Antiepileptic drugs can be stopped as soon as seizures stop
+    evidence:
+      look_for: [distinguishes provoked and unprovoked seizures, applies selection principles, plans monitoring]
+
+  - title: Stroke
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Brain blood supply
+        body: |
+          The brain receives about 15% of cardiac output through the carotid and vertebral arteries. Neurons have little energy reserve; minutes without blood flow cause damage.
+      break-point:
+        title: Two types of stroke
+        body: |
+          - **Ischaemic stroke** (about 80%): artery blocked by thrombus (atherosclerosis) or **embolus** (often from AF).
+          - **Haemorrhagic stroke**: bleeding into or around the brain (hypertension, aneurysm, anticoagulants).
+          - **TIA**: temporary symptoms (< 24 h), high risk of stroke soon.
+
+          Signs: **BE FAST** (Balance, Eyes, Face drooping, Arm weakness, Speech difficulty, Time to call emergency). Brain imaging (CT) distinguishes types.
+      patient-thread:
+        title: Selvam's neighbour
+        body: |
+          A 66-year-old with sudden right arm weakness and slurred speech arrives within 2 hours. CT shows no bleeding.
+
+          **Acute ischaemic stroke**: **thrombolysis** (alteplase or tenecteplase) within the time window (about 4.5 h) if eligible; mechanical thrombectomy for large vessel occlusion; control BP; aspirin after 24 h (or immediately if no thrombolysis).
+          **Secondary prevention**: antiplatelet (aspirin, clopidogrel), **statin**, BP control, **anticoagulant** if AF, diabetes control, smoking cessation, rehabilitation.
+          Haemorrhagic stroke: stop and reverse anticoagulants, BP control, neurosurgery referral.
+      lab-value-link:
+        title: Checks before and after
+        body: |
+          - **Blood glucose** (hypoglycaemia mimics stroke), **INR**/anticoagulant status, platelets before thrombolysis.
+          - BP limits for thrombolysis (< 185/110 mmHg).
+          - **Lipids**, HbA1c, ECG/Holter for AF.
+          - Swallow assessment before oral medicines (crushing tablets, liquid forms; do not crush modified-release).
+    build:
+      title: Stroke pathway summary
+      brief: Draw an acute stroke pathway from symptom recognition to thrombolysis decision, and write a secondary prevention medicine plan with swallowing-related formulation advice.
+    misconceptions:
+      - Aspirin should be given to every stroke patient immediately before imaging
+      - Stroke symptoms that disappear need no treatment
+    evidence:
+      look_for: [distinguishes stroke types, sequences acute therapy, plans secondary prevention]
+
+  - title: Parkinsonism
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Smooth movement
+        body: |
+          The **basal ganglia** fine-tune movement. Dopamine from the **substantia nigra** acts in the striatum to balance acetylcholine and allow smooth, initiated movement.
+      break-point:
+        title: Dopamine loss and drug-induced parkinsonism
+        body: |
+          **Parkinson's disease**: loss of nigral dopaminergic neurons (Lewy bodies, α-synuclein). Motor signs: **resting tremor, rigidity, bradykinesia**, postural instability. Non-motor: constipation, depression, sleep problems, smell loss, dementia later.
+
+          **Drug-induced parkinsonism**: dopamine blockers (haloperidol, risperidone, metoclopramide, prochlorperazine, flunarizine/cinnarizine). Usually improves after stopping the drug.
+      patient-thread:
+        title: Selvam's Parkinson's over time
+        body: |
+          Selvam (62) started **levodopa/carbidopa** (BP506T). Five years later he has **wearing-off** and dyskinesias.
+
+          Management: smaller, more frequent levodopa doses; add **entacapone**, **MAO-B inhibitor** (rasagiline) or dopamine agonist; **amantadine** for dyskinesia; physiotherapy; treat non-motor symptoms (constipation, depression with SSRIs carefully, hallucinations with quetiapine or pimavanserin, not haloperidol). Advanced: deep brain stimulation.
+
+          Hospital admission: give Parkinson's medicines **on time** (missed doses cause rigidity and swallowing problems).
+      lab-value-link:
+        title: Monitoring
+        body: |
+          - Symptom diary (on/off times, dyskinesia).
+          - Orthostatic BP (levodopa and agonists cause postural hypotension).
+          - Impulse control problems with dopamine agonists (ask about gambling, shopping).
+          - Protein-rich meals reduce levodopa absorption; adjust timing.
+          - Review all new prescriptions for dopamine blockers.
+    build:
+      title: Parkinson's medication timing plan
+      brief: Create a medication timing and monitoring plan for an advanced Parkinson's patient, including hospital admission advice and a list of drugs to avoid.
+    misconceptions:
+      - Parkinson's disease only affects movement
+      - Any antiemetic is safe in Parkinson's disease
+    evidence:
+      look_for: [explains dopamine-acetylcholine balance, manages fluctuations, avoids dopamine blockers]
+
+- n: 6
+  title: Gastrointestinal system
+  hours: 2
+  topics:
+  - title: Peptic ulcer disease and gastro-oesophageal reflux disease
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Acid and protection
+        body: |
+          Parietal cells secrete acid via the proton pump; the mucosa is protected by mucus, bicarbonate, blood flow and prostaglandins. The **lower oesophageal sphincter** prevents reflux into the oesophagus (BP506T).
+      break-point:
+        title: Ulcers and reflux
+        body: |
+          - **Peptic ulcer disease**: gastric or duodenal ulcers mainly from ***H. pylori*** and **NSAIDs/aspirin**; symptoms: epigastric pain (duodenal: relieved by food, worse at night), nausea; alarm features: bleeding (black stools, vomiting blood), weight loss, anaemia, vomiting, dysphagia, age > 55 with new symptoms.
+          - **GERD**: reflux of stomach contents causing heartburn, regurgitation, chronic cough; complications: oesophagitis, stricture, **Barrett's oesophagus**. Risk factors: obesity, large meals, lying down after eating, smoking, alcohol, some drugs (CCBs, nitrates, anticholinergics).
+      patient-thread:
+        title: Two counter cases
+        body: |
+          - A 45-year-old on daily diclofenac for back pain has epigastric pain and black stools → **urgent referral** (possible bleeding ulcer); stop NSAID.
+          - A 38-year-old with weekly heartburn after spicy dinners → lifestyle advice (smaller meals, no food 3 h before bed, raise bed head, weight loss), antacid/alginate for occasional symptoms, short PPI course; refer if alarm features or no response.
+
+          *H. pylori* eradication: PPI + amoxicillin + clarithromycin (or metronidazole) 14 days, or bismuth quadruple therapy where resistance is high; confirm eradication afterwards.
+      lab-value-link:
+        title: Tests and monitoring
+        body: |
+          - ***H. pylori*** tests: urea breath test, stool antigen (stop PPI 2 weeks before testing), biopsy.
+          - **Hb** for bleeding/anaemia.
+          - **Endoscopy** for alarm features.
+          - Long-term PPI: review need, watch magnesium, B12, fracture risk, *C. difficile*; omeprazole–clopidogrel interaction.
+    build:
+      title: Dyspepsia triage guide
+      brief: Create a pharmacist triage guide for dyspepsia and heartburn with alarm features for referral, self-care advice, OTC options and H. pylori regimen counselling.
+    misconceptions:
+      - Spicy food is the main cause of peptic ulcers
+      - PPIs can be taken indefinitely without review
+    evidence:
+      look_for: [identifies causes and alarm features, chooses eradication regimen, plans PPI review]
+
+- n: 7
+  title: Diseases of bones and joints
+  hours: 3
+  topics:
+  - title: Rheumatoid arthritis and osteoarthritis
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Healthy joints
+        body: |
+          Synovial joints have smooth **articular cartilage**, a thin **synovial membrane** producing lubricating fluid, and a joint capsule. Cartilage is maintained by a balance of build-up and breakdown.
+      break-point:
+        title: Two very different arthritides
+        body: |
+          - **Rheumatoid arthritis (RA)**: **autoimmune** inflammation of synovium (TNF-α, IL-6), symmetrical small joints of hands and feet, morning stiffness > 1 hour, swelling, fatigue; erodes cartilage and bone; extra-articular effects (anaemia, lung, heart). More common in women.
+          - **Osteoarthritis (OA)**: **degenerative** cartilage loss with bone changes; weight-bearing joints (knees, hips), pain worse with use, short morning stiffness (< 30 min), crepitus; risk factors: age, obesity, injury. Very common in older Indians (knee OA).
+      patient-thread:
+        title: Lakshmi's aunt and Kamala's knees
+        body: |
+          - **RA (Lakshmi's aunt, 42)**: start **methotrexate** early (once weekly, with **folic acid** on another day), plus short-term low-dose steroids as bridge; add hydroxychloroquine, sulfasalazine (triple therapy) or **biologics/targeted drugs** (anti-TNF: adalimumab, etanercept; tocilizumab; JAK inhibitors) if not controlled. NSAIDs for symptoms only.
+          - **OA (Kamala, 71)**: weight loss, exercise and physiotherapy first; **paracetamol** and **topical NSAIDs**; short courses of oral NSAIDs with gastroprotection if suitable (caution: kidneys, heart, elderly); intra-articular steroid injections; knee replacement if severe. Glucosamine evidence is weak.
+      lab-value-link:
+        title: Lab markers and monitoring
+        body: |
+          - RA: **RF** and **anti-CCP** antibodies, **ESR/CRP**, disease activity scores (DAS28), X-rays.
+          - Methotrexate monitoring: **CBC, LFTs, creatinine** regularly; avoid alcohol; avoid trimethoprim/cotrimoxazole (bone-marrow toxicity); stop in pregnancy planning.
+          - Biologics: screen for **TB** (latent TB common in India) and hepatitis B before starting; infection risk.
+          - OA: no specific blood marker; monitor kidney function and BP with NSAIDs.
+    build:
+      title: RA and OA comparison and counselling
+      brief: Compare RA and OA on cause, features, labs and treatment, and write weekly methotrexate counselling with a monitoring schedule.
+    misconceptions:
+      - Methotrexate for arthritis is taken daily
+      - Osteoarthritis and rheumatoid arthritis are treated the same way
+    evidence:
+      look_for: [distinguishes autoimmune and degenerative arthritis, plans DMARD therapy, monitors methotrexate safely]
+
+- n: 8
+  title: Infectious diseases
+  hours: 4
+  topics:
+  - title: Tuberculosis and pneumonia
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Lung defences
+        body: |
+          Airways clear microbes with mucus and cilia; alveolar macrophages and immune cells destroy invaders. TB bacilli survive inside macrophages and may be contained in granulomas (latent infection).
+      break-point:
+        title: When defences fail
+        body: |
+          - **Tuberculosis**: *M. tuberculosis* spread by airborne droplets; pulmonary TB (cough > 2 weeks, fever, night sweats, weight loss, haemoptysis) and extrapulmonary forms. Risk: HIV, diabetes, malnutrition, smoking. India has the world's highest TB burden.
+          - **Community-acquired pneumonia (CAP)**: *Streptococcus pneumoniae*, *H. influenzae*, atypicals (*Mycoplasma*), viruses; fever, cough, breathlessness, chest signs. **Hospital-acquired pneumonia** involves more resistant organisms.
+      patient-thread:
+        title: Two patients
+        body: |
+          - **Drug-sensitive TB**: NTEP regimen 2HRZE + 4HRE daily by weight band (BP506T); pyridoxine; nutrition support; treat diabetes; test for HIV; contact tracing and TB preventive therapy for contacts.
+          - **CAP** in a healthy adult outpatient: amoxicillin (or doxycycline/macrolide); with comorbidities: amoxicillin-clavulanate plus macrolide or a respiratory fluoroquinolone (avoid fluoroquinolones if TB not excluded, as they mask TB). Severe CAP (CURB-65 ≥ 3): hospital IV β-lactam + macrolide. Duration usually 5–7 days if improving.
+      lab-value-link:
+        title: Diagnosis and monitoring
+        body: |
+          - TB: **sputum NAAT** (CBNAAT/Truenat, also detects rifampicin resistance), smear microscopy, chest X-ray; LFTs if symptoms or risk; monthly weight; sputum follow-up; vision checks (ethambutol).
+          - Pneumonia: chest X-ray, **CURB-65** score (Confusion, Urea > 7 mmol/L, Respiratory rate ≥ 30, BP low, age ≥ 65), oxygen saturation, CRP, cultures in hospitalised patients, procalcitonin in some settings.
+    build:
+      title: Respiratory infection plans
+      brief: Write a TB treatment and adherence plan and a CAP treatment plan using CURB-65, explaining why fluoroquinolones need caution before excluding TB.
+    misconceptions:
+      - Every long cough is treated with antibiotics for pneumonia
+      - TB treatment can stop when symptoms improve
+    evidence:
+      look_for: [applies NTEP and CAP regimens, uses CURB-65, recognises fluoroquinolone-TB issue]
+
+  - title: Urinary tract infection and malaria
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Normal defences
+        body: |
+          Urine flow, the bladder lining and normal flora protect the urinary tract. In malaria, the spleen and immune system clear parasites; people in endemic areas may have partial immunity.
+      break-point:
+        title: Infection
+        body: |
+          - **UTI**: mostly *E. coli*; **cystitis** (dysuria, frequency, urgency) or **pyelonephritis** (fever, loin pain, vomiting). Risk: female sex, pregnancy, diabetes, catheters, obstruction. **Asymptomatic bacteriuria** is treated only in pregnancy and before urological procedures.
+          - **Malaria**: *P. falciparum* (can be severe: cerebral malaria, anaemia, kidney failure) and *P. vivax* (relapsing); fever with chills, headache, body ache.
+      patient-thread:
+        title: Counter and clinic cases
+        body: |
+          - **Uncomplicated cystitis** (non-pregnant woman): nitrofurantoin 5 days or fosfomycin single dose, guided by local resistance; avoid routine fluoroquinolones. **Pyelonephritis**: culture, then cephalosporin or as per sensitivity; hospital if severe. Pregnancy: cephalexin or nitrofurantoin (not near term).
+          - **Malaria** (per national NVBDCP policy): *P. vivax*: chloroquine + primaquine 14 days (G6PD test); *P. falciparum*: ACT (artesunate + SP, or artemether-lumefantrine in north-east) + single low-dose primaquine; severe malaria: IV artesunate.
+      lab-value-link:
+        title: Tests and monitoring
+        body: |
+          - UTI: **urine dipstick** (nitrites, leucocyte esterase), **urine culture and sensitivity** for complicated cases, pregnancy, men, recurrent UTI; renal function for nitrofurantoin.
+          - Malaria: **RDT** (rapid diagnostic test) or **blood smear** before treating; parasite count in severe malaria; **G6PD** before primaquine; glucose (quinine causes hypoglycaemia), Hb, kidney function.
+          - Counsel: complete course, fluids, return if fever persists after 48–72 hours.
+    build:
+      title: UTI and malaria treatment guide
+      brief: Prepare a treatment guide for cystitis, pyelonephritis, vivax and falciparum malaria with tests required before treatment, drug choices and counselling points.
+    misconceptions:
+      - All bacteria in urine need antibiotic treatment
+      - Malaria can be treated without testing
+    evidence:
+      look_for: [distinguishes UTI types, follows national malaria policy, requires diagnostic tests]
+
+  - title: HIV infection
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: The immune system's coordinators
+        body: |
+          **CD4⁺ T helper cells** coordinate immune responses against infections and some cancers. Normal CD4 count about 500–1500 cells/mm³.
+      break-point:
+        title: HIV and AIDS
+        body: |
+          **HIV** (a retrovirus) infects CD4 cells, using **reverse transcriptase**, **integrase** and **protease** to replicate. Without treatment, CD4 counts fall over years → **AIDS** (CD4 < 200 or AIDS-defining illness) with **opportunistic infections** (TB, *Pneumocystis* pneumonia, cryptococcal meningitis, candidiasis, toxoplasmosis) and some cancers. Transmission: sexual, blood, mother-to-child.
+      patient-thread:
+        title: Starting treatment
+        body: |
+          A 30-year-old newly diagnosed with HIV starts **antiretroviral therapy (ART)** under **NACO** (National AIDS Control Programme) at an ART centre: first-line **TLD** (tenofovir + lamivudine + dolutegravir), one tablet daily, started soon after diagnosis regardless of CD4 count ("test and treat").
+          - Screen for TB (and give TB preventive therapy if no active TB), cotrimoxazole prophylaxis if CD4 low, vaccinations.
+          - **Prevention**: PrEP for high-risk people, PEP within 72 hours after exposure, prevention of parent-to-child transmission.
+      lab-value-link:
+        title: Monitoring ART
+        body: |
+          - **Viral load** at 6 months and then yearly (goal: suppressed, < 1000 copies/mL; ideally undetectable).
+          - **CD4 count** at baseline and as needed.
+          - **Creatinine** (tenofovir), weight and glucose (dolutegravir weight gain), hepatitis B status (tenofovir treats both; stopping can flare HBV).
+          - Interactions: rifampicin (dolutegravir dose doubled), antacids/iron/calcium with dolutegravir (separate timing).
+          - Adherence ≥ 95%; stigma-free counselling; "Undetectable = Untransmittable".
+    build:
+      title: ART counselling plan
+      brief: Write an ART initiation and adherence counselling plan for a newly diagnosed patient covering regimen, side effects, interactions, monitoring and prevention messages.
+    misconceptions:
+      - HIV treatment should wait until the CD4 count falls
+      - People on effective ART can easily pass HIV to sexual partners
+    evidence:
+      look_for: [explains HIV pathogenesis, follows NACO first-line, monitors viral load and interactions]
+
+- n: 9
+  title: Haematological diseases
+  hours: 3
+  topics:
+  - title: Anaemia
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Making red blood cells
+        body: |
+          Red cells are made in bone marrow under **erythropoietin** (from kidneys). They need **iron** (haemoglobin), **vitamin B12** and **folate** (DNA synthesis). Red cells live about 120 days and are removed by the spleen. Normal Hb: men about 13–17 g/dL, women 12–15 g/dL.
+      break-point:
+        title: Types of anaemia
+        body: |
+          - **Iron deficiency** (most common in India; NFHS shows high anaemia in women and children): poor intake, blood loss (menstruation, hookworm, GI bleeding from NSAIDs), pregnancy. **Microcytic** (low MCV), low ferritin.
+          - **Megaloblastic**: B12 deficiency (vegetarian diets, metformin, pernicious anaemia) or folate deficiency; **macrocytic** (high MCV); B12 deficiency also causes neuropathy.
+          - **Anaemia of chronic disease/CKD**, **haemolytic** (G6PD deficiency with primaquine/dapsone, sickle cell disease in tribal populations), **thalassaemia**, **aplastic**.
+      patient-thread:
+        title: Lakshmi's tiredness
+        body: |
+          Lakshmi (34) is tired with heavy periods; Hb 9.2 g/dL, MCV 72 fL, ferritin 8 ng/mL → **iron deficiency anaemia**.
+          - **Oral iron**: ferrous sulfate (or similar) providing about 60–120 mg elemental iron per day or on alternate days (better absorption, fewer side effects), with vitamin C or on an empty stomach if tolerated; continue 3 months after Hb normalises.
+          - Treat the cause (gynaecological review, deworming).
+          - **IV iron** (ferric carboxymaltose) if intolerant, malabsorption or late pregnancy.
+          - India's **Anaemia Mukt Bharat** programme provides iron-folic acid prophylaxis.
+      lab-value-link:
+        title: Monitoring response
+        body: |
+          - **Hb** should rise by about 1–2 g/dL in 2–4 weeks with oral iron; **reticulocytes** rise in 7–10 days.
+          - Ferritin to confirm stores replenished.
+          - B12 deficiency: B12 injections (or high-dose oral), check neurological recovery; give folate only after excluding B12 deficiency (folate alone can worsen neuropathy).
+          - Counsel: iron darkens stools, constipation; separate from tea, antacids, calcium, tetracyclines, fluoroquinolones, levothyroxine; keep out of children's reach (iron poisoning).
+    build:
+      title: Anaemia classification and treatment worksheet
+      brief: Classify five anaemia cases using Hb, MCV, ferritin and B12 results, choose treatment and monitoring, and write iron counselling points.
+    misconceptions:
+      - All anaemia is due to iron deficiency
+      - Folic acid alone is safe for any macrocytic anaemia
+    evidence:
+      look_for: [classifies anaemia by indices, treats cause and deficiency, monitors response]

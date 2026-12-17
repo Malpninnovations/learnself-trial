@@ -1,0 +1,586 @@
+# BP701T Biostatistics and Research Methodology (PCI 2026, Sem VII). DRAFT for faculty review.
+# Worked numbers were checked with statistical software; students can use Excel, R, Python, JASP or similar free tools.
+code: BP701T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Basic concepts of biostatistics
+  hours: 9
+  topics:
+  - title: Variables, data collection, data preprocessing and cleaning
+    type: [T10, T5]
+    learn:
+      run:
+        title: Know your variables
+        body: |
+          **Biostatistics** applies statistics to biological, medical and pharmaceutical data. Every analysis starts by naming the **variables**:
+
+          - **Qualitative (categorical)**: **nominal** (blood group, gender, drug brand) or **ordinal** (pain: mild/moderate/severe).
+          - **Quantitative (numerical)**: **discrete** (number of ADRs, tablets) or **continuous** (weight, blood glucose, drug concentration).
+          - **Dependent** (outcome) and **independent** (factor) variables.
+
+          Data collection methods: experiments, surveys and questionnaires, interviews, observation, medical records, registries, instruments.
+
+          Run: open a dummy dataset of 50 patients (age, sex, BP, drug, response) and label the type of every column.
+      modify:
+        title: Cleaning before analysis
+        body: |
+          **Data preprocessing** steps:
+          - Check for **missing values** (blank cells) and decide: remove, follow up, or impute with a justified method.
+          - Find **impossible values** (age 250, negative weight) and data entry errors.
+          - Make **units consistent** (mg/dL vs mmol/L).
+          - Standardise categories ("M", "Male", "male" → one code).
+          - Remove **duplicates**.
+          - Detect **outliers** (box plot) and investigate, not delete automatically.
+
+          Modify the dataset step by step and record each change in a **cleaning log**.
+      own-data:
+        title: Your own dataset
+        body: |
+          Collect a small dataset from your class or lab (e.g. tablet weights from 20 tablets, or heights and pulse rates of 30 classmates with consent and no names). Design a data sheet with variable names, units and codes before collecting. Enter data twice independently and compare (double entry) to catch errors.
+      interpret:
+        title: Why cleaning matters
+        body: |
+          A single wrongly entered value (e.g. glucose 1100 instead of 110) can shift a mean noticeably and make a test significant or not. Ask of each odd value: is it a real extreme (keep), or an error (correct from source)? Report how many values were excluded and why. Good cleaning and documentation make research reproducible and honest.
+    build:
+      title: Data dictionary and cleaning log
+      brief: Create a data dictionary for a small dataset you collect, classify each variable, and keep a cleaning log of every correction with reasons.
+    misconceptions:
+      - Outliers should always be deleted
+      - Numbers coded for categories (1 = male, 2 = female) can be averaged meaningfully
+    evidence:
+      look_for: [classifies variable types, documents cleaning, justifies outlier handling]
+
+  - title: Population, sample and sampling methods
+    type: [T5, T10]
+    learn:
+      plot-first:
+        title: Draw the funnel
+        body: |
+          Draw a large circle (**population**: all units of interest, e.g. all type 2 diabetic patients in Tamil Nadu), a smaller circle inside (**sampling frame**: those you can list, e.g. patients registered in 20 hospitals), and a small circle (**sample**: patients actually studied). Inferences from the sample apply to the population only if the sample **represents** it.
+      estimate:
+        title: Probability and non-probability sampling
+        body: |
+          **Probability sampling** (every unit has a known chance):
+          - **Simple random**: lottery or random number generator.
+          - **Systematic**: every k-th unit (k = N/n) after a random start.
+          - **Stratified**: divide into strata (urban/rural), sample randomly within each.
+          - **Cluster**: randomly select groups (villages, wards), study all in chosen clusters.
+
+          **Non-probability sampling**:
+          - **Convenience**: whoever is available (quick, biased).
+          - **Purposive**: chosen for a reason (experts).
+          - **Snowball**: participants refer others (hidden populations, e.g. drug users).
+      calculate-with-units:
+        title: Worked example
+        body: |
+          A QC analyst must sample 50 tablets from a batch of 10,000 for a survey of weights. **Systematic sampling**: k = 10,000/50 = **200**; random start at tablet 37 → tablets 37, 237, 437, … .
+
+          Stratified example: a college has 300 first-year and 200 second-year students; sample of 50 with proportional allocation → 30 first-year and 20 second-year.
+      plausibility-check:
+        title: Is the sample biased?
+        body: |
+          A survey of medicine adherence done only at a city hospital pharmacy in the morning misses rural patients and workers: **selection bias**. Ask: Who could not be included? Does the method give every relevant group a chance? Larger samples reduce **random error**, but they cannot fix **bias** from a poor sampling method.
+    build:
+      title: Sampling plan
+      brief: Design a sampling plan for a survey of OTC antibiotic use in your district, choose and justify the method, calculate the allocation and list possible biases.
+    misconceptions:
+      - A bigger sample always removes bias
+      - Convenience samples represent the whole population
+    evidence:
+      look_for: [distinguishes sampling types, calculates allocation, identifies bias]
+
+  - title: Descriptive statistics - frequency distributions, central tendency, dispersion, skewness and kurtosis
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Plot it before summarising
+        body: |
+          Make a **frequency distribution** (table of values or class intervals with counts), then draw it: **histogram** (continuous data), **bar chart** (categories), **pie chart** (proportions), **frequency polygon**, **ogive** (cumulative frequency), **box plot** (median, quartiles, outliers), **stem-and-leaf**. The shape (symmetric, skewed, two peaks) guides which summary to use.
+      estimate:
+        title: Centre and spread
+        body: |
+          - **Mean** (average): sensitive to outliers. **Median**: middle value; robust. **Mode**: most frequent.
+          - **Range**: max − min. **Variance**: average squared deviation (sample: divide by **n − 1**, the **degrees of freedom**). **Standard deviation (SD)**: square root of variance. **Coefficient of variation** CV = SD/mean × 100%.
+          - **Quartiles**: Q1 (25th percentile), Q2 (median), Q3 (75th); interquartile range IQR = Q3 − Q1.
+          - **Skewness**: right (positive) tail → mean > median; left (negative) → mean < median. **Kurtosis**: peakedness/tail weight (leptokurtic, mesokurtic, platykurtic).
+      calculate-with-units:
+        title: Worked example
+        body: |
+          Five tablet weights (mg): 250, 252, 248, 251, 249.
+          Mean = 1250/5 = **250 mg**. Deviations: 0, 2, −2, 1, −1. Sum of squares = 0 + 4 + 4 + 1 + 1 = 10.
+          Sample variance = 10/(5 − 1) = **2.5 mg²**. SD = √2.5 = **1.58 mg**. CV = 1.58/250 × 100 = **0.63%**.
+
+          We divide by n − 1 because one degree of freedom is used up in estimating the mean.
+      plausibility-check:
+        title: Choosing the right summary
+        body: |
+          Hospital stay (days): 2, 3, 3, 4, 4, 5, 30. Mean = 7.3 days, median = 4 days. The one long stay pulls the mean up: report **median and IQR** for skewed data, **mean and SD** for roughly symmetric data. An SD larger than the mean for positive data (e.g. drug levels) hints at strong skew; consider a log scale.
+    build:
+      title: Descriptive statistics report
+      brief: For a dataset of at least 30 values, build a frequency table, histogram and box plot, calculate mean, median, mode, SD, CV, quartiles and skewness, and justify which summary to report.
+    misconceptions:
+      - The mean is always the best summary of a dataset
+      - Sample variance is calculated by dividing by n
+    evidence:
+      look_for: [plots distribution first, calculates measures correctly, chooses summary by shape]
+
+- n: 2
+  title: Probability and probability distributions
+  hours: 9
+  topics:
+  - title: Probability - classical and statistical, union, intersection, complement, conditional and marginal probability
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Venn diagrams and tables
+        body: |
+          Draw a **Venn diagram** for two events (A = patient has diabetes; B = patient has hypertension) and a **2 × 2 table** of counts. The overlap is A ∩ B (both), the whole area of both circles is A ∪ B (either), outside A is A' (complement).
+      estimate:
+        title: Rules of probability
+        body: |
+          - **Classical**: P(A) = favourable outcomes / total equally likely outcomes (rolling a die).
+          - **Statistical (empirical)**: P(A) = observed frequency / total trials (ADR rate from data).
+          - **Complement**: P(A') = 1 − P(A).
+          - **Union**: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).
+          - **Intersection** (independent events): P(A ∩ B) = P(A) × P(B).
+          - **Conditional**: P(A | B) = P(A ∩ B)/P(B).
+          - **Marginal**: probability of one event ignoring the other (row or column total / grand total).
+      calculate-with-units:
+        title: Worked example with a table
+        body: |
+          Of 200 patients: 60 have diabetes, 80 have hypertension, 30 have both.
+          - P(D) = 60/200 = **0.30**; P(H) = 80/200 = **0.40**.
+          - P(D ∩ H) = 30/200 = **0.15**.
+          - P(D ∪ H) = 0.30 + 0.40 − 0.15 = **0.55**.
+          - P(D | H) = 0.15/0.40 = **0.375**: among hypertensives, 37.5% have diabetes.
+          - P(neither) = 1 − 0.55 = **0.45**.
+      plausibility-check:
+        title: Sanity checks
+        body: |
+          Probabilities lie between 0 and 1. P(D) × P(H) = 0.12 ≠ 0.15, so diabetes and hypertension are **not independent** in this group (they occur together more than chance). Diagnostic tests use conditional probability: **sensitivity** = P(test + | disease), **specificity** = P(test − | no disease); do not confuse P(A | B) with P(B | A).
+    build:
+      title: Probability problem set
+      brief: Build a 2 by 2 table from a clinical scenario and calculate marginal, joint, union, complement and conditional probabilities, then test whether the events are independent.
+    misconceptions:
+      - P(A given B) is the same as P(B given A)
+      - Probabilities of two events can simply be added for P(A or B)
+    evidence:
+      look_for: [uses table and Venn diagram, applies union and conditional rules, checks independence]
+
+  - title: Discrete and continuous distributions - binomial, Poisson, normal and the standard normal (Z) distribution
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Shapes of distributions
+        body: |
+          Plot three shapes:
+          - **Binomial**: bars for number of "successes" in n trials (defective tablets in a sample of 10).
+          - **Poisson**: bars for counts of rare events in a fixed time or space (contaminated vials per batch).
+          - **Normal**: smooth, symmetric bell curve (tablet weights, heights).
+
+          A **PMF** (probability mass function) gives probability of each discrete value; a **PDF** (probability density function) describes continuous data, where probability is the **area** under the curve.
+      estimate:
+        title: Key formulas
+        body: |
+          - **Binomial**: P(X = k) = nCk · p^k · (1 − p)^(n − k); mean = np; variance = np(1 − p).
+          - **Poisson**: P(X = k) = e^(−λ) · λ^k / k!; mean = variance = λ.
+          - **Normal**: parameters μ (mean) and σ (SD); PDF f(x) = [1/(σ√(2π))] · e^(−(x − μ)²/(2σ²)). About **68%** within ±1σ, **95%** within ±1.96σ, **99.7%** within ±3σ.
+          - **Standard normal**: Z = (x − μ)/σ has mean 0, SD 1; read probabilities from the Z table.
+      calculate-with-units:
+        title: Worked problems
+        body: |
+          1. **Binomial**: defect rate 5%, sample 10 tablets. P(no defective) = 0.95¹⁰ = **0.599**; P(at least one) = **0.401**.
+          2. **Poisson**: on average 2 contaminated vials per 1000. P(0 in a lot of 1000) = e^(−2) = **0.135**.
+          3. **Normal**: tablet weight μ = 250 mg, σ = 5 mg. P(weight > 260 mg): Z = (260 − 250)/5 = 2 → area beyond Z = 2 is **0.0228** (2.28%).
+      plausibility-check:
+        title: Which model fits?
+        body: |
+          Use binomial when n is fixed and each trial is yes/no with constant p; Poisson for rare counts with no fixed upper limit; normal for continuous measurements that cluster symmetrically. Check: Poisson mean and variance should be similar in the data; normal data should give a roughly straight line on a Q–Q plot. Drug concentrations are often **log-normal** (normal after taking logs), which is why BE uses log-transformed AUC (BP602T).
+    build:
+      title: Distribution problem set
+      brief: Solve binomial, Poisson and normal problems from QC and clinical examples, and check whether a real dataset is approximately normal using a histogram and Q-Q plot.
+    misconceptions:
+      - All biological data are normally distributed
+      - The Poisson distribution can be used for any count data
+    evidence:
+      look_for: [selects correct distribution, calculates probabilities, checks normality]
+
+  - title: Sampling distributions - t, F and chi-square distributions
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Distributions of statistics
+        body: |
+          If we took many samples and calculated the mean each time, those means would form a **sampling distribution**, centred on the population mean with spread = **standard error** SE = σ/√n. Plot the **t distribution** for 2, 10 and 30 degrees of freedom alongside the normal: t has heavier tails with small df and approaches normal as df rises.
+      estimate:
+        title: Three key distributions
+        body: |
+          - **t distribution**: t = (x̄ − μ)/(s/√n), df = n − 1. Used when σ is unknown and samples are small: confidence intervals, t tests.
+          - **F distribution**: F = s₁²/s₂² (ratio of two variances), with two df values. Right-skewed, used in ANOVA and to compare variances.
+          - **Chi-square (χ²) distribution**: sum of squared standard normal values; right-skewed; df depends on categories. Used for goodness-of-fit, independence in contingency tables, and variance tests.
+      calculate-with-units:
+        title: Reading tables
+        body: |
+          - **t table**: df = 9, two-tailed α = 0.05 → t critical = **2.262**.
+          - **F table**: df (3, 20), α = 0.05 → F critical ≈ 3.10.
+          - **χ² table**: df = 1, α = 0.05 → χ² critical = **3.841**.
+
+          If your calculated statistic exceeds the critical value, the result is significant at that α level.
+      plausibility-check:
+        title: Degrees of freedom matter
+        body: |
+          Using the normal value 1.96 instead of t = 2.262 for a sample of 10 makes confidence intervals too narrow and finds "significance" too easily. Always use the correct df. Chi-square tests need expected counts of at least about 5 in most cells; otherwise use Fisher's exact test.
+    build:
+      title: Statistical table reading drill
+      brief: Read critical values from t, F and chi-square tables for ten given situations, explain the role of degrees of freedom, and compare t with z critical values for small samples.
+    misconceptions:
+      - The t distribution is the same as the normal distribution for any sample size
+      - Chi-square tests work well with very small expected counts
+    evidence:
+      look_for: [explains standard error, reads tables with correct df, matches distribution to use]
+
+- n: 3
+  title: Correlation and regression analysis
+  hours: 9
+  topics:
+  - title: Correlation - Pearson and Spearman coefficients, scatter plots and multiple correlation
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Scatter plot first
+        body: |
+          Plot one variable against another. Look for **direction** (positive: both rise; negative: one rises, other falls; none), **form** (linear or curved) and **outliers**. Example pairs: dose and plasma level (positive), age and creatinine clearance (negative), height and IQ (none).
+      estimate:
+        title: Two coefficients
+        body: |
+          - **Pearson's r**: strength of **linear** relationship between two continuous, roughly normal variables. r = Σ(x − x̄)(y − ȳ) / √[Σ(x − x̄)² Σ(y − ȳ)²]. Range −1 to +1. Rough guide: |r| < 0.3 weak, 0.3–0.7 moderate, > 0.7 strong.
+          - **Spearman's ρ (rank correlation)**: for ordinal data or non-normal/monotonic relationships. ρ = 1 − 6Σd²/[n(n² − 1)], where d = difference in ranks.
+          - **Multiple correlation (R)**: relationship between one variable and a combination of several others.
+      calculate-with-units:
+        title: Worked examples
+        body: |
+          **Pearson**: drug concentration (μg/mL) 2, 4, 6, 8, 10 vs absorbance 0.21, 0.40, 0.62, 0.79, 1.01 → r = **0.9994** (very strong positive).
+
+          **Spearman**: two examiners rank 6 students: A 1, 2, 3, 4, 5, 6; B 2, 1, 4, 3, 6, 5. Differences: −1, 1, −1, 1, −1, 1 → Σd² = 6. ρ = 1 − 6×6/[6×35] = 1 − 36/210 = **0.829**.
+      plausibility-check:
+        title: Correlation is not causation
+        body: |
+          Ice-cream sales and drowning deaths correlate (both rise in summer). A third variable (**confounder**) can create correlation. r measures only **linear** association: a perfect U-shaped relationship can give r ≈ 0. One outlier can create or hide correlation; always look at the scatter plot. Test significance of r (t = r√(n − 2)/√(1 − r²)) before claiming a relationship.
+    build:
+      title: Correlation analysis report
+      brief: Collect paired data, draw a scatter plot, calculate Pearson and Spearman coefficients, test significance and discuss possible confounders.
+    misconceptions:
+      - A high correlation proves one variable causes the other
+      - A correlation of zero means there is no relationship of any kind
+    evidence:
+      look_for: [plots before calculating, chooses Pearson or Spearman correctly, discusses causation]
+
+  - title: Regression - simple and multiple linear regression, least squares and overfitting
+    type: [T5, T10]
+    learn:
+      plot-first:
+        title: Fit a line through the scatter
+        body: |
+          **Regression** predicts a **dependent** variable (y) from one or more **independent** variables (x). Plot the scatter, draw the best-fit line (y = a + bx) that minimises the sum of squared vertical distances (**least squares**). A Beer's law calibration curve is a regression line you already use.
+      estimate:
+        title: Key quantities
+        body: |
+          - **Slope** b = Σ(x − x̄)(y − ȳ)/Σ(x − x̄)²; **intercept** a = ȳ − b·x̄.
+          - **Coefficient of determination** R² = proportion of variation in y explained by x (R² = r² in simple regression).
+          - Relationship: b = r × (SDy/SDx).
+          - **Residuals**: observed − predicted; should be random.
+          - **Multiple linear regression**: y = a + b₁x₁ + b₂x₂ + … (e.g. drug clearance from age, weight and creatinine).
+      calculate-with-units:
+        title: Calibration example
+        body: |
+          Using the data above (x = 2–10 μg/mL; y = absorbance): slope b = **0.0995 per μg/mL**, intercept a = **0.009**, R² = **0.9987**.
+
+          Unknown sample absorbance 0.50 → x = (0.50 − 0.009)/0.0995 = **4.93 μg/mL**.
+
+          Interpretation: each 1 μg/mL increase raises absorbance by about 0.10; 99.9% of variation in absorbance is explained by concentration.
+      plausibility-check:
+        title: Overfitting and underfitting
+        body: |
+          **Underfitting**: model too simple (a straight line for curved data) → high error everywhere. **Overfitting**: too many variables or too complex for the data → fits training data well but predicts new data poorly. Check residual plots, use a test set or cross-validation, and keep at least about 10–20 observations per predictor. Do not predict outside the range of x used (no extrapolation without justification).
+    build:
+      title: Regression and prediction exercise
+      brief: Fit a calibration line by least squares by hand and with software, calculate R squared, predict an unknown, examine residuals, and fit one multiple regression showing overfitting risk.
+    misconceptions:
+      - A high R squared means the model will predict new data well
+      - Regression lines can be used to predict far outside the data range
+    evidence:
+      look_for: [calculates slope intercept and R squared, checks residuals, explains overfitting]
+
+- n: 4
+  title: Inferential statistics
+  hours: 12
+  topics:
+  - title: Statistical estimation - point and interval estimates and confidence intervals
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Picture many intervals
+        body: |
+          Imagine 20 different samples from the same batch, each giving a 95% confidence interval drawn as a horizontal line. About 19 of the 20 lines will cross the true population mean; about 1 will miss it. That is what "95% confidence" means: the **method** captures the true value 95% of the time.
+      estimate:
+        title: Point and interval estimates
+        body: |
+          - **Point estimate**: a single value (sample mean x̄ estimates μ; sample proportion estimates population proportion).
+          - **Interval estimate**: a range likely to contain the parameter.
+          - CI for a mean (σ unknown): x̄ ± t(α/2, n − 1) × s/√n.
+          - Wider interval with higher confidence (99% vs 95%), smaller n, or larger SD.
+      calculate-with-units:
+        title: Worked example
+        body: |
+          Assay of 10 tablets: mean 98.6% of label claim, SD 1.2%. t(0.025, 9) = 2.262.
+          Margin = 2.262 × 1.2/√10 = 2.262 × 0.379 = **0.86%**.
+          95% CI = **97.74% to 99.46%**.
+
+          Interpretation: we are 95% confident the true batch mean lies between about 97.7% and 99.5%.
+      plausibility-check:
+        title: Using CIs in decisions
+        body: |
+          If the whole CI lies within specification (e.g. 95–105%), the batch mean is acceptable. In bioequivalence (BP602T), the 90% CI of the ratio must lie within 80–125%. A CI that includes the "no difference" value (0 for differences, 1 for ratios) means the result is not statistically significant at that level. Report CIs, not just p values: they show size and precision.
+    build:
+      title: Confidence interval worksheet
+      brief: Calculate 90%, 95% and 99% confidence intervals for a dataset, explain how n and SD change width, and use a CI to make a QC decision.
+    misconceptions:
+      - A 95% CI means there is a 95% chance the true value lies in this particular interval
+      - Narrower intervals come from choosing higher confidence levels
+    evidence:
+      look_for: [calculates CI with t, interprets correctly, links CI to decisions]
+
+  - title: Hypothesis testing - steps, type I and II errors, p values, sample size and power
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Two overlapping curves
+        body: |
+          Draw the distribution of the test statistic under the **null hypothesis (H₀)** and under an **alternative (H₁)**. Shade the tail area beyond the critical value under H₀ (**α**, type I error) and the area of H₁ below the critical value (**β**, type II error). **Power** = 1 − β. Increasing n narrows both curves and increases power.
+      estimate:
+        title: The steps
+        body: |
+          1. State **H₀** (no difference/effect) and **H₁**.
+          2. Choose **α** (usually 0.05) and one- or two-tailed test.
+          3. Check assumptions and choose the test.
+          4. Calculate the test statistic.
+          5. Find the **p value** (probability of a result at least this extreme if H₀ is true) or compare with critical value.
+          6. Decide: reject H₀ if p < α.
+          7. Interpret in context with effect size and CI.
+
+          **Type I error**: rejecting a true H₀ (false positive). **Type II error**: failing to reject a false H₀ (false negative).
+      calculate-with-units:
+        title: Sample size and power
+        body: |
+          Sample size for comparing two means (approximate): n per group = 2(Zα/2 + Zβ)² σ² / Δ².
+
+          For α = 0.05 (Z = 1.96), power 80% (Zβ = 0.84), SD σ = 10 mmHg, clinically important difference Δ = 5 mmHg:
+          n = 2 × (2.80)² × 100 / 25 = 2 × 7.84 × 4 = **62.7 → 63 per group** (add for dropouts).
+      plausibility-check:
+        title: What p values do and do not mean
+        body: |
+          p = 0.03 does **not** mean a 3% chance that H₀ is true, and it says nothing about the size of the effect. With huge samples, tiny unimportant differences become significant; with small samples, important differences may be missed (low power). Avoid **p-hacking** (trying many tests until one is significant); pre-specify the analysis and correct for multiple comparisons.
+    build:
+      title: Hypothesis testing plan
+      brief: Write hypotheses, choose alpha and test, calculate the required sample size for 80% power for a clinical comparison, and explain type I and II errors in that context.
+    misconceptions:
+      - A p value is the probability that the null hypothesis is true
+      - A non-significant result proves there is no difference
+    evidence:
+      look_for: [states hypotheses and errors correctly, calculates sample size, interprets p values properly]
+
+  - title: Parametric tests - one-sample, independent and paired t tests, one-way and two-way ANOVA
+    type: [T5, T10]
+    learn:
+      plot-first:
+        title: Box plots by group
+        body: |
+          Before testing, draw **box plots** or dot plots for each group. Look at centre, spread and outliers. Parametric tests assume: continuous data, approximately **normal** distribution in each group (or large samples), **equal variances** (for standard t and ANOVA), and independent observations (except paired designs).
+      estimate:
+        title: Which t test or ANOVA?
+        body: |
+          - **One-sample t test**: compare a sample mean with a fixed value (mean assay vs 100%).
+          - **Independent two-sample t test**: two separate groups (drug vs placebo).
+          - **Paired t test**: same subjects measured twice (BP before and after treatment).
+          - **One-way ANOVA**: three or more groups, one factor (three formulations). If significant, use **post hoc** tests (Tukey, Dunnett vs control).
+          - **Two-way ANOVA**: two factors and their **interaction** (drug × gender).
+
+          ANOVA compares variance **between** groups with variance **within** groups: F = MS_between / MS_within.
+      calculate-with-units:
+        title: Worked independent t test
+        body: |
+          % inhibition of paw oedema: test drug 78, 82, 75, 80, 85, 79 (mean 79.8); control-drug 72, 74, 70, 76, 73, 71 (mean 72.7). Independent t test (equal variances): t = **4.33**, df = 10, p = **0.0015**.
+
+          Conclusion: the test drug gave significantly greater inhibition (p < 0.05); difference about 7.2 percentage points. Report the CI of the difference as well.
+      plausibility-check:
+        title: Common mistakes
+        body: |
+          - Using an independent t test on paired data (loses power).
+          - Running several t tests instead of ANOVA (inflates type I error: three comparisons at α 0.05 give about 14% chance of at least one false positive).
+          - Ignoring unequal variances (use **Welch's t test**).
+          - Ignoring a significant interaction in two-way ANOVA.
+
+          In BP510P animal studies, one-way ANOVA with Dunnett's test against control is common.
+    build:
+      title: t test and ANOVA case studies
+      brief: Choose and perform the correct t test or ANOVA for four pharmaceutical datasets, check assumptions, run post hoc tests where needed and write results in journal style.
+    misconceptions:
+      - Multiple t tests are as good as one ANOVA
+      - Paired and independent t tests can be used interchangeably
+    evidence:
+      look_for: [checks assumptions, selects correct test, reports results with effect size]
+
+  - title: Non-parametric tests - Mann-Whitney, Wilcoxon, Kruskal-Wallis, Friedman and chi-square
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: When the data look wrong for t tests
+        body: |
+          Plot your data: strongly skewed, ordinal (pain scores 0–10), small samples with outliers, or categories rather than measurements. These call for **non-parametric (distribution-free)** tests, which usually work on **ranks** or **counts** and compare medians or distributions rather than means.
+      estimate:
+        title: Parametric equivalents
+        body: |
+          | Situation | Parametric | Non-parametric |
+          |---|---|---|
+          | Two independent groups | independent t | **Mann–Whitney U** |
+          | Two related measurements | paired t | **Wilcoxon signed-rank** |
+          | 3+ independent groups | one-way ANOVA | **Kruskal–Wallis** |
+          | 3+ related measurements | repeated-measures ANOVA | **Friedman** |
+          | Categorical association | — | **Chi-square test** (or Fisher's exact) |
+      calculate-with-units:
+        title: Chi-square example
+        body: |
+          ADR occurrence with two drugs: Drug A: 30 ADR, 20 no ADR; Drug B: 15 ADR, 35 no ADR (n = 100).
+          Expected (A, ADR) = (50 × 45)/100 = 22.5, and similarly for other cells (22.5, 27.5, 22.5, 27.5).
+          χ² = Σ(O − E)²/E = **9.09**, df = 1, p ≈ **0.003** (> 3.841 critical).
+
+          Conclusion: ADR rates differ significantly between drugs (60% vs 30%).
+      plausibility-check:
+        title: Trade-offs
+        body: |
+          Non-parametric tests need fewer assumptions but have **less power** when parametric assumptions are actually met. Chi-square needs expected counts ≥ 5 in most cells; for 2 × 2 tables with small counts, use **Fisher's exact test**. Ties in ranks need corrections (software handles this). Always state which test was used and why.
+    build:
+      title: Non-parametric test selection and analysis
+      brief: For five datasets decide whether a parametric or non-parametric test is needed, perform the tests including one chi-square, and justify each choice.
+    misconceptions:
+      - Non-parametric tests are always better because they have fewer assumptions
+      - Chi-square tests can be used on means or percentages directly
+    evidence:
+      look_for: [matches non-parametric test to design, calculates chi-square, checks expected counts]
+
+- n: 5
+  title: Research methodology
+  hours: 6
+  topics:
+  - title: Research types and designs, and the decision tree for choosing statistical tests
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Start with the question
+        body: |
+          **Research** is a systematic investigation to establish facts or reach new conclusions. Types: **basic** and **applied**; **qualitative** and **quantitative**; **descriptive**, **analytical**, **experimental**.
+
+          A good research question (PICO for clinical studies: **P**opulation, **I**ntervention, **C**omparison, **O**utcome) determines the design, the sample, the data and the analysis. Limits: every design has biases; no study answers everything.
+      choose-method:
+        title: Matching design to question
+        body: |
+          - **Descriptive** (what is happening?): case reports, case series, cross-sectional surveys (prevalence of self-medication among students).
+          - **Observational analytical** (is there an association?): **cohort** (follow exposed and unexposed forward), **case-control** (compare cases with controls for past exposure).
+          - **Experimental** (does it cause?): **randomised controlled trials**, laboratory experiments with controls, quasi-experiments.
+
+          Steps: question → design → population and sample → sample size and sampling method → data collection tools → analysis plan → ethics approval.
+      replicate:
+        title: Decision tree for statistical tests
+        body: |
+          Ask in order:
+          1. **What is the aim?** Compare groups, find association, or predict?
+          2. **What type is the outcome?** Continuous, ordinal or categorical?
+          3. **How many groups?** Two or more?
+          4. **Independent or paired?**
+          5. **Normal?** (parametric or non-parametric)
+
+          Example: compare mean HbA1c (continuous, normal) between 3 independent diet groups → **one-way ANOVA**. Pain score (ordinal) before and after → **Wilcoxon signed-rank**. Smoking (yes/no) vs lung disease (yes/no) → **chi-square**.
+      interpret:
+        title: Reading a published study
+        body: |
+          A cross-sectional survey finds that students who use energy drinks have lower exam scores (p = 0.01). Interpretation: an **association**, not proof that energy drinks cause low scores (reverse causation and confounders such as sleep are possible). An RCT would be needed to show cause.
+      judge-and-investigate:
+        title: Judge the design
+        body: |
+          For any study ask: Does the design match the question? Is the sample representative and large enough? Were confounders controlled? Was the right test used? Were outcomes pre-specified? Investigate mismatches (e.g. causal claims from a survey) and note them in your critique.
+    build:
+      title: Research proposal outline
+      brief: Write a PICO-based research question for a pharmacy topic, choose and justify the design, sampling and sample size, and use the decision tree to select the statistical tests.
+    misconceptions:
+      - Observational studies can prove cause and effect
+      - The statistical test can be chosen after seeing the data
+    evidence:
+      look_for: [writes clear question, matches design to aim, selects tests via decision tree]
+
+  - title: Scientific report writing, plagiarism, referencing, journal selection and databases
+    type: [T8, T9]
+    learn:
+      case:
+        title: Writing up your project
+        body: |
+          Ananya finished her Research Project I on paracetamol dissolution and must write a report and a short paper. The standard structure is **IMRaD**: **Introduction** (why), **Methods** (how, in enough detail to repeat), **Results** (what, with tables and figures), **Discussion** (meaning, limitations, comparison with others), plus Title, Abstract, Keywords, References, Acknowledgements and conflict-of-interest statement.
+      roleplay:
+        title: Supervisor and student
+        body: |
+          Role-play a meeting: the student shows a draft whose introduction copies sentences from three papers without quotation marks. The supervisor explains **plagiarism** (presenting others' words, ideas or data as your own, including self-plagiarism), the **UGC Promotion of Academic Integrity and Prevention of Plagiarism Regulations, 2018** (similarity thresholds and penalties), and helps the student paraphrase and cite properly. Swap roles.
+      apply-tool:
+        title: References and journals
+        body: |
+          - **Referencing styles**: **Vancouver** (numbered, common in medicine and pharmacy), **APA** (author–year), Harvard. Use a reference manager (Zotero, Mendeley).
+          - **Databases and abstracting services**: PubMed/MEDLINE, Scopus, Web of Science, Embase, Google Scholar, Chemical Abstracts, IPA (International Pharmaceutical Abstracts), Cochrane Library, Shodhganga (Indian theses).
+          - **Choosing a journal**: scope fit, indexing (Scopus, Web of Science, PubMed), peer review, publication fees, impact metrics; avoid **predatory journals** (check against UGC-CARE and DOAJ, beware of guaranteed fast acceptance).
+      reflect:
+        title: Integrity in research
+        body: |
+          Reflect: Why do fabrication (inventing data), falsification (changing data) and plagiarism harm patients and science? How will you keep raw data, lab notebooks and analysis files so others can check your work? Write three personal rules for honest research and reporting.
+    build:
+      title: Mini research paper
+      brief: Write a short IMRaD report of a lab experiment with properly formatted Vancouver references, run a plagiarism check, and justify the choice of one suitable indexed journal.
+    misconceptions:
+      - Changing a few words of a copied paragraph removes plagiarism
+      - Any journal that accepts a paper quickly is a good choice
+    evidence:
+      look_for: [structures report in IMRaD, cites correctly, identifies predatory journals]
+
+  - title: Experimental designs for screening and optimisation - Plackett-Burman, factorial, D-optimal, simplex, central composite and response surface
+    type: [T5, T4]
+    learn:
+      plot-first:
+        title: Picture the design space
+        body: |
+          For two factors (binder % and compression force), draw a square: corners are low/high combinations, centre point is the middle. A **2² factorial** runs the 4 corners; a **central composite design** adds axial (star) points and centre points so curvature can be modelled. Plot the response (e.g. dissolution) as a **contour plot** or **3D response surface**.
+      estimate:
+        title: Choosing a design
+        body: |
+          - **Screening** (which of many factors matter?): **Plackett–Burman** (e.g. up to 11 factors in 12 runs, main effects only), **fractional factorial**.
+          - **Full factorial** (2ᵏ): all combinations; estimates main effects and **interactions**.
+          - **Optimisation** (best settings): **central composite design (CCD)**, **Box–Behnken**, **response surface methodology (RSM)** with quadratic models.
+          - **D-optimal**: computer-generated for constrained or irregular spaces (e.g. mixture designs where components sum to 100%).
+          - **Sequential simplex**: moves step by step toward the optimum without a full model.
+          - **Blocking**: groups runs to remove nuisance variation (different days or batches). **Confounding**: some effects cannot be separated in fractional designs.
+      calculate-with-units:
+        title: Main effects in a 2² factorial
+        body: |
+          Dissolution at 30 min (%): binder low/force low 85; binder high/force low 75; binder low/force high 80; binder high/force high 60.
+
+          Main effect of binder = average(high) − average(low) = (75 + 60)/2 − (85 + 80)/2 = 67.5 − 82.5 = **−15%**.
+          Main effect of force = (80 + 60)/2 − (85 + 75)/2 = 70 − 80 = **−10%**.
+          Interaction = [(60 − 80) − (75 − 85)]/2 = (−20 + 10)/2 = **−5%** (force hurts dissolution more at high binder).
+      plausibility-check:
+        title: Using the results wisely
+        body: |
+          Check the model with **ANOVA** (significant terms, lack of fit), residual plots and **confirmation runs** at the predicted optimum. Optimisation results are valid only within the studied ranges (design space, ICH Q8). Randomise run order to avoid time trends. These designs connect to QbD (BP505T) and AI formulation models (BP604T).
+    build:
+      title: Factorial design study
+      brief: Plan a 2-squared or 2-cubed factorial experiment for a formulation, calculate main and interaction effects from results, plot a response surface and run a confirmation batch.
+    misconceptions:
+      - Changing one factor at a time finds the true optimum
+      - Plackett-Burman designs can estimate interactions
+    evidence:
+      look_for: [chooses screening or optimisation design, calculates effects, validates prediction]

@@ -1,0 +1,30 @@
+{
+  "_note": "INTERNAL. Default method per topic type (version 1.0), taken from the Pharmacy Learning Methodology Model. Extra variants start as drafts and need LearnSelf team approval before the selector may use them. Never shown to students, teachers or admins.",
+  "approved_by": "LearnSelf team (initial set)",
+  "methods": [
+    { "type": "T1", "slug": "predict-before-reveal", "default": true, "description": "Rule first, predict before reveal, vary one group, anchor to a real drug.",
+      "steps": { "learn": ["rule", "predict", "reveal-compare", "vary-one-group", "real-drug-anchor"], "lab_fields": ["expectation", "observations", "result", "deviation", "why"], "build": "analogue-proposal" } },
+    { "type": "T2", "slug": "mechanism-first", "default": true, "description": "Normal flow map, what-if-this-step-fails, patient thread, read real lab values.",
+      "steps": { "learn": ["normal-flow-map", "break-point", "patient-thread", "lab-value-link"], "lab_fields": ["expectation", "observations", "calculation", "result", "why"], "build": "patient-explainer" } },
+    { "type": "T2", "slug": "case-first", "default": false, "status": "draft", "description": "Start from a patient case, then build the normal flow map backwards.",
+      "steps": { "learn": ["patient-thread", "break-point", "normal-flow-map", "lab-value-link"], "lab_fields": ["expectation", "observations", "calculation", "result", "why"], "build": "patient-explainer" } },
+    { "type": "T3", "slug": "mechanism-chain", "default": true, "description": "Target to side effects chain, one prototype per class, dose-response reading.",
+      "steps": { "learn": ["physiology-backlink", "mechanism-chain", "prototype", "class-differences", "dose-response"], "lab_fields": ["expectation", "observations", "result", "why"], "build": "class-comparison" } },
+    { "type": "T4", "slug": "design-make-test-fix", "default": true, "description": "Patient first, design with reasons, batch record, test against IP, fix one variable.",
+      "steps": { "learn": ["patient-need", "design-with-reasons", "make", "test", "fix"], "lab_fields": ["formula-reasons", "observations", "result", "deviation", "why"], "build": "improved-formulation" } },
+    { "type": "T5", "slug": "estimate-calculate-check", "default": true, "description": "Estimate, calculate with units, check plausibility, plot before computing.",
+      "steps": { "learn": ["estimate", "calculate-with-units", "plausibility-check", "plot-first"], "lab_fields": ["estimate", "observations", "calculation", "result", "deviation"], "build": "calculator-tool" } },
+    { "type": "T6", "slug": "observe-compare-identify", "default": true, "description": "Describe features, compare look-alikes, identify by key, confirm by test.",
+      "steps": { "learn": ["observe-describe", "compare-lookalikes", "identify-by-key", "confirm-test"], "lab_fields": ["observations", "photos", "result", "why"], "build": "digital-herbarium" } },
+    { "type": "T7", "slug": "method-run-judge", "default": true, "description": "Choose and justify the method, replicate, interpret real data, judge against limits.",
+      "steps": { "learn": ["question-and-limit", "choose-method", "replicate", "interpret", "judge-and-investigate"], "lab_fields": ["method-reason", "observations", "calculation", "result", "deviation"], "build": "sop-or-oos-report" } },
+    { "type": "T8", "slug": "case-roleplay-reflect", "default": true, "description": "Case, role-play, apply a tool, reflect. Educational only.",
+      "steps": { "learn": ["case", "roleplay", "apply-tool", "reflect"], "lab_fields": ["scenario", "what-was-said", "reflection"], "build": "patient-leaflet" } },
+    { "type": "T9", "slug": "rule-reason-scenario", "default": true, "description": "Reason behind the rule, scenario judgement, mock audit.",
+      "steps": { "learn": ["rule-and-reason", "scenario-judgement", "mock-audit"], "lab_fields": ["scenario", "rule-applied", "why"], "build": "compliance-checklist" } },
+    { "type": "T10", "slug": "run-modify-build", "default": true, "description": "Run a notebook, modify it, build on own pharmacy data, interpret.",
+      "steps": { "learn": ["run", "modify", "own-data", "interpret"], "lab_fields": ["code", "result", "interpretation"], "build": "small-tool" } },
+    { "type": "T11", "slug": "discover-validate-pitch", "default": true, "description": "Real problem, validate with users, prototype from earlier builds, pitch.",
+      "steps": { "learn": ["discover-problem", "validate", "prototype", "pitch"], "lab_fields": ["user-evidence", "changes-made"], "build": "startup-concept" } }
+  ]
+}

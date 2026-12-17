@@ -1,0 +1,1317 @@
+# BP405T Systemic Pharmacology I (PCI 2026, Sem IV). DRAFT for faculty review.
+# Patients are fictional. Doses are teaching examples from standard guidance, not dosing advice for real patients; always check current national and international guidelines.
+code: BP405T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Pharmacology of drugs acting on the peripheral nervous system
+  hours: 10
+  topics:
+  - title: Organisation of the PNS, neurohumoral transmission, co-transmission and NANC transmitters
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Two divisions, two main transmitters
+        body: |
+          The **autonomic nervous system** (BP104T, BP203T) has:
+
+          - **Sympathetic** (thoracolumbar): short preganglionic fibres release **acetylcholine (ACh)** onto **nicotinic (N_N)** receptors in ganglia; long postganglionic fibres release **noradrenaline (NA)** onto **α and β** receptors (exception: sweat glands use ACh). The **adrenal medulla** releases adrenaline into blood.
+          - **Parasympathetic** (craniosacral): long preganglionic and short postganglionic fibres, both cholinergic; postganglionic ACh acts on **muscarinic** receptors.
+          - **Somatic** motor nerves release ACh onto **N_M** receptors at the neuromuscular junction.
+      mechanism-chain:
+        title: Steps of neurotransmission and drug targets
+        body: |
+          Each step is a drug target:
+
+          | Step | Cholinergic example | Adrenergic example |
+          |---|---|---|
+          | Synthesis | Choline uptake (blocked by hemicholinium) | Tyrosine hydroxylase (blocked by metirosine) |
+          | Storage | Vesicular transport (vesamicol) | **VMAT** (blocked by **reserpine**) |
+          | Release | Blocked by **botulinum toxin** | Blocked by guanethidine |
+          | Receptor | Agonists and antagonists | Agonists and antagonists |
+          | Termination | **Acetylcholinesterase** (anticholinesterases) | **Reuptake** (cocaine, tricyclics), MAO, COMT |
+      prototype:
+        title: Receptor map
+        body: |
+          | Receptor | Main locations | Effect |
+          |---|---|---|
+          | **M₂** | Heart | ↓ heart rate |
+          | **M₃** | Glands, smooth muscle, endothelium | Secretion, contraction (bronchi, gut, bladder), vasodilation via NO |
+          | **α₁** | Blood vessels, bladder neck, iris dilator | Vasoconstriction, contraction, mydriasis |
+          | **α₂** | Presynaptic nerve endings, CNS | ↓ NA release, ↓ sympathetic outflow |
+          | **β₁** | Heart, kidney (renin) | ↑ rate and force, ↑ renin |
+          | **β₂** | Bronchi, uterus, skeletal muscle vessels, liver | Relaxation, glycogenolysis, tremor |
+          | **β₃** | Fat, bladder | Lipolysis, bladder relaxation |
+      class-differences:
+        title: Co-transmission and NANC transmitters
+        body: |
+          Many nerves release more than one transmitter (**co-transmission**): sympathetic nerves release NA with **ATP** and **neuropeptide Y**; parasympathetic nerves release ACh with **VIP**.
+
+          **Non-adrenergic, non-cholinergic (NANC)** transmitters include **nitric oxide** (gut relaxation, penile erection: the basis of sildenafil's action), **VIP**, **ATP**, **substance P** and **CGRP** (migraine, Unit IV). Some drug responses that "do not fit" classic autonomic pharmacology are explained by NANC transmission.
+      dose-response:
+        title: Predicting effects from receptors
+        body: |
+          Using the receptor map, predict the effects of: a non-selective muscarinic blocker (dry mouth, fast heart, urinary retention); a β₂ agonist at high dose (tremor, palpitations through some β₁ action, low potassium); an α₁ blocker (postural hypotension, easier urination).
+
+          Receptor selectivity is **dose-dependent**: "selective" drugs lose selectivity at higher doses.
+    build:
+      title: Autonomic drug-target map
+      brief: Draw cholinergic and adrenergic nerve endings showing synthesis, storage, release, receptors and termination, mark one drug at each step, and list the expected effects on four organs.
+    misconceptions:
+      - All sympathetic postganglionic fibres release noradrenaline
+      - Selective drugs act only on one receptor at any dose
+    evidence:
+      look_for: [maps receptors to organs and effects, places drugs at transmission steps]
+
+  - title: Parasympathomimetic drugs
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Rest and digest
+        body: |
+          Parasympathetic activity slows the heart, constricts pupils and bronchi, increases secretions (saliva, sweat, gut, bronchial), increases gut movement and contracts the bladder. Drugs that copy or enhance these effects are **parasympathomimetics (cholinergic drugs)**.
+      mechanism-chain:
+        title: Direct and indirect agents
+        body: |
+          - **Direct muscarinic agonists**: **bethanechol** (urinary retention, gut atony), **pilocarpine** (glaucoma, dry mouth in Sjögren's syndrome), carbachol (eye surgery).
+          - **Indirect (anticholinesterases)**: increase ACh at all cholinergic synapses: **neostigmine**, **pyridostigmine** (myasthenia gravis, reversal of neuromuscular block), **physostigmine** (anticholinergic poisoning), **donepezil**, **rivastigmine**, **galantamine** (Alzheimer's disease: modest benefit).
+          - **Irreversible**: organophosphates (poisoning, BP402T).
+      prototype:
+        title: Neostigmine
+        body: |
+          **Neostigmine** reversibly inhibits acetylcholinesterase. ACh builds up at muscarinic and nicotinic synapses, including the neuromuscular junction.
+
+          Uses: myasthenia gravis, reversing non-depolarising neuromuscular blockers after surgery (given with **glycopyrrolate** to block unwanted muscarinic effects such as bradycardia and secretions), post-operative urinary retention. Being quaternary, it does not enter the brain.
+      class-differences:
+        title: Adverse effects and cautions
+        body: |
+          Excess muscarinic activity: **DUMBELS**: Diarrhoea, Urination, Miosis, Bronchospasm and Bradycardia, Emesis, Lacrimation, Salivation and Sweating.
+
+          Avoid or use with care in **asthma**, bradycardia and heart block, **peptic ulcer**, intestinal or urinary **obstruction**. **Atropine** is the antidote for muscarinic excess.
+      dose-response:
+        title: Too much is a crisis
+        body: |
+          In myasthenia gravis, too little pyridostigmine gives weakness (myasthenic crisis), but too much also gives weakness (**cholinergic crisis**: depolarisation block at the neuromuscular junction) plus DUMBELS signs. Both can affect breathing.
+
+          Draw a curve of muscle strength against dose: strength rises, peaks, then falls at excessive doses. Careful titration and recognising which side of the curve the patient is on are vital.
+    build:
+      title: Cholinergic drug chart
+      brief: Make a chart of six cholinergic drugs with mechanism, main use, route, key adverse effects and contraindications, and explain the shape of the dose-strength curve in myasthenia gravis.
+    misconceptions:
+      - Anticholinesterases act only on muscarinic receptors
+      - More pyridostigmine always gives more strength
+    evidence:
+      look_for: [separates direct and indirect agents, lists DUMBELS and contraindications]
+
+  - title: Parasympatholytic (antimuscarinic) drugs
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Blocking rest and digest
+        body: |
+          Antimuscarinic drugs block M receptors, producing the opposite of parasympathetic effects: faster heart, dilated pupils (mydriasis) and loss of focusing (cycloplegia), dry secretions, relaxed bronchi, gut and bladder.
+      mechanism-chain:
+        title: Uses by organ
+        body: |
+          | Use | Drugs |
+          |---|---|
+          | Bradycardia, organophosphate poisoning, pre-anaesthetic | **Atropine** |
+          | Motion sickness | **Hyoscine** (transdermal patch) |
+          | COPD, asthma add-on | **Ipratropium**, **tiotropium** |
+          | Eye examination | **Tropicamide**, cyclopentolate |
+          | Overactive bladder | **Oxybutynin**, tolterodine, solifenacin |
+          | Intestinal colic | **Dicyclomine**, hyoscine butylbromide |
+          | Reduce secretions before surgery | **Glycopyrrolate** |
+          | Drug-induced parkinsonism | **Trihexyphenidyl**, benztropine |
+      prototype:
+        title: Atropine
+        body: |
+          **Atropine** is a competitive muscarinic antagonist (BP304T: shifts the ACh curve to the right). In **organophosphate poisoning**, large and repeated doses are titrated until secretions dry and the chest is clear: the end-point is drying of secretions, not pupil size. In symptomatic bradycardia, small IV doses raise heart rate.
+
+          Its effects appear in a dose order: small doses dry the mouth; larger doses speed the heart and dilate pupils; toxic doses cause confusion, fever and delirium.
+      class-differences:
+        title: Adverse effects and the elderly
+        body: |
+          Dry mouth, blurred vision, constipation, **urinary retention**, tachycardia, **confusion**, reduced sweating (heat stroke risk).
+
+          **Contraindications**: **angle-closure glaucoma**, **benign prostatic hyperplasia** with retention, myasthenia gravis, paralytic ileus.
+
+          In older adults like Kamala, anticholinergic burden from several drugs (bladder drugs, some antihistamines, tricyclics) increases confusion and falls (BP402T).
+      dose-response:
+        title: Isolated tissue simulation
+        body: |
+          In BP410P-6 you study spasmogens (ACh, histamine) and spasmolytics on rabbit jejunum, and in BP410P-7 you calculate the **pA₂** of atropine by **Schild plot**: the negative log of the antagonist concentration that requires doubling the agonist dose. A Schild plot slope of about 1 indicates competitive antagonism.
+    build:
+      title: Antimuscarinic use and safety card
+      brief: Create a card matching eight antimuscarinic drugs to their uses, listing adverse effects and contraindications, and explain the pA2 and Schild plot result from your simulation.
+    misconceptions:
+      - Atropine dose in organophosphate poisoning is fixed and small
+      - Antimuscarinics are safe in all older patients
+    evidence:
+      lab: [BP410P-6, BP410P-7]
+      look_for: [matches drug to organ use, names contraindications, interprets pA2]
+
+  - title: Sympathomimetic drugs
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Fight or flight
+        body: |
+          Sympathetic activation raises heart rate and force, constricts most vessels (α₁) while dilating vessels in muscle (β₂), relaxes bronchi, dilates pupils, raises blood glucose and mobilises fat. Sympathomimetics copy these effects, directly (on receptors) or indirectly (releasing NA).
+      mechanism-chain:
+        title: Main drugs and uses
+        body: |
+          | Drug | Main receptors | Uses |
+          |---|---|---|
+          | **Adrenaline** | α, β | **Anaphylaxis**, cardiac arrest, with local anaesthetics |
+          | **Noradrenaline** | α₁ > β₁ | **Septic shock** (first-line vasopressor) |
+          | **Dopamine** | D₁, β₁, α₁ (dose-dependent) | Shock (less used now) |
+          | **Dobutamine** | β₁ | Cardiogenic shock, acute heart failure |
+          | **Salbutamol, terbutaline** | β₂ | Asthma, COPD; terbutaline also delays preterm labour |
+          | **Salmeterol, formoterol** | β₂ (long-acting) | Asthma (with ICS), COPD |
+          | **Phenylephrine** | α₁ | Nasal decongestion, mydriasis, hypotension in anaesthesia |
+          | **Ephedrine** | Mixed, indirect | Hypotension during spinal anaesthesia |
+          | **Clonidine** | Central α₂ | Hypertension, withdrawal states |
+      prototype:
+        title: Adrenaline in anaphylaxis
+        body: |
+          In anaphylaxis, mast cell mediators cause vasodilation, leaky vessels, bronchospasm and swelling. **Adrenaline** reverses all of these: α₁ constricts vessels and reduces swelling, β₁ supports the heart, β₂ opens the airways and reduces mediator release.
+
+          Adult dose: **0.5 mg IM** (0.5 mL of 1 mg/mL) into the outer thigh, repeated after 5 minutes if needed; children 0.01 mg/kg (maximum 0.5 mg). It is the **first** and most important drug; antihistamines and steroids are only add-ons.
+      class-differences:
+        title: Adverse effects
+        body: |
+          Palpitations, arrhythmias, hypertension, anxiety, tremor, headache; tissue necrosis if noradrenaline leaks from a vein (treat with phentolamine infiltration); hypokalaemia and hyperglycaemia with high-dose β₂ agonists.
+
+          Interactions: **non-selective β-blockers** make adrenaline less effective and can cause severe hypertension (unopposed α); **MAO inhibitors** with indirect sympathomimetics → hypertensive crisis.
+      dose-response:
+        title: Dopamine's dose ladder
+        body: |
+          Dopamine shows how dose changes receptor effects: at low infusion rates mainly D₁ (renal and splanchnic vasodilation), at moderate rates β₁ (↑ heart force), at high rates α₁ (vasoconstriction).
+
+          In BP410P-3 you study drugs on blood pressure and heart rate in a simulated anaesthetised dog: record the effect of adrenaline before and after an α-blocker ("adrenaline reversal": the BP rise becomes a fall because β₂ vasodilation is unmasked).
+    build:
+      title: Sympathomimetic receptor profile chart
+      brief: Chart receptor activity and uses of nine sympathomimetics, write the anaphylaxis adrenaline protocol for adults and children, and explain adrenaline reversal from your simulation.
+    misconceptions:
+      - Antihistamines are the first drug for anaphylaxis
+      - Adrenaline should be given orally in emergencies
+    evidence:
+      lab: [BP410P-3]
+      look_for: [matches receptor to effect, gives correct anaphylaxis management, explains dopamine dose ladder]
+
+  - title: Sympatholytic drugs - alpha- and beta-blockers
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Blocking the brake release
+        body: |
+          Blocking α₁ receptors relaxes vessels and the bladder neck; blocking β₁ slows the heart, reduces force and renin release; blocking β₂ can tighten bronchi and blunt the body's response to low blood sugar.
+      mechanism-chain:
+        title: α-blockers
+        body: |
+          - **Prazosin, terazosin, doxazosin** (α₁): hypertension, **benign prostatic hyperplasia (BPH)**. First-dose postural hypotension: start at bedtime.
+          - **Tamsulosin** (α₁A, prostate-selective): BPH with less effect on BP; **floppy iris** during cataract surgery.
+          - **Phentolamine** (non-selective, reversible): phaeochromocytoma crisis, noradrenaline extravasation.
+          - **Phenoxybenzamine** (irreversible): preparation for phaeochromocytoma surgery.
+
+          In BP410P-8 you calculate the pA₂ of **prazosin** by Schild plot.
+      prototype:
+        title: β-Blockers in practice
+        body: |
+          | Group | Examples |
+          |---|---|
+          | Non-selective | Propranolol, timolol, nadolol |
+          | β₁-selective | Atenolol, **metoprolol**, **bisoprolol**, nebivolol |
+          | With α-blocking action | Labetalol, **carvedilol** |
+
+          **Uses**: hypertension, angina, after MI, **heart failure** (bisoprolol, carvedilol, metoprolol succinate: started at very low doses and increased slowly), atrial fibrillation rate control, essential tremor, migraine prevention, thyrotoxicosis symptoms, performance anxiety, **glaucoma** (timolol), portal hypertension (propranolol).
+      class-differences:
+        title: Adverse effects and cautions
+        body: |
+          - **Bronchospasm** (avoid non-selective agents in asthma; use selective ones with caution).
+          - Bradycardia, heart block, fatigue, cold extremities, vivid dreams (lipophilic agents).
+          - **Masking of hypoglycaemia** symptoms (tremor, palpitations) in diabetes: sweating remains.
+          - **Rebound** angina or tachycardia if stopped suddenly (BP304T).
+          - Interaction: **verapamil or diltiazem** + β-blocker → severe bradycardia or heart block.
+      dose-response:
+        title: Start low, go slow in heart failure
+        body: |
+          In heart failure, β-blockers initially reduce heart force and can worsen symptoms, but over weeks to months they improve heart function and reduce deaths. Doses are therefore **doubled every 2–4 weeks** from a small start, as tolerated.
+
+          Sketch symptom score and survival over time after starting bisoprolol: a short dip, then sustained benefit.
+    build:
+      title: Blocker selection guide
+      brief: Prepare a guide for choosing an alpha- or beta-blocker for six patients (BPH, asthma with hypertension, heart failure, glaucoma, migraine, diabetes on insulin), with reasons and one monitoring point each.
+    misconceptions:
+      - Beta-blockers are always contraindicated in heart failure
+      - Tamsulosin is mainly used to lower blood pressure
+    evidence:
+      lab: [BP410P-8]
+      look_for: [matches blocker to patient, names cautions, explains slow titration in HF]
+
+  - title: Skeletal muscle relaxants - peripheral and central
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: From nerve to muscle contraction
+        body: |
+          At the **neuromuscular junction**, ACh binds **N_M receptors** → muscle membrane depolarises → action potential → **Ca²⁺ release** from the sarcoplasmic reticulum (via **ryanodine receptors**) → contraction. Muscle tone is also controlled by spinal reflexes and descending pathways (BP203T).
+      mechanism-chain:
+        title: Three groups
+        body: |
+          - **Neuromuscular blockers** (used only in anaesthesia and intensive care):
+            - **Depolarising**: **succinylcholine**: brief fasciculations, then paralysis; very short acting (plasma cholinesterase).
+            - **Non-depolarising** (competitive): **atracurium**, cisatracurium (broken down in plasma by Hofmann elimination: useful in kidney or liver failure), **vecuronium**, **rocuronium**, pancuronium; d-tubocurarine historically.
+          - **Directly acting**: **dantrolene** blocks Ca²⁺ release (ryanodine receptor).
+          - **Centrally acting** (spasticity, muscle spasm): **baclofen** (GABA-B agonist), **tizanidine** (α₂ agonist), **diazepam**, chlorzoxazone, methocarbamol, thiocolchicoside.
+      prototype:
+        title: Reversal and malignant hyperthermia
+        body: |
+          Non-depolarising block is reversed with **neostigmine + glycopyrrolate**, or rocuronium and vecuronium with **sugammadex**, which encapsulates the drug.
+
+          **Malignant hyperthermia**: a rare inherited reaction to **succinylcholine** and volatile anaesthetics: muscle rigidity, very high temperature, high CO₂. Treatment: stop the triggers and give **IV dantrolene** urgently.
+      class-differences:
+        title: Adverse effects
+        body: |
+          - **Succinylcholine**: hyperkalaemia (dangerous in burns, crush injury, neuromuscular disease), muscle pains, prolonged apnoea in **pseudocholinesterase deficiency** (BP304T idiosyncrasy), malignant hyperthermia.
+          - Non-depolarisers: histamine release (atracurium, tubocurarine: hypotension), residual weakness.
+          - Central relaxants: **drowsiness**, dizziness, dependence (diazepam), withdrawal seizures if **baclofen** is stopped suddenly; **thiocolchicoside** is restricted to short courses and avoided in pregnancy because of genotoxicity concerns.
+      dose-response:
+        title: Rota-rod and the dose
+        body: |
+          In BP410P-5 you evaluate muscle relaxant activity on a simulated **rota-rod**: animals given increasing doses stay on the rotating rod for shorter times. Plot fall-off time against log dose and estimate the dose giving half-maximal effect.
+
+          The same drowsiness that reduces rota-rod performance in animals is why patients on centrally acting relaxants should not drive.
+    build:
+      title: Muscle relaxant comparison
+      brief: Compare depolarising, non-depolarising, direct and central muscle relaxants on site, mechanism, use, reversal and key risk, and present your rota-rod dose-response result.
+    misconceptions:
+      - Neuromuscular blockers are used to treat back pain
+      - Central muscle relaxants have no sedative effect
+    evidence:
+      lab: [BP410P-5]
+      look_for: [separates relaxant groups, explains reversal and malignant hyperthermia]
+
+  - title: Drugs used in myasthenia gravis and glaucoma
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Two different problems
+        body: |
+          - **Myasthenia gravis**: autoimmune antibodies against **ACh receptors** at the neuromuscular junction → fewer working receptors → muscle weakness that worsens with use (drooping eyelids, double vision, difficulty swallowing, breathing).
+          - **Glaucoma**: optic nerve damage, usually with raised **intraocular pressure (IOP)** (normal about 10–21 mmHg) from poor drainage of aqueous humour. **Open-angle** glaucoma is slow and silent; **angle-closure** can be an emergency.
+      mechanism-chain:
+        title: Treating myasthenia gravis
+        body: |
+          - **Symptomatic**: **pyridostigmine** (anticholinesterase) increases ACh at the junction.
+          - **Immunosuppression**: prednisolone, azathioprine, mycophenolate; newer monoclonal antibodies.
+          - **Thymectomy** in selected patients.
+          - **Crisis**: IV immunoglobulin or plasma exchange, ventilatory support.
+
+          **Drugs that can worsen myasthenia**: aminoglycosides, fluoroquinolones, macrolides, β-blockers, magnesium, some muscle relaxants: the pharmacist checks every new prescription.
+      prototype:
+        title: Treating glaucoma (Kamala)
+        body: |
+          Kamala, 62, has open-angle glaucoma.
+
+          | Class | Drug | Action |
+          |---|---|---|
+          | **Prostaglandin analogues** (first-line) | Latanoprost, bimatoprost | ↑ uveoscleral outflow; once at night |
+          | **β-blockers** | **Timolol** | ↓ aqueous production |
+          | **α₂ agonists** | Brimonidine | ↓ production, ↑ outflow |
+          | **Carbonic anhydrase inhibitors** | Dorzolamide (drops), acetazolamide (oral) | ↓ production |
+          | **Miotics** | **Pilocarpine** | ↑ trabecular outflow; used in angle-closure |
+
+          **Acute angle-closure**: IV acetazolamide, IV mannitol, topical agents, then laser treatment.
+      class-differences:
+        title: Side effects and eye-drop technique
+        body: |
+          - Prostaglandins: red eyes, **darkening of the iris**, longer eyelashes.
+          - Timolol: systemic absorption → **slow pulse**, bronchospasm, fatigue (Kamala's dizziness).
+          - Brimonidine: dry mouth, drowsiness; avoid in infants.
+          - Pilocarpine: brow ache, dim vision at night.
+
+          **Technique**: one drop, then **close the eyes and press the inner corner (punctal occlusion)** for 1–2 minutes to reduce systemic absorption; wait 5 minutes between different drops.
+      dose-response:
+        title: Measuring IOP
+        body: |
+          In BP410P-4 you see IOP measured with a **Schiotz** (indentation) and a **non-contact** tonometer. Lowering IOP by about 20–30% from baseline is a common treatment target, with the exact target set by the eye specialist.
+
+          More drops do not mean more benefit: a second drop of the same medicine mostly overflows and adds systemic side effects.
+    build:
+      title: Eye-drop counselling guide and MG drug alert
+      brief: Write an illustrated counselling guide for glaucoma drops with punctal occlusion and side effects, and an alert list of drugs that can worsen myasthenia gravis.
+    misconceptions:
+      - Eye drops cannot cause effects elsewhere in the body
+      - Any antibiotic is safe in myasthenia gravis
+    evidence:
+      lab: [BP410P-4]
+      look_for: [matches glaucoma drug to mechanism, teaches punctal occlusion, flags MG-worsening drugs]
+
+- n: 2
+  title: Pharmacology of drugs acting on the cardiovascular system
+  hours: 10
+  topics:
+  - title: Cardiovascular haemodynamics and cardiac electrophysiology
+    type: [T2, T5]
+    learn:
+      normal-flow-map:
+        title: The equations behind every CVS drug
+        body: |
+          - **Cardiac output (CO) = heart rate × stroke volume** (about 5 L/min at rest).
+          - **Blood pressure = CO × total peripheral resistance (TPR)**.
+          - **Stroke volume** depends on **preload** (filling, venous return), **afterload** (resistance the heart pumps against) and **contractility**. The **Frank-Starling** law: more stretch → stronger contraction, up to a limit.
+
+          **Ventricular action potential**: phase 0 (Na⁺ in, fast depolarisation), 1 (early repolarisation), 2 (**plateau**, Ca²⁺ in), 3 (K⁺ out, repolarisation), 4 (rest). **SA node** cells depolarise spontaneously (the "funny" current, Ca²⁺ dependent upstroke): the pacemaker.
+      break-point:
+        title: Where disease and drugs act
+        body: |
+          - Hypertension: raised TPR or CO → drugs lower one or the other.
+          - Heart failure: reduced contractility; high preload and afterload → diuretics lower preload, vasodilators lower afterload.
+          - Angina: oxygen demand exceeds supply → reduce demand (heart rate, force, wall stress) or increase supply.
+          - Arrhythmias: abnormal automaticity or conduction → drugs act on Na⁺, K⁺, Ca²⁺ channels or β receptors (Vaughan Williams classes).
+      patient-thread:
+        title: Selvam's numbers
+        body: |
+          Selvam's heart rate is 92/min and stroke volume 55 mL: CO = 92 × 55 = **5.06 L/min**. On bisoprolol his heart rate falls to 68/min; if stroke volume rises to 65 mL as the heart fills better, CO = 68 × 65 = **4.42 L/min**, with lower oxygen demand.
+
+          Each drug Selvam takes acts on one part of these equations.
+      lab-value-link:
+        title: Measuring the heart
+        body: |
+          - **ECG** (BP109P): P wave (atrial depolarisation), QRS (ventricular depolarisation), T (repolarisation); **QT interval** prolongation (drugs) raises the risk of torsades de pointes.
+          - **Echocardiography**: **ejection fraction** (normal about 55–70%; below 40% = heart failure with reduced ejection fraction).
+          - **BNP / NT-proBNP**: raised in heart failure.
+
+          In BP410P-1 and BP410P-2 you study the Langendorff heart and the perfused frog heart with electrolytes, agonists and antagonists.
+    build:
+      title: Drug-equation map
+      brief: Draw the CO and BP equations and place twelve cardiovascular drugs on the parameter each changes, and label the ventricular action potential phases with the drug class acting at each.
+    misconceptions:
+      - Blood pressure depends only on the heart
+      - QT prolongation is harmless
+    evidence:
+      lab: [BP410P-1, BP410P-2]
+      look_for: [applies haemodynamic equations, links AP phases to drug classes]
+
+  - title: Drugs used in congestive cardiac failure
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: A failing pump and its harmful compensations
+        body: |
+          In **heart failure**, the heart cannot pump enough blood. The body responds by activating the **sympathetic system** and **RAAS** (BP203T): salt and water retention, vasoconstriction and faster heart rate. These help briefly but worsen the heart in the long term (remodelling). Modern treatment blocks these compensations.
+      mechanism-chain:
+        title: Drugs that save lives versus drugs that relieve symptoms
+        body: |
+          **Reduce deaths** (heart failure with reduced ejection fraction, the "four pillars"):
+          1. **ACE inhibitor**, **ARB**, or **sacubitril-valsartan** (ARNI).
+          2. **β-blocker**: bisoprolol, carvedilol, metoprolol succinate.
+          3. **Mineralocorticoid receptor antagonist**: spironolactone, eplerenone.
+          4. **SGLT2 inhibitor**: dapagliflozin, empagliflozin.
+
+          **Relieve symptoms**: **loop diuretics** (furosemide) for congestion; **digoxin** (symptoms, rate control in AF); others: ivabradine, hydralazine with isosorbide dinitrate. Acute severe failure: IV diuretics, oxygen, nitrates, inotropes (dobutamine).
+      prototype:
+        title: Digoxin
+        body: |
+          **Digoxin** inhibits the **Na⁺/K⁺-ATPase** in heart muscle → more intracellular Na⁺ → less Ca²⁺ removed by the Na⁺/Ca²⁺ exchanger → more Ca²⁺ for contraction (**positive inotrope**). It also increases vagal tone, slowing AV conduction (useful in AF).
+
+          It improves symptoms and reduces hospital admissions but **does not reduce deaths**.
+      class-differences:
+        title: Digoxin toxicity
+        body: |
+          Signs: nausea, vomiting, loss of appetite, **visual changes (yellow-green tinge)**, confusion, and **arrhythmias** (bigeminy, heart block).
+
+          Risk factors: **hypokalaemia** (diuretics), hypomagnesaemia, hypercalcaemia, **kidney impairment** (Kamala), older age, and interactions (**amiodarone, verapamil, clarithromycin** raise levels). Antidote: **digoxin-specific antibody fragments**. Target levels in heart failure are low (about 0.5–0.9 ng/mL).
+      dose-response:
+        title: Narrow margin
+        body: |
+          Digoxin's therapeutic and toxic levels are close (narrow therapeutic index, BP304T). Draw a concentration-effect plot with the therapeutic window and the toxic zone; mark how hypokalaemia shifts toxicity to lower concentrations.
+
+          Sample digoxin levels at least 6 hours after a dose, to avoid the distribution phase giving falsely high readings.
+    build:
+      title: Heart failure regimen review
+      brief: Review a dummy heart failure prescription against the four pillars, identify missing or risky drugs, plan monitoring of potassium, kidney function and digoxin level, and write counselling on daily weights.
+    misconceptions:
+      - Digoxin improves survival in heart failure
+      - Diuretics alone are enough for heart failure with reduced ejection fraction
+    evidence:
+      look_for: [separates mortality and symptom drugs, lists digoxin toxicity factors]
+
+  - title: Anti-arrhythmic drugs
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Rhythm and its disturbances
+        body: |
+          Arrhythmias arise from **abnormal impulse formation** (increased automaticity, triggered activity) or **abnormal conduction** (re-entry circuits, block). **Atrial fibrillation (AF)**, the commonest sustained arrhythmia, causes palpitations and, importantly, **stroke** from clots forming in the atria.
+      mechanism-chain:
+        title: Classes (Vaughan Williams) and others
+        body: |
+          | Class | Action | Examples |
+          |---|---|---|
+          | I (A, B, C) | Na⁺ channel block | Quinidine, procainamide, disopyramide; lidocaine, mexiletine; flecainide |
+          | II | β-blockade | Metoprolol, esmolol |
+          | III | K⁺ channel block (prolong repolarisation) | **Amiodarone**, sotalol, dronedarone |
+          | IV | Ca²⁺ channel block | Verapamil, diltiazem |
+          | Others | | **Adenosine** (stops SVT; half-life about 10 s), digoxin, atropine, **magnesium** (torsades de pointes) |
+      prototype:
+        title: Managing atrial fibrillation
+        body: |
+          Three questions:
+
+          1. **Rate control**: β-blocker, diltiazem or verapamil, digoxin.
+          2. **Rhythm control** (selected patients): amiodarone, flecainide (not in structural heart disease), electrical cardioversion.
+          3. **Stroke prevention**: anticoagulation (DOACs or warfarin) based on stroke risk scores such as CHA₂DS₂-VASc.
+
+          Selvam's father's stroke (BP203T) may have come from undetected AF.
+      class-differences:
+        title: Pro-arrhythmia and amiodarone toxicity
+        body: |
+          Anti-arrhythmics can **cause** arrhythmias (**pro-arrhythmia**): a landmark trial found that certain class IC drugs increased deaths after MI. QT-prolonging drugs can cause **torsades de pointes**.
+
+          **Amiodarone** (very long half-life, BP402T): thyroid dysfunction, lung fibrosis, liver injury, corneal deposits, skin photosensitivity and blue-grey discolouration; many interactions (warfarin, digoxin). Monitor thyroid and liver function, chest and eyes.
+      dose-response:
+        title: Adenosine's seconds
+        body: |
+          Adenosine is given as a **rapid IV bolus** followed by a saline flush into a large vein: it acts and disappears within seconds, briefly blocking the AV node to stop re-entrant SVT. Warn the patient of a brief feeling of chest tightness or "impending doom".
+
+          A slow injection fails because adenosine is destroyed before reaching the heart: a dose-response that depends on speed of delivery.
+    build:
+      title: AF management flowchart
+      brief: Draw a flowchart for managing atrial fibrillation covering rate control, rhythm control and stroke prevention, with drug choices, cautions and monitoring at each step.
+    misconceptions:
+      - Anti-arrhythmic drugs cannot cause arrhythmias
+      - Controlling heart rate in AF removes the stroke risk
+    evidence:
+      look_for: [classifies drugs, plans AF management, recognises pro-arrhythmia]
+
+  - title: Anti-anginal and newer anti-ischaemic drugs
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Supply and demand
+        body: |
+          **Angina** occurs when heart oxygen **demand** (heart rate, contractility, wall tension) exceeds **supply** (coronary flow, narrowed by atherosclerosis). **Stable angina** comes with exertion; **unstable angina** and MI come from plaque rupture with clot (an emergency).
+      mechanism-chain:
+        title: How each class helps
+        body: |
+          | Class | Main effect |
+          |---|---|
+          | **Nitrates** (GTN, isosorbide mononitrate) | Venodilation → ↓ preload → ↓ demand; coronary dilation |
+          | **β-blockers** | ↓ heart rate and force → ↓ demand; longer diastole → better perfusion |
+          | **Calcium channel blockers** | Dihydropyridines ↓ afterload; verapamil and diltiazem also ↓ rate |
+          | **Ivabradine** | Blocks the SA node "funny" current → ↓ heart rate only |
+          | **Ranolazine** | Blocks late Na⁺ current → less Ca²⁺ overload |
+          | **Nicorandil** | K-ATP opener with nitrate action |
+          | **Trimetazidine** | Metabolic: shifts heart from fatty acid to glucose use (widely used in India; restricted elsewhere because of movement disorders) |
+      prototype:
+        title: GTN for an attack
+        body: |
+          Sublingual **glyceryl trinitrate** acts within 1–3 minutes. Sit down (dizziness), place under the tongue; repeat after 5 minutes if needed; if pain persists 5 minutes after the second dose, call for emergency help.
+
+          Long-term: every patient with angina also needs **secondary prevention**: antiplatelet, statin, BP control, smoking cessation (Unit III).
+      class-differences:
+        title: Adverse effects and interactions
+        body: |
+          - Nitrates: headache, flushing, postural hypotension, **tolerance** (nitrate-free interval), **never with PDE5 inhibitors**.
+          - β-blockers and rate-limiting CCBs: bradycardia; do not combine verapamil with β-blockers.
+          - Dihydropyridines: ankle swelling, flushing, reflex tachycardia (short-acting forms).
+          - Ivabradine: visual brightness effects, bradycardia.
+      dose-response:
+        title: The double product
+        body: |
+          Heart rate × systolic BP (**rate-pressure product**) is a simple index of myocardial oxygen demand. Calculate it for Selvam before treatment (92 × 150 = 13 800) and after a β-blocker (68 × 130 = 8840): a large fall in demand, explaining fewer angina attacks.
+    build:
+      title: Angina treatment plan
+      brief: Prepare a treatment and counselling plan for a patient with stable angina covering acute relief, prevention of attacks, secondary prevention, and interactions to avoid, with a rate-pressure product calculation.
+    misconceptions:
+      - Nitrates mainly increase coronary blood flow in stable angina
+      - Anti-anginal drugs alone prevent heart attacks
+    evidence:
+      look_for: [links class to supply or demand, gives GTN instructions, calculates rate-pressure product]
+
+  - title: Anti-hypertensive drugs
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Many levers on blood pressure
+        body: |
+          BP = CO × TPR, regulated by the sympathetic system, RAAS, kidneys (salt and water) and vessels (BP203T). **Hypertension** (often ≥140/90 mmHg on repeated readings; some guidelines use lower thresholds) is silent but damages the heart, brain, kidneys and eyes.
+      mechanism-chain:
+        title: Main classes
+        body: |
+          | Class | Examples | Key point |
+          |---|---|---|
+          | **ACE inhibitors** | Ramipril, enalapril | Cough, angioedema, hyperkalaemia |
+          | **ARBs** | Telmisartan, losartan | Similar benefits, no cough |
+          | **Calcium channel blockers** | **Amlodipine** | Ankle swelling |
+          | **Thiazide / thiazide-like diuretics** | Chlorthalidone, indapamide, HCTZ | Low K⁺, Na⁺; raised uric acid, glucose |
+          | **β-blockers** | Metoprolol, bisoprolol | Preferred with angina, HF, post-MI |
+          | **α-blockers** | Prazosin | Add-on; BPH |
+          | **Central agents** | **Methyldopa**, clonidine | Methyldopa in pregnancy; clonidine rebound |
+          | **Vasodilators** | Hydralazine, minoxidil | Reflex tachycardia, fluid retention |
+          | **Renin inhibitor** | Aliskiren | Do not combine with ACEi/ARB |
+      prototype:
+        title: Choosing first-line treatment
+        body: |
+          For most adults: an **ACE inhibitor or ARB**, a **CCB**, or a **thiazide-like diuretic**, often combined in a single pill (better adherence). Special situations:
+
+          - Diabetes or kidney disease with protein in urine → ACEi or ARB.
+          - **Pregnancy** → **labetalol, nifedipine or methyldopa**; **ACEi and ARBs are contraindicated**.
+          - Post-MI or heart failure → β-blocker plus ACEi/ARB/ARNI.
+      class-differences:
+        title: Hypertensive emergencies and safety
+        body: |
+          A **hypertensive emergency** (very high BP with organ damage) needs controlled IV lowering (labetalol, nicardipine, nitroprusside, esmolol) in hospital: lowering too fast can cause stroke.
+
+          Avoid **NSAIDs** (raise BP, reduce drug effect); do not combine ACEi with ARB; monitor potassium and creatinine with ACEi, ARB and diuretics.
+      dose-response:
+        title: Combination beats maximum dose
+        body: |
+          Doubling the dose of one antihypertensive usually adds only a small extra fall in BP but more side effects (flat dose-response at higher doses), while **adding a second class at low dose** gives a larger fall with fewer side effects.
+
+          Plot BP reduction against dose for amlodipine alone versus amlodipine plus a low-dose ARB to illustrate.
+    build:
+      title: Hypertension prescription review
+      brief: Review three dummy hypertension prescriptions (a diabetic, a pregnant woman, an elderly man on NSAIDs), identify problems, propose regimens with reasons, and list monitoring for each.
+    misconceptions:
+      - ACE inhibitors are safe in pregnancy
+      - Raising one drug to its maximum dose is better than combining drugs
+    evidence:
+      look_for: [chooses class by patient, avoids contraindications, explains combination logic]
+
+  - title: Shock and stroke - types and drug management
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: When perfusion fails
+        body: |
+          **Shock** is failure of circulation to deliver enough oxygen to tissues.
+
+          | Type | Cause |
+          |---|---|
+          | **Hypovolaemic** | Blood or fluid loss (trauma, diarrhoea, dengue plasma leak) |
+          | **Cardiogenic** | Pump failure (large MI) |
+          | **Distributive** | Vessel dilation: **septic**, **anaphylactic**, neurogenic |
+          | **Obstructive** | Blocked flow (pulmonary embolism, cardiac tamponade) |
+
+          **Stroke**: ischaemic (clot) or haemorrhagic (bleed) (BP203T).
+      mechanism-chain:
+        title: Drug management of shock
+        body: |
+          - **Hypovolaemic**: crystalloids (normal saline, Ringer's lactate), blood products; stop bleeding (tranexamic acid in trauma).
+          - **Septic**: fluids, **antibiotics within an hour**, **noradrenaline** as first-line vasopressor (target mean arterial pressure about 65 mmHg), vasopressin as add-on, hydrocortisone if refractory.
+          - **Anaphylactic**: **IM adrenaline** first (Unit I), fluids, oxygen; antihistamines and steroids as adjuncts.
+          - **Cardiogenic**: inotropes (dobutamine), vasopressors, urgent revascularisation.
+      prototype:
+        title: Drug management of stroke
+        body: |
+          **Ischaemic stroke**: CT to exclude bleeding → **IV thrombolysis** (alteplase or tenecteplase) within about **4.5 hours** of onset in eligible patients; **mechanical thrombectomy** for large-vessel blocks; **aspirin** (after 24 hours if thrombolysed); then secondary prevention: antiplatelets (or **anticoagulation if AF**), **high-intensity statin**, BP control.
+
+          **Haemorrhagic stroke**: careful BP lowering, **reversal of anticoagulants** (vitamin K and prothrombin complex for warfarin; specific reversal agents for some DOACs), **nimodipine** to prevent vasospasm after subarachnoid haemorrhage.
+      class-differences:
+        title: Critical cautions
+        body: |
+          - Never give thrombolytics before a scan has excluded bleeding.
+          - Vasopressors through a secure (ideally central) line: extravasation causes tissue death.
+          - Starch-based colloids are restricted in sepsis (kidney injury).
+          - In dengue shock, careful fluid management is essential to avoid overload.
+      dose-response:
+        title: Time is the dose
+        body: |
+          In stroke and sepsis, **time** works like dose: the earlier thrombolysis or antibiotics are given, the greater the benefit. Plot "benefit against minutes from onset": steep decline.
+
+          Pharmacy role: keeping emergency drugs stocked, prepared and checked (adrenaline, alteplase, noradrenaline, antibiotics), and fast supply protocols.
+    build:
+      title: Emergency drug grid
+      brief: Create a grid of shock types and stroke types with first-line drug actions, key cautions, and the pharmacy's role in having each drug ready.
+    misconceptions:
+      - All shock is treated with the same drugs
+      - Aspirin should be given immediately to every stroke patient before a scan
+    evidence:
+      look_for: [matches shock type to treatment, sequences stroke management, stresses time]
+
+- n: 3
+  title: Pharmacology of drugs acting on blood and kidney
+  hours: 10
+  topics:
+  - title: Anti-platelet agents
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Platelets start the clot
+        body: |
+          When a plaque ruptures, platelets **adhere** (via von Willebrand factor), become **activated** (releasing **thromboxane A₂** and **ADP**), and **aggregate** through **glycoprotein IIb/IIIa** receptors binding fibrinogen. Arterial clots (MI, ischaemic stroke) are platelet-rich, so **antiplatelet** drugs are the mainstay for arterial disease.
+      mechanism-chain:
+        title: Classes
+        body: |
+          | Class | Drugs | Mechanism |
+          |---|---|---|
+          | **COX inhibitor** | **Aspirin** (75–150 mg daily) | Irreversibly acetylates platelet COX-1 → ↓ TXA₂ for the platelet's life |
+          | **P2Y₁₂ (ADP receptor) blockers** | **Clopidogrel** (prodrug, CYP2C19), prasugrel, ticagrelor (reversible) | Block ADP-driven activation |
+          | **GP IIb/IIIa antagonists** | Eptifibatide, tirofiban, abciximab | Block the final common pathway (IV, during PCI) |
+          | **PDE inhibitors** | Dipyridamole, cilostazol | ↑ cAMP; cilostazol for leg claudication |
+      prototype:
+        title: Dual antiplatelet therapy after Selvam's stent
+        body: |
+          After his MI and stent, Selvam takes **aspirin + a P2Y₁₂ blocker** (dual antiplatelet therapy, DAPT), usually for up to 12 months, then aspirin alone long term.
+
+          Counselling: never stop without asking the cardiologist (stent clotting is often fatal), report black stools or unusual bruising, tell dentists and surgeons, avoid NSAIDs, and a **PPI** may be added for stomach protection (pantoprazole preferred with clopidogrel, BP402T).
+      class-differences:
+        title: Differences that matter
+        body: |
+          - **Clopidogrel** needs CYP2C19 activation: poor metabolisers (common in some Asian populations) get less effect.
+          - **Prasugrel** and **ticagrelor** are more potent: more bleeding; ticagrelor can cause breathlessness.
+          - Aspirin at low dose is enough for antiplatelet effect; higher doses add GI risk without more benefit.
+      dose-response:
+        title: Low dose, long effect
+        body: |
+          Because platelets cannot make new COX, a single low dose of aspirin inhibits them for about **7–10 days**. The effect depends on platelet lifetime, not plasma level.
+
+          Plot platelet aggregation after one aspirin dose: rapid fall, slow recovery over a week as new platelets appear. This explains stopping aspirin about a week before some surgeries (only on medical advice).
+    build:
+      title: Antiplatelet counselling card
+      brief: Create a counselling card for a patient on dual antiplatelet therapy after a stent, covering purpose, duration, bleeding signs, interactions, and what to do before procedures.
+    misconceptions:
+      - Higher aspirin doses give better heart protection
+      - Antiplatelet drugs can be stopped once the patient feels well
+    evidence:
+      look_for: [matches drug to mechanism, explains irreversible aspirin effect, counsels on DAPT]
+
+  - title: Coagulants and anticoagulants
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: The coagulation cascade
+        body: |
+          Clotting factors (mostly made in the liver; II, VII, IX and X need **vitamin K**) activate in sequence to convert **prothrombin → thrombin**, which turns **fibrinogen → fibrin**. **Antithrombin** naturally inhibits thrombin and factor Xa. Venous clots (DVT, pulmonary embolism) and clots in AF are fibrin-rich, so **anticoagulants** are used.
+      mechanism-chain:
+        title: Anticoagulants
+        body: |
+          | Drug | Action | Monitoring / reversal |
+          |---|---|---|
+          | **Unfractionated heparin** (IV/SC) | Activates antithrombin → inhibits IIa and Xa | aPTT; **protamine** |
+          | **LMWH** (enoxaparin, SC) | Mainly anti-Xa | Usually none; dose by weight and kidney function |
+          | **Fondaparinux** | Selective anti-Xa | — |
+          | **Warfarin** (oral) | Blocks vitamin K epoxide reductase | **INR** (often target 2–3); **vitamin K**, prothrombin complex |
+          | **Dabigatran** | Direct thrombin inhibitor | Idarucizumab |
+          | **Rivaroxaban, apixaban** | Direct Xa inhibitors | Specific reversal agent where available |
+      prototype:
+        title: Ravi and coagulants
+        body: |
+          Ravi, 8, has **haemophilia A** (low factor VIII). **Coagulant** treatments:
+
+          - **Factor VIII concentrate** (plasma-derived or recombinant) for bleeds and prophylaxis; **emicizumab** (an antibody that mimics factor VIII function) for prophylaxis.
+          - **Desmopressin** releases stored factor VIII in mild haemophilia A and von Willebrand disease.
+          - **Tranexamic acid** (antifibrinolytic) for mouth and dental bleeding; also for heavy periods (Lakshmi) and trauma.
+          - **Vitamin K₁** for warfarin reversal and newborn prophylaxis.
+
+          He must avoid **NSAIDs and IM injections**.
+      class-differences:
+        title: Choosing and risks
+        body: |
+          - **Warfarin**: many interactions (BP304T), food effects (vitamin K), teratogenic; still the only oral choice for **mechanical heart valves**.
+          - **DOACs**: fixed doses, fewer interactions, but dose by kidney function; not for mechanical valves.
+          - **Heparin**: risk of **heparin-induced thrombocytopenia (HIT)**; check platelets.
+          - All: **bleeding**, the main adverse effect.
+      dose-response:
+        title: INR and dose
+        body: |
+          Warfarin's effect appears over several days (existing factors must be used up), so INR is checked frequently at the start and dose is adjusted in small steps. A small dose change can cause a large INR change because of the steep, individual dose-response (genes: CYP2C9, VKORC1).
+
+          Draw INR against days after starting: a slow rise, overshoot risk, and settling within the target range.
+    build:
+      title: Anticoagulant comparison and patient card
+      brief: Compare heparin, LMWH, warfarin and two DOACs on mechanism, route, monitoring, reversal and key risk, and write a warfarin patient card covering INR, diet and interactions.
+    misconceptions:
+      - Warfarin works immediately after the first dose
+      - People with haemophilia can safely take ibuprofen
+    evidence:
+      look_for: [matches anticoagulant to monitoring and reversal, describes coagulant options]
+
+  - title: Fibrinolytics and plasma expanders
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Dissolving clots and replacing volume
+        body: |
+          The body's **fibrinolytic** system converts **plasminogen → plasmin**, which breaks fibrin. **Fibrinolytic (thrombolytic)** drugs speed this up to dissolve fresh clots blocking an artery.
+
+          **Plasma expanders** are fluids that stay in the circulation and restore blood volume when blood or plasma is lost.
+      mechanism-chain:
+        title: Fibrinolytics
+        body: |
+          | Drug | Features |
+          |---|---|
+          | **Streptokinase** | Bacterial protein; cheap; antigenic (allergy, cannot be repeated soon), hypotension |
+          | **Alteplase** (recombinant t-PA) | Fibrin-selective; infusion; used in **ischaemic stroke** |
+          | **Tenecteplase** | Single bolus; convenient for MI and increasingly stroke |
+          | **Reteplase**, **urokinase** | Other options |
+
+          Indications: **STEMI** when primary PCI is not available quickly (best within a few hours), **ischaemic stroke** within the time window, massive pulmonary embolism. Contraindications: recent bleeding or surgery, any past haemorrhagic stroke, severe uncontrolled hypertension. Bleeding is treated with **tranexamic acid** and blood products.
+      prototype:
+        title: Plasma expanders
+        body: |
+          | Type | Examples | Notes |
+          |---|---|---|
+          | **Crystalloids** | Normal saline, Ringer's lactate | First choice for most resuscitation; much leaves the vessels |
+          | **Albumin** (human) | 5%, 20% | Hypoalbuminaemia, large paracentesis; expensive |
+          | **Gelatins** | Succinylated gelatin, polygeline | Allergic reactions |
+          | **Dextrans** | Dextran 40, 70 | Anaphylaxis, bleeding tendency, interfere with blood cross-matching |
+          | **Hydroxyethyl starch** | | Restricted: kidney injury and increased deaths in critically ill patients |
+      class-differences:
+        title: Ideal properties
+        body: |
+          An ideal plasma expander: stays in the circulation for hours, iso-oncotic, non-antigenic, no effect on clotting or cross-matching, stable, cheap, easily excreted. None is perfect; **blood** is needed when oxygen-carrying capacity is low.
+
+          In BP410P-13 you study the clinical pharmacology of plasma volume expanders using charts and videos.
+      dose-response:
+        title: Volume and timing
+        body: |
+          For STEMI, the benefit of thrombolysis falls steeply with delay: "time is muscle". For fluids, more is not always better: overload causes lung oedema. Plot benefit against time for thrombolysis, and blood pressure response against fluid volume, showing a plateau and then harm.
+    build:
+      title: Fibrinolytic and fluid decision sheet
+      brief: Prepare a decision sheet listing fibrinolytic indications, contraindications and drug choices, and compare five plasma expanders on duration, risks and best use.
+    misconceptions:
+      - Fibrinolytics are safe to give to any stroke patient
+      - Colloids are always better than crystalloids
+    evidence:
+      lab: [BP410P-13]
+      look_for: [lists contraindications, compares expanders by risk]
+
+  - title: Haematinics
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Raw materials for red cells
+        body: |
+          Red cell production needs **iron** (haemoglobin), **vitamin B12** and **folic acid** (DNA synthesis), and **erythropoietin** (from the kidney) as the signal. Deficiency of iron gives **microcytic** anaemia; deficiency of B12 or folate gives **megaloblastic (macrocytic)** anaemia (BP202T).
+      mechanism-chain:
+        title: Haematinic drugs
+        body: |
+          - **Oral iron**: ferrous sulphate (200 mg contains about 65 mg elemental iron), ferrous fumarate, ferrous ascorbate. Daily or alternate-day dosing; continue about 3 months after Hb normalises to refill stores.
+          - **Parenteral iron**: iron sucrose, **ferric carboxymaltose** (large single doses; used in pregnancy under Anaemia Mukt Bharat), iron dextran (anaphylaxis risk). For intolerance, malabsorption or when rapid repletion is needed.
+          - **Folic acid**: 400 µg daily around conception to prevent neural tube defects (5 mg for high-risk women); treats folate deficiency.
+          - **Vitamin B12**: hydroxocobalamin or cyanocobalamin injections for pernicious anaemia; high-dose oral for dietary deficiency.
+          - **Erythropoietin** (epoetin, darbepoetin): anaemia of chronic kidney disease.
+      prototype:
+        title: Lakshmi's iron treatment
+        body: |
+          Lakshmi (Hb 9.2 g/dL) takes oral ferrous sulphate. Counselling: take on an empty stomach or with vitamin C if tolerated; avoid tea, coffee, milk and antacids around the dose (BP401T interactions); **black stools** are expected; constipation or nausea can be reduced by taking with food or alternate-day dosing.
+
+          Expected response: reticulocytes rise within a week; Hb rises roughly 1 g/dL every 2–3 weeks. Also treat the cause (heavy periods, BP203T).
+      class-differences:
+        title: Safety
+        body: |
+          - **Iron overdose** in children is dangerous (BP304T): keep tablets locked away; antidote desferrioxamine.
+          - Never treat megaloblastic anaemia with **folic acid alone** until B12 deficiency is excluded: folate can correct the blood picture while nerve damage from B12 deficiency progresses.
+          - Erythropoietin: hypertension, clot risk; check iron stores first.
+      dose-response:
+        title: More iron is not faster
+        body: |
+          Iron absorption from the gut is limited and regulated (by **hepcidin**): very high daily doses mostly add side effects. Recent evidence suggests that **alternate-day** dosing can improve fractional absorption.
+
+          Plot Hb against weeks of therapy for a good responder versus a non-responder; list reasons for non-response (poor adherence, ongoing bleeding, wrong diagnosis, malabsorption).
+    build:
+      title: Anaemia counselling and review sheet
+      brief: Write a counselling sheet for oral iron, a table matching anaemia type to haematinic, and a checklist of reasons for poor response to iron.
+    misconceptions:
+      - Folic acid alone safely treats every megaloblastic anaemia
+      - Higher daily iron doses always raise haemoglobin faster
+    evidence:
+      look_for: [matches anaemia type to drug, counsels on iron, lists non-response causes]
+
+  - title: Anti-hyperlipidaemic drugs
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: LDL drives atherosclerosis
+        body: |
+          LDL cholesterol entering artery walls drives plaque formation (BP202T). Lowering LDL reduces heart attacks and strokes in proportion to how much it is lowered.
+      mechanism-chain:
+        title: Drug classes
+        body: |
+          | Class | Example | Main effect |
+          |---|---|---|
+          | **Statins** | Atorvastatin, rosuvastatin | ↓ LDL by about 30–50% or more; first-line |
+          | **Cholesterol absorption inhibitor** | **Ezetimibe** | ↓ LDL further (add-on) |
+          | **PCSK9 inhibitors** | Evolocumab, alirocumab; inclisiran (siRNA) | Large LDL fall; injections |
+          | **Bempedoic acid** | | For statin intolerance |
+          | **Fibrates** | Fenofibrate | ↓ triglycerides |
+          | **Bile acid sequestrants** | Cholestyramine | ↓ LDL; many interactions |
+          | **Omega-3 fatty acids, niacin** | | ↓ triglycerides; niacin causes flushing |
+      prototype:
+        title: High-intensity statin after MI
+        body: |
+          After his MI, Selvam takes **high-intensity atorvastatin** (40–80 mg) regardless of his starting cholesterol, because the benefit comes from lowering LDL as much as possible. Ezetimibe is added if targets are not met.
+
+          Counselling: lifelong use; report unexplained muscle pain or dark urine; check liver tests and lipids as advised.
+      class-differences:
+        title: Adverse effects and interactions
+        body: |
+          - Statins: muscle aches (true myopathy is uncommon), rare **rhabdomyolysis**, raised liver enzymes, small increase in diabetes risk (benefit far outweighs this); avoid in **pregnancy**.
+          - **Interactions**: simvastatin and lovastatin with strong CYP3A4 inhibitors (clarithromycin, itraconazole); **gemfibrozil + statin** → myopathy (fenofibrate is safer in combination).
+          - Resins bind other drugs (BP402T).
+      dose-response:
+        title: The rule of six
+        body: |
+          Doubling a statin dose lowers LDL by only about a further **6%** (log-linear dose-response), while adding ezetimibe adds about 20%. Plot LDL reduction against statin dose to show the flattening curve.
+    build:
+      title: Lipid treatment plan
+      brief: Prepare a lipid-lowering plan for a post-MI patient, including statin choice and intensity, add-on options, monitoring, interactions to avoid, and counselling points.
+    misconceptions:
+      - Statins can be stopped once cholesterol is normal
+      - Doubling the statin dose doubles the LDL reduction
+    evidence:
+      look_for: [chooses intensity by risk, names interactions, explains rule of six]
+
+  - title: Diuretics and anti-diuretics
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Salt and water handling in the nephron
+        body: |
+          About 65% of filtered sodium is reabsorbed in the **proximal tubule**, 25% in the **thick ascending limb** (Na⁺/K⁺/2Cl⁻), 5% in the **distal tubule** (Na⁺/Cl⁻) and 2–3% in the **collecting duct** (ENaC, under aldosterone). **ADH** (vasopressin) inserts **aquaporin-2** channels in the collecting duct so water is reabsorbed (BP203T).
+      mechanism-chain:
+        title: Diuretic classes and uses
+        body: |
+          | Class | Examples | Uses | Key adverse effects |
+          |---|---|---|---|
+          | **Loop** | Furosemide, torsemide | Oedema, heart failure, acute fluid overload | Low K⁺, Na⁺, volume; ototoxicity at high IV doses |
+          | **Thiazide / thiazide-like** | HCTZ, chlorthalidone, indapamide | Hypertension | Low K⁺, Na⁺; high uric acid, glucose |
+          | **Potassium-sparing** | Spironolactone, eplerenone, amiloride | Heart failure, ascites, resistant hypertension | **Hyperkalaemia**; gynaecomastia (spironolactone) |
+          | **Carbonic anhydrase inhibitors** | Acetazolamide | Glaucoma, altitude sickness | Metabolic acidosis |
+          | **Osmotic** | Mannitol | Raised intracranial pressure | Volume overload |
+      prototype:
+        title: Furosemide and the ceiling
+        body: |
+          Loop diuretics are "**high-ceiling**": as the dose rises, natriuresis rises much more than with thiazides, because the thick ascending limb handles a large share of sodium. There is also a **threshold**: below it, little effect. In kidney impairment, higher doses are needed to reach the threshold.
+
+          In BP410P-10 you evaluate diuretic activity in simulated metabolic cages and estimate Na⁺ and K⁺ in urine with a flame photometer.
+      class-differences:
+        title: Anti-diuretics
+        body: |
+          - **Desmopressin** (V₂ selective analogue of ADH): **central diabetes insipidus**, nocturnal enuresis, mild haemophilia A and von Willebrand disease. Risk: **hyponatraemia** (limit fluid intake).
+          - **Vasopressin** (V₁ and V₂): septic shock add-on, variceal bleeding.
+          - **Thiazides** paradoxically reduce urine volume in **nephrogenic** diabetes insipidus.
+          - Opposite direction: **vaptans** (tolvaptan) block ADH receptors to treat low sodium in SIADH.
+      dose-response:
+        title: Electrolytes to monitor
+        body: |
+          Combine loop and thiazide diuretics only with close monitoring (powerful effect, severe electrolyte loss). Combine K⁺-losing and K⁺-sparing diuretics thoughtfully; ACEi or ARB + spironolactone needs regular **potassium** and **creatinine** checks (BP203T triple whammy).
+
+          Draw urine sodium against dose for furosemide and hydrochlorothiazide to compare ceilings.
+    build:
+      title: Diuretic and electrolyte monitoring plan
+      brief: For three patients (heart failure, hypertension with gout, cirrhosis with ascites), choose diuretics, explain the choice, and write a monitoring plan for sodium, potassium, creatinine and uric acid.
+    misconceptions:
+      - All diuretics lower potassium
+      - Desmopressin is safe with unlimited fluid intake
+    evidence:
+      lab: [BP410P-10]
+      look_for: [matches class to site and use, explains ceiling effect, plans electrolyte monitoring]
+
+- n: 4
+  title: Pharmacology of autacoids and related drugs
+  hours: 9
+  topics:
+  - title: Autacoids - eicosanoids, angiotensin, bradykinin and substance P
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Local hormones
+        body: |
+          **Autacoids** are locally acting chemical messengers made on demand: histamine, serotonin, **eicosanoids**, **angiotensin**, **kinins**, **substance P** and others.
+
+          **Eicosanoids** come from **arachidonic acid** released from membranes by **phospholipase A₂**:
+          - **Cyclo-oxygenase (COX)** → prostaglandins (**PGE₂**: fever, pain, stomach protection, uterine contraction; **PGI₂** (prostacyclin): vasodilation, inhibits platelets) and **thromboxane A₂** (platelet aggregation, vasoconstriction).
+          - **Lipoxygenase** → **leukotrienes** (LTB₄: attracts neutrophils; LTC₄, LTD₄: strong bronchoconstriction, mucus).
+      mechanism-chain:
+        title: Agonists and antagonists in therapy
+        body: |
+          | Drug | Type | Use |
+          |---|---|---|
+          | **Misoprostol** (PGE₁ analogue) | Agonist | NSAID ulcer prevention; labour induction, postpartum haemorrhage; abortion with mifepristone (regulated use) |
+          | **Dinoprostone** (PGE₂) | Agonist | Cervical ripening |
+          | **Alprostadil** (PGE₁) | Agonist | Keeps ductus arteriosus open in newborns; erectile dysfunction |
+          | **Latanoprost** (PGF₂α analogue) | Agonist | Glaucoma |
+          | **Epoprostenol, iloprost** (PGI₂) | Agonist | Pulmonary arterial hypertension |
+          | **Carboprost** (PGF₂α) | Agonist | Postpartum haemorrhage (caution in asthma) |
+          | **NSAIDs**, **corticosteroids** | Synthesis inhibitors | Inflammation, pain |
+          | **Montelukast** | LT receptor antagonist | Asthma, allergic rhinitis |
+      prototype:
+        title: Angiotensin, bradykinin and substance P
+        body: |
+          - **Angiotensin II**: vasoconstriction, aldosterone release (BP203T). Blocked by **ACE inhibitors** and **ARBs**.
+          - **Bradykinin**: vasodilation, pain, increased vessel permeability; broken down by **ACE**, so ACE inhibitors raise bradykinin → **cough** and **angioedema**. **Icatibant** (B₂ antagonist) treats hereditary angioedema attacks.
+          - **Substance P**: pain transmission, vomiting centre (NK₁ receptors). **Aprepitant** (NK₁ antagonist) prevents chemotherapy-induced vomiting.
+      class-differences:
+        title: Safety points
+        body: |
+          - **Misoprostol** causes uterine contractions: contraindicated in pregnancy except for specific obstetric uses under medical supervision; can cause diarrhoea.
+          - **Montelukast**: neuropsychiatric effects (mood changes, sleep disturbance): counsel families.
+          - Prostaglandin analogues in glaucoma: iris colour change (Unit I).
+      dose-response:
+        title: Same mediator, opposite effects
+        body: |
+          Low-dose aspirin blocks platelet thromboxane (antithrombotic) more than endothelial prostacyclin, because endothelial cells can make new COX while platelets cannot. At high doses both are blocked. This dose-dependent balance explains why low dose is used for heart protection (Unit III).
+    build:
+      title: Eicosanoid pathway map with drugs
+      brief: Draw the arachidonic acid pathway to prostaglandins, thromboxane and leukotrienes, mark where eight drugs act, and add the bradykinin and substance P links to ACE inhibitors and aprepitant.
+    misconceptions:
+      - All prostaglandins cause inflammation
+      - ACE inhibitor cough is an allergic reaction
+    evidence:
+      look_for: [maps COX and LOX products, matches drug to mediator, explains ACE inhibitor cough]
+
+  - title: Histamine and antihistamines
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Histamine's four receptors
+        body: |
+          Histamine is stored in **mast cells**, basophils and gastric cells, and is released in allergy, injury and by some drugs.
+
+          | Receptor | Effects |
+          |---|---|
+          | **H₁** | Itch, sneezing, bronchoconstriction, vasodilation, increased permeability (wheal and flare) |
+          | **H₂** | Gastric acid secretion, some cardiac effects |
+          | **H₃** | Presynaptic in the brain (wakefulness, appetite) |
+          | **H₄** | Immune cells |
+
+          **Lewis's triple response** to scratching skin: red line, flare, wheal.
+      mechanism-chain:
+        title: Antihistamine uses
+        body: |
+          - **Allergic rhinitis, urticaria, itch**: second-generation H₁ blockers (**cetirizine**, levocetirizine, loratadine, fexofenadine).
+          - **Motion sickness and vertigo**: promethazine, dimenhydrinate, cinnarizine, meclizine.
+          - **Nausea and vomiting of pregnancy**: doxylamine with pyridoxine.
+          - **Insomnia** (short-term): sedating antihistamines (not recommended in older adults).
+          - **Anaphylaxis**: only an **add-on** after adrenaline.
+          - **Acid**: H₂ blockers (famotidine).
+          - **Ménière's disease**: **betahistine** (H₁ agonist, H₃ antagonist).
+      prototype:
+        title: Cetirizine versus chlorpheniramine
+        body: |
+          A student with hay fever before exams asks for an allergy tablet. **Chlorpheniramine** works but crosses into the brain: drowsiness and slower thinking, and anticholinergic effects. **Cetirizine** (once daily) gives similar relief with much less sedation (BP402T), though some people still feel drowsy.
+
+          Advice: try the first dose in the evening; avoid alcohol; do not combine with other antihistamine-containing cold remedies.
+      class-differences:
+        title: Mast cell stabilisers and other options
+        body: |
+          **Sodium cromoglicate** (cromolyn) prevents mast cell degranulation: prophylaxis only (eye drops, nasal spray). **Corticosteroid nasal sprays** are the most effective treatment for persistent allergic rhinitis.
+
+          In BP410P-9 you study a **mast cell degranulation assay**; in BP410P-11 the effect of antihistamines on **histamine-induced bronchospasm** in a guinea pig simulation.
+      dose-response:
+        title: Sedation and dose
+        body: |
+          Sedation from first-generation antihistamines increases with dose and with other CNS depressants (alcohol, benzodiazepines, opioids): **additive** pharmacodynamic interaction (BP304T). Plot reaction time against dose for a sedating and a non-sedating antihistamine to show the difference.
+    build:
+      title: Allergy counselling card
+      brief: Create a counselling card for allergic rhinitis comparing first- and second-generation antihistamines, nasal steroids and cromoglicate, with sedation and interaction warnings.
+    misconceptions:
+      - Antihistamines are the main treatment for anaphylaxis
+      - All antihistamines cause drowsiness equally
+    evidence:
+      lab: [BP410P-9, BP410P-11]
+      look_for: [matches receptor to effect, chooses antihistamine by need, warns about sedation]
+
+  - title: 5-HT, its agonists and antagonists, and drugs used in migraine
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Serotonin outside and inside the brain
+        body: |
+          About 90% of the body's **5-HT (serotonin)** is in **enterochromaffin cells** of the gut (motility, vomiting reflex); it is also stored in **platelets** and acts in the **brain** (mood, sleep, appetite, pain).
+
+          | Receptor | Drugs and effects |
+          |---|---|
+          | **5-HT₁A** | Buspirone (partial agonist): anxiety |
+          | **5-HT₁B/1D** | **Triptans** (agonists): migraine |
+          | **5-HT₂A** | Antagonism by atypical antipsychotics; hallucinogens are agonists |
+          | **5-HT₃** (ion channel) | **Ondansetron** (antagonist): vomiting |
+          | **5-HT₄** | Prucalopride (agonist): constipation |
+      mechanism-chain:
+        title: Migraine drugs
+        body: |
+          **Acute attack**:
+          - **Paracetamol, aspirin or NSAIDs** early, with an antiemetic (metoclopramide, domperidone).
+          - **Triptans** (sumatriptan): 5-HT₁B/1D agonists → constrict dilated cranial vessels and reduce **CGRP** release.
+          - Newer: **gepants** (CGRP receptor antagonists), **lasmiditan** (5-HT₁F).
+          - Ergotamine: older, more side effects.
+
+          **Prevention** (frequent attacks): **propranolol**, **flunarizine** (widely used in India), **amitriptyline**, **topiramate**, valproate (not in women who may become pregnant), **CGRP monoclonal antibodies**.
+      prototype:
+        title: A student with migraine
+        body: |
+          A 20-year-old pharmacy student has throbbing one-sided headaches with nausea twice a month, worse around exams and with poor sleep.
+
+          Plan: an NSAID taken early with an antiemetic; if not enough, a **triptan** at the start of the headache (not during aura); a headache diary; regular sleep and meals. She must avoid taking pain relievers on more than about 10–15 days a month, or she risks **medication-overuse headache**.
+      class-differences:
+        title: Safety
+        body: |
+          - **Triptans**: avoid in coronary artery disease, uncontrolled hypertension, previous stroke; chest tightness is common and usually harmless.
+          - **Serotonin syndrome**: agitation, fever, tremor, clonus when serotonergic drugs are combined (SSRIs, tramadol, linezolid, triptans in rare cases).
+          - **Ondansetron**: QT prolongation at high IV doses, constipation.
+          - **Ergotamine**: ergotism (limb ischaemia) with CYP3A4 inhibitors.
+      dose-response:
+        title: Timing changes the effect
+        body: |
+          Triptans and NSAIDs work best when taken **early** in the headache, before central sensitisation sets in. A dose taken late may fail where the same dose taken early would succeed. Plot pain relief at 2 hours against time from onset to dosing.
+    build:
+      title: Migraine management plan
+      brief: Write a personal migraine management plan template covering acute treatment steps, triptan cautions, prevention options, a headache diary, and how to avoid medication-overuse headache.
+    misconceptions:
+      - Triptans are safe for everyone with headache
+      - More frequent painkiller use always controls migraine better
+    evidence:
+      look_for: [matches 5-HT receptor to drug, plans acute and preventive treatment, recognises overuse risk]
+
+  - title: NSAIDs, antipyretics and analgesics
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Prostaglandins in pain, fever and protection
+        body: |
+          Prostaglandins sensitise pain nerves, raise the hypothalamic temperature set-point (fever), and drive inflammation. But they also **protect the stomach lining**, maintain **kidney blood flow** (especially when circulation is stressed), and regulate **platelets** (COX-1 → TXA₂).
+
+          **COX-1**: constitutive (stomach, kidney, platelets). **COX-2**: induced in inflammation (also present in kidney and blood vessels).
+      mechanism-chain:
+        title: Effects and uses
+        body: |
+          NSAIDs are **analgesic**, **antipyretic** and **anti-inflammatory**; aspirin is also **antiplatelet** (Unit III). Uses: musculoskeletal pain, arthritis, dysmenorrhoea, fever, gout attacks.
+
+          **Paracetamol** is analgesic and antipyretic with little anti-inflammatory action; it is generally safest for the stomach and in pregnancy (short-term), but dangerous in overdose (adult maximum usually 4 g/day, lower in liver disease, low body weight or regular alcohol use).
+      prototype:
+        title: Aspirin across doses
+        body: |
+          | Dose (adult) | Main effect |
+          |---|---|
+          | 75–150 mg/day | Antiplatelet |
+          | 300–1000 mg | Analgesic, antipyretic |
+          | Several g/day | Anti-inflammatory (now rarely used; toxicity) |
+          | Overdose | **Salicylism**: tinnitus, hyperventilation, acid-base disturbance |
+
+          **Reye's syndrome**: aspirin in children with viral illness can cause liver and brain injury: avoid aspirin in children under 16 except on specialist advice.
+      class-differences:
+        title: Adverse effects
+        body: |
+          - **GI**: dyspepsia, ulcers, bleeding (BP203T): higher with age, steroids, anticoagulants; use PPI protection in at-risk patients.
+          - **Renal**: acute kidney injury, salt retention (triple whammy).
+          - **Cardiovascular**: raised BP, heart failure worsening, higher MI and stroke risk (COX-2 selective drugs and diclofenac especially).
+          - **Respiratory**: aspirin-exacerbated asthma.
+          - **Liver**: nimesulide hepatotoxicity (its use is banned in children under 12 in India).
+
+          In BP410P-14 you study anti-inflammatory activity in a simulated paw oedema model; in BP410P-18, RBC membrane stabilisation in vitro.
+      dose-response:
+        title: Ceiling for pain, no ceiling for harm
+        body: |
+          NSAIDs show an **analgesic ceiling**: above a certain dose, pain relief does not increase, but adverse effects keep rising. Plot pain relief and GI bleeding risk against dose for ibuprofen to show why "the lowest effective dose for the shortest time" is the rule.
+    build:
+      title: Pain relief selection guide
+      brief: Create a guide for choosing between paracetamol, ibuprofen, naproxen, diclofenac and a COX-2 inhibitor for six patients with different risks, with dose principles and gastro, renal and cardiac precautions.
+    misconceptions:
+      - NSAIDs are safe for everyone because they are sold over the counter
+      - Higher NSAID doses always give more pain relief
+    evidence:
+      lab: [BP410P-14, BP410P-18]
+      look_for: [links COX roles to adverse effects, explains aspirin dose effects, applies ceiling concept]
+
+  - title: Anti-gout and anti-rheumatic drugs including DMARDs
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Two kinds of joint disease
+        body: |
+          - **Gout**: urate crystals in joints from high uric acid (BP202T) → sudden, intensely painful attacks.
+          - **Rheumatoid arthritis (RA)**: autoimmune inflammation of joint linings → pain, stiffness, progressive joint destruction and disability if not controlled early.
+      mechanism-chain:
+        title: Gout drugs
+        body: |
+          **Acute attack** (start early):
+          - **NSAIDs** (naproxen, indomethacin), **colchicine** (low dose, for example 1 mg then 0.5 mg after an hour; GI upset; many interactions via CYP3A4 and P-gp), or **corticosteroids** (oral or into the joint).
+
+          **Long-term urate lowering** (recurrent attacks, tophi):
+          - **Allopurinol** (xanthine oxidase inhibitor): start low (for example 100 mg) and titrate to a serum urate target below about 6 mg/dL; risk of severe skin reactions (higher with **HLA-B*58:01**); major interaction with **azathioprine**.
+          - **Febuxostat**: alternative; cardiovascular warnings.
+          - **Uricosurics** (probenecid): increase urate excretion.
+          - Give **colchicine prophylaxis** when starting urate lowering (attacks can flare initially).
+      prototype:
+        title: Selvam's gout plan
+        body: |
+          Selvam (thiazide, heart disease, BP202T) has a second attack. Acute: **colchicine** or a short **steroid** course rather than an NSAID (heart failure, kidney risk, aspirin and ACE inhibitor). Long term: **allopurinol** started low and titrated, with colchicine prophylaxis for a few months; review whether the thiazide can be changed; advice on alcohol, sugary drinks and hydration.
+      class-differences:
+        title: RA drugs and DMARDs
+        body: |
+          **Symptom control**: NSAIDs, short-term corticosteroids (bridging).
+
+          **Disease-modifying antirheumatic drugs (DMARDs)** slow joint damage:
+          - **Conventional synthetic**: **methotrexate** (the anchor drug, taken **once weekly** with folic acid on another day; liver, bone marrow and lung toxicity; teratogenic), sulfasalazine, **hydroxychloroquine** (eye screening), leflunomide.
+          - **Biologics**: **TNF inhibitors** (adalimumab, etanercept, infliximab: **screen for TB** and hepatitis B first), rituximab, tocilizumab, abatacept.
+          - **Targeted synthetic**: JAK inhibitors (tofacitinib, baricitinib): infection, clot and cardiovascular risks.
+      dose-response:
+        title: The weekly methotrexate rule
+        body: |
+          Methotrexate for RA is dosed **weekly**. Taking the same dose **daily** by mistake has caused deaths from bone marrow failure. Pharmacists label clearly ("ONCE a WEEK on [day]"), counsel every time, and check that folic acid is not taken on the methotrexate day.
+
+          DMARDs take **weeks to months** to work: plot disease activity over 3 months, showing the delayed effect and the need for bridging therapy.
+    build:
+      title: Gout and methotrexate safety sheet
+      brief: Write a gout management plan for a patient with heart disease, and a methotrexate safety sheet covering weekly dosing, folic acid, monitoring blood tests, and interactions.
+    misconceptions:
+      - Allopurinol treats an acute gout attack
+      - Methotrexate for arthritis is taken every day
+    evidence:
+      look_for: [separates acute and long-term gout drugs, explains weekly methotrexate, notes TB screening for biologics]
+
+- n: 5
+  title: Pharmacology of drugs acting on the respiratory and immune systems
+  hours: 6
+  topics:
+  - title: Drugs used in bronchial asthma and COPD
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Narrow, inflamed airways
+        body: |
+          **Asthma**: chronic airway **inflammation** with **reversible** narrowing. **COPD**: largely **irreversible** narrowing and lung damage from smoke (tobacco or biomass, BP203T). Treatment opens airways (**bronchodilators**) and controls inflammation (**anti-inflammatories**).
+      mechanism-chain:
+        title: Drug classes
+        body: |
+          | Class | Examples | Notes |
+          |---|---|---|
+          | **SABA** | Salbutamol | Quick relief |
+          | **LABA** | Salmeterol, formoterol (fast onset) | Always with ICS in asthma |
+          | **SAMA / LAMA** | Ipratropium / **tiotropium** | Key in COPD |
+          | **Inhaled corticosteroids (ICS)** | Budesonide, fluticasone, beclomethasone | Main asthma controller |
+          | **Leukotriene antagonists** | Montelukast | Add-on |
+          | **Methylxanthines** | Theophylline, doxofylline | Narrow therapeutic index |
+          | **Biologics** | Omalizumab (anti-IgE), mepolizumab (anti-IL-5) | Severe asthma |
+          | **PDE4 inhibitor** | Roflumilast | Severe COPD with bronchitis |
+          | **Systemic corticosteroids** | Prednisolone | Short courses for attacks and exacerbations |
+      prototype:
+        title: Modern asthma treatment
+        body: |
+          Current international guidance (GINA) no longer recommends **SABA-only** treatment for adults and adolescents, because relying on salbutamol alone increases the risk of severe attacks. Preferred: an **ICS-formoterol** inhaler used as needed (and, at higher steps, also daily as maintenance and reliever).
+
+          **Acute severe asthma**: oxygen, nebulised salbutamol with ipratropium, systemic steroids, IV magnesium in severe cases.
+
+          **COPD**: smoking cessation, vaccines, **LAMA or LAMA/LABA** first; add ICS if exacerbations occur with raised blood eosinophils; pulmonary rehabilitation.
+      class-differences:
+        title: Adverse effects
+        body: |
+          - **ICS**: oral thrush and hoarseness (rinse mouth after use, use a spacer); at high doses, systemic effects.
+          - **β₂ agonists**: tremor, palpitations, low potassium.
+          - **Theophylline**: nausea, arrhythmias, **seizures** at high levels; levels rise with ciprofloxacin, erythromycin and in heart failure; fall in **smokers**.
+          - **Montelukast**: neuropsychiatric effects.
+          - Inhaler **technique** errors are the commonest reason for poor control (BP203T).
+      dose-response:
+        title: Theophylline's narrow window
+        body: |
+          Theophylline's useful range (often quoted as about 5–15 mg/L) is close to toxic levels; above about 20 mg/L toxicity becomes common. Small changes in metabolism (stopping smoking, starting ciprofloxacin) push levels into the toxic zone.
+
+          In BP410P-12 you analyse rational asthma management and drug interactions using a case study.
+    build:
+      title: Inhaler regimen review
+      brief: Review three dummy asthma and COPD regimens against current guidance, correct errors such as SABA-only use, and write counselling on technique, mouth rinsing and when to seek help.
+    misconceptions:
+      - Salbutamol alone is adequate long-term asthma treatment
+      - Inhaled steroids act immediately during an attack
+    evidence:
+      lab: [BP410P-12]
+      look_for: [matches class to asthma or COPD role, applies current guidance, monitors theophylline]
+
+  - title: Nasal decongestants, mucolytics, expectorants, antitussives and respiratory stimulants
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: Cough is a defence
+        body: |
+          **Cough** clears mucus and foreign material; a **productive** (wet) cough should usually not be suppressed. A **dry, irritating** cough that disturbs sleep may be eased. Nasal congestion comes from dilated, leaky vessels in the nasal lining.
+      mechanism-chain:
+        title: Drug groups
+        body: |
+          | Group | Examples | Action |
+          |---|---|---|
+          | **Nasal decongestants** | Oxymetazoline, xylometazoline (topical); pseudoephedrine, phenylephrine (oral) | α agonists → vasoconstriction |
+          | **Mucolytics** | Bromhexine, **ambroxol** (vasicine-derived, BP401T), **acetylcysteine**, carbocisteine; dornase alfa (cystic fibrosis) | Thin mucus |
+          | **Expectorants** | Guaifenesin | Increase airway secretion volume (limited evidence) |
+          | **Antitussives (central)** | **Codeine**, **dextromethorphan**, noscapine | Suppress the cough centre |
+          | **Antitussives (peripheral)** | Demulcents (honey, glycerin), benzonatate | Soothe throat receptors |
+          | **Respiratory stimulants** | Doxapram, **caffeine citrate** | Stimulate breathing |
+      prototype:
+        title: Choosing a cough remedy
+        body: |
+          A mother asks for a cough syrup for her 4-year-old with a cold. Advice: most coughs in colds resolve on their own; **honey** (over 1 year of age) and fluids help; avoid **codeine** in children (CYP2D6 ultra-rapid metabolisers can stop breathing) and avoid combination cough and cold products in young children; seek care for fast breathing, chest indrawing, high fever or cough lasting over 2–3 weeks (TB testing in adults).
+
+          Many irrational cough and cold fixed-dose combinations have been banned in India.
+      class-differences:
+        title: Misuse and cautions
+        body: |
+          - **Codeine syrups**: dependence and misuse (BP404T); controlled sale.
+          - **Dextromethorphan**: misuse at high doses; serotonin syndrome with SSRIs or MAOIs.
+          - **Topical decongestants**: **rebound congestion** after more than about 5–7 days.
+          - **Oral decongestants**: raise BP and heart rate; caution in hypertension, glaucoma, BPH, MAOI use.
+          - **Respiratory stimulants**: **caffeine citrate** treats apnoea of prematurity; **doxapram** has limited roles; older analeptics (nikethamide) are obsolete because they cause seizures.
+      dose-response:
+        title: Doses in children
+        body: |
+          Children's doses are calculated by **weight**, and measuring devices (oral syringe, not kitchen spoons) prevent tenfold errors. Plot the dose-response for codeine sedation in normal and ultra-rapid metabolisers to show why the same dose can be dangerous for some children.
+    build:
+      title: Cough and cold counselling script
+      brief: Write counselling scripts for a child with a cold, an adult with dry cough, and an adult with productive cough, choosing appropriate products or non-drug measures and listing red-flag symptoms.
+    misconceptions:
+      - Every cough should be suppressed
+      - Codeine cough syrup is safe for young children
+    evidence:
+      look_for: [matches group to cough type, avoids unsafe paediatric use, names red flags]
+
+  - title: Immunostimulants and immunosuppressants
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Turning immunity up or down
+        body: |
+          The immune system (BP403T) must be **suppressed** after organ transplantation and in autoimmune diseases, and sometimes **stimulated** in cancer, chronic infections and low white cell counts.
+      mechanism-chain:
+        title: Immunosuppressants
+        body: |
+          | Class | Examples | Key risks |
+          |---|---|---|
+          | **Calcineurin inhibitors** | **Ciclosporin**, **tacrolimus** | Kidney toxicity, hypertension, diabetes; **therapeutic drug monitoring**; CYP3A4 and P-gp interactions |
+          | **mTOR inhibitors** | Sirolimus, everolimus | Poor wound healing, high lipids |
+          | **Antiproliferatives** | **Azathioprine** (TPMT testing; never with allopurinol without dose cut), **mycophenolate** (teratogenic) | Bone marrow suppression |
+          | **Corticosteroids** | Prednisolone | Many long-term effects (BP203T) |
+          | **Antibodies** | Basiliximab, anti-thymocyte globulin, rituximab | Infusion reactions, infections |
+      prototype:
+        title: A transplant patient at the pharmacy
+        body: |
+          A kidney transplant recipient on tacrolimus, mycophenolate and prednisolone asks for a herbal remedy and a cold tablet.
+
+          Pharmacist actions: avoid **St John's wort** (lowers tacrolimus → rejection, BP401T) and products affecting CYP3A4 (grapefruit, some antifungals and macrolides raise levels → toxicity); take tacrolimus at the same times daily; keep level checks; avoid **live vaccines**; sun protection (skin cancer risk); report infections early.
+      class-differences:
+        title: Immunostimulants
+        body: |
+          - **Vaccines** (BP403T) and **BCG** instilled into the bladder for bladder cancer.
+          - **Cytokines**: interferons, **filgrastim (G-CSF)** to raise neutrophils after chemotherapy, interleukin-2.
+          - **Immune checkpoint inhibitors** (pembrolizumab, nivolumab): release the brakes on T cells against cancer; can cause **immune-related adverse effects** (colitis, hepatitis, thyroid and skin inflammation).
+          - **Imiquimod** (topical): stimulates local immunity (warts, some skin cancers).
+
+          Be sceptical of unproven "immunity booster" products: they have no reliable evidence and may interact with real medicines.
+      dose-response:
+        title: Narrow windows again
+        body: |
+          For tacrolimus and ciclosporin, levels too low risk **rejection** and too high cause **kidney damage** and infection. Doses are adjusted to measured **trough levels**. Draw the therapeutic window with rejection below and toxicity above, and mark how adding clarithromycin or St John's wort moves the level.
+
+          In BP410P-16 and BP410P-17 you isolate neutrophils, study oxidative stress and check cell viability by trypan blue exclusion.
+    build:
+      title: Transplant medicine safety card
+      brief: Create a safety card for a transplant patient listing each immunosuppressant's purpose, timing, monitoring, interactions (including herbs and foods), and infection and cancer precautions.
+    misconceptions:
+      - Herbal immunity boosters are safe with transplant medicines
+      - Immunosuppressant doses can be fixed without level checks
+    evidence:
+      lab: [BP410P-16, BP410P-17]
+      look_for: [matches class to risk, applies TDM, flags interactions]

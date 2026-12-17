@@ -1,0 +1,657 @@
+# BP106T Pharmaceutical Inorganic and Analytical Chemistry (PCI 2026, Sem I). DRAFT for faculty review.
+code: BP106T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to pharmaceutical analysis
+  hours: 7
+  topics:
+  - title: Techniques of analysis, expressing strength and standards
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: What analysis answers
+        body: |
+          Pharmaceutical analysis answers two questions about a sample: **what is it?** (qualitative analysis, identity) and **how much is there?** (quantitative analysis, assay).
+
+          Techniques: **titrimetric (volumetric)**, **gravimetric**, **instrumental** (UV, chromatography and others in later semesters) and **biological**. Every monograph test sits in one of these groups.
+
+          Strength of solutions is expressed as **molarity** (mol/L), **normality** (gram equivalents/L), **% w/v, w/w, v/v**, **ppm** (mg/kg or mg/L) and **mg/mL**.
+      choose-method:
+        title: Choosing standards
+        body: |
+          Titrations need a solution whose strength is known exactly.
+
+          - A **primary standard** can be weighed directly to make an exact solution: it is pure, stable, not hygroscopic, and has a high molar mass (for example **potassium hydrogen phthalate** for bases, **anhydrous sodium carbonate** for acids, **potassium dichromate** for redox).
+          - A **secondary standard** (sodium hydroxide, hydrochloric acid, potassium permanganate) cannot be weighed exactly, so it is **standardised** against a primary standard.
+
+          NaOH absorbs moisture and CO₂ from air, which is why it is never used as a primary standard.
+      replicate:
+        title: Standardise in triplicate
+        body: |
+          Standardisation is done at least in triplicate, and the results should agree closely (often within about 0.1–0.2%). Use the same burette, read the meniscus at eye level, and record readings to two decimal places. The mean of concordant titres is used.
+      interpret:
+        title: Worked example
+        body: |
+          0.5105 g of potassium hydrogen phthalate (KHP, molar mass 204.2 g/mol) needs 24.80 mL of NaOH.
+
+          Moles of KHP = 0.5105 ÷ 204.2 = 0.002500 mol. NaOH reacts 1:1, so molarity = 0.002500 ÷ 0.02480 L = **0.1008 M**.
+
+          The **factor** of the "0.1 M" solution is 0.1008 ÷ 0.1 = **1.008**, used to correct later calculations.
+      judge-and-investigate:
+        title: When titres disagree
+        body: |
+          If replicate titres differ by more than the allowed amount, look for: air bubbles in the burette tip, a dirty burette (drops cling to the walls), an over-run endpoint, or an incorrectly weighed standard. Repeat after fixing the cause; do not average results that disagree.
+    build:
+      title: Standardisation record sheet
+      brief: Design a standardisation record sheet that calculates molarity and factor from triplicate titres and flags non-concordant results.
+    misconceptions:
+      - Sodium hydroxide can be weighed as a primary standard
+      - Averaging very different titres gives a reliable result
+    evidence:
+      lab: [BP111P-4]
+      look_for: [calculates molarity and factor, concordant replicates]
+
+  - title: Errors, accuracy, precision and significant figures
+    type: [T5, T7]
+    learn:
+      estimate:
+        title: Every measurement has error
+        body: |
+          No measurement is exact. **Accuracy** is closeness to the true value; **precision** is closeness of repeated results to each other. A balance that always reads 0.5 g too high is precise but inaccurate.
+
+          Types of error:
+
+          - **Systematic (determinate):** a consistent bias with a cause: an uncalibrated pipette, an impure reagent, a wrong indicator. It can be found and corrected.
+          - **Random (indeterminate):** small unpredictable variations. It is reduced by repeating and averaging.
+          - **Gross errors:** mistakes (wrong sample, misread burette).
+      calculate-with-units:
+        title: Measuring error with numbers
+        body: |
+          Three assays of a tablet labelled 500 mg give 492, 495 and 494 mg.
+
+          - Mean = **493.7 mg**.
+          - **Absolute error** = 493.7 − 500 = −6.3 mg; **relative error** = −6.3 ÷ 500 × 100 = **−1.3%**.
+          - **Standard deviation** ≈ 1.5 mg; **relative standard deviation (RSD)** = 1.5 ÷ 493.7 × 100 ≈ **0.31%**.
+
+          High precision (low RSD) with a consistent negative bias suggests a **systematic** error to investigate.
+      plausibility-check:
+        title: Significant figures
+        body: |
+          Report results only to the precision your measurements allow. A burette reading of 24.80 mL has four significant figures; an analytical balance gives 0.5105 g (four). A calculated answer should not have more significant figures than the least precise measurement used.
+
+          Rules: zeros between digits count (1.05 → three); leading zeros do not (0.0025 → two); trailing zeros after a decimal point count (2.50 → three).
+      plot-first:
+        title: Picturing accuracy and precision
+        body: |
+          Draw four targets: accurate and precise (tight cluster on the centre), precise but inaccurate (tight cluster off-centre), accurate but imprecise (scattered around the centre), and neither.
+
+          Then plot your own class's titration results for the same sample as dots on a number line with the true value marked. The picture often shows a systematic error instantly.
+    build:
+      title: Error analysis notebook
+      brief: "Analyse the class's titration results for one sample: mean, SD, RSD and relative error, and identify likely systematic errors."
+    misconceptions:
+      - Precise results are always accurate
+      - More decimal places always means a more accurate result
+    evidence:
+      look_for: [separates systematic and random error, correct significant figures]
+
+  - title: Impurities and limit tests
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Why impurities are limited
+        body: |
+          An **impurity** is any component that is not the drug substance or an intended excipient. Sources: raw materials, manufacturing process (reagents, solvents, equipment such as iron or lead from vessels), degradation during storage, and the atmosphere.
+
+          Some impurities are toxic (**arsenic, lead**), some affect stability (**iron** catalyses oxidation), and some show poor processing (**chloride, sulphate**). Pharmacopoeias set **limits**, not zero.
+      choose-method:
+        title: How a limit test works
+        body: |
+          A **limit test** compares the colour or turbidity produced by the sample with that of a **standard containing the permitted amount**, under identical conditions. It is semi-quantitative: it answers "within the limit or not?".
+
+          | Test | Reagent | Observation |
+          |---|---|---|
+          | Chloride | silver nitrate in nitric acid | opalescence (AgCl) |
+          | Sulphate | barium chloride in acid | turbidity (BaSO₄) |
+          | Iron | thioglycollic acid, citric acid, ammonia | purple colour |
+          | Lead | dithizone in chloroform | red colour |
+          | Arsenic | Gutzeit apparatus: arsine gas | yellow-brown stain on mercuric chloride paper |
+          | Heavy metals | thioacetamide / sulphide | brown colour |
+      replicate:
+        title: Fair comparison
+        body: |
+          Sample and standard must be prepared in identical Nessler cylinders, with the same volumes, reagents, order of addition and standing time, and viewed the same way (looking down the cylinder against a white background). **Modified limit tests** are used when the substance itself is coloured or interferes; the sample is pre-treated as the monograph directs.
+      interpret:
+        title: Reading the result
+        body: |
+          If the sample's opalescence or colour is **less intense** than the standard's, it **passes**. If more intense, it **fails**. Record what you saw in both cylinders before stating pass or fail, and note the time of observation, since turbidity can develop with time.
+      judge-and-investigate:
+        title: A failed limit test
+        body: |
+          Before blaming the sample, check: was the glassware washed free of tap water (which contains chloride)? Were reagents fresh? Was the nitric acid omitted (other ions then precipitate with silver)? If the test still fails, the material is rejected and the source of the impurity is investigated with the supplier.
+    build:
+      title: Limit test comparison guide
+      brief: Make an illustrated guide to the six limit tests with the chemistry, observation and the most common way each test goes wrong.
+    misconceptions:
+      - A limit test measures the exact amount of impurity
+      - A pure drug has zero impurities
+    evidence:
+      lab: [BP111P-1]
+      look_for: [compares with standard correctly, identifies false-result causes]
+
+- n: 2
+  title: Acid-base chemistry, buffers, isotonicity and electrolytes
+  hours: 8
+  topics:
+  - title: Acids, bases, pH and buffer systems
+    type: [T5, T1]
+    learn:
+      estimate:
+        title: pH in pharmacy
+        body: |
+          **pH = −log[H⁺].** Pure water at 25 °C has pH 7; each unit is a tenfold change. Blood is held at **7.35–7.45**; eye drops are best near tear pH (about 7.4); many drugs are stable only in a narrow pH range.
+
+          A **buffer** resists pH change when small amounts of acid or base are added. It contains a weak acid and its salt (acetic acid/sodium acetate) or a weak base and its salt.
+      calculate-with-units:
+        title: The buffer equation
+        body: |
+          **Henderson–Hasselbalch:** pH = pKa + log ([salt] ÷ [acid]).
+
+          Acetic acid pKa = 4.76.
+
+          - Equal concentrations (0.1 M each): pH = 4.76 + log 1 = **4.76**.
+          - Salt ten times the acid: pH = 4.76 + log 10 = **5.76**.
+
+          **Buffer capacity** is greatest when pH = pKa and when the total concentration is higher.
+      plausibility-check:
+        title: Does the pH make sense?
+        body: |
+          - A buffer's useful range is roughly **pKa ± 1**. An acetate buffer cannot hold pH 8.
+          - Adding more salt must raise the pH of an acid buffer, never lower it.
+          - Check your calculator: log of a ratio below 1 is negative.
+          - Real pH meters need calibration with standard buffers (pH 4.0, 7.0, 9.2) before use.
+      plot-first:
+        title: The titration curve explains buffers
+        body: |
+          Plot pH against volume of NaOH added to acetic acid. The flat region in the middle is the **buffer zone**, centred at pH = pKa (half-neutralisation). The steep jump later is the equivalence point.
+
+          Seeing the curve makes buffer capacity intuitive: the flatter the curve, the better the buffer.
+    build:
+      title: Buffer design calculator
+      brief: Build a calculator that gives the salt-to-acid ratio for a target pH and buffer system, with warnings when the target is outside pKa ± 1.
+    misconceptions:
+      - A buffer keeps pH completely constant
+      - Any buffer works at any pH
+    evidence:
+      look_for: [applies Henderson-Hasselbalch, checks buffer range]
+
+  - title: Isotonicity, electrolytes and physiological acid-base balance
+    type: [T2, T4]
+    learn:
+      normal-flow-map:
+        title: Ions that keep the body working
+        body: |
+          Major electrolytes and their usual plasma ranges:
+
+          | Ion | Range | Main role |
+          |---|---|---|
+          | Sodium | 135–145 mmol/L | extracellular fluid volume |
+          | Potassium | 3.5–5.0 mmol/L | nerve and heart excitability |
+          | Chloride | 98–106 mmol/L | balances sodium |
+          | Bicarbonate | 22–28 mmol/L | buffers blood pH |
+          | Calcium | 8.5–10.5 mg/dL | bone, muscle, clotting |
+
+          Blood pH is held at 7.35–7.45 by the **bicarbonate buffer** (with lungs removing CO₂ and kidneys adjusting bicarbonate), plus phosphate and protein buffers.
+      break-point:
+        title: When balance fails
+        body: |
+          - **Dehydration and diarrhoea:** loss of water, sodium, potassium and bicarbonate; acidosis can follow.
+          - **Hyperkalaemia** (high potassium) can stop the heart. Concentrated **potassium chloride** injection must always be **diluted** and infused slowly; giving it undiluted has been fatal.
+          - **Hypocalcaemia:** muscle spasms (tetany).
+          - **Acidosis / alkalosis:** respiratory (lungs) or metabolic (kidneys, diarrhoea, vomiting).
+      patient-thread:
+        title: Lakshmi's classmate with diarrhoea
+        body: |
+          Back to the classmate with diarrhoea from BP104T. She has lost water, sodium, potassium and bicarbonate. **WHO low-osmolarity ORS** replaces them in a balanced ratio (sodium about 75 mmol/L, glucose 75 mmol/L, total osmolarity about 245 mOsm/L). Severe cases need intravenous **sodium chloride** (0.9%) or Ringer's lactate.
+
+          Each ingredient of ORS is an inorganic pharmaceutical from this unit, chosen for a physiological reason.
+      lab-value-link:
+        title: Reading an electrolyte report
+        body: |
+          A report with sodium 131, potassium 3.1, bicarbonate 18 mmol/L after three days of diarrhoea suggests losses of sodium, potassium and bicarbonate (metabolic acidosis). Interpretation always considers the clinical picture and repeats.
+
+          Isotonic sodium chloride is **0.9% w/v**; calcium chloride and potassium chloride are given as **diluted** infusions under strict protocols.
+    build:
+      title: ORS ingredient explainer
+      brief: Explain each ORS ingredient (sodium chloride, potassium chloride, sodium citrate, glucose) and the physiological reason for it, with a one-page visual.
+    misconceptions:
+      - Potassium chloride injection can be given undiluted if slowly
+      - Blood pH is controlled only by the lungs
+    evidence:
+      look_for: [links each electrolyte to its role, reads an electrolyte report]
+
+- n: 3
+  title: Titrimetric analysis and gravimetry
+  hours: 14
+  topics:
+  - title: Acid-base titrations and indicators
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Assays by neutralisation
+        body: |
+          An **acid-base titration** measures an acid or base by reacting it with a standard base or acid. The **equivalence point** is reached when the amounts are chemically equal; the **end point** is where the indicator changes colour. A good assay keeps the two as close as possible.
+
+          Monographs use acid-base titration for ammonium chloride, citric acid, boric acid, and many organic acids.
+      choose-method:
+        title: Choosing the indicator
+        body: |
+          The indicator must change colour within the **steep part** of the titration curve.
+
+          | Titration | pH at equivalence | Indicator |
+          |---|---|---|
+          | Strong acid + strong base | about 7 | phenolphthalein or methyl orange |
+          | Weak acid + strong base | above 7 | **phenolphthalein** (8.2–10) |
+          | Strong acid + weak base | below 7 | **methyl orange** (3.1–4.4) or methyl red |
+          | Weak acid + weak base | no sharp jump | not suitable for visual titration |
+
+          Indicator theory: indicators are weak acids or bases whose two forms have different colours (Ostwald's theory) or different structures (quinonoid theory).
+      replicate:
+        title: Good titration technique
+        body: |
+          Rinse the burette with titrant and the pipette with sample. Remove air from the burette tip. Swirl continuously; add titrant dropwise near the end point. Take three concordant readings. For **back titrations** (when the reaction is slow, or the sample is volatile or insoluble), add excess standard reagent and titrate the excess.
+      interpret:
+        title: Worked assay
+        body: |
+          Ammonium chloride (molar mass 53.49) can be assayed by adding formaldehyde, which releases an equivalent of acid that is titrated with NaOH.
+
+          0.1000 g sample needs 18.60 mL of 0.1008 M NaOH. Moles = 0.1008 × 0.01860 = 0.001875 mol. Mass = 0.001875 × 53.49 = 0.1003 g. Purity = 0.1003 ÷ 0.1000 × 100 = **100.3%**, within a typical 99.0–101.0% limit.
+      judge-and-investigate:
+        title: When an assay result is odd
+        body: |
+          An assay above 101% may mean an overshot end point, an uncorrected factor, or a wet sample weighed after drying was required. Below 99% may mean impure sample, under-titration or loss during transfer. Check the factor, the end point and the calculation before concluding.
+    build:
+      title: Indicator selection chart
+      brief: Plot titration curves for three acid-base pairs (from data or simulation) and overlay indicator ranges to show which indicator suits each.
+    misconceptions:
+      - The end point and equivalence point are always identical
+      - Any indicator works for any titration
+    evidence:
+      lab: [BP111P-4]
+      look_for: [indicator chosen from curve, correct purity calculation]
+
+  - title: Non-aqueous titrations
+    type: [T7, T1]
+    learn:
+      question-and-limit:
+        title: Drugs that are too weak in water
+        body: |
+          Many drugs are **very weak bases or acids**, or insoluble in water, so they give no sharp end point in aqueous titration. In **non-aqueous solvents**, their acidic or basic strength is enhanced.
+
+          Example: weak bases (amines, salts such as **sodium benzoate**) are titrated with **perchloric acid in glacial acetic acid**, using **crystal violet** (violet → blue-green) as indicator.
+      choose-method:
+        title: Choosing the solvent
+        body: |
+          Solvents are classified as **protogenic** (acidic, e.g. glacial acetic acid, which enhances bases), **protophilic** (basic, e.g. dimethylformamide, which enhances acids), **amphiprotic** and **aprotic**. A **levelling** solvent makes acids (or bases) of different strength appear equally strong; a **differentiating** solvent shows their differences.
+
+          Weak acids are titrated in basic solvents with bases such as **sodium methoxide** or tetrabutylammonium hydroxide.
+      replicate:
+        title: Keeping water out
+        body: |
+          Water competes as a base and ruins the end point. Use dry glassware, add **acetic anhydride** to remove traces of water, protect solutions from air, and run a **blank titration** (solvent alone) to correct for impurities. Temperature matters too: acetic acid expands noticeably with warming, so record the temperature.
+      interpret:
+        title: Reading the result
+        body: |
+          Assay result = (sample titre − blank titre) × molarity × equivalent mass ÷ sample weight × 100.
+
+          Subtracting the blank is essential: without it, impurities in the solvent are counted as drug.
+      judge-and-investigate:
+        title: A drifting end point
+        body: |
+          A colour that slowly fades back, or an end point that keeps moving, usually means moisture in the system or an old titrant. Check the acetic anhydride step, use fresh, dry solvent, and restandardise the perchloric acid.
+    build:
+      title: Non-aqueous assay protocol
+      brief: Write a step-by-step protocol for the sodium benzoate assay with the reason for each precaution against moisture.
+    misconceptions:
+      - Non-aqueous titrations are just titrations without water for convenience
+      - The blank titration can be skipped for pure solvents
+    evidence:
+      lab: [BP111P-4]
+      look_for: [explains solvent choice, blank correction applied]
+
+  - title: Precipitation titrations and gravimetry
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Measuring by forming a solid
+        body: |
+          **Precipitation titrations** use reactions that form an insoluble product, mostly **argentometry** (silver nitrate) for halides such as sodium chloride.
+
+          **Gravimetry** measures an analyte by forming a pure, stable precipitate of known composition, then filtering, drying or igniting and weighing it (for example, sulphate as **barium sulphate**).
+      choose-method:
+        title: Choosing the argentometric method
+        body: |
+          | Method | Indicator | Conditions | Use |
+          |---|---|---|---|
+          | **Mohr's** | potassium chromate (red Ag₂CrO₄ at end point) | neutral pH | chlorides, bromides |
+          | **Volhard's** (back titration) | ferric ammonium sulphate (red with excess thiocyanate) | acidic | halides in acid solution |
+          | **Modified Volhard's** | as Volhard's, AgCl coated with nitrobenzene or filtered | acidic | chloride (prevents AgCl reacting with thiocyanate) |
+          | **Fajans'** | adsorption indicator (fluorescein, eosin) | depends on halide | chlorides, bromides, iodides |
+      replicate:
+        title: Good practice
+        body: |
+          For gravimetry: precipitate slowly from hot, dilute solution (bigger, purer crystals), **digest** the precipitate, wash to remove adsorbed ions, and dry or ignite to **constant weight** (two weighings agreeing closely). For titrations: protect silver nitrate from light and run replicates.
+      interpret:
+        title: Gravimetric calculation
+        body: |
+          0.5000 g of a sample yields 0.6125 g of BaSO₄ (molar mass 233.4). Sulphate (SO₄, 96.06) fraction = 96.06 ÷ 233.4 = 0.4116 (the **gravimetric factor**).
+
+          Sulphate = 0.6125 × 0.4116 = 0.2521 g = **50.4%** of the sample.
+      judge-and-investigate:
+        title: Sources of error
+        body: |
+          - **Co-precipitation** of other ions makes results high.
+          - **Incomplete precipitation** or losses on washing make results low.
+          - In Mohr's titration, acidic solution dissolves silver chromate (end point late); alkaline solution precipitates silver hydroxide.
+
+          Identify the direction of the error (high or low) before deciding the cause.
+    build:
+      title: Argentometry decision tree
+      brief: Make a decision tree for choosing Mohr's, Volhard's, modified Volhard's or Fajans' method based on the sample and conditions.
+    misconceptions:
+      - Mohr's method works at any pH
+      - A precipitate weighed once is at constant weight
+    evidence:
+      lab: [BP111P-4]
+      look_for: [chooses method by conditions, uses gravimetric factor]
+
+  - title: Complexometric titrations
+    type: [T7, T1]
+    learn:
+      question-and-limit:
+        title: Measuring metal ions
+        body: |
+          **Complexometric titrations** measure metal ions (calcium, magnesium, zinc) with a ligand that forms a stable, soluble complex. **EDTA** (as its disodium salt) binds most metal ions in a **1:1 ratio** regardless of charge, which keeps calculations simple.
+
+          IP assays include calcium gluconate, magnesium sulphate and zinc oxide.
+      choose-method:
+        title: Indicator, pH and buffer
+        body: |
+          A **metal-ion indicator** (such as **Eriochrome Black T**, wine-red when bound to metal, blue when free) changes colour when EDTA has taken all the metal from it.
+
+          pH matters because EDTA's binding depends on pH: magnesium and zinc are titrated at **pH 10** (ammonia–ammonium chloride buffer) with Eriochrome Black T. Calcium can be titrated at high pH with a calcium-selective indicator, or with a small amount of magnesium–EDTA added to sharpen the Eriochrome Black T end point.
+      replicate:
+        title: Technique points
+        body: |
+          Add the buffer before the indicator, titrate slowly near the end point (complex formation can be slow), and use the same lighting for every replicate because the colour change is subtle. Masking agents (such as triethanolamine) can hide interfering metals.
+      interpret:
+        title: Worked example
+        body: |
+          0.5000 g calcium gluconate needs 22.10 mL of 0.0500 M EDTA.
+
+          Moles Ca²⁺ = 0.0500 × 0.02210 = 0.001105 mol. Calcium gluconate monohydrate (molar mass 448.4): 0.001105 × 448.4 = 0.4955 g. Purity = **99.1%**.
+      judge-and-investigate:
+        title: When the end point is unclear
+        body: |
+          A sluggish or purple end point suggests wrong pH (check the buffer), an old indicator, or interfering metals (iron, copper). Re-check pH with paper, prepare fresh indicator, and consider masking.
+    build:
+      title: EDTA assay protocol card
+      brief: Make a protocol card for the calcium gluconate and magnesium sulphate assays with pH, buffer, indicator and colour change.
+    misconceptions:
+      - EDTA binds metals in a ratio equal to their charge
+      - pH does not affect complexometric titrations
+    evidence:
+      lab: [BP111P-4]
+      look_for: [explains buffer and indicator choice, correct 1:1 calculation]
+
+  - title: Redox titrations
+    type: [T7, T1]
+    learn:
+      question-and-limit:
+        title: Electron-transfer assays
+        body: |
+          In **redox titrations**, an oxidising agent gains electrons from a reducing agent. Methods are named by the titrant:
+
+          - **Permanganometry:** KMnO₄ in acid; self-indicating (pale pink at end point). Assay of hydrogen peroxide, ferrous salts.
+          - **Cerimetry:** ceric ammonium sulphate; stable, used in acid; ferroin indicator. Assay of ferrous sulphate.
+          - **Iodimetry:** direct titration with iodine (reducing analytes such as ascorbic acid).
+          - **Iodometry:** an oxidising analyte releases iodine from KI, and the iodine is titrated with sodium thiosulphate (copper sulphate assay).
+          - **Potassium iodate** titrations (Andrews' method).
+      choose-method:
+        title: Iodimetry versus iodometry
+        body: |
+          The names are easy to confuse:
+
+          | | Iodimetry | Iodometry |
+          |---|---|---|
+          | Analyte | reducing agent | oxidising agent |
+          | Titrant | iodine | sodium thiosulphate |
+          | Iodine | added as titrant | liberated by the reaction |
+          | Indicator | starch (blue appears) | starch added near end point (blue disappears) |
+
+          In iodometry, starch is added late, because a large amount of iodine binds strongly to starch and gives a sluggish end point.
+      replicate:
+        title: Keeping titrants reliable
+        body: |
+          KMnO₄ solutions are standardised against sodium oxalate and stored in dark bottles (light and organic matter decompose them). Thiosulphate is standardised against potassium iodate or dichromate. Iodine is volatile: keep flasks stoppered and titrate promptly.
+      interpret:
+        title: "Worked example: hydrogen peroxide"
+        body: |
+          2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ → 2 Mn²⁺ + 5 O₂ + 8 H₂O. So 2 mol permanganate react with 5 mol H₂O₂.
+
+          A diluted sample needs 18.0 mL of 0.020 M KMnO₄: moles MnO₄⁻ = 0.00036; moles H₂O₂ = 0.00036 × 5 ÷ 2 = 0.00090 mol = 0.0306 g H₂O₂ in the aliquot. Scale back for the dilution to get the strength of the original.
+      judge-and-investigate:
+        title: Brown precipitate in permanganometry
+        body: |
+          A brown precipitate (MnO₂) means too little acid or titrant added too fast: the reaction stopped at Mn⁴⁺ instead of Mn²⁺. Results will be wrong. Add enough dilute sulphuric acid (not hydrochloric acid, which permanganate oxidises) and titrate slowly.
+    build:
+      title: Redox method map
+      brief: Make a map of the five redox methods with titrant, indicator, one IP assay each and the most common error.
+    misconceptions:
+      - Iodimetry and iodometry are the same method
+      - Hydrochloric acid is a good acid for permanganate titrations
+    evidence:
+      lab: [BP111P-4]
+      look_for: [uses stoichiometry correctly, explains error from observation]
+
+- n: 4
+  title: Gastrointestinal agents and radiopharmaceuticals
+  hours: 10
+  topics:
+  - title: Acidifiers, antacids and agents acting on the bowel
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Chemistry that changes gut pH
+        body: |
+          The stomach makes hydrochloric acid (pH about 1.5–3.5). Inorganic agents act by simple chemistry:
+
+          - **Acidifiers:** dilute HCl (for achlorhydria), sodium acid phosphate (urinary acidifier).
+          - **Antacids:** bases that neutralise acid: sodium bicarbonate, aluminium hydroxide, magnesium hydroxide, magnesium trisilicate, calcium carbonate.
+          - **Bowel agents:** magnesium hydroxide, sodium orthophosphate and sodium potassium tartrate act as **saline (osmotic) laxatives**: poorly absorbed ions hold water in the gut.
+      predict:
+        title: Predict the side effect
+        body: |
+          Before reading on, predict from chemistry: which antacid will cause belching? Which will constipate? Which will loosen stools? Which can cause alkalosis if absorbed?
+      reveal-compare:
+        title: Side effects follow chemistry
+        body: |
+          - **Sodium bicarbonate:** fast, releases **CO₂** (belching), absorbed (systemic) → can cause **alkalosis** and sodium load.
+          - **Aluminium hydroxide gel:** slow, **constipating**, binds phosphate.
+          - **Magnesium hydroxide:** **laxative** (osmotic effect of magnesium).
+          - **Calcium carbonate:** fast, constipating, CO₂ release, possible acid rebound.
+
+          That is why many products **combine aluminium and magnesium** salts: their effects on the bowel balance each other.
+      vary-one-group:
+        title: Change the cation, change the effect
+        body: |
+          Keep the hydroxide, change the metal: **Al(OH)₃** constipates, **Mg(OH)₂** loosens. Keep sodium, change the anion: **sodium bicarbonate** neutralises acid; **sodium chloride** does not. The ion that does the chemistry and the ion the gut absorbs decide both the benefit and the side effect.
+      real-drug-anchor:
+        title: Counselling on antacids
+        body: |
+          Antacids can bind other medicines (iron tablets, some antibiotics such as tetracyclines and fluoroquinolones) and reduce their absorption. A common counselling point is to separate them by about two hours. Persistent need for antacids, or symptoms such as weight loss or black stools, needs a doctor's review.
+    build:
+      title: Antacid comparison card
+      brief: Make a comparison of four antacids by speed, duration, systemic absorption and side effects, with the chemistry behind each.
+    misconceptions:
+      - All antacids have the same side effects
+      - Antacids never affect other medicines
+    evidence:
+      lab: [BP111P-3]
+      look_for: [predicts side effect from chemistry, explains combination products]
+
+  - title: Topical antimicrobials - permanganate, boric acid, hydrogen peroxide, chlorinated lime and iodine
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Killing microbes with chemistry
+        body: |
+          Inorganic antimicrobials act mainly by **oxidation** or **halogenation**, damaging microbial proteins and membranes:
+
+          - **Potassium permanganate:** oxidising agent; dilute solutions (about 1 in 10,000) for weeping skin lesions.
+          - **Hydrogen peroxide** (3% w/v, about 10 volume): releases oxygen; foaming helps clean wounds.
+          - **Chlorinated lime (bleaching powder):** releases chlorine; used for water disinfection.
+          - **Iodine** (and povidone-iodine): halogenates proteins; wide antimicrobial spectrum.
+          - **Boric acid:** weak antiseptic; toxic if absorbed, especially in infants.
+      predict:
+        title: Predict what limits each agent
+        body: |
+          Before reading on, predict: what will reduce the activity of an oxidising antiseptic in a dirty wound? Why might iodine stain? Why is boric acid no longer recommended for babies?
+      reveal-compare:
+        title: Limits of each agent
+        body: |
+          - Organic matter (pus, blood) **uses up** oxidising agents, reducing their effect: wounds are cleaned first.
+          - Iodine **stains** skin and fabric; povidone-iodine releases iodine slowly and stains less.
+          - Boric acid is absorbed through broken skin and has caused **poisoning in infants**.
+          - Concentrated permanganate is **caustic**; it must be fully dissolved and diluted.
+      vary-one-group:
+        title: Strength changes the job
+        body: |
+          Hydrogen peroxide at 3% cleans wounds; at higher strengths it bleaches and burns. Chlorine at low levels disinfects drinking water; at high levels it irritates and damages tissue. In disinfection, **concentration and contact time** decide both effectiveness and harm.
+      real-drug-anchor:
+        title: In practice
+        body: |
+          Povidone-iodine is standard for skin preparation before surgery; bleaching powder is used for well and tank water disinfection in villages; hydrogen peroxide solution is assayed by permanganometry in your practical. Each product's strength is checked because both too weak and too strong cause problems.
+    build:
+      title: Safe dilution chart
+      brief: Make a safe-use chart for these antiseptics with typical strengths, uses, and what not to do, verified from the pharmacopoeia.
+    misconceptions:
+      - Stronger antiseptic solutions are always better
+      - Boric acid is safe for babies' skin
+    evidence:
+      look_for: [explains oxidation and halogenation, links strength to safety]
+
+  - title: Radiopharmaceuticals
+    type: [T9, T1]
+    learn:
+      rule-and-reason:
+        title: Radiation is useful and must be controlled
+        body: |
+          **Radioactivity** is the spontaneous decay of unstable nuclei, emitting **alpha**, **beta** or **gamma** radiation. Each radionuclide has a fixed **half-life** (time for half the atoms to decay). Activity is measured in **becquerels** (Bq, one decay per second) or **curies** (Ci).
+
+          | Radionuclide | Half-life | Use |
+          |---|---|---|
+          | **Iodine-131** | about 8 days | thyroid diagnosis and treatment |
+          | **Technetium-99m** | about 6 hours | diagnostic imaging (most common) |
+          | **Cobalt-60** | about 5.3 years | radiotherapy, sterilisation |
+          | **Phosphorus-32** | about 14 days | some blood disorders |
+
+          In India, the **Atomic Energy Regulatory Board (AERB)** licenses facilities that use radiation, because exposure must be justified and minimised.
+      scenario-judgement:
+        title: Applying safety rules
+        body: |
+          Safety follows **ALARA** (as low as reasonably achievable) using three controls: **time** (minimise exposure time), **distance** (dose falls with the square of distance), and **shielding** (lead for gamma, acrylic for beta).
+
+          Scenario: a technician leaves a Tc-99m vial unshielded on a bench to answer a phone call. Which control failed, and what should happen? Radioactive waste is stored until it has decayed (often about 10 half-lives) before disposal, which is easy for Tc-99m (days) and impossible for Co-60.
+      mock-audit:
+        title: Audit of a hot lab
+        body: |
+          During a visit (or with photos), check: signage and controlled-area marking, lead-shielded containers and syringe shields, personal dosimeters worn by staff, survey meters (Geiger–Müller counter), decay-storage area with labelled dates, and records of receipt and disposal. Note each item and the rule behind it.
+    build:
+      title: Radiation safety poster
+      brief: Make a poster on time, distance and shielding with a worked example of how long Tc-99m waste must be stored before disposal.
+    misconceptions:
+      - Any amount of radiation is equally dangerous
+      - Radioactive waste can be disposed of immediately if diluted
+    evidence:
+      look_for: [applies ALARA controls to a scenario, uses half-life in decay storage]
+
+- n: 5
+  title: Miscellaneous compounds
+  hours: 6
+  topics:
+  - title: Expectorants, emetics and haematinics
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Simple salts with specific jobs
+        body: |
+          - **Expectorants:** **potassium iodide** and **ammonium chloride** increase or thin respiratory secretions so they are easier to cough up (reflex stimulation of secretion).
+          - **Emetics:** **copper sulphate** and **sodium potassium tartrate** induce vomiting by irritating the stomach. Emetics are now rarely used for poisoning because vomiting can cause harm (aspiration).
+          - **Haematinics:** iron salts such as **ferrous sulphate** and **ferrous gluconate** replace iron for haemoglobin synthesis.
+      predict:
+        title: Predict before comparing
+        body: |
+          Ferrous sulphate and ferrous gluconate contain different percentages of iron. Before looking it up, predict which provides more iron per 300 mg tablet, using their molar masses and one iron atom per molecule.
+      reveal-compare:
+        title: Elemental iron matters
+        body: |
+          - **Ferrous sulphate** (heptahydrate): about **20%** elemental iron (the dried form about 32%).
+          - **Ferrous gluconate:** about **12%** elemental iron.
+
+          So equal tablet weights deliver different amounts of iron. Labels and prescriptions should be read for **elemental iron**. Iron is better absorbed in the ferrous (Fe²⁺) form and with vitamin C; tea, antacids and calcium reduce absorption.
+      vary-one-group:
+        title: Same iron, different partner
+        body: |
+          Changing the anion (sulphate, gluconate, fumarate) changes the iron percentage and how the tablet is tolerated: gluconate is often gentler on the stomach but carries less iron per tablet. Keeping the dose of **elemental iron** constant is what matters clinically.
+      real-drug-anchor:
+        title: Back to Lakshmi
+        body: |
+          Lakshmi (BP104T, iron-deficiency anaemia) is prescribed ferrous sulphate. Counselling points: take it before food or with orange juice if tolerated, not with tea or antacids; stools turn **black** (harmless); constipation or nausea may occur; keep tablets **away from children**, because iron overdose is a serious poisoning in young children.
+    build:
+      title: Iron product comparison
+      brief: Calculate elemental iron for five iron products on the Indian market and present a comparison with counselling points.
+    misconceptions:
+      - All iron tablets of the same weight give the same iron
+      - Black stools on iron therapy mean bleeding
+    evidence:
+      lab: [BP111P-2, BP111P-4]
+      look_for: [calculates elemental iron, links counselling to chemistry]
+
+  - title: Poisons and antidotes
+    type: [T8, T1]
+    learn:
+      case:
+        title: A poisoning call
+        body: |
+          A mother calls a pharmacy: her 2-year-old swallowed several iron tablets 30 minutes ago. Poisoning cases need fast, calm, correct action: identify the substance, amount and time; check the child's condition; and direct them to emergency care immediately. A pharmacist should know the nearest **poison information centre** and emergency number (108 in Tamil Nadu).
+
+          A **poison** is any substance that causes harm in the body above a certain dose. Classification: by source (chemical, plant, animal), by action (corrosives, irritants, neurotoxins), or by target organ.
+      roleplay:
+        title: Role play the call
+        body: |
+          One student plays the anxious mother; the other is the pharmacist. Practise: stay calm, ask the key questions (what, how much, when, how is the child now), advise going to hospital immediately with the medicine strip, and **do not** advise inducing vomiting. Swap roles.
+      apply-tool:
+        title: How antidotes work
+        body: |
+          Antidotes act in different ways:
+
+          - **Chemical:** react with the poison. **Sodium thiosulphate** converts **cyanide** to less toxic **thiocyanate** (via the enzyme rhodanese).
+          - **Chelating:** bind metals (deferoxamine for iron, dimercaprol for arsenic).
+          - **Pharmacological:** block the poison's effect (atropine for organophosphate pesticides).
+          - **Adsorbent:** **activated charcoal** binds many poisons in the gut (not iron or alcohol).
+
+          Antidotes are given in hospital by trained staff.
+      reflect:
+        title: Reflection
+        body: |
+          After the role play, reflect: which question did you forget? Did you stay calm and clear? Write down the local poison information centre's number and the emergency number in your notebook now, so you never need to search for them in a crisis.
+    build:
+      title: Poisoning first-response card
+      brief: "Create a first-response card for a pharmacy counter: key questions, what to do, what not to do, and local emergency and poison centre numbers."
+    misconceptions:
+      - Inducing vomiting is the best first step for any poisoning
+      - Activated charcoal works for every poison
+    evidence:
+      look_for: [asks key questions, refers urgently, explains antidote mechanism]

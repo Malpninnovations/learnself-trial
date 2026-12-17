@@ -1,0 +1,1091 @@
+# BP202T Biochemistry (PCI 2026, Sem II). DRAFT for faculty review.
+# Patients are fictional. Reference ranges vary between laboratories; values here are typical teaching ranges only.
+code: BP202T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Enzymology and clinical chemistry
+  hours: 10
+  topics:
+  - title: Enzymes - properties, nomenclature, IUB classification and coenzymes
+    type: [T1, null]
+    learn:
+      rule:
+        title: Biological catalysts
+        body: |
+          An **enzyme** is a biological catalyst, almost always a protein, that speeds up a reaction by lowering its **activation energy**. It is not used up and does not change the equilibrium, only how fast it is reached.
+
+          The substrate binds at the **active site**, a small pocket whose shape and charges fit the substrate. Enzymes are **specific** (one reaction or one type of bond), work in mild conditions (37 °C, near-neutral pH) and can be **regulated**.
+
+          Many need a non-protein helper: a **cofactor** (metal ion such as Zn²⁺, Mg²⁺) or a **coenzyme** (organic, often from a vitamin: NAD⁺ from niacin, FAD from riboflavin, TPP from thiamine, PLP from pyridoxine). The protein alone is the **apoenzyme**; with its cofactor it is the active **holoenzyme**.
+      predict:
+        title: Which class?
+        body: |
+          The IUB (IUBMB) system groups enzymes by the reaction they catalyse and gives each an EC number. Predict the class for each before checking:
+
+          1. Alcohol dehydrogenase converts ethanol to acetaldehyde using NAD⁺.
+          2. Hexokinase moves a phosphate from ATP to glucose.
+          3. Pepsin breaks peptide bonds with water.
+          4. DNA ligase joins two DNA ends using ATP.
+      reveal-compare:
+        title: The seven classes
+        body: |
+          | EC | Class | Reaction | Example |
+          |---|---|---|---|
+          | 1 | Oxidoreductases | Oxidation-reduction | Alcohol dehydrogenase |
+          | 2 | Transferases | Move a group | Hexokinase, ALT |
+          | 3 | Hydrolases | Break bonds with water | Pepsin, amylase, lipase |
+          | 4 | Lyases | Break bonds without water or oxidation | Aldolase, carbonic anhydrase |
+          | 5 | Isomerases | Rearrange within a molecule | Phosphohexose isomerase |
+          | 6 | Ligases | Join molecules using ATP | DNA ligase, pyruvate carboxylase |
+          | 7 | Translocases | Move ions or molecules across membranes | Na⁺/K⁺-ATPase |
+
+          Compare with your predictions. Names usually end in **-ase** and say what the enzyme does to which substrate.
+      vary-one-group:
+        title: Change the coenzyme
+        body: |
+          Remove the coenzyme and see what fails. Without **thiamine** (TPP), pyruvate dehydrogenase slows, pyruvate and lactate build up, and nerve and heart tissue suffer (beriberi, Wernicke's encephalopathy in alcohol use). Without **pyridoxine** (PLP), transaminases and decarboxylases slow; isoniazid binds pyridoxine, which is why it is given with vitamin B6.
+
+          The same apoenzyme is inactive until its helper is present: this links vitamin deficiencies directly to enzyme failure.
+      real-drug-anchor:
+        title: Enzymes in medicines
+        body: |
+          Pharmacy meets enzymes everywhere: **pancreatic enzyme capsules** (lipase, amylase, protease) for pancreatic insufficiency; **papain** and **serratiopeptidase** as proteolytic enzymes; and many drugs that work by blocking an enzyme (aspirin on cyclo-oxygenase, statins on HMG-CoA reductase).
+
+          Because enzymes are proteins, they are destroyed by heat and by stomach acid. Pancreatic enzymes are therefore given as **enteric-coated** granules that release in the intestine.
+    build:
+      title: Enzyme ID cards
+      brief: Make seven cards, one per EC class, each with the reaction type, one example enzyme, its coenzyme if any, and one medicine linked to it.
+    misconceptions:
+      - Enzymes are used up in the reaction
+      - Enzymes change the equilibrium of a reaction
+      - All enzymes work at the same pH
+    evidence:
+      look_for: [classifies by reaction type, links vitamin to coenzyme]
+
+  - title: Enzyme kinetics - Michaelis-Menten and Lineweaver-Burk plots
+    type: [T5, T1]
+    learn:
+      estimate:
+        title: More substrate, faster?
+        body: |
+          In the salivary amylase practical you add more and more starch to the same amount of saliva. Predict the shape of the curve of reaction rate against starch concentration: a straight line upwards, or one that rises and then levels off? Sketch it.
+      calculate-with-units:
+        title: The Michaelis-Menten equation
+        body: |
+          v = Vmax × [S] ÷ (Km + [S])
+
+          - **Vmax**: the maximum rate when the enzyme is saturated (for example µmol/min).
+          - **Km**: the substrate concentration at which v = ½Vmax (mmol/L). A low Km means high affinity.
+
+          Example: Vmax = 100 µmol/min, Km = 2 mmol/L. At [S] = 2 mmol/L, v = 100 × 2 ÷ 4 = **50 µmol/min**. At [S] = 18 mmol/L, v = 100 × 18 ÷ 20 = **90 µmol/min**.
+
+          The **Lineweaver-Burk** (double reciprocal) form gives a straight line: 1/v = (Km/Vmax)(1/[S]) + 1/Vmax. The y-intercept is 1/Vmax; the x-intercept is −1/Km.
+      plausibility-check:
+        title: Check your numbers
+        body: |
+          - v can never exceed Vmax. If it does, check the formula.
+          - At [S] much larger than Km, v approaches Vmax; at [S] much smaller than Km, v rises almost in proportion to [S].
+          - Km has concentration units; Vmax has rate units. Unit errors are the commonest mistake.
+
+          The Lineweaver-Burk plot spreads out low-[S] points, so small errors there distort the line: use it to read Km and Vmax, but trust a direct fit for accuracy.
+      plot-first:
+        title: Draw both plots
+        body: |
+          ```python
+          import numpy as np, matplotlib.pyplot as plt
+          S = np.array([0.5,1,2,4,8,16]); Vmax, Km = 100, 2
+          v = Vmax*S/(Km+S)
+          plt.plot(S, v, "o-"); plt.xlabel("[S] (mmol/L)"); plt.ylabel("v (µmol/min)"); plt.show()
+          plt.plot(1/S, 1/v, "o-"); plt.xlabel("1/[S]"); plt.ylabel("1/v"); plt.show()
+          ```
+
+          Read Km from the first plot at v = 50 and from the second plot's x-intercept.
+    build:
+      title: Kinetics from class data
+      brief: Using your amylase substrate-concentration results, plot v against [S] and the Lineweaver-Burk plot, estimate Km and Vmax with units, and comment on the scatter.
+    misconceptions:
+      - Rate keeps rising in proportion to substrate forever
+      - A high Km means high affinity
+    evidence:
+      lab: [BP207P-10]
+      look_for: [reads Km and Vmax with units, explains saturation]
+
+  - title: Enzyme inhibition and regulation
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Three ways to slow an enzyme
+        body: |
+          - **Competitive** inhibitor: looks like the substrate and binds the active site. More substrate overcomes it. **Km rises, Vmax unchanged.**
+          - **Non-competitive** inhibitor: binds elsewhere and reduces the enzyme's activity whatever the substrate level. **Vmax falls, Km unchanged.**
+          - **Uncompetitive** inhibitor: binds only the enzyme-substrate complex. **Both Vmax and Km fall.**
+          - **Irreversible** inhibitor: forms a covalent bond; activity returns only when new enzyme is made.
+      predict:
+        title: Predict the plot
+        body: |
+          Methotrexate resembles folic acid and blocks dihydrofolate reductase. Predict: on a Lineweaver-Burk plot, will the line with methotrexate cross the y-axis at the same point as without it, or at a higher point?
+
+          Aspirin acetylates a serine in cyclo-oxygenase. Predict: how long does its effect on platelets last, given that platelets cannot make new proteins?
+      reveal-compare:
+        title: What happens
+        body: |
+          Methotrexate is **competitive**: the lines meet on the y-axis (same 1/Vmax) with a steeper slope. Folinic acid (leucovorin) "rescue" bypasses the block in normal cells.
+
+          Aspirin is **irreversible**: the effect lasts for the platelet's life (about 7–10 days), which is why aspirin is stopped some days before planned surgery.
+
+          | Type | Km | Vmax | Example |
+          |---|---|---|---|
+          | Competitive | ↑ | same | Statins (HMG-CoA reductase), methotrexate |
+          | Non-competitive | same | ↓ | Heavy metals on many enzymes |
+          | Irreversible | — | ↓ permanently | Aspirin, organophosphates on cholinesterase |
+      vary-one-group:
+        title: Regulating the body's own enzymes
+        body: |
+          Cells control enzymes in three main ways:
+
+          - **Allosteric regulation**: a molecule binds a separate site and changes the shape. Phosphofructokinase-1 is slowed by ATP and citrate (energy is plentiful) and activated by AMP.
+          - **Covalent modification**: adding or removing phosphate (glycogen phosphorylase is switched on by phosphorylation).
+          - **Induction and repression**: changing how much enzyme is made. Rifampicin, phenytoin and carbamazepine **induce** liver CYP enzymes; dietary cholesterol **represses** HMG-CoA reductase.
+      real-drug-anchor:
+        title: Induction causes drug interactions
+        body: |
+          When a patient on an oral contraceptive starts rifampicin for tuberculosis, rifampicin induces CYP3A4 over several days. The contraceptive is broken down faster, its levels fall, and it may fail. Extra contraception is advised.
+
+          This is enzyme regulation in daily pharmacy practice: an interaction that cannot be understood without knowing that enzyme amounts change.
+    build:
+      title: Inhibition plot set
+      brief: Plot Lineweaver-Burk lines for no inhibitor, a competitive and a non-competitive inhibitor using dummy data, and label one drug example for each.
+    misconceptions:
+      - All inhibitors bind the active site
+      - Adding substrate overcomes any inhibitor
+      - Enzyme induction acts within minutes
+    evidence:
+      look_for: [matches inhibitor type to Km and Vmax change, explains induction interaction]
+
+  - title: Factors affecting enzyme activity and clinical uses of enzymes and isoenzymes
+    type: [T1, T7]
+    learn:
+      rule:
+        title: What changes enzyme speed
+        body: |
+          Activity depends on **substrate concentration**, **enzyme concentration**, **temperature** (rises to an optimum near 37 °C, then falls as the protein denatures), **pH** (each enzyme has an optimum: pepsin about pH 2, trypsin about pH 8), **activators** and **inhibitors**.
+
+          **Isoenzymes** are different forms of an enzyme that catalyse the same reaction but differ in structure, tissue location and lab behaviour. Because damaged tissues leak their own forms into blood, isoenzymes help locate damage.
+      predict:
+        title: Predict the temperature curve
+        body: |
+          In the salivary amylase practical, starch is incubated with saliva at 0, 20, 37, 60 and 100 °C. Predict at which temperature the starch disappears fastest (the iodine colour fades first), and what happens at 100 °C.
+      reveal-compare:
+        title: Results and reasons
+        body: |
+          Fastest at about **37 °C**. At 0 °C molecules move slowly, so activity is low but returns on warming. At 60 °C activity falls; at 100 °C the enzyme is **denatured** and does not recover.
+
+          Clinical enzymes and markers:
+
+          | Marker | Main source | Rises in |
+          |---|---|---|
+          | CK-MB, troponin (a protein, not an enzyme) | Heart | Myocardial infarction |
+          | ALT, AST | Liver (AST also heart, muscle) | Hepatitis |
+          | ALP, GGT | Bile ducts, bone (ALP) | Obstructive jaundice, bone disease |
+          | Amylase, lipase | Pancreas | Acute pancreatitis |
+          | LDH-1 | Heart, red cells | MI, haemolysis |
+      vary-one-group:
+        title: Change the pH
+        body: |
+          Repeat the amylase test at pH 4, 6.8 and 9. Salivary amylase works best near pH 6.8; in the stomach (pH 1.5–3) it stops working. Pepsin is the opposite: inactive at pH 7 and active in acid.
+
+          Changing one factor at a time (temperature, pH, substrate) is how you separate their effects in the lab.
+      real-drug-anchor:
+        title: Enzymes as medicines
+        body: |
+          - **Streptokinase, urokinase, alteplase**: dissolve clots in MI and stroke.
+          - **L-asparaginase**: starves leukaemia cells of asparagine.
+          - **Hyaluronidase**: helps spread injected fluids.
+          - **Dornase alfa**: thins sputum in cystic fibrosis.
+          - **Pancreatic enzymes, serratiopeptidase, papain**: digestion and anti-inflammatory uses.
+
+          Most must be injected or protected from stomach acid because they are proteins, and some (streptokinase) cause antibody reactions on repeat use.
+    build:
+      title: Temperature and pH curves
+      brief: Plot your amylase temperature results, mark the optimum, explain the fall at high temperature, and add a table of three diagnostic enzymes with the organ they point to.
+    misconceptions:
+      - Cold destroys enzymes permanently
+      - Troponin is an enzyme
+      - A raised AST always means liver disease
+    evidence:
+      lab: [BP207P-8, BP207P-9, BP207P-14]
+      look_for: [explains denaturation, matches marker to organ]
+
+  - title: Digestion and absorption of nutrients, vitamins and minerals
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: From plate to blood
+        body: |
+          - **Carbohydrates**: salivary and pancreatic amylase → disaccharides; brush-border enzymes (lactase, sucrase, maltase) → monosaccharides; glucose and galactose absorbed with Na⁺ (SGLT1), fructose by GLUT5.
+          - **Proteins**: pepsin in the stomach, then trypsin, chymotrypsin and peptidases → amino acids and small peptides.
+          - **Fats**: emulsified by bile salts, digested by pancreatic lipase → fatty acids and monoglycerides; packed into **chylomicrons** in the gut cells and carried in lymph.
+          - **Fat-soluble vitamins** (A, D, E, K) follow fat; **vitamin B12** needs **intrinsic factor** from the stomach and is absorbed in the terminal ileum.
+      break-point:
+        title: Where it can fail
+        body: |
+          - **Lactase deficiency**: lactose stays in the gut → bloating, diarrhoea after milk.
+          - **No bile** (obstruction) or **no lipase** (chronic pancreatitis): fatty stools and loss of vitamins A, D, E, K.
+          - **No intrinsic factor** (pernicious anaemia, gastric surgery): B12 deficiency → megaloblastic anaemia and nerve damage.
+
+          Deficiency diseases: vitamin A → night blindness; D → rickets, osteomalacia; K → bleeding; B1 → beriberi; B3 → pellagra; C → scurvy; folate → megaloblastic anaemia, neural tube defects; iron → microcytic anaemia; iodine → goitre.
+      patient-thread:
+        title: Lakshmi's tiredness
+        body: |
+          Lakshmi, 19, lives in a college hostel and skips breakfast. She is tired and breathless climbing stairs. Her Hb is 9.2 g/dL with small, pale red cells.
+
+          Iron is absorbed best as Fe²⁺ in the duodenum, helped by **vitamin C** and stomach acid, and blocked by **tea** and calcium taken with meals. Her habit of tea with every meal and low vegetable intake reduce absorption. Her treatment plan includes oral iron with advice on timing.
+      lab-value-link:
+        title: Reading nutrition labs
+        body: |
+          | Test | Typical adult range | Low suggests |
+          |---|---|---|
+          | Haemoglobin (women) | 12–15 g/dL | Anaemia |
+          | Serum ferritin | 15–150 ng/mL (women) | Iron stores depleted |
+          | Vitamin B12 | 200–900 pg/mL | B12 deficiency |
+          | 25-OH vitamin D | 30–100 ng/mL | Deficiency (common in India) |
+
+          Ranges vary between laboratories. Link each low value back to the step in digestion or absorption that could have failed.
+    build:
+      title: Absorption map
+      brief: Draw a flow map of the gut showing where each nutrient group and vitamin is digested and absorbed, and mark one disease at each failure point.
+    misconceptions:
+      - Vitamin B12 is absorbed in the stomach
+      - Tea with meals helps iron absorption
+    evidence:
+      look_for: [maps site of absorption, links deficiency to failed step]
+
+  - title: Liver and renal function tests and ELISA
+    type: [T7, T2]
+    learn:
+      question-and-limit:
+        title: What each test can answer
+        body: |
+          **Liver function tests (LFT)** do not measure one "function". They answer different questions:
+
+          - Liver cell damage? → **ALT, AST**
+          - Bile flow blocked? → **ALP, GGT, conjugated bilirubin**
+          - Can the liver still make proteins? → **albumin, prothrombin time (INR)**
+
+          **Renal function tests (RFT)**: serum **creatinine** and **urea**, **eGFR** (calculated from creatinine, age and sex), **uric acid**, electrolytes and **urine albumin**.
+
+          Limits: creatinine depends on muscle mass, so a frail elderly woman can have "normal" creatinine with poor kidneys.
+      choose-method:
+        title: Choosing the test
+        body: |
+          Kamala, 62, will start a new medicine cleared by the kidneys. Which tells you more about her kidney function: serum urea alone, or creatinine with eGFR? Urea also rises with dehydration, high-protein diet and GI bleeding, so **creatinine with eGFR** is preferred, with dose adjusted to eGFR or creatinine clearance.
+
+          **ELISA** (enzyme-linked immunosorbent assay) detects antigens or antibodies: a bound antibody carries an enzyme (often HRP) that turns a colourless substrate coloured. It is used to screen for HIV antibodies and hepatitis B surface antigen.
+      replicate:
+        title: Running the estimations
+        body: |
+          In BP207P you estimate urea, creatinine, uric acid, total protein, albumin and bilirubin using kits and a colorimeter. For each: run a **blank**, a **standard** and the **test**, ideally in duplicate.
+
+          Concentration of test = (Absorbance of test ÷ Absorbance of standard) × concentration of standard.
+
+          If duplicate absorbances differ by more than about 5%, repeat before calculating.
+      interpret:
+        title: Typical ranges
+        body: |
+          | Test | Typical adult range |
+          |---|---|
+          | Serum creatinine | 0.6–1.2 mg/dL |
+          | Blood urea | 15–40 mg/dL |
+          | Uric acid | 3.5–7.2 mg/dL (men) |
+          | Total bilirubin | 0.3–1.2 mg/dL |
+          | ALT | up to about 40 U/L |
+          | Albumin | 3.5–5.0 g/dL |
+
+          Ranges vary by lab and method. A single abnormal value is a clue, not a diagnosis; the pattern across tests tells the story.
+      judge-and-investigate:
+        title: When a result looks wrong
+        body: |
+          A serum creatinine of 9.8 mg/dL in a healthy-looking classmate is far more likely a lab error than kidney failure. Check: Was the standard prepared correctly? Was the sample haemolysed (haemolysis raises potassium, AST and LDH)? Was the dilution factor applied?
+
+          Recalculate, re-run if needed, and record the deviation. Investigating a surprising result is part of the result.
+    build:
+      title: Pattern reader
+      brief: Given three dummy LFT and RFT panels, identify the likely pattern (hepatocellular, obstructive, reduced kidney function) and state what you would check first if a value looked implausible.
+    misconceptions:
+      - Liver function tests all measure the same thing
+      - Normal creatinine always means normal kidney function
+    evidence:
+      lab: [BP207P-6, BP207P-7, BP207P-12, BP207P-14]
+      look_for: [uses standard to calculate, reads pattern across tests, questions implausible values]
+
+- n: 2
+  title: Biomolecules, bioenergetics, carbohydrate metabolism and biological oxidation
+  hours: 10
+  topics:
+  - title: Biomolecules and bioenergetics
+    type: [T1, null]
+    learn:
+      rule:
+        title: Energy in living cells
+        body: |
+          The four main **biomolecules**: carbohydrates (energy, structure), lipids (energy store, membranes, hormones), proteins (enzymes, transport, structure) and nucleic acids (information).
+
+          Whether a reaction can happen is set by the **free energy change**: ΔG = ΔH − TΔS. If ΔG is negative, the reaction can proceed on its own (exergonic); if positive, it needs energy (endergonic).
+
+          Cells drive uphill reactions by **coupling** them to downhill ones, most often the hydrolysis of **ATP**: ATP → ADP + Pi, ΔG°′ ≈ −30.5 kJ/mol (−7.3 kcal/mol).
+      predict:
+        title: Will it go?
+        body: |
+          Glucose + Pi → glucose-6-phosphate has ΔG°′ ≈ +13.8 kJ/mol. Predict: can a cell make glucose-6-phosphate this way? What could it combine this reaction with to make it happen?
+      reveal-compare:
+        title: Coupling solves it
+        body: |
+          On its own, no: ΔG is positive. Hexokinase couples it to ATP hydrolysis:
+
+          Glucose + ATP → glucose-6-phosphate + ADP, ΔG°′ = +13.8 − 30.5 = **−16.7 kJ/mol**. Now it proceeds.
+
+          Other **energy-rich compounds**: GTP (protein synthesis), creatine phosphate (muscle reserve), phosphoenolpyruvate, 1,3-bisphosphoglycerate, acetyl-CoA. **Redox potential** measures how easily a molecule gives up electrons; electrons flow from NADH (low) towards oxygen (high), releasing energy used to make ATP.
+      vary-one-group:
+        title: Change the energy currency
+        body: |
+          Muscle in a 100 m sprint uses its small ATP store in seconds, then **creatine phosphate** (about 10 seconds more), then anaerobic glycolysis, and only later aerobic oxidation.
+
+          Each source trades speed against amount. This is why creatine is a popular sports supplement, and why serum **creatine kinase** rises after muscle injury.
+      real-drug-anchor:
+        title: Energy and drugs
+        body: |
+          Many drugs act on energy-using pumps: **digoxin** inhibits Na⁺/K⁺-ATPase in the heart; **omeprazole** irreversibly blocks the H⁺/K⁺-ATPase proton pump in the stomach. Both pumps spend ATP to move ions against their gradients.
+
+          Understanding that these pumps need ATP explains why blocking them changes ion levels so powerfully.
+    build:
+      title: Coupled-reaction worksheet
+      brief: Calculate the overall ΔG for three coupled reactions, state whether each proceeds, and link one to a drug target that uses ATP.
+    misconceptions:
+      - ATP stores energy in a single special bond that releases it like a spring
+      - A negative ΔG means the reaction is fast
+    evidence:
+      look_for: [adds ΔG values for coupling, separates feasibility from speed]
+
+  - title: Glycolysis and the citric acid cycle
+    type: [T2, T1]
+    learn:
+      normal-flow-map:
+        title: The main road for glucose
+        body: |
+          **Glycolysis** (cytoplasm, all cells): glucose (6C) → 2 pyruvate (3C). Net yield **2 ATP and 2 NADH**. Three key irreversible steps: **hexokinase/glucokinase**, **phosphofructokinase-1** (the main control point) and **pyruvate kinase**.
+
+          With oxygen, pyruvate enters mitochondria → **acetyl-CoA** (pyruvate dehydrogenase, needs thiamine). Without oxygen, pyruvate → **lactate** to regenerate NAD⁺.
+
+          **Citric acid (TCA) cycle** (mitochondria): acetyl-CoA + oxaloacetate → citrate → … → oxaloacetate. Per acetyl-CoA: **3 NADH, 1 FADH₂, 1 GTP, 2 CO₂**. Complete oxidation of one glucose yields about **30–32 ATP**.
+      break-point:
+        title: When the road is blocked
+        body: |
+          - **No oxygen** (shock, heavy exercise): pyruvate → lactate → **lactic acidosis**.
+          - **No mitochondria**: red blood cells depend entirely on glycolysis; **pyruvate kinase deficiency** causes haemolytic anaemia.
+          - **Thiamine deficiency**: pyruvate cannot enter the TCA cycle → lactate builds up, brain and heart suffer.
+          - **Arsenic** blocks lipoic-acid-dependent enzymes in the cycle.
+      patient-thread:
+        title: Selvam in the emergency room
+        body: |
+          Selvam, 56, an auto driver from Madurai with hypertension, arrives with chest pain. His heart muscle beyond a blocked artery has no oxygen. Without oxygen it switches to glycolysis, produces lactate and makes only 2 ATP per glucose instead of about 30. The muscle cannot keep up, the lactate causes pain, and cells start to die.
+
+          Restoring blood flow quickly matters because aerobic metabolism is the only way to supply enough ATP.
+      lab-value-link:
+        title: Blood lactate
+        body: |
+          Normal blood lactate is below about **2 mmol/L**. Values above 4 mmol/L in a sick patient suggest poor tissue oxygen delivery (shock, sepsis) and are linked to higher risk.
+
+          Metformin rarely causes lactic acidosis, mainly in patients with severe kidney failure, which is why kidney function is checked before and during metformin therapy.
+    build:
+      title: ATP ledger
+      brief: Draw glycolysis and the TCA cycle as one flow map, mark every step that makes ATP, NADH or FADH2, and total the yield with and without oxygen.
+    misconceptions:
+      - Glycolysis needs oxygen
+      - The TCA cycle makes most ATP directly
+    evidence:
+      look_for: [maps both pathways, explains lactate formation, totals ATP]
+
+  - title: Gluconeogenesis, glycogen metabolism and the HMP shunt
+    type: [T2, T1]
+    learn:
+      normal-flow-map:
+        title: Making, storing and side-routes for glucose
+        body: |
+          - **Gluconeogenesis** (liver, kidney): new glucose from **lactate, glycerol and glucogenic amino acids**. It bypasses the three irreversible glycolysis steps with **pyruvate carboxylase, PEP carboxykinase, fructose-1,6-bisphosphatase and glucose-6-phosphatase**.
+          - **Glycogenesis**: glucose stored as glycogen (glycogen synthase), mainly in liver and muscle. **Glycogenolysis**: glycogen broken down (glycogen phosphorylase). Liver glycogen supports blood glucose; muscle glycogen fuels only muscle.
+          - **HMP (pentose phosphate) shunt**: makes **NADPH** (for fat synthesis and keeping glutathione reduced) and **ribose-5-phosphate** (for nucleotides). First enzyme: **glucose-6-phosphate dehydrogenase (G6PD)**.
+      break-point:
+        title: Where things go wrong
+        body: |
+          - **G6PD deficiency** (common in parts of India): red cells cannot make enough NADPH, glutathione stays oxidised, and oxidant drugs cause **haemolysis**: primaquine, dapsone, nitrofurantoin, some sulphonamides, and fava beans.
+          - **Von Gierke disease** (glucose-6-phosphatase deficiency): the liver stores glycogen but cannot release glucose → severe fasting hypoglycaemia.
+          - **McArdle disease** (muscle phosphorylase deficiency): cramps on exercise.
+          - **Alcohol** blocks gluconeogenesis → hypoglycaemia after heavy drinking without food.
+      patient-thread:
+        title: A pharmacy check before primaquine
+        body: |
+          A 24-year-old man with vivax malaria is prescribed primaquine to clear the liver stage. The pharmacist asks whether a **G6PD test** has been done. Without it, primaquine could break down his red cells within days, causing dark urine, jaundice and anaemia.
+
+          This single question uses the HMP shunt to protect a patient.
+      lab-value-link:
+        title: Tests linked to these pathways
+        body: |
+          - **G6PD screening test**: qualitative (deficient or normal) before primaquine.
+          - **Fasting blood glucose**: 70–99 mg/dL normal; low values with a large liver in a child suggest a glycogen storage disease.
+          - Haemolysis markers: falling Hb, raised **unconjugated bilirubin**, raised **LDH**, reticulocytes.
+
+          In BP207P you estimate glycogen content of tissue, which shows how much glucose the liver has in reserve.
+    build:
+      title: Drug-safety card for G6PD
+      brief: Make a one-page counselling card listing drugs and foods to avoid in G6PD deficiency, with the pathway reason written in plain language.
+    misconceptions:
+      - Muscle glycogen can raise blood glucose
+      - Gluconeogenesis is simply glycolysis in reverse
+    evidence:
+      lab: [BP207P-13]
+      look_for: [names bypass enzymes, links G6PD to NADPH and haemolysis]
+
+  - title: Regulation of blood glucose, fed and fasting states, and diabetes mellitus
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Insulin and glucagon in balance
+        body: |
+          - **Fed state** (0–4 h after a meal): glucose rises → **insulin** ↑ → glucose enters muscle and fat (GLUT4), liver makes glycogen and fat.
+          - **Fasting** (overnight to about 24 h): insulin ↓, **glucagon** ↑ → liver glycogen broken down, gluconeogenesis begins, fat releases fatty acids.
+          - **Prolonged starvation** (days): glycogen gone; liver makes **ketone bodies** from fat; the brain gradually uses ketones, sparing body protein.
+
+          Other hormones that raise glucose: adrenaline, cortisol, growth hormone.
+      break-point:
+        title: Diabetes mellitus
+        body: |
+          - **Type 1**: autoimmune loss of beta cells → no insulin → glucose cannot enter cells; fat is broken down uncontrollably → **diabetic ketoacidosis (DKA)**.
+          - **Type 2**: **insulin resistance** plus failing beta cells; linked to central obesity, inactivity and family history; very common in India.
+
+          High glucose damages blood vessels and nerves over years: eyes (retinopathy), kidneys (nephropathy), nerves (neuropathy), heart and brain (MI, stroke). Glucose also attaches to haemoglobin, forming **HbA1c**.
+      patient-thread:
+        title: Selvam's new diagnosis
+        body: |
+          At a follow-up visit after his heart attack, Selvam's fasting glucose is 148 mg/dL and HbA1c is 7.8%. He is told he has type 2 diabetes. He is overweight, eats rice three times a day and drinks sweet tea between auto trips.
+
+          His doctor starts **metformin**, which lowers liver glucose output and improves insulin sensitivity, and the pharmacist explains meal timing, foot care and hypoglycaemia signs.
+      lab-value-link:
+        title: Reading glucose tests
+        body: |
+          | Test | Normal | Prediabetes | Diabetes |
+          |---|---|---|---|
+          | Fasting plasma glucose | < 100 mg/dL | 100–125 | ≥ 126 |
+          | 2 h OGTT | < 140 mg/dL | 140–199 | ≥ 200 |
+          | HbA1c | < 5.7% | 5.7–6.4% | ≥ 6.5% |
+
+          HbA1c reflects the average over about 3 months, so it changes slowly. In BP207P you estimate blood glucose with the GOD-POD method.
+    build:
+      title: Fed-fast timeline
+      brief: Draw a 72-hour timeline showing insulin, glucagon, glycogen, glucose and ketone levels from a meal to prolonged fasting, and mark where type 1 diabetes changes the picture.
+    misconceptions:
+      - Type 2 diabetes means no insulin is made
+      - HbA1c shows today's glucose level
+    evidence:
+      lab: [BP207P-4]
+      look_for: [maps hormone switch, separates type 1 and type 2, reads HbA1c correctly]
+
+  - title: Biological oxidation - electron transport chain and oxidative phosphorylation
+    type: [T2, T1]
+    learn:
+      normal-flow-map:
+        title: How most ATP is made
+        body: |
+          In the inner mitochondrial membrane, electrons from **NADH** (Complex I) and **FADH₂** (Complex II) pass through **coenzyme Q**, **Complex III**, **cytochrome c** and **Complex IV** to **oxygen**, forming water.
+
+          As electrons move, Complexes I, III and IV pump **protons** out, building a gradient. Protons flow back through **ATP synthase** (Complex V), which makes ATP. This is **oxidative phosphorylation**: about **2.5 ATP per NADH** and **1.5 per FADH₂**.
+      break-point:
+        title: Blocking or uncoupling
+        body: |
+          | Agent | Site | Effect |
+          |---|---|---|
+          | Rotenone | Complex I | Blocks electron flow |
+          | Antimycin A | Complex III | Blocks electron flow |
+          | Cyanide, carbon monoxide, azide | Complex IV | Stops oxygen use: rapid death |
+          | Oligomycin | ATP synthase | No ATP made |
+          | 2,4-Dinitrophenol, thermogenin (brown fat) | Membrane | **Uncouple**: energy lost as heat |
+
+          **Oxidative stress**: leaking electrons form reactive oxygen species (superoxide, H₂O₂) that damage lipids, proteins and DNA; glutathione, vitamins C and E and enzymes such as catalase defend against them.
+      patient-thread:
+        title: Smoke inhalation
+        body: |
+          A worker rescued from a factory fire is confused and breathless, though his oxygen saturation reading looks normal. Carbon monoxide and cyanide from burning plastics have blocked Complex IV: oxygen reaches the tissues but cannot be used, so cells switch to glycolysis and lactate rises.
+
+          Treatment includes 100% oxygen and, for cyanide, an antidote such as hydroxocobalamin.
+      lab-value-link:
+        title: Clues in the lab
+        body: |
+          - High blood **lactate** with good oxygen delivery suggests cells cannot use oxygen (cyanide, mitochondrial disease, some drugs).
+          - **Carboxyhaemoglobin** level confirms CO exposure.
+          - Some drugs harm mitochondria: high-dose **paracetamol** (via glutathione depletion), some older antiretrovirals and **valproate** in rare cases.
+    build:
+      title: ETC poster
+      brief: Draw the electron transport chain with all complexes, proton pumping and ATP synthase, and mark the site of four poisons or drugs with their effect.
+    misconceptions:
+      - The ETC makes ATP directly at each complex
+      - Uncouplers increase ATP production
+    evidence:
+      look_for: [traces electron path to oxygen, places inhibitors correctly, explains uncoupling]
+
+- n: 3
+  title: Lipid metabolism
+  hours: 7
+  topics:
+  - title: Lipids and lipoproteins - classification, functions and properties
+    type: [T1, T2]
+    learn:
+      rule:
+        title: Fats that travel in packages
+        body: |
+          **Lipids** are water-insoluble molecules: **fatty acids** (saturated, unsaturated; essential: linoleic and α-linolenic), **triglycerides** (energy store), **phospholipids** (membranes), **steroids** (cholesterol, bile acids, hormones) and **waxes**.
+
+          Because lipids do not dissolve in blood, they travel in **lipoproteins**: a core of triglyceride and cholesterol ester inside a shell of phospholipid, free cholesterol and **apoproteins**.
+      predict:
+        title: Predict the density
+        body: |
+          Lipoproteins are separated by density. Fat is lighter than protein. Predict which is the least dense and which the most: a particle that is 85% triglyceride, or one that is 50% protein?
+      reveal-compare:
+        title: The four main lipoproteins
+        body: |
+          | Lipoprotein | Made in | Carries | Main apoprotein |
+          |---|---|---|---|
+          | Chylomicron (least dense) | Intestine | Dietary triglyceride | B-48 |
+          | VLDL | Liver | Liver-made triglyceride | B-100 |
+          | LDL | From VLDL in blood | Cholesterol to tissues | B-100 |
+          | HDL (most dense) | Liver, intestine | Cholesterol back to liver | A-I |
+
+          LDL that enters artery walls feeds plaque ("bad cholesterol"); HDL carries cholesterol away ("good cholesterol"). These labels simplify a complex picture, but they help in counselling.
+      vary-one-group:
+        title: Change the fatty acid
+        body: |
+          Swap a saturated fat (palmitic acid, solid ghee) for an unsaturated one (oleic acid, groundnut oil) and the melting point drops, because cis double bonds put kinks in the chain. **Trans fats** (from partially hydrogenated vanaspati) are straight like saturated fats and raise LDL and lower HDL, which is why FSSAI limits trans fat in foods.
+
+          **Omega-3** fatty acids (fish oil) lower triglycerides.
+      real-drug-anchor:
+        title: Lipids in formulations
+        body: |
+          Lipids are also excipients: **lecithin** (phospholipid) in emulsions and liposomes, **cocoa butter** in suppositories, **liquid paraffin** (not a biological lipid, a hydrocarbon) as a laxative and emollient. **Liposomal amphotericin B** packs a toxic drug inside phospholipid vesicles to reduce kidney damage.
+    build:
+      title: Lipoprotein comparison chart
+      brief: Make a chart of the four lipoproteins with source, cargo, density and apoprotein, and add one counselling sentence on what raises or lowers each.
+    misconceptions:
+      - Cholesterol travels freely dissolved in blood
+      - All dietary fats raise LDL equally
+    evidence:
+      look_for: [orders lipoproteins by density, links trans fat to LDL]
+
+  - title: Beta-oxidation, fatty acid synthesis and ketone bodies
+    type: [T2, T1]
+    learn:
+      normal-flow-map:
+        title: Burning and building fat
+        body: |
+          - **β-Oxidation** (mitochondria): fatty acids are activated to acyl-CoA, carried in by the **carnitine shuttle**, then cut two carbons at a time into **acetyl-CoA**, producing NADH and FADH₂. One palmitate (16C) gives 8 acetyl-CoA and about **106 ATP**.
+          - **Fatty acid synthesis** (cytoplasm, fed state): acetyl-CoA → malonyl-CoA by **acetyl-CoA carboxylase** (rate-limiting, switched on by insulin), then built up by fatty acid synthase using **NADPH**.
+          - **Ketone bodies**: when acetyl-CoA is abundant and oxaloacetate is low (fasting, uncontrolled diabetes), the liver makes **acetoacetate, β-hydroxybutyrate and acetone**. Brain, heart and muscle use them; the liver cannot.
+      break-point:
+        title: When ketones become dangerous
+        body: |
+          In **diabetic ketoacidosis**, no insulin means unchecked fat breakdown; ketones pour out faster than tissues use them. Ketoacids lower blood pH, the breath smells fruity (acetone), and the patient breathes deeply (Kussmaul breathing) to blow off CO₂.
+
+          **Carnitine deficiency** (genetic, or from long-term valproate) stops fatty acids entering mitochondria → muscle weakness and hypoglycaemia on fasting.
+      patient-thread:
+        title: A first-year student on a crash diet
+        body: |
+          A classmate eats almost nothing for five days to lose weight before a wedding. She feels dizzy, and a urine dipstick at the college health centre shows ketones. Her liver is making ketones because glycogen is gone and insulin is low: this is **starvation ketosis**, milder than DKA because some insulin is still present.
+
+          The pharmacist explains why balanced meals are safer than starvation.
+      lab-value-link:
+        title: Ketone tests
+        body: |
+          - **Urine ketones** (Rothera's test, dipstick): detect acetoacetate and acetone.
+          - **Blood β-hydroxybutyrate**: below 0.6 mmol/L normal; above 3 mmol/L with acidosis suggests DKA.
+          - **Arterial pH** below 7.3 and low bicarbonate confirm acidosis.
+
+          Dipsticks do not detect β-hydroxybutyrate, the main ketone in DKA, so a weak urine test can underestimate it.
+    build:
+      title: Fat fuel flow map
+      brief: Draw beta-oxidation, fatty acid synthesis and ketogenesis on one diagram, showing where each happens, which hormone switches it on, and where DKA breaks the balance.
+    misconceptions:
+      - The liver uses its own ketone bodies
+      - Ketosis and ketoacidosis are the same
+    evidence:
+      lab: [BP207P-3]
+      look_for: [separates synthesis and oxidation sites, explains DKA mechanism]
+
+  - title: Cholesterol, lipid profile and lipid disorders
+    type: [T2, T7]
+    learn:
+      normal-flow-map:
+        title: Cholesterol's journey
+        body: |
+          Cholesterol is essential: membranes, bile acids, steroid hormones and vitamin D. The body makes it (mainly in the liver) from acetyl-CoA; the rate-limiting enzyme is **HMG-CoA reductase**. Cells take up LDL through **LDL receptors**; when the cell has enough, it makes fewer receptors and less cholesterol.
+
+          Excess cholesterol leaves the body mainly as **bile acids**, some of which are reabsorbed from the gut.
+      break-point:
+        title: Disorders of lipid metabolism
+        body: |
+          - **Hypercholesterolaemia**: high LDL; **familial hypercholesterolaemia** is caused by defective LDL receptors.
+          - **Hypertriglyceridaemia**: high VLDL and chylomicrons; very high levels risk pancreatitis.
+          - **Atherosclerosis**: LDL enters the artery wall, is oxidised, taken up by macrophages (foam cells), and forms plaque that narrows arteries and can rupture.
+          - **Fatty liver** (NAFLD, alcohol): triglyceride accumulates in liver cells.
+          - **Obesity**: energy intake exceeds use; linked to insulin resistance.
+          - **Lipid storage diseases**: missing lysosomal enzymes → Gaucher (glucocerebrosidase), Niemann-Pick (sphingomyelinase), Tay-Sachs (hexosaminidase A).
+      patient-thread:
+        title: Selvam's lipid profile
+        body: |
+          After his heart attack, Selvam's fasting lipid profile shows total cholesterol 246 mg/dL, LDL 168 mg/dL, HDL 34 mg/dL and triglycerides 220 mg/dL.
+
+          He is started on **atorvastatin**, which blocks HMG-CoA reductase; liver cells then make more LDL receptors and pull LDL out of blood. The pharmacist explains that the statin is for long-term protection of his arteries, not a cure he can stop when the numbers improve.
+      lab-value-link:
+        title: Reading a lipid profile
+        body: |
+          | Test | Desirable |
+          |---|---|
+          | Total cholesterol | < 200 mg/dL |
+          | LDL | < 100 mg/dL (much lower targets after MI) |
+          | HDL | > 40 mg/dL men, > 50 mg/dL women |
+          | Triglycerides | < 150 mg/dL (fasting) |
+
+          **Friedewald**: LDL = TC − HDL − TG/5 (in mg/dL; not valid if TG > 400). For Selvam: 246 − 34 − 44 = 168 mg/dL. In BP207P you estimate total and HDL cholesterol.
+    build:
+      title: Lipid report explainer
+      brief: Interpret three dummy lipid profiles, calculate LDL by the Friedewald formula, and write a plain-language explanation for one patient.
+    misconceptions:
+      - Cholesterol is only harmful
+      - A statin can be stopped once cholesterol is normal
+    evidence:
+      lab: [BP207P-5]
+      look_for: [applies Friedewald correctly, links LDL receptor to statin action]
+
+- n: 4
+  title: Amino acids and protein metabolism
+  hours: 10
+  topics:
+  - title: Amino acids, proteins and plasma proteins
+    type: [T1, null]
+    learn:
+      rule:
+        title: Twenty building blocks
+        body: |
+          Proteins are chains of **amino acids** joined by **peptide bonds**. Each amino acid has an amino group, a carboxyl group and a side chain (R) that decides its properties: non-polar, polar, acidic or basic.
+
+          **Essential amino acids** must come from the diet: phenylalanine, valine, threonine, tryptophan, isoleucine, methionine, histidine, leucine, lysine.
+
+          Protein structure has four levels: **primary** (sequence), **secondary** (α-helix, β-sheet), **tertiary** (3D fold) and **quaternary** (several chains, as in haemoglobin).
+      predict:
+        title: What heat and acid do
+        body: |
+          Predict what happens to egg albumin when you heat it, and to milk casein when you add acetic acid. Will the amino acid sequence change?
+      reveal-compare:
+        title: Denaturation
+        body: |
+          Both **denature**: heat breaks hydrogen bonds so albumin unfolds and coagulates; acid brings casein to its **isoelectric point** (about pH 4.6), where its net charge is zero and it precipitates. The primary sequence stays the same: peptide bonds are not broken.
+
+          In BP207P you identify albumin and casein using **biuret** (peptide bonds, violet), **Millon's** (tyrosine), **xanthoproteic** (aromatic rings), **ninhydrin** (free amino groups) and precipitation tests.
+      vary-one-group:
+        title: Plasma proteins
+        body: |
+          | Protein | Normal | Role |
+          |---|---|---|
+          | Albumin | 3.5–5.0 g/dL | Oncotic pressure, carries drugs, bilirubin, calcium |
+          | Globulins (α, β, γ) | 2.0–3.5 g/dL | Transport, immunity (γ = antibodies) |
+          | Fibrinogen | 200–400 mg/dL | Clotting |
+
+          Change albumin: when it falls (liver cirrhosis, nephrotic syndrome, malnutrition), fluid leaks into tissues (oedema) and more of a highly bound drug is free.
+      real-drug-anchor:
+        title: Protein binding of drugs
+        body: |
+          **Warfarin** and **phenytoin** are more than 90% bound to albumin. In a patient with low albumin, the free (active) fraction rises, so the same dose can have a stronger effect or cause toxicity, even if the total level measured looks normal.
+
+          Protein medicines (insulin, monoclonal antibodies) are also proteins: they must be kept cold and not shaken, to avoid denaturation.
+    build:
+      title: Protein test chart
+      brief: Make a chart of five protein identification tests with reagent, the group detected, the positive colour, and your observed result for albumin and casein.
+    misconceptions:
+      - Cooking an egg breaks its peptide bonds
+      - Only free drug in plasma is measured in routine levels
+    evidence:
+      lab: [BP207P-1, BP207P-7]
+      look_for: [explains denaturation, links albumin to drug binding]
+
+  - title: General amino acid metabolism and the urea cycle
+    type: [T2, T1]
+    learn:
+      normal-flow-map:
+        title: Removing the nitrogen
+        body: |
+          1. **Transamination**: the amino group moves to α-ketoglutarate, forming glutamate (ALT, AST; coenzyme **PLP**, from vitamin B6).
+          2. **Oxidative deamination**: glutamate dehydrogenase releases **ammonia** (NH₃) in the liver.
+          3. **Urea cycle** (liver): ammonia + CO₂ → carbamoyl phosphate (CPS-I) → citrulline → argininosuccinate → arginine → **urea** + ornithine. It uses 3 ATP per urea.
+          4. Urea travels in blood to the kidneys and is excreted.
+
+          **Decarboxylation** of amino acids gives amines: histidine → histamine, glutamate → GABA. The carbon skeletons are **glucogenic** (→ glucose), **ketogenic** (→ ketones: only leucine and lysine) or both (phenylalanine, tyrosine, tryptophan, isoleucine, threonine).
+      break-point:
+        title: Ammonia builds up
+        body: |
+          Ammonia is toxic to the brain. It rises when:
+
+          - the liver fails (cirrhosis, hepatitis) → **hepatic encephalopathy**: confusion, flapping tremor, coma;
+          - a urea cycle enzyme is missing (for example ornithine transcarbamylase deficiency) → vomiting and coma in newborns after protein feeds;
+          - there is GI bleeding in a cirrhotic patient (blood protein is digested to ammonia).
+      patient-thread:
+        title: Confusion in liver cirrhosis
+        body: |
+          A 50-year-old man with alcoholic cirrhosis becomes drowsy and confused. His blood ammonia is high. He is treated with **lactulose**, which is fermented in the colon to acids; the acid traps ammonia as NH₄⁺, which is passed in the stool. **Rifaximin**, a gut antibiotic, reduces ammonia-producing bacteria.
+
+          The pharmacist checks that he passes 2–3 soft stools a day, the sign that lactulose is working.
+      lab-value-link:
+        title: Urea and ammonia
+        body: |
+          - **Blood urea**: 15–40 mg/dL. **Low** in severe liver failure (cannot make urea); **high** in kidney failure, dehydration and GI bleeding.
+          - **Blood ammonia**: high in liver failure and urea cycle disorders.
+          - **ALT and AST** rise when liver cells (transaminase-rich) are damaged.
+
+          The **BUN:creatinine ratio** helps separate dehydration (high ratio) from intrinsic kidney disease.
+    build:
+      title: Nitrogen route map
+      brief: Draw the route of an amino group from muscle protein to urinary urea, showing transamination, deamination and each urea cycle step, and mark where liver failure and kidney failure each break it.
+    misconceptions:
+      - Urea is made in the kidney
+      - All amino acids can be converted to glucose
+    evidence:
+      lab: [BP207P-6, BP207P-14]
+      look_for: [orders steps correctly, explains why urea falls in liver failure]
+
+  - title: Phenylalanine and tyrosine catabolism and inborn errors of metabolism
+    type: [T2, T1]
+    learn:
+      normal-flow-map:
+        title: One pathway, many products
+        body: |
+          **Phenylalanine** → (phenylalanine hydroxylase, needs tetrahydrobiopterin) → **tyrosine**.
+
+          Tyrosine then goes to: **melanin** (via tyrosinase), **catecholamines** (dopamine, noradrenaline, adrenaline), **thyroid hormones**, and breakdown via **homogentisic acid** → fumarate and acetoacetate.
+
+          **Branched-chain amino acids** (leucine, isoleucine, valine) are broken down by branched-chain α-keto acid dehydrogenase.
+      break-point:
+        title: Inborn errors
+        body: |
+          | Disorder | Missing enzyme | Result |
+          |---|---|---|
+          | Phenylketonuria (PKU) | Phenylalanine hydroxylase | Phenylalanine builds up → intellectual disability; musty odour |
+          | Albinism | Tyrosinase | No melanin → pale skin, eye problems |
+          | Alkaptonuria | Homogentisate oxidase | Urine darkens on standing; joint damage later |
+          | Tyrosinaemia type 1 | Fumarylacetoacetate hydrolase | Liver and kidney failure |
+          | Maple syrup urine disease | Branched-chain α-keto acid dehydrogenase | Sweet-smelling urine, brain damage |
+
+          Most are **autosomal recessive**: both parents are usually healthy carriers.
+      patient-thread:
+        title: A newborn screening result
+        body: |
+          Baby Anbu's newborn screening heel-prick test shows high phenylalanine. He is diagnosed with PKU. Started on a **low-phenylalanine diet** with special formula in the first weeks, he can develop normally.
+
+          Later in life, the pharmacist must warn him about **aspartame** (a sweetener in sugar-free products and some chewable medicines), which releases phenylalanine. Labels say "contains a source of phenylalanine".
+      lab-value-link:
+        title: Screening and diagnosis
+        body: |
+          - **Blood phenylalanine** on newborn screening; above about 2 mg/dL needs follow-up.
+          - **Urine ferric chloride test**: green colour with phenylpyruvate in PKU (older method).
+          - **Urine homogentisic acid**: darkens with alkali in alkaptonuria.
+          - **Tandem mass spectrometry** now screens for many disorders from one blood spot.
+
+          **Nitisinone**, which blocks an earlier enzyme, has changed the outlook for tyrosinaemia type 1.
+    build:
+      title: Inborn error map
+      brief: Draw the phenylalanine-tyrosine pathway, mark each inborn error at its blocked step, and add the key sign and one management point for each.
+    misconceptions:
+      - Inborn errors always show at birth
+      - PKU patients must avoid all protein forever with no exceptions
+    evidence:
+      look_for: [places each block on pathway, explains aspartame warning]
+
+  - title: Amino acid-derived neurotransmitters and hormones
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Small molecules from amino acids
+        body: |
+          - **Tyrosine** → L-DOPA (tyrosine hydroxylase, rate-limiting) → **dopamine** (DOPA decarboxylase) → **noradrenaline** (dopamine β-hydroxylase) → **adrenaline** (PNMT, adrenal medulla).
+          - **Tryptophan** → 5-hydroxytryptophan (tryptophan hydroxylase) → **serotonin (5-HT)** (decarboxylase) → **melatonin** (pineal gland, at night).
+          - **Histidine** → **histamine**; **glutamate** → **GABA**.
+
+          Catecholamines and serotonin are broken down by **monoamine oxidase (MAO)** and catecholamines also by **COMT**.
+      predict:
+        title: Why give L-DOPA, not dopamine?
+        body: |
+          In Parkinson's disease, dopamine-making neurons in the brain are lost. Predict: why do we give **levodopa** (L-DOPA) instead of dopamine itself, and why is it combined with **carbidopa**?
+      reveal-compare:
+        title: Crossing the barrier
+        body: |
+          Dopamine cannot cross the **blood-brain barrier**; L-DOPA can (via an amino acid carrier). Inside the brain, DOPA decarboxylase converts it to dopamine.
+
+          But decarboxylase in the gut and blood would convert most L-DOPA before it reaches the brain, causing nausea and low brain levels. **Carbidopa** blocks this peripheral enzyme and does not enter the brain. Result: more L-DOPA reaches the brain, less nausea, lower dose.
+      vary-one-group:
+        title: Block the breakdown instead
+        body: |
+          Change the target from synthesis to breakdown:
+
+          - **MAO-B inhibitors** (selegiline, rasagiline) keep dopamine longer in Parkinson's.
+          - **COMT inhibitors** (entacapone) prolong levodopa's action.
+          - **SSRIs** (fluoxetine, sertraline) block serotonin reuptake in depression.
+
+          Each changes the same pathway at a different point.
+      real-drug-anchor:
+        title: Dangerous combinations
+        body: |
+          A patient on an older non-selective **MAO inhibitor** who eats tyramine-rich food (aged cheese, fermented products) can have a **hypertensive crisis**, because gut MAO normally destroys tyramine.
+
+          Combining serotonin-raising drugs (SSRI + tramadol, SSRI + linezolid) can cause **serotonin syndrome**. Knowing the pathway lets the pharmacist spot these interactions.
+    build:
+      title: Neurotransmitter factory chart
+      brief: Draw the synthesis pathways for dopamine, noradrenaline, adrenaline, serotonin and melatonin, and mark the site of action of five drugs.
+    misconceptions:
+      - Dopamine tablets can treat Parkinson's disease
+      - Melatonin is made from tyrosine
+    evidence:
+      look_for: [orders synthesis steps, explains carbidopa role, names interaction risk]
+
+  - title: Heme catabolism and jaundice
+    type: [T2, T7]
+    learn:
+      normal-flow-map:
+        title: From old red cells to yellow stool
+        body: |
+          Old red cells are broken down in the spleen. **Heme** → **biliverdin** (heme oxygenase, releases iron and CO) → **bilirubin** (unconjugated). Unconjugated bilirubin is fat-soluble and travels bound to **albumin** to the liver.
+
+          In the liver, **UDP-glucuronyltransferase** conjugates it → **conjugated (direct) bilirubin**, water-soluble, excreted in bile. Gut bacteria convert it to **urobilinogen**; most leaves as **stercobilin** (brown stool), some is reabsorbed and excreted in urine as **urobilin**.
+      break-point:
+        title: Three kinds of jaundice
+        body: |
+          Jaundice appears when serum bilirubin exceeds about 2–3 mg/dL.
+
+          | Type | Cause | Serum | Urine | Stool |
+          |---|---|---|---|---|
+          | Pre-hepatic (haemolytic) | Haemolysis (G6PD, malaria) | Unconjugated ↑ | Urobilinogen ↑, no bilirubin | Dark |
+          | Hepatic | Hepatitis, cirrhosis | Both ↑ | Bilirubin present | Normal or pale |
+          | Post-hepatic (obstructive) | Gallstone, tumour | Conjugated ↑, ALP ↑ | Bilirubin ↑, urobilinogen ↓ | Pale (clay) |
+      patient-thread:
+        title: A yellow newborn
+        body: |
+          A 3-day-old baby is yellow. Newborns have many red cells to break down and an immature conjugating enzyme, so unconjugated bilirubin rises (**physiological jaundice**). Very high levels can cross into the brain (**kernicterus**).
+
+          **Phototherapy** converts bilirubin to water-soluble forms. Drugs that push bilirubin off albumin (**sulphonamides**, **ceftriaxone**) are avoided in newborns.
+      lab-value-link:
+        title: Bilirubin tests
+        body: |
+          - **Total bilirubin**: 0.3–1.2 mg/dL; **direct (conjugated)**: up to 0.3 mg/dL. Indirect = total − direct.
+          - **Van den Bergh reaction** with diazo reagent: direct bilirubin reacts at once; unconjugated needs an accelerator (methanol).
+          - **Urine dipstick** for bilirubin and urobilinogen; **ALP** and **GGT** for obstruction.
+
+          In BP207P you estimate total and direct serum bilirubin.
+    build:
+      title: Jaundice decision table
+      brief: Using three dummy cases with serum, urine and stool findings, classify the jaundice type and explain each finding from the heme pathway.
+    misconceptions:
+      - All jaundice is caused by liver disease
+      - Unconjugated bilirubin appears in urine
+    evidence:
+      lab: [BP207P-12]
+      look_for: [traces bilirubin pathway, classifies jaundice from pattern]
+
+- n: 5
+  title: Nucleic acid metabolism and genetic information transfer
+  hours: 8
+  topics:
+  - title: Nucleotide metabolism, hyperuricaemia and gout
+    type: [T2, T1]
+    learn:
+      normal-flow-map:
+        title: Making and breaking nucleotides
+        body: |
+          - **Purines** (adenine, guanine) are built on ribose-5-phosphate (as **PRPP**) from glycine, glutamine, aspartate, CO₂ and folate-derived carbons. A **salvage pathway** (enzyme **HGPRT**) recycles free bases.
+          - **Pyrimidines** (cytosine, uracil, thymine) are built first as a ring from carbamoyl phosphate (CPS-II) and aspartate, then attached to PRPP.
+          - **Purine breakdown**: AMP and GMP → hypoxanthine → xanthine → **uric acid** (both steps by **xanthine oxidase**), excreted by the kidneys.
+          - Pyrimidines break down to soluble products (β-alanine, CO₂, NH₃).
+      break-point:
+        title: Too much uric acid
+        body: |
+          **Hyperuricaemia** (serum uric acid above about 7 mg/dL) comes from overproduction (high-purine diet, alcohol, cancer chemotherapy breaking cells) or reduced excretion (kidney disease, **thiazide diuretics**, low-dose **aspirin**, **pyrazinamide**).
+
+          Uric acid crystallises in joints → **gout**: sudden, very painful, red, swollen joint, often the big toe at night. Repeated attacks form deposits (tophi) and kidney stones.
+
+          **Lesch-Nyhan syndrome** (HGPRT deficiency) causes severe hyperuricaemia and self-injury in boys.
+      patient-thread:
+        title: Selvam's toe
+        body: |
+          Two years after starting a thiazide for his blood pressure, Selvam wakes at 3 a.m. with a red, swollen big toe he cannot bear to touch. His uric acid is 9.1 mg/dL. The acute attack is treated with an NSAID or colchicine.
+
+          Later he is started on **allopurinol**, which blocks xanthine oxidase, and is advised to drink more water and reduce alcohol and organ meats. The pharmacist explains that allopurinol prevents attacks but does not treat one already happening.
+      lab-value-link:
+        title: Uric acid tests and drug links
+        body: |
+          - **Serum uric acid**: men about 3.5–7.2 mg/dL, women 2.6–6.0 mg/dL; target on treatment usually below 6 mg/dL.
+          - **Joint fluid**: needle-shaped crystals confirm gout.
+
+          Drugs and nucleotides: **methotrexate** blocks folate use in purine synthesis; **5-fluorouracil** blocks thymidylate synthesis; **azathioprine** is broken down by xanthine oxidase, so its dose must be cut sharply with allopurinol. In BP207P you estimate serum uric acid.
+    build:
+      title: Gout counselling sheet
+      brief: Prepare a one-page sheet explaining in plain language how uric acid is made, why gout happens, how allopurinol works, and which medicines and foods raise uric acid.
+    misconceptions:
+      - Allopurinol relieves an acute gout attack
+      - Gout is caused only by diet
+    evidence:
+      lab: [BP207P-6]
+      look_for: [traces purine breakdown, links xanthine oxidase to allopurinol, names drug causes]
+
+  - title: Genome organisation and the central dogma - replication, transcription and translation
+    type: [T1, null]
+    learn:
+      rule:
+        title: DNA → RNA → protein
+        body: |
+          The human genome has about **3 billion base pairs** in 23 chromosome pairs and roughly **20,000 protein-coding genes**. DNA is wrapped around histones into **nucleosomes** and packed into chromatin.
+
+          - **Replication** (S phase): DNA polymerases copy each strand; it is **semi-conservative** (each new DNA has one old and one new strand). Helicase unwinds, primase lays RNA primers, ligase joins fragments, topoisomerases relieve twisting.
+          - **Transcription** (nucleus): RNA polymerase II reads a gene and makes mRNA, which is capped, tailed and spliced (introns removed).
+          - **Translation** (ribosome, cytoplasm): tRNAs bring amino acids matching each mRNA codon; the protein chain grows from N- to C-terminus.
+      predict:
+        title: Read a short message
+        body: |
+          A DNA template strand reads 3′-TAC GGA CTT ATT-5′. Predict the mRNA (remember A pairs with U in RNA) and the protein it codes for, using a codon table.
+      reveal-compare:
+        title: The answer
+        body: |
+          mRNA: 5′-**AUG CCU GAA UAA**-3′.
+
+          Protein: **Met-Pro-Glu**, then **stop** (UAA). AUG is the start codon and always brings methionine; UAA, UAG and UGA are stop codons.
+
+          Compare: one wrong base in the DNA (a **point mutation**) could change one amino acid (as in sickle-cell disease, where glutamate becomes valine) or create an early stop.
+      vary-one-group:
+        title: Bacteria versus humans
+        body: |
+          | Feature | Bacteria | Human cells |
+          |---|---|---|
+          | Ribosome | 70S (30S + 50S) | 80S (40S + 60S) |
+          | RNA polymerase | One type | Three types |
+          | Topoisomerase | DNA gyrase | Topoisomerase I and II |
+          | mRNA processing | None | Cap, tail, splicing |
+
+          These differences let drugs kill bacteria while sparing human cells.
+      real-drug-anchor:
+        title: Drugs on the central dogma
+        body: |
+          - **Fluoroquinolones** (ciprofloxacin) block bacterial DNA gyrase.
+          - **Rifampicin** blocks bacterial RNA polymerase (and turns urine and tears orange-red; counsel patients).
+          - **Anticancer drugs**: etoposide (topoisomerase II), doxorubicin (intercalates DNA), cisplatin (cross-links DNA).
+          - **mRNA vaccines** deliver mRNA that our ribosomes translate into a viral protein.
+    build:
+      title: Central dogma comic strip
+      brief: Draw a six-panel strip from gene to protein for a short invented gene, then show where three antibiotics and one anticancer drug interrupt the process.
+    misconceptions:
+      - Each gene is copied into protein directly without RNA
+      - Bacterial and human ribosomes are identical
+    evidence:
+      look_for: [transcribes and translates correctly, matches drug to step]
+
+  - title: The genetic code and inhibitors of protein synthesis
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Properties of the code
+        body: |
+          The **genetic code** is the set of rules translating mRNA codons into amino acids:
+
+          - **Triplet**: three bases per codon; 64 codons.
+          - **Degenerate**: most amino acids have more than one codon (leucine has six).
+          - **Unambiguous**: each codon means only one amino acid.
+          - **Nearly universal**: the same in bacteria and humans (with small exceptions in mitochondria).
+          - **Non-overlapping and comma-less**: read in order without gaps from a fixed start.
+          - **Start**: AUG; **stop**: UAA, UAG, UGA.
+      predict:
+        title: Predict the effect of a mutation
+        body: |
+          The codon GAA (glutamate) changes to GAG. Predict the effect on the protein. Then GAA changes to UAA. Predict again. Finally, one extra base is inserted just after the start codon: predict what happens to every amino acid after that point.
+      reveal-compare:
+        title: Silent versus nonsense
+        body: |
+          GAG also codes for glutamate: a **silent** mutation, because the code is degenerate. UAA is a stop codon: a **nonsense** mutation that ends the protein early, usually making it useless.
+
+          A change to a different amino acid is a **missense** mutation; inserting or deleting one or two bases causes a **frameshift**, scrambling everything after it.
+      vary-one-group:
+        title: Antibiotics on the ribosome
+        body: |
+          | Drug | Binds | Effect |
+          |---|---|---|
+          | Aminoglycosides (gentamicin) | 30S | Misreading of mRNA |
+          | Tetracyclines (doxycycline) | 30S | Block tRNA binding |
+          | Macrolides (azithromycin) | 50S | Block chain movement |
+          | Chloramphenicol | 50S | Block peptidyl transferase |
+          | Linezolid | 50S | Block start of translation |
+
+          **Toxins** act on human protein synthesis: diphtheria toxin inactivates elongation factor-2; ricin damages ribosomal RNA; α-amanitin (death-cap mushroom) blocks RNA polymerase II.
+      real-drug-anchor:
+        title: Safety follows the target
+        body: |
+          Because some antibiotics also touch human mitochondrial ribosomes (similar to bacterial ones), side effects follow: **chloramphenicol** can suppress bone marrow and cause "grey baby syndrome" in newborns; **aminoglycosides** can damage the ear and kidney; **tetracyclines** stain developing teeth and are avoided in children under 8 and in pregnancy.
+
+          Counselling: take doxycycline with plenty of water and stay upright to avoid oesophageal ulcers.
+    build:
+      title: Mutation effect simulator
+      brief: Write a short Python program that translates an mRNA sequence using a codon dictionary and reports whether a given base change is silent, missense, nonsense or frameshift.
+    misconceptions:
+      - Every mutation changes the protein
+      - Antibiotics affect only bacterial cells
+    evidence:
+      look_for: [classifies mutation types, matches antibiotic to ribosome subunit]
+
+  - title: DNA damage, repair and related disorders
+    type: [T1, T2]
+    learn:
+      rule:
+        title: Damage happens every day
+        body: |
+          DNA is damaged thousands of times per cell each day:
+
+          - **Spontaneous**: loss of bases (depurination), deamination (cytosine → uracil).
+          - **UV light**: thymine dimers.
+          - **Chemicals**: alkylating agents (cyclophosphamide, tobacco smoke), oxidation by reactive oxygen species.
+          - **Ionising radiation**: single- and double-strand breaks.
+
+          Repair systems: **base excision repair** (single damaged bases), **nucleotide excision repair** (bulky lesions like thymine dimers), **mismatch repair** (copying errors), and **double-strand break repair** (homologous recombination, non-homologous end joining).
+      predict:
+        title: Predict the disease
+        body: |
+          Predict what would happen to a person who cannot repair thymine dimers formed by sunlight. Which tissue would show the damage first?
+      reveal-compare:
+        title: Repair failures
+        body: |
+          | Disorder | Faulty repair | Result |
+          |---|---|---|
+          | Xeroderma pigmentosum | Nucleotide excision | Extreme sun sensitivity, skin cancers in childhood |
+          | Lynch syndrome (HNPCC) | Mismatch repair | Bowel and endometrial cancers |
+          | BRCA1/BRCA2 mutations | Homologous recombination | Breast and ovarian cancer |
+          | Ataxia telangiectasia | Damage sensing (ATM) | Poor coordination, immune defects, cancer |
+
+          The skin is hit first in xeroderma pigmentosum: exactly where UV reaches.
+      vary-one-group:
+        title: Damage as treatment
+        body: |
+          Many cancer treatments work by damaging DNA faster than cancer cells can repair it: **radiotherapy**, **alkylating agents** (cyclophosphamide), **platinum drugs** (cisplatin).
+
+          **PARP inhibitors** (olaparib) block single-strand repair. Normal cells survive using homologous recombination, but **BRCA-mutant** cancer cells have lost that backup and die. This "synthetic lethality" turns a repair defect into a target.
+      real-drug-anchor:
+        title: Handling DNA-damaging drugs safely
+        body: |
+          Because cytotoxic drugs damage DNA in any cell, pharmacy staff who prepare them use **biological safety cabinets**, gloves and gowns, and follow spill procedures. Pregnant staff are usually kept away from handling them.
+
+          This is DNA repair biology turned into a workplace safety rule.
+    build:
+      title: Repair pathway poster
+      brief: Make a poster matching four damage types to their repair pathway, one disease from each failed pathway, and one drug that works by causing or exploiting that damage.
+    misconceptions:
+      - DNA damage is rare and always causes cancer
+      - Cancer drugs only affect cancer cells
+    evidence:
+      look_for: [matches damage to repair pathway, explains synthetic lethality simply]

@@ -1,0 +1,769 @@
+# BP201T Applied Biostatistics and Data Analytics (PCI 2026, Sem II). DRAFT for faculty review.
+# All datasets are dummy or anonymised class data. Analyses are for learning, never for real clinical decisions.
+code: BP201T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Descriptive statistics
+  hours: 6
+  topics:
+  - title: Types and sources of data in pharmaceutical sciences
+    type: [T10, null]
+    learn:
+      run:
+        title: Four kinds of data
+        body: |
+          Every number in pharmacy belongs to one of four **scales of measurement**:
+
+          | Scale | What it tells you | Pharmacy example |
+          |---|---|---|
+          | Nominal | Categories, no order | Blood group, dosage form |
+          | Ordinal | Ordered categories, gaps not equal | Pain score (mild, moderate, severe) |
+          | Interval | Equal gaps, no true zero | Temperature in °C |
+          | Ratio | Equal gaps and a true zero | Tablet weight, plasma concentration |
+
+          Load a small table in Python and look at it:
+
+          ```python
+          import pandas as pd
+          df = pd.DataFrame({"form": ["tablet","syrup","tablet"],
+                             "pain": ["mild","severe","moderate"],
+                             "weight_mg": [498, 0, 502]})
+          print(df.dtypes)
+          ```
+      modify:
+        title: Tell Python what the data really is
+        body: |
+          Pandas guesses `object` for text, which hides the order in pain scores. Make it explicit:
+
+          ```python
+          df["pain"] = pd.Categorical(df["pain"], categories=["mild","moderate","severe"], ordered=True)
+          print(df["pain"].max())   # severe
+          ```
+
+          Now Python knows that severe is "more" than mild. Change the category order and see how `max()` changes. The scale you choose decides which statistics are allowed: a mean of blood groups means nothing, a median pain score does.
+      own-data:
+        title: Where pharmacy data comes from
+        body: |
+          List one dataset you could get from each source, and its scales:
+
+          - **Clinical trials**: blood pressure before and after treatment (ratio), adverse event yes/no (nominal).
+          - **Pharmacovigilance**: ADR reports, seriousness grade (ordinal).
+          - **Quality control**: tablet weights, assay % (ratio).
+          - **PK studies**: plasma concentration over time (ratio).
+
+          Make a table in a notebook with columns source, variable, scale, and fill six rows.
+      interpret:
+        title: Why the scale matters
+        body: |
+          The scale limits the analysis. Nominal data → counts and percentages. Ordinal → median and ranks. Interval and ratio → mean, SD and most tests. Ratios ("twice as much") only make sense on a ratio scale: 40 °C is not twice as hot as 20 °C, but 10 mg is twice 5 mg.
+
+          Write two sentences on which summary you would use for each column of your table and why.
+    build:
+      title: Data dictionary
+      brief: Create a data dictionary for a dummy QC or ADR dataset listing each variable, its scale, units, allowed values and the summary statistic you would use.
+    misconceptions:
+      - Numbers coded as 1, 2, 3 for blood groups can be averaged
+      - Ordinal scores have equal gaps between levels
+    evidence:
+      look_for: [classifies variables correctly, links scale to allowed statistics]
+
+  - title: Measures of central tendency
+    type: [T5, T10]
+    learn:
+      estimate:
+        title: Guess the centre first
+        body: |
+          Ten tablets from one batch weigh (mg): 498, 502, 500, 497, 505, 499, 501, 503, 496, 499.
+
+          Before calculating, look at the list: the values cluster around 500. Write your estimate of the mean and median. An estimate made first lets you catch a wrong calculation later.
+      calculate-with-units:
+        title: Mean, median and mode
+        body: |
+          - **Mean** = sum ÷ n = 5000 mg ÷ 10 = **500.0 mg**
+          - **Median**: sort the values; with 10 values take the average of the 5th and 6th → (499 + 500) ÷ 2 = **499.5 mg**
+          - **Mode**: the most frequent value → **499 mg** (appears twice)
+
+          Keep the unit (mg) on every answer. In Python:
+
+          ```python
+          import statistics as st
+          w = [498,502,500,497,505,499,501,503,496,499]
+          print(st.mean(w), st.median(w), st.mode(w))
+          ```
+      plausibility-check:
+        title: When mean and median disagree
+        body: |
+          Hospital stay (days) for 10 patients: 2, 3, 3, 3, 4, 4, 5, 6, 9, 21. Mean = **6 days**, median = **4 days**. One long stay (21 days) pulls the mean up; the median is not affected.
+
+          Check: is the mean inside the range of most values? If not, look for outliers or skew. For skewed data (stay, income, ADR counts) report the **median**; for symmetric data (tablet weights) the mean is fine.
+      plot-first:
+        title: Look before you summarise
+        body: |
+          Draw a dot plot or histogram before choosing the summary:
+
+          ```python
+          import matplotlib.pyplot as plt
+          plt.hist([2,3,3,3,4,4,5,6,9,21], bins=10)
+          plt.xlabel("Hospital stay (days)"); plt.ylabel("Patients"); plt.show()
+          ```
+
+          The long right tail is visible at once. A picture tells you which centre is honest; a single number can mislead.
+    build:
+      title: Centre finder
+      brief: Write a Python function that returns mean, median and mode for a list, warns when mean and median differ by more than 10%, and test it on symmetric and skewed dummy data.
+    misconceptions:
+      - The mean is always the best average
+      - The median is the middle value of the unsorted list
+    evidence:
+      look_for: [estimates before calculating, chooses median for skewed data, keeps units]
+
+  - title: Measures of dispersion and skewness
+    type: [T5, T10]
+    learn:
+      estimate:
+        title: How spread out?
+        body: |
+          The same ten tablet weights range from 496 to 505 mg. Estimate how far a typical tablet sits from 500 mg: about 2 to 3 mg looks right from the list.
+
+          Two batches can share a mean of 500 mg and still differ: one with all tablets at 499–501 mg, another at 480–520 mg. Spread is what tells them apart.
+      calculate-with-units:
+        title: Range, variance and SD
+        body: |
+          - **Range** = max − min = 505 − 496 = **9 mg**
+          - **Variance** (sample) = Σ(x − mean)² ÷ (n − 1) = 70 ÷ 9 = **7.78 mg²**
+          - **Standard deviation (SD)** = √variance = **2.79 mg**
+          - **Coefficient of variation (CV)** = SD ÷ mean × 100 = **0.56%**
+
+          Note the units: variance is in mg², SD is back in mg. CV has no units, so you can compare spread across different measurements.
+      plausibility-check:
+        title: Does the SD make sense?
+        body: |
+          For roughly symmetric data, about two-thirds of values lie within mean ± 1 SD (497.2 to 502.8 mg). Count them in the list: 7 of 10. Plausible.
+
+          If your SD were larger than the range, or zero for values that clearly vary, something is wrong. Check whether you used n or n − 1, and whether a value was typed wrongly (5050 instead of 505).
+      plot-first:
+        title: Seeing skewness
+        body: |
+          **Skewness** describes the shape: a long right tail (positive skew) is common in biological data such as drug levels, hospital stay and enzyme values. In a right-skewed set, mean > median.
+
+          ```python
+          import pandas as pd
+          s = pd.Series([2,3,3,3,4,4,5,6,9,21])
+          print(s.skew())        # positive
+          s.plot.box()
+          ```
+
+          The box plot shows the median line, the quartiles and the outlier at 21 as a separate point.
+    build:
+      title: Batch spread report
+      brief: Compare two dummy batches with the same mean tablet weight but different SD, report range, SD and CV, and explain which batch is better controlled.
+    misconceptions:
+      - Variance and SD have the same units
+      - A small mean difference means two batches are equally consistent
+    evidence:
+      lab: [BP211P-8]
+      look_for: [calculates SD with n-1, uses CV to compare, recognises skew from a plot]
+
+  - title: Descriptive analysis in Python with NumPy and Pandas
+    type: [T10, T5]
+    learn:
+      run:
+        title: describe() in one line
+        body: |
+          ```python
+          import pandas as pd
+          df = pd.DataFrame({"tablet": range(1, 11),
+                             "weight_mg": [498,502,500,497,505,499,501,503,496,499],
+                             "hardness_kg": [5.1,5.4,4.9,5.0,5.6,5.2,5.0,5.3,4.8,5.1]})
+          print(df[["weight_mg","hardness_kg"]].describe())
+          ```
+
+          `describe()` gives count, mean, SD, minimum, quartiles and maximum for every numeric column.
+      modify:
+        title: Group and filter
+        body: |
+          Add a column for the press (A or B) and summarise by group:
+
+          ```python
+          df["press"] = ["A","A","A","A","A","B","B","B","B","B"]
+          print(df.groupby("press")["weight_mg"].agg(["mean","std","min","max"]))
+          print(df[df["weight_mg"] > 502])
+          ```
+
+          Change the grouping or the threshold and see how the answers change. NumPy does the same maths on arrays: `np.mean`, `np.std(x, ddof=1)`.
+      own-data:
+        title: Use your own lab values
+        body: |
+          Enter the class results from a practical (for example the RBC counts or haemoglobin values from Semester I, without names) into a CSV file and load it:
+
+          ```python
+          df = pd.read_csv("class_hb.csv")
+          print(df["hb_g_dl"].describe())
+          ```
+
+          Note how many values are missing (`df.isna().sum()`) and decide how to handle them before summarising.
+      interpret:
+        title: Say what the numbers mean
+        body: |
+          A table of numbers is not an answer. Write it in words: "Mean tablet weight was 500.0 mg (SD 2.8 mg, range 496–505 mg); all ten tablets were within ±5% of the target."
+
+          Always state n, the centre, the spread and the units, and say what the result means for the question you were asked.
+    build:
+      title: Class data summary
+      brief: Load an anonymised class dataset, produce a descriptive table and one plot per variable, and write a three-sentence interpretation.
+    misconceptions:
+      - describe() output is the final answer
+      - Missing values are automatically ignored in a meaningful way
+    evidence:
+      look_for: [produces describe table, groups data, interprets in words with units]
+
+- n: 2
+  title: Probability and statistical distributions in healthcare
+  hours: 6
+  topics:
+  - title: Probability rules and conditional probability
+    type: [T5, null]
+    learn:
+      estimate:
+        title: How likely?
+        body: |
+          Probability runs from 0 (never) to 1 (always). If 3 in every 100 patients on a drug get a rash, P(rash) ≈ 0.03.
+
+          Estimate: if two unrelated side effects each occur in 10% of patients, roughly how often would a patient get both? Write your guess before reading on.
+      calculate-with-units:
+        title: Addition and multiplication rules
+        body: |
+          - **Addition rule**: P(A or B) = P(A) + P(B) − P(A and B). If P(nausea) = 0.10, P(headache) = 0.08 and P(both) = 0.02, then P(either) = 0.16.
+          - **Multiplication rule** for independent events: P(A and B) = P(A) × P(B) = 0.10 × 0.10 = 0.01 (1 in 100).
+          - **Conditional probability**: P(A | B) = P(A and B) ÷ P(B). P(nausea | headache) = 0.02 ÷ 0.08 = 0.25.
+
+          Probabilities have no units, but always say "of whom": of all patients, or of patients with headache.
+      plausibility-check:
+        title: Common traps
+        body: |
+          A probability above 1 or below 0 is impossible: check your arithmetic. Adding probabilities without subtracting the overlap often gives answers above 1.
+
+          P(A | B) is not the same as P(B | A). The chance that a patient with a headache has nausea (0.25) is different from the chance that a patient with nausea has a headache (0.02 ÷ 0.10 = 0.20).
+      plot-first:
+        title: Draw it as a table
+        body: |
+          A 2 × 2 table of 1000 patients makes the rules visible:
+
+          | | Headache | No headache | Total |
+          |---|---|---|---|
+          | Nausea | 20 | 80 | 100 |
+          | No nausea | 60 | 840 | 900 |
+          | Total | 80 | 920 | 1000 |
+
+          Read each probability straight from the counts. Most errors in conditional probability disappear when you draw the table first.
+    build:
+      title: Side-effect table
+      brief: Build a 2x2 table from dummy ADR counts and calculate P(A or B), P(A and B) and both conditional probabilities, explaining each in a sentence.
+    misconceptions:
+      - P(A|B) equals P(B|A)
+      - Probabilities of different events can simply be added
+    evidence:
+      look_for: [uses overlap in addition rule, reads conditional probability from table]
+
+  - title: Bayes' theorem in clinical decisions
+    type: [T5, T8]
+    learn:
+      estimate:
+        title: A positive test
+        body: |
+          A screening test for a condition is 95% sensitive and 90% specific. The condition affects 2% of people screened. A person tests positive.
+
+          Guess: how likely is it that they really have the condition? Most people guess about 90%. Write your guess.
+      calculate-with-units:
+        title: Working it through
+        body: |
+          Use 1000 people:
+
+          - Have the condition: 2% = 20. Test positive: 95% of 20 = **19** (true positives).
+          - Do not have it: 980. Falsely positive: 10% of 980 = **98**.
+          - All positives = 19 + 98 = 117.
+
+          **Positive predictive value** = 19 ÷ 117 = **0.16 (16%)**. This is Bayes' theorem: P(disease | positive) = P(positive | disease) × P(disease) ÷ P(positive).
+      plausibility-check:
+        title: Why the answer is so low
+        body: |
+          When a condition is rare, false positives from the large healthy group outnumber true positives. The same test used in a clinic where 30% have the condition gives a much higher predictive value.
+
+          Check your answer by asking: how many people are in each box of the table? If false positives are bigger than true positives, the predictive value must be below 50%.
+      plot-first:
+        title: Picture the 1000 people
+        body: |
+          Draw 1000 dots: 20 coloured for the condition, 980 plain. Mark 19 of the coloured and 98 of the plain as positive. The picture shows why a positive result needs a confirmatory test.
+
+          In pharmacy this matters for screening camps (blood glucose, BP), drug-interaction alerts and ADR signals: a positive flag is a reason to look closer, not proof.
+    build:
+      title: Predictive value calculator
+      brief: Write a Python function that takes prevalence, sensitivity and specificity and returns PPV and NPV, then plot PPV against prevalence from 1% to 50%.
+    misconceptions:
+      - A 95% sensitive test means a positive person has a 95% chance of disease
+      - Predictive value is a fixed property of the test
+    evidence:
+      look_for: [uses natural frequencies, explains effect of prevalence]
+
+  - title: Random variables and the normal distribution
+    type: [T5, T10]
+    learn:
+      estimate:
+        title: Discrete or continuous?
+        body: |
+          A **random variable** is a quantity whose value depends on chance. **Discrete**: counts (number of patients with an ADR, number of defective tablets). **Continuous**: measurements (tablet weight, systolic BP, plasma level).
+
+          Estimate: in a large batch with mean weight 500 mg and SD 3 mg, what share of tablets would you expect between 494 and 506 mg?
+      calculate-with-units:
+        title: The 68–95–99.7 rule
+        body: |
+          For a **normal distribution** (symmetric, bell-shaped):
+
+          - mean ± 1 SD contains about **68%** of values (497–503 mg)
+          - mean ± 2 SD contains about **95%** (494–506 mg)
+          - mean ± 3 SD contains about **99.7%** (491–509 mg)
+
+          A **z-score** places one value on this scale: z = (x − mean) ÷ SD. A 509 mg tablet has z = (509 − 500) ÷ 3 = 3, which is rare.
+      plausibility-check:
+        title: Is the data really normal?
+        body: |
+          Many biological measurements are close to normal (height, BP in a healthy group, tablet weights). Many are not: drug concentrations and enzyme levels are usually right-skewed and can never be below zero.
+
+          Check with a histogram or a Q-Q plot before using normal-based rules. If the mean minus 2 SD gives a negative concentration, the data are not normal.
+      plot-first:
+        title: Draw the bell curve
+        body: |
+          ```python
+          import numpy as np, matplotlib.pyplot as plt
+          from scipy import stats
+          x = np.linspace(488, 512, 200)
+          plt.plot(x, stats.norm.pdf(x, 500, 3))
+          plt.axvline(494); plt.axvline(506)
+          plt.xlabel("Tablet weight (mg)"); plt.show()
+          print(stats.norm.cdf(506, 500, 3) - stats.norm.cdf(494, 500, 3))   # 0.954
+          ```
+    build:
+      title: Normal checker
+      brief: Simulate 1000 tablet weights, plot a histogram with the normal curve on top, and calculate what fraction falls within ±1, ±2 and ±3 SD.
+    misconceptions:
+      - All biological data are normally distributed
+      - A z-score of 2 is impossible
+    evidence:
+      look_for: [classifies discrete vs continuous, applies 68-95-99.7 rule, checks normality]
+
+  - title: Binomial and Poisson distributions
+    type: [T5, T10]
+    learn:
+      estimate:
+        title: Counting outcomes
+        body: |
+          A drug cures 70% of patients. In a group of 10 patients, how many would you expect to be cured? About 7. How likely is it that 8 or more are cured? Guess a percentage.
+
+          At a district hospital, about 2 serious ADRs are reported per month. How likely is a month with none?
+      calculate-with-units:
+        title: Two count models
+        body: |
+          **Binomial**: n fixed trials, each success with probability p. P(X = k) = C(n,k) pᵏ(1 − p)ⁿ⁻ᵏ. For n = 10, p = 0.7: P(X ≥ 8) = **0.38**.
+
+          **Poisson**: counts of rare events in a fixed time or space with average rate λ. P(X = k) = e^(−λ) λᵏ ÷ k!. For λ = 2 per month: P(0) = **0.14**, P(4 or more) = **0.14**.
+
+          ```python
+          from scipy import stats
+          print(1 - stats.binom.cdf(7, 10, 0.7))   # 0.383
+          print(stats.poisson.pmf(0, 2))           # 0.135
+          ```
+      plausibility-check:
+        title: Which model fits?
+        body: |
+          Binomial needs a fixed number of independent trials with the same p (patients in a trial, tablets tested). Poisson needs rare, independent events at a steady rate (ADR reports, medication errors per month).
+
+          Check: the binomial mean is n × p (7 cures); the Poisson mean and variance are both λ. If observed counts vary far more than λ, events may be clustered (for example, a bad batch), and the Poisson model does not fit.
+      plot-first:
+        title: Plot the probabilities
+        body: |
+          ```python
+          import numpy as np, matplotlib.pyplot as plt
+          k = np.arange(0, 9)
+          plt.bar(k, stats.poisson.pmf(k, 2))
+          plt.xlabel("Serious ADRs in a month"); plt.ylabel("Probability"); plt.show()
+          ```
+
+          A month with 6 reports has probability below 0.02. Seeing such a month should prompt a question: is something new happening?
+    build:
+      title: ADR signal alarm
+      brief: Using a Poisson model with a dummy monthly rate, write code that flags any month whose count has probability below 0.05 and explain why a flag is a reason to investigate, not a conclusion.
+    misconceptions:
+      - Rare events never happen twice in a row by chance
+      - Binomial and Poisson can be used interchangeably for any counts
+    evidence:
+      look_for: [chooses correct model, calculates tail probability, interprets a flag cautiously]
+
+- n: 3
+  title: Sampling and statistical inference
+  hours: 6
+  topics:
+  - title: Population, sampling methods, error and bias
+    type: [T10, T5]
+    learn:
+      run:
+        title: Simulate a population
+        body: |
+          A **population** is everyone of interest (all tablets in a batch, all adults with hypertension in Tamil Nadu). A **sample** is the part you measure.
+
+          ```python
+          import numpy as np
+          rng = np.random.default_rng(1)
+          batch = rng.normal(500, 3, 100000)      # whole batch
+          sample = rng.choice(batch, 20, replace=False)
+          print(batch.mean(), sample.mean())
+          ```
+
+          The sample mean is close to, but not exactly, the population mean. That gap is **sampling error**.
+      modify:
+        title: Sampling methods
+        body: |
+          - **Simple random**: every unit equally likely (random numbers).
+          - **Systematic**: every k-th tablet from the line.
+          - **Stratified**: sample within groups (each ward, each press) in proportion.
+          - **Cluster**: pick whole groups (some villages, some PHCs).
+          - **Convenience**: whoever is easy to reach (often biased).
+
+          Change the code to take a stratified sample from two presses with different means and compare it with a simple random sample.
+      own-data:
+        title: Spot the bias
+        body: |
+          **Bias** is a systematic error that a larger sample does not fix. Examples: surveying only patients who visit a city pharmacy (selection bias); asking patients to recall side effects from months ago (recall bias); measuring only the first tablets from the press (sampling at start-up).
+
+          For a survey you might run in your college (sleep, self-medication), list two possible biases and how you would reduce them.
+      interpret:
+        title: Error versus bias
+        body: |
+          Sampling error is random and shrinks as the sample grows. Bias pushes every estimate the same way and does not shrink. A huge biased sample is precisely wrong.
+
+          Write one sentence for each: what reduces sampling error, and what reduces bias.
+    build:
+      title: Sampling simulator
+      brief: Simulate a batch with two presses, draw simple random, stratified and start-up-only samples 1000 times each, and plot how far each method's mean lands from the truth.
+    misconceptions:
+      - A bigger sample always removes bias
+      - Convenience samples represent the population
+    evidence:
+      look_for: [distinguishes error from bias, chooses suitable sampling method]
+
+  - title: Central limit theorem and confidence intervals
+    type: [T5, T10]
+    learn:
+      estimate:
+        title: How sure is the mean?
+        body: |
+          From 10 tablets you found a mean of 500.0 mg with SD 2.79 mg. If you sampled another 10 tablets, the mean would differ a little. Estimate a range in which you think the true batch mean lies.
+      calculate-with-units:
+        title: The 95% confidence interval
+        body: |
+          The **central limit theorem** says that means of repeated samples are approximately normal, with spread called the **standard error**: SE = SD ÷ √n = 2.79 ÷ √10 = **0.88 mg**.
+
+          For a small sample use the t value (n − 1 = 9 degrees of freedom, t = 2.262):
+
+          95% CI = 500.0 ± 2.262 × 0.88 = **498.0 to 502.0 mg**
+
+          ```python
+          from scipy import stats
+          print(stats.t.interval(0.95, 9, loc=500.0, scale=0.88))
+          ```
+      plausibility-check:
+        title: What the interval means
+        body: |
+          A 95% CI means that if you repeated the sampling many times, about 95% of intervals made this way would contain the true mean. It does not mean "95% of tablets weigh between 498 and 502 mg"; that is about individual tablets and needs the SD, not the SE.
+
+          Check: a larger n should give a narrower interval. If yours widens, look at the formula again.
+      plot-first:
+        title: See the theorem work
+        body: |
+          ```python
+          import numpy as np, matplotlib.pyplot as plt
+          rng = np.random.default_rng(0)
+          skewed = rng.exponential(5, 100000)          # skewed population
+          means = [rng.choice(skewed, 30).mean() for _ in range(2000)]
+          plt.hist(means, bins=40); plt.show()
+          ```
+
+          Even from a skewed population, the sample means form a bell shape. That is why CIs and many tests work for means.
+    build:
+      title: CI coverage experiment
+      brief: Draw 1000 samples of size 10 from a known population, build a 95% CI from each, and count how many contain the true mean.
+    misconceptions:
+      - A 95% CI contains 95% of the data values
+      - The standard error and standard deviation are the same
+    evidence:
+      look_for: [calculates SE and CI, interprets CI correctly]
+
+  - title: Hypothesis testing, p-values and errors
+    type: [T5, T10]
+    learn:
+      estimate:
+        title: Is the difference real?
+        body: |
+          Twenty patients took a new antihypertensive and twenty took the standard drug. Mean fall in systolic BP: 14 mmHg vs 10 mmHg. Before any test, ask: could a 4 mmHg difference arise by chance with only 20 per group? Write yes or no and why.
+      calculate-with-units:
+        title: The testing framework
+        body: |
+          1. **Null hypothesis (H₀)**: no difference between drugs. **Alternative (H₁)**: there is a difference.
+          2. Choose **α** (usually 0.05) before looking at data.
+          3. Calculate a test statistic and its **p-value**: the probability of a difference at least this large if H₀ were true.
+          4. If p < α, reject H₀.
+
+          ```python
+          from scipy import stats
+          t, p = stats.ttest_ind(new_drug, standard)
+          print(round(t, 2), round(p, 3))
+          ```
+      plausibility-check:
+        title: Two kinds of error
+        body: |
+          | | H₀ true | H₀ false |
+          |---|---|---|
+          | Reject H₀ | **Type I error** (α): a false alarm | Correct |
+          | Do not reject | Correct | **Type II error** (β): a missed effect |
+
+          Power = 1 − β. Small studies often miss real effects. A p-value is not the probability that H₀ is true, and "not significant" does not prove "no difference". Statistical significance is also not the same as clinical importance: a 1 mmHg fall can be "significant" in a huge trial and still matter little.
+      plot-first:
+        title: Plot before testing
+        body: |
+          Draw both groups side by side (box plots or dot plots) before running the test. If the boxes overlap heavily, expect a large p-value. Also report the difference with its 95% CI (for example 4 mmHg, 95% CI −1 to 9): the interval shows both the size of the effect and the uncertainty.
+    build:
+      title: Two-group comparison
+      brief: Using dummy BP data, run a t-test, report the mean difference with 95% CI and p-value, and explain the result in plain words for a doctor.
+    misconceptions:
+      - The p-value is the probability that the null hypothesis is true
+      - Not significant means the drugs are equal
+      - Significant means clinically important
+    evidence:
+      look_for: [states hypotheses, interprets p-value correctly, separates statistical from clinical significance]
+
+- n: 4
+  title: Basics of correlation and regression
+  hours: 6
+  topics:
+  - title: Correlation, Pearson's r and scatter plots
+    type: [T5, T10]
+    learn:
+      estimate:
+        title: Do they move together?
+        body: |
+          In a dummy study, five doses (1, 2, 4, 8, 16 mg) produced responses of 12, 21, 33, 45 and 58% inhibition. Sketch the points on paper with dose on the x-axis. Do they fall on a straight line? Guess whether the relationship is strong or weak.
+      calculate-with-units:
+        title: Pearson's correlation coefficient
+        body: |
+          **r** runs from −1 to +1: +1 is a perfect rising line, −1 a perfect falling line, 0 no straight-line relationship.
+
+          Dose-response curves are usually straight when dose is plotted on a log scale. With log₂(dose) = 0, 1, 2, 3, 4 against response, **r = 0.998**.
+
+          ```python
+          import numpy as np
+          dose = np.array([1,2,4,8,16]); resp = np.array([12,21,33,45,58])
+          print(np.corrcoef(np.log2(dose), resp)[0,1])
+          ```
+      plausibility-check:
+        title: What r cannot tell you
+        body: |
+          - **Correlation is not causation**: ice-cream sales and drowning both rise in summer.
+          - r measures only **straight-line** relationships; a curved relationship can have r near 0.
+          - One outlier can make r large or small.
+          - A **negative** correlation (for example, creatinine clearance falling with age) is still a relationship.
+
+          Always ask: is there a mechanism, and could a third factor explain both?
+      plot-first:
+        title: Always draw the scatter plot
+        body: |
+          ```python
+          import matplotlib.pyplot as plt
+          plt.scatter(np.log2(dose), resp)
+          plt.xlabel("log2 dose"); plt.ylabel("% inhibition"); plt.show()
+          ```
+
+          Four very different datasets can share the same r (Anscombe's quartet). The plot shows the shape, outliers and trend that a single number hides.
+    build:
+      title: Dose-response plot
+      brief: Plot a dummy dose-response dataset on linear and log dose scales, calculate r for each, and explain why the log scale is used.
+    misconceptions:
+      - A high correlation proves one variable causes the other
+      - r near zero means no relationship of any kind
+    evidence:
+      look_for: [draws scatter first, interprets sign and size of r, names causation limits]
+
+  - title: Simple linear regression
+    type: [T5, T10]
+    learn:
+      estimate:
+        title: Predict from a line
+        body: |
+          A calibration for a drug assay gives absorbance 0.11, 0.20, 0.31, 0.39, 0.50 and 0.61 for 1 to 6 µg/mL. Estimate the absorbance per µg/mL, and what concentration an unknown sample with absorbance 0.45 would have.
+      calculate-with-units:
+        title: The regression line
+        body: |
+          Regression fits y = a + b·x. Here, **slope b = 0.0994 absorbance units per µg/mL**, **intercept a = 0.005**, r = 0.999.
+
+          Unknown: x = (0.45 − 0.005) ÷ 0.0994 = **4.48 µg/mL**.
+
+          ```python
+          import numpy as np
+          x = np.array([1,2,3,4,5,6]); y = np.array([.11,.20,.31,.39,.50,.61])
+          b, a = np.polyfit(x, y, 1)
+          print(b, a, (0.45 - a) / b)
+          ```
+      plausibility-check:
+        title: Using the line safely
+        body: |
+          - The slope's units are y-units per x-unit: say them.
+          - Do not **extrapolate**: an absorbance of 1.5 is outside the calibrated range and the line may not hold.
+          - Check the **residuals** (observed − predicted). They should scatter randomly around zero; a curve in the residuals means a straight line is the wrong model.
+          - R² (here 0.998) says what fraction of variation in y the line explains.
+      plot-first:
+        title: Plot points, line and residuals
+        body: |
+          ```python
+          import matplotlib.pyplot as plt
+          plt.scatter(x, y); plt.plot(x, a + b*x)
+          plt.xlabel("Concentration (µg/mL)"); plt.ylabel("Absorbance"); plt.show()
+          plt.scatter(x, y - (a + b*x)); plt.axhline(0); plt.show()
+          ```
+    build:
+      title: Calibration helper
+      brief: Write a function that fits a calibration line, reports slope, intercept and R² with units, plots residuals and refuses to predict outside the calibrated range.
+    misconceptions:
+      - Regression can predict safely outside the measured range
+      - A high R squared means the model is correct
+    evidence:
+      lab: [BP207P-4, BP207P-5]
+      look_for: [states slope with units, avoids extrapolation, inspects residuals]
+
+  - title: Odds ratio in clinical risk analysis
+    type: [T5, T8]
+    learn:
+      estimate:
+        title: Who is at more risk?
+        body: |
+          In a dummy study, 100 patients taking drug X and 100 not taking it were checked for a skin reaction. 30 on drug X and 10 not on it had the reaction. Estimate how many times more likely the reaction is with drug X.
+      calculate-with-units:
+        title: Odds and odds ratio
+        body: |
+          | | Reaction | No reaction |
+          |---|---|---|
+          | Drug X | 30 (a) | 70 (b) |
+          | No drug X | 10 (c) | 90 (d) |
+
+          Odds with drug = 30 ÷ 70 = 0.43. Odds without = 10 ÷ 90 = 0.11.
+
+          **Odds ratio (OR)** = (a × d) ÷ (b × c) = (30 × 90) ÷ (70 × 10) = **3.86**.
+
+          The **risk ratio** = (30/100) ÷ (10/100) = 3.0. With common outcomes, OR overstates the risk ratio.
+      plausibility-check:
+        title: Reading an OR
+        body: |
+          - OR = 1: no association. OR > 1: higher odds with exposure. OR < 1: lower odds (a protective factor).
+          - Always look at the **95% CI**: if it includes 1, the association could be chance.
+          - OR comes from **case-control studies** and logistic regression; it shows association, not proof of cause.
+
+          Check: if the reaction were equally common in both groups, would your formula give 1? Try it.
+      plot-first:
+        title: Show it as a forest plot
+        body: |
+          Plot each OR as a point with a horizontal CI line and a vertical line at OR = 1. Points whose lines do not cross 1 stand out. Forest plots appear in almost every pharmacovigilance and clinical paper, so learning to read them now will help in later semesters.
+    build:
+      title: OR calculator with CI
+      brief: Write code that takes a 2x2 table and returns the odds ratio, risk ratio and 95% CI of the OR (log method), and test it on three dummy tables.
+    misconceptions:
+      - Odds ratio and risk ratio are always the same
+      - An OR of 3 proves the drug causes the reaction
+    evidence:
+      look_for: [builds 2x2 table, calculates OR, interprets CI against 1]
+
+- n: 5
+  title: Statistical analysis using Python (case based)
+  hours: 6
+  topics:
+  - title: Case analysis with SciPy, Statsmodels and scikit-learn
+    type: [T10, T5]
+    learn:
+      run:
+        title: The case
+        body: |
+          A dummy dataset `bp_trial.csv` has 60 patients: age, baseline systolic BP, group (new or standard drug) and BP after 8 weeks. Load it and describe it:
+
+          ```python
+          import pandas as pd
+          df = pd.read_csv("bp_trial.csv")
+          df["fall"] = df["sbp_base"] - df["sbp_8wk"]
+          print(df.groupby("group")["fall"].describe())
+          ```
+      modify:
+        title: Test, correlate, regress
+        body: |
+          ```python
+          from scipy import stats
+          import statsmodels.formula.api as smf
+          a = df[df.group=="new"].fall; b = df[df.group=="standard"].fall
+          print(stats.ttest_ind(a, b))
+          print(stats.pearsonr(df.age, df.fall))
+          model = smf.ols("fall ~ group + age + sbp_base", data=df).fit()
+          print(model.summary())
+          ```
+
+          scikit-learn's `LinearRegression` gives the same coefficients; Statsmodels adds p-values and CIs, which you need for interpretation.
+      own-data:
+        title: Your own question
+        body: |
+          Choose one question the dataset can answer (does the effect depend on age? on baseline BP?). Write it down **before** running anything. Then run only the analysis that answers it.
+
+          Deciding the question first protects you from testing everything until something comes out "significant" by chance.
+      interpret:
+        title: Reading the output summary
+        body: |
+          In `model.summary()` look for: each **coefficient** (the change in fall per unit, with units), its **95% CI**, its **p-value**, and **R²**.
+
+          Example sentence: "After adjusting for age and baseline BP, the new drug lowered systolic BP by 4.1 mmHg more than the standard drug (95% CI 0.6 to 7.6, p = 0.02)." Every number in that sentence comes from the output; none of it is the computer's opinion.
+    build:
+      title: Case notebook
+      brief: Complete a notebook on a dummy trial dataset that states one question, runs the matching analysis, and explains each number in the output summary in plain words.
+    misconceptions:
+      - Running many tests and reporting the significant one is acceptable
+      - The software output is the conclusion
+    evidence:
+      look_for: [states question before analysis, reads coefficients with CI, avoids fishing]
+
+  - title: Preparing a statistical report
+    type: [T10, T9]
+    learn:
+      run:
+        title: The structure
+        body: |
+          A short statistical report has: **Question**, **Data** (source, n, variables, missing values), **Methods** (which tests and why, α, software and version), **Results** (tables, figures, effect sizes with CI and p-values), **Interpretation** and **Limitations**.
+
+          Open a Jupyter notebook and create a Markdown heading for each part.
+      modify:
+        title: Tables and figures that stand alone
+        body: |
+          Each table and figure needs a title, units and n. Round sensibly (mean BP 142.3 mmHg, not 142.28571). Report p-values as exact values (p = 0.03), not just "p < 0.05", and never "p = 0.000".
+
+          Rewrite a messy `describe()` output into a clean table with 2–3 meaningful columns.
+      own-data:
+        title: Reproducible work
+        body: |
+          Someone else should get the same result from your notebook. Fix random seeds, keep the raw data unchanged, and do all cleaning in code. Restart the kernel and **Run All** before submitting: if it fails, the report is not reproducible.
+
+          Note any data you excluded and why.
+      interpret:
+        title: Honest conclusions
+        body: |
+          Conclusions must match the evidence: say "associated with" for observational data, state limitations (small sample, missing data, possible bias), and do not hide non-significant results. A report that overclaims can lead to wrong decisions about medicines.
+
+          End with one plain-language sentence a patient could understand.
+    build:
+      title: Two-page report
+      brief: Write a two-page statistical report from the case notebook following the Question-Data-Methods-Results-Interpretation-Limitations structure, with one table and one figure.
+    misconceptions:
+      - Only significant results belong in a report
+      - Rounding to many decimals makes a result more accurate
+    evidence:
+      look_for: [complete structure, reproducible notebook, states limitations]

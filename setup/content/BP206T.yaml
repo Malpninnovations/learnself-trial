@@ -1,0 +1,749 @@
+# BP206T Physical Pharmaceutics (PCI 2026, Sem II). DRAFT for faculty review.
+# Worked numbers use simple teaching values; always use pharmacopoeial or measured data for real products.
+code: BP206T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Solubility, distribution phenomena and buffers
+  hours: 9
+  topics:
+  - title: Solubility expressions, solute-solvent interactions and Raoult's law
+    type: [T5, T1]
+    learn:
+      estimate:
+        title: How much will dissolve?
+        body: |
+          **Solubility** is the maximum amount of solute that dissolves in a given amount of solvent at a stated temperature to give a **saturated** solution.
+
+          Before looking it up, estimate: will more paracetamol dissolve in 100 mL of water or in 100 mL of ethanol? Will more sugar dissolve in hot or cold water? Will more CO₂ stay in a cold or a warm soft drink? Write your guesses.
+      calculate-with-units:
+        title: Expressing solubility
+        body: |
+          The pharmacopoeia uses descriptive terms based on **parts of solvent needed for 1 part of solute**:
+
+          | Term | Parts of solvent for 1 part solute |
+          |---|---|
+          | Very soluble | less than 1 |
+          | Freely soluble | 1–10 |
+          | Soluble | 10–30 |
+          | Sparingly soluble | 30–100 |
+          | Slightly soluble | 100–1000 |
+          | Very slightly soluble | 1000–10 000 |
+          | Practically insoluble | more than 10 000 |
+
+          Example: if 1 g of a drug needs 70 mL of water, it is **sparingly soluble**. Other units: mg/mL, % w/v, molarity (mol/L), mole fraction.
+      plausibility-check:
+        title: Like dissolves like
+        body: |
+          A solute dissolves when solute-solvent attractions can replace solute-solute and solvent-solvent attractions. **Polar** solvents (water, high dielectric constant about 80) dissolve ionic and polar solutes through ion-dipole and hydrogen bonding; **semi-polar** solvents (ethanol, acetone) can induce polarity and act as bridges; **non-polar** solvents (hexane, liquid paraffin) dissolve non-polar solutes through van der Waals forces.
+
+          Gases: by **Henry's law**, solubility is proportional to pressure, and it **falls** with rising temperature. So your warm soft drink loses fizz. Check each of your earlier guesses against these rules.
+      plot-first:
+        title: Raoult's law
+        body: |
+          For an **ideal** solution of two liquids, the partial vapour pressure of each component equals its mole fraction times its pure vapour pressure: **P_A = x_A × P°_A**.
+
+          Plot total vapour pressure against mole fraction: an ideal mixture gives a straight line. Mixtures with stronger A–B attractions (chloroform + acetone) show **negative deviation** (lower than predicted); weaker attractions (ethanol + water near some ranges, or ethanol + hexane) show **positive deviation**. Vapour pressure lowering underlies colligative properties such as freezing point depression, used in isotonicity calculations.
+    build:
+      title: Solubility classification sheet
+      brief: Look up the pharmacopoeial solubility of ten drugs in water and ethanol, classify each with the descriptive term, and explain two cases using solute-solvent interactions.
+    misconceptions:
+      - Gases dissolve better in hot liquids
+      - Sparingly soluble means the drug does not dissolve
+    evidence:
+      look_for: [converts data to IP terms, explains like-dissolves-like, applies Henry's law]
+
+  - title: Factors affecting solubility, saturation solubility and the effect of pH
+    type: [T5, null]
+    learn:
+      estimate:
+        title: Change one factor
+        body: |
+          A weakly acidic drug (pKa 4.4) dissolves only 0.1 mg/mL in acid. Estimate whether its solubility at pH 6.4 will be about the same, 10 times higher, or 100 times higher. Think about how much of it is ionised.
+      calculate-with-units:
+        title: pH-solubility equations
+        body: |
+          For a **weak acid**: S = S₀ × (1 + 10^(pH − pKa))
+          For a **weak base**: S = S₀ × (1 + 10^(pKa − pH))
+
+          where S₀ is the intrinsic solubility of the un-ionised form.
+
+          Weak acid, S₀ = 0.1 mg/mL, pKa 4.4:
+          - pH 6.4: S = 0.1 × (1 + 10²) = **10.1 mg/mL** (about 100 times higher)
+          - pH 7.4: S = 0.1 × (1 + 10³) = **100.1 mg/mL**
+
+          Other factors: **temperature** (most solids dissolve more when heated), **particle size** (very fine particles dissolve slightly more and much faster), **polymorphism** (metastable forms are more soluble), **co-solvents**, **complexation**, **salts** (common-ion effect lowers solubility), **surfactants**.
+      plausibility-check:
+        title: Check against reality
+        body: |
+          The equations predict endless increase, but in practice solubility levels off when the **salt form** reaches its own limit. Each unit of pH away from the pKa changes solubility about tenfold: if your answer changed by a million for a one-unit pH change, recheck the exponent.
+
+          Measuring **saturation solubility** (the **shake-flask method**): add excess drug to the solvent, shake at constant temperature until equilibrium (often 24–72 hours), filter (0.45 µm), and assay the filtrate. Excess solid must remain at the end, or the solution was not saturated.
+      plot-first:
+        title: Plot solubility against pH
+        body: |
+          ```python
+          import numpy as np, matplotlib.pyplot as plt
+          pH = np.linspace(1, 8, 100)
+          S = 0.1 * (1 + 10**(pH - 4.4))
+          plt.semilogy(pH, S); plt.xlabel("pH"); plt.ylabel("Solubility (mg/mL)"); plt.show()
+          ```
+
+          The curve is flat at low pH (un-ionised) and rises steeply above the pKa. This explains why weakly acidic drugs such as ibuprofen dissolve poorly in the stomach and better in the intestine. In BP211P-10 you measure solubility at different pH values and compare.
+    build:
+      title: pH-solubility profile
+      brief: Measure or model the solubility of a weak acid at five pH values, plot the profile on a log scale, compare with the equation, and explain where the stomach and intestine fall on the curve.
+    misconceptions:
+      - Solubility of an ionisable drug is the same at every pH
+      - Smaller particles always have a much higher equilibrium solubility
+    evidence:
+      lab: [BP211P-10]
+      look_for: [applies pH equation correctly, checks saturation, explains GI relevance]
+
+  - title: Partition coefficient and critical solution temperature
+    type: [T5, T1]
+    learn:
+      estimate:
+        title: Oil or water?
+        body: |
+          You shake a drug between equal volumes of n-octanol and water. Estimate where most will go for: paracetamol (fairly polar), ibuprofen (more lipophilic, un-ionised in acid), and glucose. Then think about which would cross a cell membrane more easily.
+      calculate-with-units:
+        title: Calculating P and log P
+        body: |
+          **Partition coefficient** P = C(oil) ÷ C(water) at equilibrium, for the **un-ionised** form. Usually reported as **log P** (octanol/water).
+
+          Example: 100 mg drug shaken in 50 mL octanol + 50 mL water. At equilibrium the water contains 20 mg, so octanol has 80 mg.
+
+          P = (80 mg ÷ 50 mL) ÷ (20 mg ÷ 50 mL) = 1.6 ÷ 0.4 = **4.0**; log P = **0.60**.
+
+          For ionisable drugs, the **distribution coefficient** (log D) at a given pH includes both forms and is lower than log P when the drug is ionised.
+      plausibility-check:
+        title: What log P values mean
+        body: |
+          - log P below 0: prefers water; may struggle to cross membranes.
+          - log P about 1–3: often good balance for oral absorption.
+          - log P above 5: very lipophilic; poor water solubility, may build up in fat (one of Lipinski's guidelines).
+
+          Check: the amounts in both phases must add up to what you started with. If they do not, the drug may have stuck to glassware, formed an emulsion at the interface, or degraded.
+      plot-first:
+        title: Critical solution temperature
+        body: |
+          Some liquids are **partially miscible**. Plot temperature against composition for **phenol + water**: below the curve, two layers form; above it, one phase. The highest point of the curve is the **upper critical solution temperature (UCST)**, about **66–67 °C** at about 34% phenol.
+
+          Other systems have a **lower CST** (triethylamine + water, about 18 °C) or a closed loop (nicotine + water). Impurities shift the CST, so it can be used to test purity. In BP211P-13 you plot the phenol-water curve yourself.
+    build:
+      title: Partition and CST lab sheet
+      brief: Determine the octanol-water partition coefficient of a drug by assaying both phases, check the mass balance, and plot the phenol-water miscibility curve to read the CST.
+    misconceptions:
+      - Partition coefficient includes ionised drug
+      - Higher log P always means better absorption
+    evidence:
+      lab: [BP211P-11, BP211P-12, BP211P-13]
+      look_for: [calculates P with mass balance, interprets log P range, reads CST from plot]
+
+  - title: Buffers - buffer equation, capacity and pharmaceutical and biological buffers
+    type: [T5, T4]
+    learn:
+      estimate:
+        title: What does a buffer resist?
+        body: |
+          A **buffer** resists change in pH when small amounts of acid or base are added. It contains a weak acid and its salt (acetic acid + sodium acetate) or a weak base and its salt.
+
+          Estimate the pH of a solution containing 0.1 M acetic acid (pKa 4.76) and 0.1 M sodium acetate. Then estimate how it changes if the acetate is doubled to 0.2 M.
+      calculate-with-units:
+        title: Henderson-Hasselbalch and buffer capacity
+        body: |
+          **Buffer equation**: pH = pKa + log ([salt] ÷ [acid])
+
+          - Equal amounts: pH = 4.76 + log 1 = **4.76**
+          - Acetate 0.2 M, acid 0.1 M: pH = 4.76 + log 2 = **5.06**
+
+          **Buffer capacity (β)** = moles of strong acid or base added per litre ÷ change in pH. **Van Slyke** equation: β = 2.303 × C × Ka[H₃O⁺] ÷ (Ka + [H₃O⁺])². It is **maximum at pH = pKa**: β(max) = 0.576 × C. For total buffer concentration 0.1 M, β(max) ≈ **0.058**.
+      plausibility-check:
+        title: Limits of a buffer
+        body: |
+          A buffer works best within about **pKa ± 1**. Outside this range one component is almost used up.
+
+          Factors that change buffer pH: **dilution** (slight change through ionic strength), **temperature**, and **added salts**. Buffer capacity rises with total concentration, but very concentrated buffers can irritate tissues: injections and eye drops use the **lowest capacity that keeps the drug stable**, so that body fluids can quickly bring the pH back to normal.
+      plot-first:
+        title: Titration curve and capacity
+        body: |
+          Titrate 0.1 M acetic acid with NaOH and plot pH against volume added: the flat middle region (around pH 4.76) is where buffering is strongest. Plot β against pH: a peak at the pKa.
+
+          In BP211P-15 you determine buffer capacity at different stages of titration and read the **pKa** at the half-neutralisation point.
+      patient-need:
+        title: Buffers in the body and in medicines
+        body: |
+          - **Blood** (pH 7.35–7.45): bicarbonate/carbonic acid (main), phosphate, proteins including haemoglobin.
+          - **Eye drops**: tears have pH about 7.4 and some buffering; drops are buffered for comfort and drug stability. Some drugs (pilocarpine, adrenaline) are more stable at lower pH, so they are buffered at a compromise pH with low capacity.
+          - **Injections**: phosphate, citrate, acetate buffers.
+
+          Preparing a buffer: choose a system with pKa near the target pH, calculate ratios with the buffer equation, prepare, then **check and adjust with a calibrated pH meter**.
+    build:
+      title: Buffer design worksheet
+      brief: Design a 100 mL phosphate or acetate buffer for a target pH, calculate component quantities, prepare it, measure the pH, and explain any difference between calculated and measured values.
+    misconceptions:
+      - A buffer keeps pH constant no matter how much acid is added
+      - Stronger buffers are always better for eye drops
+    evidence:
+      lab: [BP211P-15]
+      look_for: [uses Henderson-Hasselbalch, knows capacity peak at pKa, justifies low capacity for eye drops]
+
+  - title: pH determination, indicators and buffered isotonic solutions
+    type: [T5, T7]
+    learn:
+      estimate:
+        title: How accurate must the pH be?
+        body: |
+          A colour indicator paper gives pH to about ±0.5; a calibrated pH meter to about ±0.02. Estimate which you would need for: checking whether a cough syrup is acidic, and releasing a batch of eye drops with a pH limit of 6.8–7.2.
+      calculate-with-units:
+        title: Isotonicity by the sodium chloride equivalent method
+        body: |
+          Solutions for the eye or injection should be about **isotonic** with body fluids (equivalent to **0.9% w/v NaCl**; freezing point −0.52 °C).
+
+          **NaCl equivalent (E)**: the grams of NaCl that have the same osmotic effect as 1 g of the drug.
+
+          Example: make 30 mL of 1% ephedrine sulphate (E = 0.23) isotonic.
+          1. NaCl needed for 30 mL of isotonic solution = 0.9% × 30 = **0.27 g**
+          2. Drug present = 0.30 g; its NaCl equivalent = 0.30 × 0.23 = **0.069 g**
+          3. NaCl to add = 0.27 − 0.069 = **0.201 g**
+      plausibility-check:
+        title: pH measurement methods
+        body: |
+          - **Electrometric**: a **glass electrode** pH meter. Calibrate with at least two standard buffers bracketing the expected pH (for example pH 4.0 and 7.0), at the same temperature as the sample. Rinse and blot the electrode between readings.
+          - **Colorimetric**: **indicators** are weak acids or bases whose two forms have different colours; each changes over about pKa(In) ± 1. Methyl orange (3.1–4.4), methyl red (4.4–6.2), bromothymol blue (6.0–7.6), phenolphthalein (8.2–10.0).
+
+          Check: if NaCl to add comes out **negative**, the drug alone already makes the solution hypertonic; you would then dilute or reconsider the strength.
+      plot-first:
+        title: Map the indicator ranges
+        body: |
+          Draw a pH line from 0 to 14 and shade the colour-change range of each indicator. Pick the indicator whose range sits around your expected endpoint: for a weak acid titrated with strong base, the endpoint is above pH 7, so phenolphthalein fits.
+
+          For BP211P-5, tabulate E values for several drugs and calculate NaCl for each; compare with a freezing-point (**cryoscopic**) method if available.
+    build:
+      title: Isotonic eye drop calculation set
+      brief: Calculate the NaCl needed to make five eye or nasal drop formulations isotonic using E values, check one by the freezing-point method, and state the pH method and calibration you would use for release testing.
+    misconceptions:
+      - Isotonic and isohydric mean the same thing
+      - A pH meter does not need calibration if it was used yesterday
+    evidence:
+      lab: [BP211P-5]
+      look_for: [completes NaCl equivalent steps, calibrates pH meter properly, chooses indicator by range]
+
+- n: 2
+  title: Interfacial phenomena
+  hours: 8
+  topics:
+  - title: Surface and interfacial tension, surface free energy and spreading coefficient
+    type: [T5, T1]
+    learn:
+      estimate:
+        title: Why drops are round
+        body: |
+          Molecules inside a liquid are pulled equally in all directions; those at the surface are pulled inward. This creates **surface tension** (liquid-air) or **interfacial tension** (liquid-liquid), measured in mN/m (dyne/cm).
+
+          Estimate which has higher surface tension: water or ethanol? Which forms more drops from the same volume through the same tip?
+      calculate-with-units:
+        title: Drop count method
+        body: |
+          Water at 25 °C: γ ≈ **72 mN/m**; ethanol ≈ 22 mN/m.
+
+          **Drop count (stalagmometer)**: γ₁ ÷ γ₂ = (n₂ × ρ₁) ÷ (n₁ × ρ₂), where n is the number of drops for the same volume.
+
+          Example: water gives 30 drops; a liquid of density 0.80 g/mL gives 45 drops.
+          γ(liquid) = 72 × (30 × 0.80) ÷ (45 × 1.00) = **38.4 mN/m**
+
+          **Drop weight method**: weigh a counted number of drops; heavier drops mean higher surface tension. Other methods: capillary rise, du Noüy ring, Wilhelmy plate.
+
+          **Surface free energy** is the work needed to increase the surface by unit area (mJ/m², numerically equal to mN/m).
+      plausibility-check:
+        title: Spreading coefficient
+        body: |
+          Will one liquid spread over another? **S = γ(sub-layer) − [γ(spreading liquid) + γ(interface)]**. If S is positive, it spreads; if negative, it forms a lens.
+
+          - Oleic acid on water: S = 72.8 − (32.5 + 15.6) = **+24.7** → spreads.
+          - Liquid paraffin on water: S = 72.8 − (31.9 + 57.0) = **−16.1** → does not spread.
+
+          Check: more polar oils (with –COOH or –OH groups) usually spread on water; pure hydrocarbons do not.
+      plot-first:
+        title: Temperature and surface tension
+        body: |
+          Plot surface tension of water against temperature (about 75.6 mN/m at 0 °C to 58.9 at 100 °C): it falls almost linearly, because molecules have more energy to escape inward pull. Always record the temperature with surface tension values.
+
+          Applications: lotions should spread on skin (a positive spreading coefficient helps); surfactants are added to reduce surface tension for wetting.
+    build:
+      title: Surface tension lab report
+      brief: Measure the surface tension of three liquids by drop count and drop weight methods, compare with literature values, and calculate a spreading coefficient for one oil on water.
+    misconceptions:
+      - Surface tension is the same at all temperatures
+      - All oils spread on water
+    evidence:
+      lab: [BP211P-1]
+      look_for: [uses density in drop count formula, calculates spreading coefficient sign correctly]
+
+  - title: Surface-active agents, HLB, CMC, detergency and monolayers
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Mixing oil and water in medicines
+        body: |
+          Many medicines need oil and water to mix or poorly soluble drugs to dissolve: creams, emulsions, solubilised vitamin injections, wetting powders in suspensions. **Surfactants** make this possible.
+
+          A surfactant molecule has a **hydrophilic head** and a **lipophilic tail**, so it gathers at interfaces and lowers surface tension. Types: **anionic** (sodium lauryl sulphate), **cationic** (benzalkonium chloride, cetrimide), **non-ionic** (Tweens, Spans), **amphoteric** (lecithin).
+      design-with-reasons:
+        title: Choosing by HLB
+        body: |
+          The **hydrophile-lipophile balance (HLB)** scale (0–20, Griffin) describes the balance:
+
+          | HLB | Use |
+          |---|---|
+          | 1–3 | Antifoaming |
+          | 3–6 | Water-in-oil emulsifier (Span 80, HLB 4.3) |
+          | 7–9 | Wetting agent |
+          | 8–18 | Oil-in-water emulsifier (Tween 80, HLB 15.0) |
+          | 13–15 | Detergent |
+          | 15–18 | Solubiliser |
+
+          **Blending** to a required HLB of 10 with Tween 80 and Span 80: 15.0x + 4.3(1 − x) = 10 → x = 0.53. Use about **53% Tween 80 and 47% Span 80**.
+      make:
+        title: Find the CMC
+        body: |
+          Above a certain concentration, surfactant molecules group into **micelles** (tails inward). This is the **critical micelle concentration (CMC)**: sodium lauryl sulphate in water about 8 mM at 25 °C.
+
+          In BP211P-2, measure the surface tension (or conductivity) of a surfactant solution at increasing concentrations. Plot surface tension against log concentration: it falls steeply, then flattens. The break point is the CMC.
+      test:
+        title: What micelles and monolayers do
+        body: |
+          Micelles can hold poorly soluble drugs in their core (**solubilisation**), as in some vitamin K and amiodarone injections.
+
+          **Detergency** is removal of dirt by wetting, emulsifying and solubilising it. At the surface, surfactants form **monolayers**: **soluble** ones (Gibbs monolayers, studied by surface tension) and **insoluble** ones (spread films, studied on a Langmuir trough; gaseous, liquid-expanded and condensed states).
+      fix:
+        title: When the surfactant choice fails
+        body: |
+          - Cream separates: HLB does not match the oil's required HLB; recalculate the blend.
+          - Preservative stops working: non-ionic surfactants (Tween) can bind parabens in micelles, reducing free preservative; raise the preservative level or change it.
+          - Irritation: cationic and anionic surfactants irritate skin and eyes more than non-ionics.
+          - Anionic + cationic together: they precipitate each other; never mix sodium lauryl sulphate with benzalkonium chloride.
+    build:
+      title: CMC plot and HLB blend
+      brief: Determine the CMC of a surfactant from a surface tension plot, then calculate a Tween-Span blend for a required HLB and test whether the emulsion is stable for 24 hours.
+    misconceptions:
+      - More surfactant always gives a better emulsion
+      - Micelles form at any surfactant concentration
+    evidence:
+      lab: [BP211P-2, BP211P-4]
+      look_for: [reads CMC from break point, calculates HLB blend, foresees incompatibilities]
+
+  - title: Adsorption at solid interfaces, contact angle and wetting
+    type: [T5, T4]
+    learn:
+      estimate:
+        title: Will it wet?
+        body: |
+          Put a drop of water on clean glass, on a waxed surface, and on a pressed tablet of magnesium stearate. Estimate the shape of each drop: flat, half-sphere, or nearly round bead. Which powder would be hardest to disperse in water?
+      calculate-with-units:
+        title: Contact angle and adsorption isotherms
+        body: |
+          The **contact angle (θ)** is the angle between the liquid surface and the solid at the edge of a drop. **Young's equation**: γ(solid) = γ(solid-liquid) + γ(liquid) × cos θ.
+
+          - θ = 0°: complete wetting
+          - θ < 90°: wetting
+          - θ > 90°: poor wetting (water on wax, about 105–110°)
+
+          **Adsorption** of a substance onto a solid follows isotherms:
+          - **Freundlich**: x/m = k × C^(1/n) (log-log plot is straight)
+          - **Langmuir**: assumes a single layer; C/(x/m) = 1/(ab) + C/a, where a is the monolayer capacity.
+
+          x/m is the amount adsorbed per gram of adsorbent.
+      plausibility-check:
+        title: Check the adsorption data
+        body: |
+          The amount adsorbed per gram should rise with concentration and then level off (surface filling up). If x/m keeps rising in a straight line at high C, check whether equilibrium was reached or whether the titration of remaining solute was wrong.
+
+          In BP211P-14 you adsorb **acetic acid onto activated charcoal**, titrate the remaining acid, and use the Langmuir monolayer capacity to estimate the **specific surface area** of charcoal (typically hundreds of m²/g).
+      plot-first:
+        title: Plot the isotherm
+        body: |
+          Plot x/m against equilibrium concentration (curve), then log(x/m) against log C (Freundlich line) and C/(x/m) against C (Langmuir line). Whichever is straighter fits better.
+
+          **Activated charcoal** in poisoning: a single dose (adults about 50 g, children about 1 g/kg) within about an hour of ingestion binds many drugs in the gut. It does **not** bind iron, lithium, alcohols, or strong acids and alkalis.
+      patient-need:
+        title: Wetting in formulations
+        body: |
+          Hydrophobic powders (sulphur, some steroids, magnesium stearate-coated granules) float on water and clump. **Wetting agents** (surfactants of HLB 7–9, glycerin, alcohol) lower the contact angle so the liquid displaces air from the particle surface.
+
+          Over-lubrication of tablets with magnesium stearate coats granules with a water-repelling layer, slowing disintegration and dissolution: a wetting problem in a solid dosage form.
+    build:
+      title: Charcoal adsorption study
+      brief: Perform the acetic acid on charcoal adsorption, fit Freundlich and Langmuir plots, estimate the surface area of charcoal, and explain which drugs activated charcoal will not help in poisoning.
+    misconceptions:
+      - Activated charcoal works for every poisoning
+      - Contact angle above 90 degrees means good wetting
+    evidence:
+      lab: [BP211P-14]
+      look_for: [fits isotherms, interprets contact angle, links wetting to formulation]
+
+  - title: Electrical properties of interfaces - double layer, Nernst and zeta potential
+    type: [T5, T1]
+    learn:
+      estimate:
+        title: Charged particles in liquid
+        body: |
+          Particles dispersed in water usually carry a surface charge (from ionisation of surface groups or adsorption of ions). Estimate: will two particles with large like charges stay apart or clump together? What might happen if you add salt that shields the charge?
+      calculate-with-units:
+        title: The electrical double layer
+        body: |
+          Around a charged particle:
+
+          1. A tightly bound layer of counter-ions (**Stern layer**).
+          2. A **diffuse layer** where counter-ions gradually thin out into the bulk.
+
+          - **Nernst (electrothermodynamic) potential**: from the particle surface to the bulk solution.
+          - **Zeta (electrokinetic) potential**: at the **shear plane**, where the particle and its bound liquid slip past the bulk. It can be measured by electrophoresis.
+
+          Rule of thumb: **|zeta| above about 30 mV** gives strong repulsion and a stable (deflocculated) dispersion; near 0 mV particles aggregate.
+      plausibility-check:
+        title: The effect of electrolytes
+        body: |
+          Adding electrolyte compresses the diffuse layer and lowers zeta potential. The **Schulze-Hardy rule**: flocculating power rises sharply with the **valency** of the counter-ion: Al³⁺ >> Ca²⁺ > Na⁺.
+
+          Too much oppositely charged electrolyte can even **reverse** the charge and restabilise the dispersion. If your suspension behaves unexpectedly after adding a salt, check the valency and concentration.
+      plot-first:
+        title: Plot zeta against electrolyte
+        body: |
+          Plot zeta potential against concentration of AlCl₃ added to a negatively charged suspension: zeta falls from, say, −40 mV towards 0, then may become positive.
+
+          Mark the region of **controlled flocculation** (Unit III): a moderate zeta where loose flocs form and are easy to redisperse. This plot is the basis of using small amounts of electrolyte to design stable suspensions.
+    build:
+      title: Zeta potential story
+      brief: Draw the double layer around a particle with Stern layer, shear plane and diffuse layer labelled, and show how adding Na+, Ca2+ and Al3+ salts changes zeta and suspension behaviour.
+    misconceptions:
+      - Zeta potential is measured at the particle surface
+      - Monovalent and trivalent ions flocculate equally well
+    evidence:
+      look_for: [separates Nernst and zeta potential, applies Schulze-Hardy rule]
+
+- n: 3
+  title: Colloidal and coarse dispersions
+  hours: 12
+  topics:
+  - title: Colloidal dispersions - types, properties, stability and applications
+    type: [T1, T4]
+    learn:
+      rule:
+        title: Between solution and suspension
+        body: |
+          **Colloids** have dispersed particles of about **1 nm to 1 µm**: too small to settle quickly or be seen with an ordinary microscope, but large enough to scatter light.
+
+          | Type | Example | Behaviour |
+          |---|---|---|
+          | **Lyophilic** (solvent-loving) | Gelatin, acacia, methylcellulose in water | Form spontaneously; stable; reversible |
+          | **Lyophobic** (solvent-hating) | Gold, silver iodide, sulphur sols | Need special preparation; unstable without stabilisers |
+          | **Association** | Surfactant micelles | Form above the CMC |
+      predict:
+        title: Shine a torch
+        body: |
+          Shine a torch beam through: (a) salt solution, (b) a dilute starch solution, (c) a muddy suspension. Predict in which you will see the beam's path as a bright cone, and why.
+      reveal-compare:
+        title: Properties of colloids
+        body: |
+          The beam is visible in (b): the **Tyndall effect** (light scattering by colloidal particles). (a) is a true solution and scatters little; (c) scatters too but particles settle.
+
+          - **Optical**: Tyndall effect, light scattering (used to measure size), ultramicroscope, electron microscope.
+          - **Kinetic**: **Brownian motion** (random movement from solvent molecule collisions), diffusion, osmotic pressure, sedimentation in an ultracentrifuge, viscosity.
+          - **Electrical**: surface charge, **electrophoresis** (particles move in an electric field), electro-osmosis, streaming and sedimentation potentials.
+      vary-one-group:
+        title: Making lyophobic colloids stable
+        body: |
+          - **Peptisation**: converting a fresh precipitate into a colloid by adding a small amount of an electrolyte with a common ion (ferric hydroxide precipitate + a little FeCl₃).
+          - **Protective colloid**: a lyophilic colloid adsorbs onto lyophobic particles and shields them. Measured by the **gold number** (mg of protective colloid that prevents 10 mL of gold sol changing colour on adding NaCl): gelatin about 0.005–0.01 (very protective), acacia about 0.1–0.2.
+          - Adding electrolyte to a lyophobic sol without protection causes **coagulation** (Schulze-Hardy rule).
+      real-drug-anchor:
+        title: Colloids in medicine
+        body: |
+          - **Iron sucrose** and **iron dextran** injections are colloidal iron complexes.
+          - **Liposomal** amphotericin B and doxorubicin.
+          - **Colloidal silicon dioxide** as a glidant and suspending agent.
+          - **Albumin** and **gelatin** solutions as plasma expanders.
+          - **Nanoparticle** formulations (lipid nanoparticles carry mRNA vaccines).
+
+          Colloidal products need checks on particle size and stability because aggregation changes their safety.
+    build:
+      title: Colloid property demo set
+      brief: Prepare a lyophilic and a lyophobic sol, demonstrate the Tyndall effect and electrolyte coagulation, show protection by gelatin, and explain each observation.
+    misconceptions:
+      - Colloids are just very fine suspensions that will settle
+      - All colloids are stable without additives
+    evidence:
+      look_for: [classifies colloid types, explains Tyndall effect, describes protective action]
+
+  - title: Suspensions - Stokes' law, sedimentation and controlled flocculation
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: A suspension a child can take
+        body: |
+          Ravi, 8, needs a liquid antibiotic because he cannot swallow tablets. The drug is insoluble, so it is given as a **suspension**. It must: settle slowly, **redisperse easily** on shaking so each 5 mL dose contains the right amount, pour from the bottle, taste acceptable, and stay stable until the end of the course.
+
+          A suspension that forms a hard **cake** at the bottom gives Ravi too little drug at first and too much at the end.
+      design-with-reasons:
+        title: Stokes' law guides the design
+        body: |
+          Sedimentation velocity: **v = d² (ρs − ρ₀) g ÷ (18 η)**
+
+          Example: d = 10 µm (1 × 10⁻³ cm), density difference 0.5 g/cm³, η = 0.01 poise (water), g = 981 cm/s²:
+          v = (1 × 10⁻⁶ × 0.5 × 981) ÷ (18 × 0.01) = **2.7 × 10⁻³ cm/s** (about 10 cm per hour)
+
+          - Doubling particle size → **4 times faster** settling.
+          - Raising viscosity to 1 poise (with a suspending agent) → **100 times slower**.
+          - Matching densities (adding sorbitol or sucrose) → slower.
+
+          Stokes' law assumes dilute, spherical, non-interacting particles, so real suspensions deviate.
+      make:
+        title: Flocculated or deflocculated?
+        body: |
+          | | Deflocculated | Flocculated |
+          |---|---|---|
+          | Particles | Separate | Loose clusters (flocs) |
+          | Settling | Slow | Fast |
+          | Supernatant | Cloudy | Clear |
+          | Sediment | Dense **cake**, hard to redisperse | Loose, high volume, **easy to redisperse** |
+
+          **Controlled flocculation**: add a flocculating agent (electrolyte such as potassium dihydrogen phosphate, a surfactant, or a polymer) to form loose flocs, then a **structured vehicle** (methylcellulose, xanthan gum) to slow their settling.
+      test:
+        title: Sedimentation parameters
+        body: |
+          - **Sedimentation volume (F)** = final sediment volume (Vu) ÷ original suspension volume (V₀). F close to 1 is ideal (no clear layer).
+          - **Degree of flocculation (β)** = F (flocculated) ÷ F∞ (deflocculated).
+
+          In BP211P you measure F over 7 days for suspensions with different concentrations of suspending agents and plot F against time. Also record the number of inversions needed to redisperse.
+      fix:
+        title: Fixing a caking suspension
+        body: |
+          - Cake forms: add a controlled amount of flocculating electrolyte or a surfactant to create flocs.
+          - Too fast settling: increase viscosity with a pseudoplastic suspending agent, or reduce particle size.
+          - Too thick to pour: choose a **shear-thinning** (pseudoplastic) or **thixotropic** vehicle that thins on shaking (Unit IV).
+          - Crystal growth over time: control temperature during storage and use a uniform particle size.
+    build:
+      title: Suspension design trial
+      brief: Prepare three suspensions of an insoluble drug with different suspending or flocculating agents, measure sedimentation volume over a week and ease of redispersion, and recommend one formulation with reasons.
+    misconceptions:
+      - Slow settling is always better even if a cake forms
+      - Stokes' law applies exactly to concentrated suspensions
+    evidence:
+      look_for: [applies Stokes law with units, calculates F, chooses controlled flocculation]
+
+  - title: Emulsions - theories of emulsification, DLVO theory and physical instability
+    type: [T4, T1]
+    learn:
+      patient-need:
+        title: Oil and water that stay mixed
+        body: |
+          A liquid paraffin emulsion (laxative), a cold cream, a parenteral lipid emulsion for nutrition: each needs oil and water to stay mixed for months. An **emulsion** is a dispersion of one liquid in another immiscible liquid, stabilised by an **emulsifying agent**. Types: **oil-in-water (O/W)**, **water-in-oil (W/O)**, and multiple emulsions.
+      design-with-reasons:
+        title: How emulsifiers work
+        body: |
+          - **Monomolecular adsorption**: surfactants form a single oriented film at the oil-water interface and lower interfacial tension (Tweens, Spans, soaps).
+          - **Multimolecular adsorption**: hydrophilic colloids (acacia, gelatin) form strong multilayer films around oil droplets; they lower interfacial tension little but form a mechanical barrier.
+          - **Solid particle adsorption**: finely divided solids (bentonite, magnesium hydroxide) sit at the interface (Pickering emulsions).
+
+          **DLVO theory** explains stability as a balance of **van der Waals attraction** and **electrical double layer repulsion**: an energy barrier keeps droplets apart; a shallow **secondary minimum** allows loose, reversible flocculation.
+      make:
+        title: Identify the emulsion type
+        body: |
+          After preparing an emulsion, test its type:
+
+          - **Dilution test**: an O/W emulsion mixes with water; a W/O mixes with oil.
+          - **Dye test**: a water-soluble dye (amaranth) colours the continuous phase of an O/W; an oil-soluble dye (Sudan III) colours the droplets.
+          - **Conductivity**: O/W conducts electricity; W/O does not.
+      test:
+        title: Physical instabilities
+        body: |
+          - **Creaming**: droplets rise (or settle) and concentrate, but stay separate; **reversible** by shaking. Follows Stokes' law.
+          - **Flocculation**: droplets cluster loosely.
+          - **Coalescence**: droplets merge into larger ones.
+          - **Breaking (cracking)**: complete separation into two layers; **irreversible**.
+          - **Phase inversion**: O/W turns into W/O (or the reverse), for example from too high a disperse phase volume or adding a divalent salt to a sodium soap emulsion.
+          - **Ostwald ripening**: small droplets shrink as large ones grow.
+      fix:
+        title: Rescue an unstable emulsion
+        body: |
+          - Fast creaming: reduce droplet size (better homogenisation), increase continuous-phase viscosity, reduce the density difference.
+          - Coalescence or cracking: check the HLB match, increase emulsifier concentration, avoid incompatible additives (alcohol, electrolytes that break films), avoid freezing or overheating.
+          - Microbial growth: O/W emulsions need preservatives in the water phase.
+
+          Record the change, then repeat accelerated tests (centrifugation, temperature cycling).
+    build:
+      title: Emulsion stability study
+      brief: Prepare an O/W emulsion with two different emulsifiers, identify the type by three tests, track creaming and droplet size over a week, and explain the more stable one using emulsification theory.
+    misconceptions:
+      - Creaming and cracking are the same
+      - Any surfactant makes any emulsion stable
+    evidence:
+      look_for: [names emulsification mechanisms, separates reversible and irreversible instability, uses type tests]
+
+- n: 4
+  title: Rheology
+  hours: 8
+  topics:
+  - title: Newtonian and non-Newtonian flow, thixotropy, viscometers and applications
+    type: [T5, T4]
+    learn:
+      estimate:
+        title: How things flow
+        body: |
+          **Rheology** is the study of flow and deformation. Estimate which of these flow the same way whether you stir them slowly or fast: water, honey, tomato ketchup, a calamine lotion, cornflour paste. Which ones get thinner when shaken, and which get thicker when pressed hard?
+      calculate-with-units:
+        title: Viscosity and the Ostwald viscometer
+        body: |
+          **Viscosity (η)** = shearing stress ÷ rate of shear. Units: pascal second (Pa·s) or poise (1 P = 0.1 Pa·s); water at 20 °C is about 1 mPa·s (1 cP).
+
+          **Ostwald (capillary) viscometer**: compare flow times with a reference liquid:
+          η₁ ÷ η₂ = (ρ₁ × t₁) ÷ (ρ₂ × t₂)
+
+          Example: water (η 1.002 cP, ρ 0.998 g/mL) takes 60 s; a liquid of density 1.20 g/mL takes 150 s:
+          η = 1.002 × (1.20 × 150) ÷ (0.998 × 60) = **3.01 cP**
+
+          Temperature must be controlled (±0.1 °C): viscosity of liquids falls about 2% per °C.
+      plausibility-check:
+        title: Types of flow
+        body: |
+          | Type | Rheogram | Example |
+          |---|---|---|
+          | **Newtonian** | Straight line through origin | Water, glycerin, simple syrups |
+          | **Plastic (Bingham)** | Straight line after a **yield value** | Ointments, concentrated suspensions |
+          | **Pseudoplastic** (shear thinning) | Curve; thins with shear | Methylcellulose, tragacanth, CMC solutions |
+          | **Dilatant** (shear thickening) | Curve; thickens with shear | Concentrated (>50%) starch or zinc oxide pastes |
+
+          **Single-point** viscometers (capillary, falling sphere) are valid only for **Newtonian** liquids. Non-Newtonian systems need **multi-point** rotational viscometers (cup-and-bob, cone-and-plate, **Brookfield**) that measure at several shear rates.
+      plot-first:
+        title: Thixotropy and the hysteresis loop
+        body: |
+          **Thixotropy**: a gel becomes fluid when shaken and slowly re-forms its structure at rest (isothermal gel-sol-gel). On a rheogram, the up-curve and down-curve do not overlap, forming a **hysteresis loop**; its area indicates the degree of structure breakdown.
+
+          Special shapes: a **bulge** (bentonite gels) and a **spur** (procaine penicillin gel). **Negative thixotropy (antithixotropy)**: viscosity increases with shearing over time (magnesia magma).
+      patient-need:
+        title: Why rheology matters to patients
+        body: |
+          - A suspension should be thick at rest (slow settling) but thin on shaking (easy to pour): **pseudoplastic or thixotropic**.
+          - An ointment must stay put on the skin but spread under the fingers: **plastic** with a suitable yield value.
+          - An injection must pass through a fine needle (**syringeability**).
+          - **Viscoelasticity**: materials such as creams and gels show both viscous flow and elastic recovery.
+          - **Psychorheology**: how patients judge "feel" (spreadability, stickiness, greasiness) affects whether they use a cream.
+
+          In BP211P-3 you measure viscosity by Ostwald and Brookfield viscometers.
+    build:
+      title: Rheogram set
+      brief: Measure viscosity of a Newtonian liquid with an Ostwald viscometer and a suspending-agent solution at several speeds with a Brookfield viscometer, draw both rheograms, and classify each flow type.
+    misconceptions:
+      - One viscosity value describes any liquid
+      - Thixotropic and pseudoplastic mean the same thing
+    evidence:
+      lab: [BP211P-3]
+      look_for: [calculates viscosity with density correction, matches viscometer to flow type, reads hysteresis loop]
+
+- n: 5
+  title: Micromeritics
+  hours: 8
+  topics:
+  - title: Particle size, size distribution, shape and surface area
+    type: [T5, T7]
+    learn:
+      estimate:
+        title: Why size matters
+        body: |
+          Estimate: if you grind a 1 mm cube of drug into cubes of 10 µm, how many times larger does the total surface area become? (Hint: each side shrinks 100-fold.) What would that do to the speed of dissolution?
+      calculate-with-units:
+        title: Surface area and dissolution
+        body: |
+          Cutting each side by 100 gives 100³ = 10⁶ small cubes, each with 1/10⁴ of the original face area: total surface area rises **100 times**.
+
+          The **Noyes-Whitney equation**: dissolution rate = (D × A × (Cs − C)) ÷ h. Larger surface area A means faster dissolution, critical for poorly soluble drugs (griseofulvin, fenofibrate are micronised).
+
+          **Particle diameters** from microscopy: **Feret's diameter** (distance between parallel tangents), **Martin's diameter** (line that bisects the projected area), **projected area diameter** (circle of equal area).
+      plausibility-check:
+        title: Choosing a sizing method
+        body: |
+          | Method | Range (approx.) | Gives |
+          |---|---|---|
+          | **Sieving** | above about 45 µm | Weight distribution |
+          | **Optical microscopy** | about 1–100 µm | Number distribution, shape |
+          | **Sedimentation** (Andreasen pipette) | about 1–100 µm | Stokes' diameter, weight distribution |
+          | **Coulter counter** | about 1–400 µm | Volume-based number count |
+          | **Laser diffraction** | about 0.1–3000 µm | Volume distribution, fast |
+
+          Surface area: **gas adsorption (BET)** and **air permeability**. Check that the method suits the size range: sieving a 5 µm powder gives meaningless results.
+      plot-first:
+        title: Plot the distribution
+        body: |
+          Plot % frequency against size (histogram) and **cumulative % undersize** against log size. Many pharmaceutical powders are **log-normal**: straight on a log-probability plot. Read **d₅₀** (median) and the spread (d₁₀, d₉₀).
+
+          In BP211P-6 and -7 you compare sieving and microscopy on the same powder: count enough particles (several hundred) in microscopy for a reliable distribution, and calibrate the eyepiece micrometer with a stage micrometer first.
+    build:
+      title: Two-method sizing report
+      brief: Size the same powder by sieving and microscopy, plot frequency and cumulative distributions, report d50 and spread for each, and explain why the two methods give different numbers.
+    misconceptions:
+      - Grinding only slightly increases surface area
+      - All sizing methods give the same diameter
+    evidence:
+      lab: [BP211P-6, BP211P-7]
+      look_for: [calibrates micrometer, plots cumulative distribution, matches method to size range]
+
+  - title: Derived properties and flow of powders, and methods to improve flow
+    type: [T5, T4]
+    learn:
+      estimate:
+        title: Will it flow into the die?
+        body: |
+          A tablet press fills each die by gravity in a fraction of a second. If the powder flows poorly, tablet weight varies and so does the dose. Estimate from experience which flows better: dry fine talc, granulated sugar, or wheat flour? Why?
+      calculate-with-units:
+        title: Densities, Carr's index and Hausner ratio
+        body: |
+          50 g of powder occupies **100 mL** loosely (bulk) and **80 mL** after tapping.
+
+          - **Bulk density** ρb = 50 ÷ 100 = **0.50 g/mL**
+          - **Tapped density** ρt = 50 ÷ 80 = **0.625 g/mL**
+          - **Carr's compressibility index** = (ρt − ρb) ÷ ρt × 100 = **20%**
+          - **Hausner ratio** = ρt ÷ ρb = **1.25**
+          - If **true density** (pycnometer) = 1.50 g/mL, **porosity** of the bulk powder = (1 − ρb ÷ ρtrue) × 100 = **66.7%**
+
+          **Angle of repose**: tan θ = h ÷ r. A cone 2.4 cm high with radius 4.0 cm gives θ = **31°**.
+      plausibility-check:
+        title: Interpreting flow values
+        body: |
+          | Flow | Carr's index | Hausner ratio | Angle of repose |
+          |---|---|---|---|
+          | Excellent | ≤ 10 | 1.00–1.11 | 25–30° |
+          | Good | 11–15 | 1.12–1.18 | 31–35° |
+          | Fair | 16–20 | 1.19–1.25 | 36–40° |
+          | Passable | 21–25 | 1.26–1.34 | 41–45° |
+          | Poor | 26–31 | 1.35–1.45 | 46–55° |
+
+          (Pharmacopoeial flow scale.) The example powder is **fair to good**. Check: tapped density must be equal to or higher than bulk density; if not, the measurement was wrong.
+      plot-first:
+        title: Glidant curve
+        body: |
+          In BP211P-9, add a glidant (colloidal silicon dioxide or talc) at 0%, 0.25%, 0.5%, 1% and 2%, measure the angle of repose and plot it against glidant concentration.
+
+          The angle usually falls to a minimum (often around 0.25–1%) and then rises again: too much glidant coats particles and increases cohesion. **Powder flow testers** (shear cells) measure the **flow function coefficient** (ffc): below 2 very cohesive, 4–10 easy-flowing, above 10 free-flowing.
+      patient-need:
+        title: Improving flow for uniform doses
+        body: |
+          Ways to improve flow, so each tablet has the right dose:
+
+          - **Granulation** (wet or dry): larger, rounder particles.
+          - **Glidants** at the optimum level.
+          - **Reduce moisture** (moist powders stick).
+          - **Choose excipients** that flow well (spray-dried lactose, microcrystalline cellulose grades).
+          - **Mechanical aids**: vibrating or force-feeding hoppers.
+
+          The result is checked by **weight variation** and **content uniformity** tests on the tablets.
+    build:
+      title: Flow improvement study
+      brief: Measure bulk and tapped density, Carr's index, Hausner ratio and angle of repose of a powder with five glidant levels, plot the results, and recommend the optimum glidant concentration.
+    misconceptions:
+      - More glidant always improves flow
+      - Bulk density and true density are the same
+    evidence:
+      lab: [BP211P-8, BP211P-9]
+      look_for: [calculates derived properties correctly, classifies flow, finds glidant optimum]

@@ -1,0 +1,51 @@
+{
+  "dummy": true,
+  "college": {
+    "name": "Kaveri College of Pharmacy",
+    "short_code": "KCP",
+    "affiliation": "The Tamil Nadu Dr. M.G.R. Medical University (example)"
+  },
+  "batches": [
+    {
+      "programme": "BPHARM",
+      "syllabus": "PCI-2026",
+      "admission_year": 2026,
+      "current_semester": 1,
+      "label": "2026-27",
+      "sections": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "programme": "BPHARM",
+      "syllabus": "PCI-2026",
+      "admission_year": 2025,
+      "current_semester": 3,
+      "label": "2025-26",
+      "sections": [
+        "A"
+      ]
+    },
+    {
+      "programme": "BPHARM",
+      "syllabus": "PCI-2026",
+      "admission_year": 2024,
+      "current_semester": 5,
+      "label": "2024-25",
+      "sections": [
+        "A"
+      ]
+    },
+    {
+      "programme": "BPHARM",
+      "syllabus": "PCI-2026",
+      "admission_year": 2023,
+      "current_semester": 7,
+      "label": "2023-24",
+      "sections": [
+        "A"
+      ]
+    }
+  ]
+}

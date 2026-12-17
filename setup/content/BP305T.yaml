@@ -1,0 +1,793 @@
+# BP305T Heterocyclic Compounds and Stereochemistry (PCI 2026, Sem III). DRAFT for faculty review.
+# pKa values are approximate literature values for teaching; reactions assume supervised laboratory conditions.
+code: BP305T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Carboxylic acids, amines, alcohols, phenols and polynuclear aromatic hydrocarbons
+  hours: 15
+  topics:
+  - title: Carboxylic acids - preparation, acidity and substituent effects
+    type: [T1, T5]
+    learn:
+      rule:
+        title: Making acids and why they are acidic
+        body: |
+          **Preparation**:
+          - **Oxidation** of primary alcohols or aldehydes (KMnO₄, K₂Cr₂O₇/H⁺): RCH₂OH → RCOOH.
+          - **Carbonation of Grignard reagents**: RMgX + CO₂ → RCOOMgX → (H₃O⁺) → RCOOH. Adds **one carbon**.
+          - **Kolbe-Schmitt reaction**: sodium phenoxide + CO₂ (about 125 °C, high pressure) → sodium salicylate → **salicylic acid**.
+
+          **Acidity**: RCOOH ⇌ RCOO⁻ + H⁺. The carboxylate anion is stabilised by **resonance**: the negative charge is shared equally by two oxygens. That is why carboxylic acids (pKa about 4–5) are far stronger acids than alcohols (pKa about 16).
+      predict:
+        title: Rank the acids
+        body: |
+          Predict the order of acid strength:
+
+          1. Acetic acid, chloroacetic acid, dichloroacetic acid, trichloroacetic acid.
+          2. Benzoic acid, p-nitrobenzoic acid, p-methoxybenzoic acid.
+          3. Benzoic acid and salicylic acid (o-hydroxybenzoic acid).
+      reveal-compare:
+        title: The pKa values
+        body: |
+          | Acid | pKa |
+          |---|---|
+          | Acetic | 4.76 |
+          | Chloroacetic | 2.86 |
+          | Dichloroacetic | 1.29 |
+          | Trichloroacetic | 0.65 |
+          | p-Methoxybenzoic | 4.47 |
+          | Benzoic | 4.20 |
+          | p-Nitrobenzoic | 3.44 |
+          | Salicylic | 2.97 |
+
+          **Electron-withdrawing** groups (Cl, NO₂) stabilise the anion → stronger acid; **electron-donating** groups (OCH₃ by resonance, alkyl) → weaker. Salicylic acid is unusually strong because its anion is stabilised by an **intramolecular hydrogen bond** (the ortho effect).
+      vary-one-group:
+        title: Move the chlorine
+        body: |
+          Compare 2-chlorobutanoic acid (pKa about 2.9), 3-chlorobutanoic acid (about 4.1) and 4-chlorobutanoic acid (about 4.5). The **inductive effect** fades quickly with distance: one carbon further away and most of the effect is lost.
+
+          Use this to predict where an electron-withdrawing group must sit to change a drug's ionisation significantly.
+      real-drug-anchor:
+        title: Acidity decides absorption
+        body: |
+          **Aspirin** (pKa about 3.5) and **ibuprofen** (about 4.4) are carboxylic acids: mostly un-ionised in the stomach, ionised in plasma. Their acidity also contributes to stomach irritation.
+
+          From BP206T: solubility of these acids rises sharply above their pKa, which is why sodium salts (sodium diclofenac) are used to improve dissolution.
+    build:
+      title: Acid strength ladder
+      brief: Arrange twelve carboxylic acids in order of pKa, explain each position using inductive, resonance or ortho effects, and link two of them to drugs.
+    misconceptions:
+      - All carboxylic acids are equally strong
+      - Substituent effects are independent of distance
+    evidence:
+      look_for: [ranks acids using inductive and resonance effects, explains ortho effect]
+
+  - title: Reactions of carboxylic acids and pharmaceutical aromatic acids
+    type: [T1, null]
+    learn:
+      rule:
+        title: Nucleophilic acyl substitution and more
+        body: |
+          **Nucleophilic acyl substitution**: a nucleophile adds to the C=O carbon forming a **tetrahedral intermediate**, then the leaving group departs (addition-elimination).
+
+          Reactivity of acid derivatives: **acid chloride > anhydride > ester ≈ acid > amide**. More reactive derivatives can be converted to less reactive ones, not easily the reverse.
+
+          - **Decarboxylation**: loss of CO₂. Easy for **β-keto acids** and **malonic acids** on gentle heating; sodium salts lose CO₂ when heated with **soda lime** (sodium acetate → methane).
+          - **Hell-Volhard-Zelinsky (HVZ)**: RCH₂COOH + Br₂ (with red P or PBr₃) → RCHBrCOOH. Bromination at the **α-carbon**, via the acyl bromide's enol form.
+      predict:
+        title: Predict the products
+        body: |
+          1. Salicylic acid + acetic anhydride (acid catalyst).
+          2. Benzoic acid + SOCl₂, then ethanol.
+          3. Propanoic acid + Br₂ / red P, then water.
+          4. Malonic acid heated to 150 °C.
+      reveal-compare:
+        title: Results
+        body: |
+          1. **Acetylsalicylic acid (aspirin)** + acetic acid: the phenolic –OH is acetylated.
+          2. Benzoyl chloride, then **ethyl benzoate**.
+          3. **2-Bromopropanoic acid**.
+          4. **Acetic acid** + CO₂.
+
+          Aspirin synthesis is an acylation of a phenol, a nucleophilic acyl substitution in which the anhydride is the acyl donor.
+      vary-one-group:
+        title: Choose the right acyl donor
+        body: |
+          To make an amide from an acid and an amine directly, the acid and amine simply form a salt. Activate the acid first: convert it to an acid chloride or anhydride, or use a **coupling reagent** (as in peptide synthesis). In BP310P-1 you acetylate aniline with acetic anhydride to make acetanilide.
+      real-drug-anchor:
+        title: Three aromatic acids in pharmacy
+        body: |
+          - **Benzoic acid**: preservative (effective at low pH, as the un-ionised acid); with salicylic acid in **Whitfield's ointment** for fungal skin infections.
+          - **Salicylic acid**: **keratolytic** for warts, acne and dandruff.
+          - **Aspirin**: analgesic, antipyretic and, at low dose, antiplatelet. It **hydrolyses** in moist conditions to salicylic acid and acetic acid (vinegar smell): store dry and check for this in old tablets.
+    build:
+      title: Aspirin synthesis and stability report
+      brief: Write the mechanism of aspirin synthesis, describe the ferric chloride test for unreacted salicylic acid, and explain how moisture degrades aspirin with a storage recommendation.
+    misconceptions:
+      - Amides are more reactive than acid chlorides
+      - Aspirin is stable in any storage condition
+    evidence:
+      lab: [BP310P-1, BP310P-4]
+      look_for: [draws tetrahedral intermediate, orders derivative reactivity, links hydrolysis to storage]
+
+  - title: Amines - preparation and basicity
+    type: [T1, T5]
+    learn:
+      rule:
+        title: Making amines
+        body: |
+          **Amines** are derivatives of ammonia: primary (RNH₂), secondary (R₂NH), tertiary (R₃N).
+
+          - **Reduction of nitro compounds**: ArNO₂ + Sn (or Fe)/HCl, or H₂/catalyst → **ArNH₂** (nitrobenzene → aniline).
+          - **Reduction of nitriles**: RC≡N + LiAlH₄ or H₂/Ni → **RCH₂NH₂** (adds one carbon to the original alkyl halide, since RX + CN⁻ → RCN).
+          - **Hofmann degradation (rearrangement) of amides**: RCONH₂ + Br₂ + NaOH → **RNH₂** + CO₂ (one carbon **fewer**).
+
+          **Basicity**: the nitrogen lone pair accepts a proton. Basicity is usually expressed as the **pKa of the conjugate acid** (higher pKa = stronger base).
+      predict:
+        title: Rank the bases
+        body: |
+          Predict the order of basicity: ammonia, methylamine, aniline, p-nitroaniline, p-methylaniline (p-toluidine). For each, ask how available the nitrogen lone pair is to accept a proton.
+      reveal-compare:
+        title: Conjugate acid pKa values
+        body: |
+          | Amine | pKa of conjugate acid |
+          |---|---|
+          | Methylamine | 10.6 |
+          | Ammonia | 9.25 |
+          | p-Toluidine | 5.1 |
+          | Aniline | 4.6 |
+          | p-Nitroaniline | 1.0 |
+
+          Alkyl groups donate electrons → stronger bases. In **aniline**, the lone pair is **delocalised** into the ring, so it is far less available: a much weaker base. Electron-withdrawing groups (NO₂) weaken it further.
+      vary-one-group:
+        title: Solvation changes the order
+        body: |
+          In the gas phase, basicity rises steadily: tertiary > secondary > primary. In **water**, the order for methylamines is **secondary > primary > tertiary**, because the protonated tertiary amine has fewer N–H bonds to hydrogen-bond with water and is less stabilised.
+
+          Amides (RCONH₂) are almost neutral: the lone pair is delocalised onto the carbonyl oxygen.
+      real-drug-anchor:
+        title: Basic drugs and salt forms
+        body: |
+          Most drugs with amine groups (pKa about 8–10) are given as **salts**: chlorpheniramine maleate, amitriptyline hydrochloride, metformin hydrochloride. Salts dissolve better in water.
+
+          At blood pH 7.4, a base with pKa 9.4 is about 99% ionised: this affects distribution and why such drugs become trapped in acidic compartments (urine acidification speeds excretion of some bases).
+    build:
+      title: Amine route and basicity chart
+      brief: Show three routes to benzylamine or aniline with reagents and carbon count changes, and rank eight amines and amides by basicity with reasons.
+    misconceptions:
+      - Aniline is a stronger base than ammonia
+      - Amides are basic like amines
+    evidence:
+      lab: [BP310P-1]
+      look_for: [tracks carbon count in Hofmann and nitrile routes, explains aniline lone-pair delocalisation]
+
+  - title: Diazonium salts - Sandmeyer reaction and azo coupling
+    type: [T1, null]
+    learn:
+      rule:
+        title: A versatile intermediate
+        body: |
+          **Diazotisation**: ArNH₂ + NaNO₂ + HCl at **0–5 °C** → **ArN₂⁺ Cl⁻** (arenediazonium chloride). Keep cold: above about 5 °C it decomposes (gives phenol and N₂), and dry diazonium salts can explode.
+
+          N₂ is an excellent leaving group, so the diazonium group can be replaced:
+
+          | Reagent | Product |
+          |---|---|
+          | CuCl / HCl | ArCl (**Sandmeyer**) |
+          | CuBr / HBr | ArBr (**Sandmeyer**) |
+          | CuCN / KCN | ArCN (**Sandmeyer**) |
+          | KI | ArI |
+          | H₂O, warm | ArOH |
+          | H₃PO₂ | ArH (removes the group) |
+      predict:
+        title: Predict the coupling
+        body: |
+          Benzenediazonium chloride is added to an alkaline solution of 2-naphthol at 0–5 °C. Predict: does the nitrogen leave, or does it stay in the product? What colour change would you expect?
+      reveal-compare:
+        title: Azo coupling
+        body: |
+          The nitrogen **stays**: the diazonium ion acts as a weak **electrophile** and attacks the activated ring of 2-naphthol at position 1, giving **1-phenylazo-2-naphthol**, an **orange-red** azo dye (you make this in BP310P-5).
+
+          Coupling partners must be activated rings: **phenols** (in mildly alkaline solution, as phenoxide) and **aromatic amines** (in mildly acidic solution). Coupling usually occurs at the **para** position, or ortho if para is blocked.
+      vary-one-group:
+        title: Why use diazonium routes?
+        body: |
+          Some substitution patterns cannot be made by direct electrophilic substitution. Example: **1,3,5-tribromobenzene**. Brominate aniline (the NH₂ directs to 2, 4, 6), then diazotise and remove the N₂⁺ with H₃PO₂. The amino group was used as a temporary director, then removed.
+      real-drug-anchor:
+        title: From dye to drug
+        body: |
+          **Prontosil**, an azo dye, was the first sulphonamide antibacterial (1930s): in the body it is reduced to **sulphanilamide**, the active drug. This discovery opened the era of synthetic antibacterials.
+
+          Azo dyes are also used as colourants (sunset yellow, tartrazine) in some medicines; tartrazine can cause reactions in sensitive people, so it must be declared on labels.
+    build:
+      title: Diazonium reaction map
+      brief: Draw a map from aniline through benzenediazonium chloride to eight products, naming each reaction and its conditions, and include the synthesis of 1-phenylazo-2-naphthol with safety notes.
+    misconceptions:
+      - Diazonium salts are stable at room temperature
+      - In azo coupling the nitrogen is lost
+    evidence:
+      lab: [BP310P-5]
+      look_for: [keeps diazotisation cold, distinguishes replacement from coupling]
+
+  - title: Alcohols and phenols - preparation, acidity and reactions
+    type: [T1, T5]
+    learn:
+      rule:
+        title: Alcohols and phenols compared
+        body: |
+          **Alcohols**: –OH on an sp³ carbon; **primary, secondary, tertiary**. Preparation:
+          - **Oxymercuration-demercuration**: alkene + Hg(OAc)₂/H₂O, then NaBH₄ → **Markovnikov** alcohol **without rearrangement**.
+          - **Reduction of carbonyls**: NaBH₄ or LiAlH₄ (aldehyde → 1°, ketone → 2°).
+
+          **Phenols**: –OH directly on an aromatic ring. Industrial **cumene process**: benzene + propene → cumene; air oxidation → cumene hydroperoxide; acid → **phenol + acetone**.
+
+          Acidity: alcohols pKa about 16–18; **phenol pKa about 10**: the phenoxide ion is stabilised by resonance into the ring.
+      predict:
+        title: Predict the acidity and reactions
+        body: |
+          1. Rank: ethanol, phenol, p-cresol, p-nitrophenol, 2,4,6-trinitrophenol (picric acid).
+          2. Phenol + bromine water at room temperature.
+          3. Phenol + CHCl₃ + NaOH, heated, then acid.
+      reveal-compare:
+        title: What happens
+        body: |
+          1. pKa: ethanol 16, p-cresol 10.3, phenol 10.0, p-nitrophenol 7.2, **picric acid 0.4** (stronger than many carboxylic acids). Electron-withdrawing nitro groups at ortho and para stabilise phenoxide.
+          2. **2,4,6-Tribromophenol** (white precipitate) instantly: –OH strongly activates the ring. (In CS₂ at low temperature, mainly p-bromophenol forms.)
+          3. **Reimer-Tiemann reaction**: **salicylaldehyde** (o-hydroxybenzaldehyde). The electrophile is **dichlorocarbene** (:CCl₂), formed from chloroform and base.
+
+          **Nitration**: dilute HNO₃ → o- and p-nitrophenol; concentrated → picric acid (BP310P-6).
+      vary-one-group:
+        title: Separate o- and p-nitrophenol
+        body: |
+          o-Nitrophenol has an **intramolecular** hydrogen bond, so it is more volatile and less water-soluble; p-nitrophenol forms **intermolecular** hydrogen bonds. Result: o-nitrophenol can be separated by **steam distillation**, leaving the para isomer behind.
+
+          The same structural feature explains differences in melting point and solubility of many drug isomers.
+      real-drug-anchor:
+        title: Glycerin, thymol and paracetamol
+        body: |
+          - **Glycerin** (propane-1,2,3-triol): solvent, humectant in creams, sweetener and vehicle in syrups, glycerin suppositories.
+          - **Thymol**: a phenol from ajwain (*Trachyspermum ammi*) oil; antiseptic in mouthwashes.
+          - **Paracetamol**: a para-substituted phenol (4-acetamidophenol). Its phenolic –OH allows glucuronide and sulphate conjugation (BP304T); it is weakly acidic (pKa about 9.5), mostly un-ionised in the body.
+    build:
+      title: Phenol reaction sheet
+      brief: Compare alcohol and phenol acidity with pKa values, draw the cumene process and Reimer-Tiemann mechanism, and explain separation of o- and p-nitrophenol.
+    misconceptions:
+      - Phenols are as weakly acidic as alcohols
+      - Bromination of phenol needs a Lewis acid catalyst
+    evidence:
+      lab: [BP310P-2, BP310P-6]
+      look_for: [ranks phenol acidity by substituents, names dichlorocarbene, explains steam distillation]
+
+  - title: Polynuclear aromatic hydrocarbons - naphthalene, anthracene and phenanthrene
+    type: [T1, null]
+    learn:
+      rule:
+        title: Fused benzene rings
+        body: |
+          **Polynuclear aromatic hydrocarbons (PAHs)** have two or more fused benzene rings:
+
+          - **Naphthalene** (two rings, C₁₀H₈)
+          - **Anthracene** (three rings in a line)
+          - **Phenanthrene** (three rings angled)
+
+          **Haworth synthesis of naphthalene**: benzene + succinic anhydride (Friedel-Crafts acylation) → β-benzoylpropionic acid → Clemmensen reduction → 4-phenylbutanoic acid → intramolecular acylation (conc. H₂SO₄) → α-tetralone → reduction → tetralin → dehydrogenation (Se or Pd) → **naphthalene**.
+      predict:
+        title: Where does substitution happen?
+        body: |
+          Naphthalene undergoes nitration. Predict whether the nitro group goes to position 1 (α) or 2 (β). Then predict where anthracene and phenanthrene react.
+      reveal-compare:
+        title: Positions of attack
+        body: |
+          - **Naphthalene**: mainly at **C-1 (α)**. The intermediate for α-attack has more resonance forms that keep one benzene ring fully intact.
+          - Exception: **sulphonation** at about 80 °C gives the 1-sulphonic acid (kinetic product); at about 160 °C, the 2-sulphonic acid (thermodynamic product, less crowded).
+          - **Anthracene** and **phenanthrene** react at the **9,10-positions** (middle ring), because the products keep two intact benzene rings.
+      vary-one-group:
+        title: More rings, more reactive
+        body: |
+          Aromatic stabilisation per ring falls as rings are added. Naphthalene is more reactive than benzene; anthracene readily adds reagents across its 9,10-positions (it even undergoes Diels-Alder reactions as a diene).
+
+          Larger PAHs such as **benzo[a]pyrene** (in tobacco smoke, grilled food and vehicle exhaust) are metabolised by CYP enzymes to epoxides that bind DNA: **carcinogens** (BP202T, BP304T).
+      real-drug-anchor:
+        title: Drugs with these ring systems
+        body: |
+          - **Naphthalene**: **propranolol** (1-naphthyloxy group, a β-blocker); **naphazoline** (nasal and eye decongestant).
+          - **Phenanthrene**: the core of **morphine** and **codeine** (part of a larger fused ring system). Steroids contain a related saturated cyclopentanoperhydrophenanthrene nucleus.
+
+          Naphthalene mothballs are toxic if swallowed and can cause haemolysis in G6PD deficiency.
+    build:
+      title: PAH map
+      brief: Draw naphthalene, anthracene and phenanthrene with numbering, show the Haworth synthesis steps, mark preferred substitution positions with reasons, and link each ring system to a drug or hazard.
+    misconceptions:
+      - All positions on naphthalene are equally reactive
+      - Polynuclear hydrocarbons are less reactive than benzene
+    evidence:
+      look_for: [orders Haworth steps, explains alpha preference, links PAH to drug and carcinogen]
+
+- n: 2
+  title: Optical isomerism
+  hours: 7
+  topics:
+  - title: Stereoisomerism, chirality, symmetry elements, enantiomers, diastereomers and meso compounds
+    type: [T1, T5]
+    learn:
+      rule:
+        title: Same formula, different arrangement in space
+        body: |
+          **Stereoisomers** have the same atoms bonded in the same order but differ in spatial arrangement. Types: **configurational** (optical and geometrical isomers) and **conformational** (Unit III).
+
+          A molecule is **chiral** if it is not superimposable on its mirror image, usually because it has a carbon with **four different groups** (a stereocentre). It must lack a **plane of symmetry**, **centre of symmetry** and **alternating axis of symmetry**.
+
+          - **Enantiomers**: non-superimposable mirror images; same physical properties except the direction they rotate plane-polarised light.
+          - **Diastereomers**: stereoisomers that are **not** mirror images; different physical properties.
+          - **Meso compounds**: have stereocentres but an internal plane of symmetry, so they are achiral (meso-tartaric acid).
+      predict:
+        title: How many stereoisomers?
+        body: |
+          With n stereocentres, a molecule has up to 2ⁿ stereoisomers. Predict the number for:
+
+          1. 2-Butanol (one stereocentre).
+          2. 2,3-Dibromopentane (two different stereocentres).
+          3. Tartaric acid (two identical stereocentres).
+      reveal-compare:
+        title: Answers
+        body: |
+          1. **2** (a pair of enantiomers).
+          2. **4** (two pairs of enantiomers; members of different pairs are diastereomers).
+          3. **3**, not 4: (+)- and (−)-tartaric acid, plus **meso**-tartaric acid, which has a plane of symmetry and is optically inactive.
+
+          Use your ball-and-stick models to confirm each case.
+      vary-one-group:
+        title: Measuring optical activity
+        body: |
+          A **polarimeter** measures rotation of plane-polarised light. **Specific rotation**: [α] = α ÷ (l × c), with l in **dm** and c in **g/mL**.
+
+          Example: observed rotation +2.6°, tube 1 dm, concentration 0.10 g/mL → [α] = **+26°**.
+
+          (+) or **dextrorotatory** rotates clockwise; (−) or **laevorotatory** anticlockwise. A **racemic mixture** (50:50) shows zero rotation. The sign of rotation has **no fixed link** to R or S configuration.
+      real-drug-anchor:
+        title: Mirror images, different drugs
+        body: |
+          - **Thalidomide**: one enantiomer is sedative, the other teratogenic; they interconvert in the body, so giving one pure form would not have prevented the tragedy.
+          - **Ibuprofen**: S-ibuprofen is the active anti-inflammatory; the body converts much of R to S.
+          - **Levocetirizine**, **esomeprazole**, **levosalbutamol** are single enantiomers of earlier racemic drugs ("chiral switches").
+          - **Levodopa** is used, not D-DOPA, which is inactive and causes side effects.
+    build:
+      title: Stereoisomer model set
+      brief: Build models for 2-butanol, 2,3-dibromopentane and tartaric acid, identify every enantiomer, diastereomer and meso form, and calculate specific rotation from given polarimeter data.
+    misconceptions:
+      - Every molecule with a stereocentre is chiral
+      - Plus or minus rotation tells you R or S configuration
+    evidence:
+      lab: [BP310P-11]
+      look_for: [applies 2n with meso exception, calculates specific rotation with units]
+
+  - title: Configuration - D and L, CIP sequence rules and R and S, racemates and their resolution
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Naming the arrangement
+        body: |
+          **D/L system**: relates a molecule to **glyceraldehyde** in a Fischer projection; used for sugars (D-glucose) and amino acids (L-amino acids in proteins).
+
+          **Cahn-Ingold-Prelog (CIP) R/S system**:
+          1. Rank the four groups on the stereocentre by **atomic number** of the first atom (higher = higher priority). If tied, go to the next atoms out.
+          2. Double bonds count as two single bonds to the same atom.
+          3. Orient the lowest priority group **away** from you.
+          4. Trace 1 → 2 → 3: **clockwise = R**, **anticlockwise = S**.
+      predict:
+        title: Assign R or S
+        body: |
+          For 2-butanol, the groups are –OH, –CH₂CH₃, –CH₃ and –H. Rank them, then use your model (with H pointing back) to assign the configuration of one enantiomer.
+
+          Then predict: is L-alanine R or S?
+      reveal-compare:
+        title: Priorities and answers
+        body: |
+          2-Butanol: **–OH (O) > –CH₂CH₃ > –CH₃ > –H**. Ethyl beats methyl because, at the next atom, it has (C, H, H) against (H, H, H).
+
+          **L-alanine is S**. Most L-amino acids are S; **L-cysteine is R** because sulphur in its side chain raises the side chain's priority. This shows that D/L and R/S are separate systems.
+      vary-one-group:
+        title: Resolving a racemate
+        body: |
+          Enantiomers have identical physical properties, so they cannot be separated by ordinary crystallisation or distillation. **Resolution** methods:
+
+          - **Diastereomeric salt formation**: react a racemic acid with a pure chiral base (or a racemic base with a chiral acid such as (+)-tartaric acid) → two diastereomeric salts with different solubilities → separate by crystallisation → release each enantiomer.
+          - **Chiral chromatography** (chiral stationary phases).
+          - **Enzymatic (kinetic) resolution**: an enzyme reacts faster with one enantiomer.
+      real-drug-anchor:
+        title: Why regulators care
+        body: |
+          Because enantiomers can differ in activity, metabolism and toxicity, regulators require each to be studied when a chiral drug is developed. For example, **S-warfarin** is several times more potent than R-warfarin and is metabolised by a different CYP enzyme (CYP2C9), which explains some interactions.
+
+          Pharmacopoeial monographs for single-enantiomer drugs include **specific optical rotation** or chiral purity tests.
+    build:
+      title: R and S practice set
+      brief: Assign R or S to ten stereocentres in drugs and amino acids using CIP rules with models, and describe how you would resolve a racemic carboxylic acid with a chiral base.
+    misconceptions:
+      - D always means R and L always means S
+      - Enantiomers can be separated by simple recrystallisation
+    evidence:
+      look_for: [ranks priorities correctly, explains L-cysteine exception, describes diastereomeric resolution]
+
+- n: 3
+  title: Geometrical and conformational isomerism
+  hours: 6
+  topics:
+  - title: Geometrical isomerism - cis and trans, E and Z, syn and anti
+    type: [T1, null]
+    learn:
+      rule:
+        title: Restricted rotation
+        body: |
+          Rotation around a C=C double bond (or in a ring) is restricted, so groups can be fixed on the **same side** or **opposite sides**.
+
+          - **cis/trans**: for simple cases where each carbon has one identical group (cis-2-butene, trans-2-butene).
+          - **E/Z** (using CIP priorities): **Z** (zusammen) = higher priority groups on the same side; **E** (entgegen) = opposite sides. Works for all cases.
+          - **syn/anti**: used for **oximes** and similar C=N compounds, describing the –OH relative to a reference group.
+      predict:
+        title: Maleic or fumaric?
+        body: |
+          Maleic acid and fumaric acid are both HOOC–CH=CH–COOH. Predict which (cis or trans) has the higher melting point and which forms a cyclic anhydride easily on heating.
+      reveal-compare:
+        title: Physical and chemical differences
+        body: |
+          - **Maleic acid** (cis, Z): melting point about 135 °C; the two –COOH groups are close, so it loses water to form **maleic anhydride** on heating; it also has an intramolecular hydrogen bond.
+          - **Fumaric acid** (trans, E): melting point about 287 °C (packs efficiently in crystals; intermolecular hydrogen bonds); does not form an anhydride directly.
+
+          Geometrical isomers are **diastereomers**: different physical and chemical properties.
+      vary-one-group:
+        title: Assign E/Z with priorities
+        body: |
+          For 1-bromo-1-chloropropene (BrClC=CHCH₃): on the first carbon Br > Cl; on the second, CH₃ > H. If Br and CH₃ are on the same side, the isomer is **Z**.
+
+          Note: cis does not always equal Z. Practise with three examples where the answers differ. In BP310P-9 you prepare **benzophenone oxime** and can discuss its syn/anti possibilities.
+      real-drug-anchor:
+        title: Geometry and drug activity
+        body: |
+          - **Tamoxifen** is used as the **Z isomer**; the arrangement around its C=C bond is essential for binding the oestrogen receptor.
+          - **Clomiphene** is a mixture of E and Z isomers with different activities.
+          - **Maleate and fumarate salts**: chlorpheniramine **maleate**, bisoprolol **fumarate**, quetiapine **fumarate**: same formula acid, different geometry, used as different salt formers.
+    build:
+      title: Geometric isomer cards
+      brief: Make cards for eight compounds or drugs with C=C or C=N bonds, assign cis/trans or E/Z or syn/anti, and note one property or activity difference for each pair.
+    misconceptions:
+      - Cis always corresponds to Z
+      - Geometrical isomers have identical physical properties
+    evidence:
+      lab: [BP310P-9]
+      look_for: [assigns E/Z by CIP, explains maleic-fumaric differences]
+
+  - title: Conformational analysis of ethane, butane and cyclohexane
+    type: [T1, T5]
+    learn:
+      rule:
+        title: Rotation around single bonds
+        body: |
+          **Conformations** are arrangements produced by rotation around single bonds; they interconvert rapidly at room temperature and are not separate compounds.
+
+          - **Ethane**: **staggered** (lowest energy) and **eclipsed** (highest; about 12 kJ/mol higher due to **torsional strain**).
+          - **Butane** (rotating C2–C3): **anti** (lowest), **gauche** (about 3.8 kJ/mol higher; methyl groups close), **eclipsed**, and **fully eclipsed** (highest, about 19 kJ/mol).
+          - **Cyclohexane**: **chair** (strain-free, lowest), **twist-boat**, **boat** (flagpole interactions and eclipsing).
+      predict:
+        title: Axial or equatorial?
+        body: |
+          In methylcyclohexane, the methyl group can be axial or equatorial as the chair flips. Predict which form dominates at room temperature and why.
+      reveal-compare:
+        title: Equatorial wins
+        body: |
+          About **95%** of methylcyclohexane has the methyl **equatorial**. Axial methyl suffers **1,3-diaxial interactions** with axial hydrogens on the same side (like two gauche-butane interactions). Bulkier groups (tert-butyl) are almost entirely equatorial and "lock" the ring.
+      vary-one-group:
+        title: Draw Newman projections
+        body: |
+          Draw Newman projections of butane at every 60° of rotation and plot energy against dihedral angle: maxima at 0° (fully eclipsed), 120° and 240°; minima at 60° and 300° (gauche) and the lowest at 180° (anti).
+
+          Use your models to flip a cyclohexane chair and watch every axial position become equatorial.
+      real-drug-anchor:
+        title: Shape for the receptor
+        body: |
+          Drugs often bind their target in a specific conformation, not always the lowest-energy one. Medicinal chemists sometimes **lock** a flexible molecule into its active shape using rings, improving potency and selectivity.
+
+          In **glucose**, the β-anomer has all large groups equatorial on the chair, which helps explain why β-D-glucose is the most stable and abundant form in solution.
+    build:
+      title: Energy profile plot
+      brief: Plot the energy profile for rotation of butane, draw Newman projections at each turning point, and draw both chair forms of methylcyclohexane with the reason one dominates.
+    misconceptions:
+      - Conformations are different compounds that can be isolated at room temperature
+      - The boat form of cyclohexane is the most stable
+    evidence:
+      lab: [BP310P-11]
+      look_for: [ranks conformer energies, explains 1,3-diaxial interactions]
+
+  - title: Stereoisomerism in biphenyls - atropisomerism
+    type: [T1, null]
+    learn:
+      rule:
+        title: Chirality without a stereocentre
+        body: |
+          In **biphenyl**, the two benzene rings rotate freely around the central single bond. If **bulky groups sit at the ortho positions**, rotation is blocked by steric hindrance, and the two rings are held at an angle.
+
+          Isomers that exist because rotation around a single bond is restricted are **atropisomers**. They can be **chiral** even with no stereocentre: this is **axial chirality**.
+      predict:
+        title: Will it be optically active?
+        body: |
+          Predict which of these biphenyls can be resolved into enantiomers:
+
+          1. Biphenyl (no ortho groups).
+          2. 2,2′,6,6′-tetramethylbiphenyl.
+          3. 6,6′-dinitrobiphenyl-2,2′-dicarboxylic acid (6,6′-dinitrodiphenic acid).
+      reveal-compare:
+        title: The two conditions
+        body: |
+          For optical activity in biphenyls:
+
+          1. Rotation must be **restricted** (bulky ortho groups), and
+          2. **Each ring** must be **unsymmetrically substituted** (the two ortho groups on the same ring must be different), so the molecule has no plane of symmetry.
+
+          Answers: 1. No (free rotation). 2. No: rotation is blocked, but each ring has two identical ortho methyls, so it has symmetry. 3. **Yes**: blocked rotation and each ring carries different ortho groups (NO₂ and COOH). It was one of the first atropisomers resolved.
+      vary-one-group:
+        title: Size and temperature
+        body: |
+          Atropisomers interconvert if enough energy is supplied. Small ortho groups (F) give a low barrier and racemisation at room temperature; large groups (I, NO₂, COOH) give a high barrier and stable, separable isomers. Heating can racemise borderline cases.
+      real-drug-anchor:
+        title: Atropisomers in modern drugs
+        body: |
+          Atropisomerism is increasingly important in drug discovery: some kinase inhibitors and other modern drugs contain hindered biaryl bonds, and regulators expect the stability of each atropisomer to be studied, as for any chiral drug.
+
+          The chiral ligand **BINOL** (a hindered binaphthyl) is widely used to make single-enantiomer drugs by asymmetric synthesis.
+    build:
+      title: Atropisomer checklist
+      brief: Draw six substituted biphenyls, apply the two conditions to decide which are resolvable, and explain how barrier height affects racemisation.
+    misconceptions:
+      - Chirality always requires a stereocentre
+      - Any ortho-substituted biphenyl is optically active
+    evidence:
+      lab: [BP310P-11]
+      look_for: [applies both conditions, explains axial chirality]
+
+- n: 4
+  title: Chemistry of five-membered heterocycles
+  hours: 10
+  topics:
+  - title: Heterocycle nomenclature, aromaticity and reactivity of pyrrole, furan and thiophene
+    type: [T1, null]
+    learn:
+      rule:
+        title: Rings with other atoms
+        body: |
+          **Heterocycles** contain at least one atom other than carbon in the ring (N, O, S). About two-thirds of drugs contain one.
+
+          **Hantzsch-Widman naming** (in outline): prefixes for the heteroatom (**oxa** O, **thia** S, **aza** N; priority O > S > N), and a stem for ring size and saturation: five-membered unsaturated rings end in **-ole** (1,3-oxazole, 1,3-thiazole); six-membered rings with N end in **-ine**. Numbering starts at the heteroatom of highest priority.
+
+          **Pyrrole** (N–H), **furan** (O) and **thiophene** (S) are five-membered **aromatic** rings: the heteroatom donates a lone pair to make **6 π electrons** (Hückel's rule).
+      predict:
+        title: Rank aromaticity and reactivity
+        body: |
+          Predict the order of aromaticity (resonance stabilisation) and the order of reactivity towards electrophiles for pyrrole, furan, thiophene and benzene. Think about how willingly each heteroatom shares its lone pair.
+      reveal-compare:
+        title: The orders
+        body: |
+          **Aromaticity** (resonance energy, approximate): benzene (about 150 kJ/mol) > **thiophene** (about 120) > **pyrrole** (about 90) > **furan** (about 67). Oxygen is the most electronegative and shares its lone pair least well.
+
+          **Reactivity towards electrophiles**: **pyrrole > furan > thiophene > benzene**. The electron-rich rings react under mild conditions, often without a Lewis acid.
+
+          **Pyrrole is barely basic**: its N lone pair is part of the aromatic sextet; protonation destroys aromaticity, and strong acid makes pyrrole polymerise.
+      vary-one-group:
+        title: Where electrophiles attack
+        body: |
+          All three substitute mainly at **C-2 (α)**. The intermediate from C-2 attack has **three** resonance forms; attack at C-3 gives only two.
+
+          Conditions must be mild: pyrrole is nitrated with acetyl nitrate (not mixed acid, which destroys it), and furan is sulphonated with a pyridine-SO₃ complex.
+      real-drug-anchor:
+        title: Five-membered rings in drugs
+        body: |
+          - **Pyrrole**: atorvastatin; the porphyrin rings of haem and chlorophyll are built from four pyrroles.
+          - **Saturated pyrrole (pyrrolidine)**: procyclidine (anticholinergic); **ethosuximide** contains a pyrrolidine-2,5-dione (succinimide) ring.
+          - **Furan**: **furosemide**; **nitrofurazone** (5-nitrofuran, topical antibacterial).
+          - **Thiophene**: **clopidogrel** (a thienopyridine); **cephaloridine** (thiophene in the side chain).
+    build:
+      title: Five-ring comparison table
+      brief: Compare pyrrole, furan and thiophene for heteroatom, aromaticity, basicity, reactivity, preferred substitution position, and two drugs each, with resonance drawings for C-2 attack.
+    misconceptions:
+      - Pyrrole is basic like other amines
+      - Furan is more aromatic than thiophene
+    evidence:
+      look_for: [explains lone pair in aromatic sextet, ranks reactivity, explains C-2 preference]
+
+  - title: Synthesis and electrophilic substitution of pyrrole, furan and thiophene
+    type: [T1, null]
+    learn:
+      rule:
+        title: Three named syntheses
+        body: |
+          - **Paal-Knorr synthesis**: a **1,4-dicarbonyl** compound cyclises: with **ammonia or a primary amine** → **pyrrole**; with acid (P₂O₅ or H₂SO₄) → **furan**; with P₄S₁₀ → **thiophene**. Example: hexane-2,5-dione + NH₃ → 2,5-dimethylpyrrole.
+          - **Feist-Bénary synthesis**: an **α-haloketone** + a **β-dicarbonyl** compound (such as ethyl acetoacetate) with a base (pyridine or ammonia) → substituted **furan**.
+          - **Hinsberg thiophene synthesis**: a **1,2-dicarbonyl** (such as benzil or glyoxal) + **diethyl thiodiacetate** with base → thiophene-2,5-dicarboxylate.
+      predict:
+        title: Predict the heterocycle
+        body: |
+          1. Hexane-2,5-dione + methylamine.
+          2. Hexane-2,5-dione + P₄S₁₀.
+          3. Chloroacetone + ethyl acetoacetate with pyridine.
+          4. Benzil + diethyl thiodiacetate with base.
+      reveal-compare:
+        title: Products
+        body: |
+          1. **1,2,5-Trimethylpyrrole** (the N carries the methyl group).
+          2. **2,5-Dimethylthiophene**.
+          3. A **substituted furan** carrying methyl and ester groups (Feist-Bénary).
+          4. **3,4-Diphenylthiophene-2,5-dicarboxylate** (Hinsberg).
+
+          Paal-Knorr is the most versatile: change only the reagent to get N, O or S rings from the same diketone.
+      vary-one-group:
+        title: Electrophilic substitution mechanisms
+        body: |
+          Write the mechanism for bromination of thiophene at C-2: the ring attacks Br⁺ (polarised Br₂), forming a cation stabilised over C-3, C-5 and sulphur; loss of H⁺ restores aromaticity.
+
+          Compare with pyrrole: it reacts so readily that bromination gives 2,3,4,5-tetrabromopyrrole unless conditions are very mild. Formylation (**Vilsmeier-Haack**) and acylation also occur at C-2.
+      real-drug-anchor:
+        title: Building drug rings
+        body: |
+          The Paal-Knorr reaction is used in a classic industrial route to **atorvastatin**: a substituted 1,4-diketone is condensed with an amine side chain to form its central pyrrole ring.
+
+          Knowing ring syntheses lets you see how large drug molecules are assembled from simpler pieces.
+    build:
+      title: Ring synthesis worksheet
+      brief: For each of the three named syntheses, write a general equation, one worked example and the mechanism outline, then show the Paal-Knorr route to all three heterocycles from one diketone.
+    misconceptions:
+      - Each five-membered heterocycle needs a completely different starting material
+      - Pyrrole needs harsh conditions for substitution
+    evidence:
+      look_for: [matches synthesis to ring, predicts products, writes substitution mechanism]
+
+- n: 5
+  title: Chemistry of other heterocycles
+  hours: 7
+  topics:
+  - title: Pyrazole and imidazole - synthesis, substitution and basicity
+    type: [T1, null]
+    learn:
+      rule:
+        title: Two nitrogens in five-membered rings
+        body: |
+          **Pyrazole** (1,2-diazole: nitrogens adjacent) and **imidazole** (1,3-diazole: nitrogens separated by one carbon) are aromatic. One N is pyrrole-like (N–H, lone pair in the ring); the other is **pyridine-like** (lone pair available, so basic).
+
+          - **Knorr pyrazole synthesis**: **1,3-dicarbonyl** + **hydrazine** → pyrazole. Acetylacetone + hydrazine → **3,5-dimethylpyrazole** (you make this in BP310P-7).
+          - **Debus-Radziszewski imidazole synthesis**: a **1,2-dicarbonyl** (glyoxal) + an **aldehyde** (formaldehyde) + **ammonia** → imidazole.
+      predict:
+        title: Which is more basic?
+        body: |
+          Predict the order of basicity (pKa of conjugate acid) for pyrrole, pyrazole, imidazole and pyridine. Decide first which nitrogen in each ring has a lone pair free to accept a proton.
+      reveal-compare:
+        title: Basicity explained
+        body: |
+          | Compound | pKa of conjugate acid |
+          |---|---|
+          | **Imidazole** | about 7.0 |
+          | **Pyridine** | about 5.2 |
+          | **Pyrazole** | about 2.5 |
+          | **Pyrrole** | about −3.8 |
+
+          Imidazole's protonated form is **symmetrical**: the positive charge is shared equally by both nitrogens, giving extra stability. Pyrazole's adjacent nitrogens pull electrons from each other, lowering basicity.
+      vary-one-group:
+        title: Substitution positions
+        body: |
+          Electrophilic substitution: **pyrazole at C-4**; **imidazole at C-4 / C-5**. Both are less reactive than pyrrole because the pyridine-like nitrogen withdraws electrons, and in strong acid they are protonated, which deactivates them further.
+
+          Imidazole's pKa near 7 means it can act as **both acid and base** at body pH: this is why the imidazole of **histidine** is so important in enzyme active sites and as a blood buffer.
+      real-drug-anchor:
+        title: Drugs with these rings
+        body: |
+          - **Pyrazole**: **celecoxib** (selective COX-2 inhibitor); **sildenafil** (pyrazolopyrimidinone core).
+          - **Imidazole**: **metronidazole** (a 5-nitroimidazole; anaerobes and protozoa); **pilocarpine** (glaucoma); **clotrimazole** and **ketoconazole** (antifungals, which bind fungal CYP through the imidazole nitrogen; ketoconazole also inhibits human CYP3A4).
+    build:
+      title: Diazole comparison and synthesis
+      brief: Compare pyrazole and imidazole for structure, basicity, substitution position and synthesis, write the mechanism for 3,5-dimethylpyrazole formation, and link each ring to two drugs.
+    misconceptions:
+      - Both nitrogens in imidazole are equally basic in the neutral molecule
+      - Pyrazole is more basic than imidazole
+    evidence:
+      lab: [BP310P-7]
+      look_for: [explains imidazolium symmetry, matches synthesis to ring]
+
+  - title: Pyridine and quinoline - Hantzsch and Skraup syntheses and basicity
+    type: [T1, null]
+    learn:
+      rule:
+        title: Six-membered nitrogen rings
+        body: |
+          **Pyridine** (C₅H₅N) is like benzene with one CH replaced by N. The N lone pair lies in the ring plane, **not** in the π system, so pyridine is **basic** (pKa of conjugate acid about 5.2) and aromatic. **Quinoline** is pyridine fused to benzene (pKa about 4.9).
+
+          - **Hantzsch pyridine synthesis**: 2 molecules of a **β-ketoester** + an **aldehyde** + **ammonia** → a **1,4-dihydropyridine**, which is oxidised to the pyridine.
+          - **Skraup quinoline synthesis**: **aniline + glycerol + conc. H₂SO₄ + an oxidant** (nitrobenzene). Glycerol dehydrates to **acrolein**, which reacts with aniline; cyclisation and oxidation give quinoline. The reaction is violent; ferrous sulphate is added to moderate it.
+      predict:
+        title: Substitution in pyridine
+        body: |
+          Predict whether pyridine reacts faster or slower than benzene with electrophiles, and at which position. Then predict how it reacts with a strong nucleophile such as sodium amide (NaNH₂).
+      reveal-compare:
+        title: Electron-poor ring
+        body: |
+          The electronegative N makes the ring **electron-poor**: electrophilic substitution is **slow** (much slower than benzene, needing harsh conditions) and occurs at **C-3**.
+
+          But pyridine reacts with **nucleophiles** at **C-2 and C-4**: the **Chichibabin reaction** (NaNH₂) gives **2-aminopyridine**. Pyridine behaves more like nitrobenzene than benzene.
+      vary-one-group:
+        title: Stop at the dihydropyridine
+        body: |
+          In the Hantzsch synthesis, if you **do not oxidise** the 1,4-dihydropyridine intermediate, you have the core of the **dihydropyridine calcium channel blockers**. Using 2-nitrobenzaldehyde as the aldehyde and methyl acetoacetate gives **nifedipine** in essentially one step.
+
+          Oxidation of the dihydropyridine to the pyridine (which also happens slowly in light) **inactivates** these drugs: that is why nifedipine is light-sensitive and packed in light-protective packaging.
+      real-drug-anchor:
+        title: Pyridine and quinoline drugs
+        body: |
+          - **Pyridine**: **isoniazid** (anti-TB), **chlorpheniramine** (antihistamine); nicotinamide (vitamin B3).
+          - **Dihydropyridine**: **amlodipine**, **nifedipine**.
+          - **Quinoline**: **chloroquine** (antimalarial; basic side chain concentrates it in the parasite's acidic food vacuole); **quinine**.
+          - **Quinolone** (a related 4-oxo ring): **ciprofloxacin** and other fluoroquinolones.
+    build:
+      title: Nifedipine from Hantzsch
+      brief: Write the Hantzsch synthesis of nifedipine, explain why the dihydropyridine form is active and light-sensitive, and draw the Skraup synthesis of quinoline with its safety precaution.
+    misconceptions:
+      - Pyridine undergoes electrophilic substitution as easily as benzene
+      - Dihydropyridine drugs are stable in light
+    evidence:
+      look_for: [explains in-plane lone pair basicity, links Hantzsch to calcium channel blockers]
+
+  - title: Fused heterocycles - structures and medicinal uses
+    type: [T1, T6]
+    learn:
+      rule:
+        title: Rings joined together
+        body: |
+          **Fused heterocycles** share a bond between two rings. Naming uses the larger or more senior component, for example **benzimidazole** (benzene fused to imidazole) and **quinoxaline** (benzene fused to pyrazine).
+
+          | Ring system | Description |
+          |---|---|
+          | **Indole** | Benzene + pyrrole |
+          | **Pyrimidine** | Six-membered ring, N at 1 and 3 |
+          | **Purine** | Pyrimidine + imidazole |
+          | **Benzimidazole** | Benzene + imidazole |
+          | **Azepine** | Seven-membered ring with one N (benzodiazepines contain a diazepine) |
+          | **Oxazole** | Five-membered, O at 1 and N at 3 |
+          | **Phenothiazine** | Two benzene rings bridged by S and N |
+          | **Benzotriazole** | Benzene + 1,2,3-triazole |
+          | **Quinoxaline** | Benzene + pyrazine |
+      predict:
+        title: Identify the ring
+        body: |
+          Look at the structures of diazepam, chlorpromazine, albendazole, 5-fluorouracil, mercaptopurine and indomethacin. Predict which fused or single heterocycle each contains before checking.
+      reveal-compare:
+        title: Drug-to-ring matches
+        body: |
+          | Ring | Drugs |
+          |---|---|
+          | Indole | Indomethacin, reserpine |
+          | Pyrimidine | 5-Fluorouracil, sulphadiazine |
+          | Purine | 6-Mercaptopurine, thioguanine |
+          | Benzimidazole | Albendazole, mebendazole |
+          | Benzodiazepine / azepine family | Diazepam; loxapine (dibenzoxazepine) |
+          | Phenothiazine | Chlorpromazine |
+          | Quinoxaline | Brimonidine (glaucoma) |
+          | Oxazole-type | Oxaprozin; linezolid (oxazolidinone) |
+
+          Many of these mimic natural molecules: purine and pyrimidine drugs imitate DNA bases (BP202T), and indoles resemble serotonin and tryptophan.
+      vary-one-group:
+        title: Make one yourself
+        body: |
+          In BP310P-8 you prepare **benzimidazole** by condensing **o-phenylenediamine** with formic acid: the two adjacent amino groups react with one carbon to close the imidazole ring.
+
+          Change formic acid to acetic acid and you obtain **2-methylbenzimidazole**: the acid decides the substituent at C-2, the position that varies in drugs such as albendazole.
+      real-drug-anchor:
+        title: Why heterocycles dominate drugs
+        body: |
+          Heteroatoms give rings **hydrogen-bond donors and acceptors**, tune **basicity** and **solubility**, and create shapes that fit enzyme and receptor pockets. That is why most of the world's top-selling small-molecule drugs contain at least one nitrogen heterocycle.
+
+          In BP310P-11 you draw these structures in software and calculate properties such as log P and hydrogen-bond counts.
+    build:
+      title: Heterocycle drug atlas
+      brief: Create an atlas page for each of ten heterocyclic ring systems with the structure, numbering, one key chemical property and two drugs with their therapeutic class.
+    misconceptions:
+      - Heterocycles are rare in medicines
+      - Fused rings behave exactly like their separate parts
+    evidence:
+      lab: [BP310P-8, BP310P-11]
+      look_for: [identifies ring systems in drug structures, links ring to property]

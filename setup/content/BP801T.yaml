@@ -1,0 +1,343 @@
+# BP801T Ethics and Translational Applications of AI in Pharmacy (PCI 2026, Sem VIII). DRAFT for faculty review.
+# AI regulation is changing quickly; check the current EU AI Act timelines, FDA and CDSCO guidance, ICMR AI guidelines and the DPDP Rules.
+code: BP801T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: AI lifecycle, validation and model auditing
+  hours: 6
+  topics:
+  - title: The AI system lifecycle and data quality in healthcare datasets
+    type: [T10, T9]
+    learn:
+      run:
+        title: From data to deployed model
+        body: |
+          An AI system passes through stages:
+          1. **Problem definition** (what decision will it support, for whom?).
+          2. **Data collection** (EHR, lab, pharmacy, manufacturing, surveys).
+          3. **Preprocessing** (cleaning, encoding, scaling, handling missing values).
+          4. **Modelling** (choose and train algorithms).
+          5. **Validation** (test on unseen data, clinical review).
+          6. **Deployment** (integrate into workflow).
+          7. **Monitoring** (performance, safety, fairness over time) and **retirement or retraining**.
+
+          Run: draw this lifecycle for a model that predicts which patients will miss refills at a community pharmacy chain.
+      modify:
+        title: Data quality dimensions
+        body: |
+          Healthcare data quality is judged by:
+          - **Completeness** (missing lab values, missing doses).
+          - **Accuracy** (wrong units, typos).
+          - **Consistency** (same patient, different birth dates).
+          - **Timeliness** (old data may not reflect current practice).
+          - **Representativeness** (rural patients, women, elderly included?).
+          - **Provenance** (where did the data come from, with what consent?).
+
+          Modify a dummy dataset by introducing 20% missing values in one column and see how model accuracy and bias change.
+      own-data:
+        title: A data quality report
+        body: |
+          For a dataset you used earlier (BP703T project or a public dataset), write a data quality report: number of records, missing values per field, implausible values, duplicates, class balance, demographic coverage, date range, and known collection biases. Add a **data card** (short description of the dataset, intended use and limitations).
+      interpret:
+        title: Garbage in, harm out
+        body: |
+          A model is only as good as its data. Poor data in healthcare can mean wrong doses, missed adverse reactions or unfair treatment of under-represented groups. Ethical AI starts at data collection: consent, privacy (DPDP Act 2023), minimum necessary data, and honest documentation of limits.
+    build:
+      title: Lifecycle and data card
+      brief: Map the full lifecycle for one pharmacy AI use case and write a data quality report and data card for its dataset.
+    misconceptions:
+      - Model building is the most important stage of an AI project
+      - Large datasets are automatically good quality
+    evidence:
+      look_for: [describes all lifecycle stages, assesses data quality dimensions, documents limitations]
+
+  - title: Training, validation and test sets, cross-validation, model drift, data leakage, documentation and model auditing
+    type: [T10, T9]
+    learn:
+      run:
+        title: Three datasets, three jobs
+        body: |
+          - **Training set**: used to fit the model.
+          - **Validation set**: used to tune settings and choose between models.
+          - **Test set**: kept aside until the end for an honest estimate of performance.
+
+          **Cross-validation** (e.g. 5-fold): split training data into 5 parts, train on 4 and validate on 1, rotate, and average results; gives a more stable estimate with small datasets.
+
+          Run: split a dataset 60/20/20, train a model, and report validation and test performance separately.
+      modify:
+        title: Drift and leakage
+        body: |
+          - **Data drift**: input data change over time (new patient population, new lab equipment, new formulations).
+          - **Concept drift**: the relationship between inputs and outcome changes (new treatment guidelines).
+          - **Performance degradation** follows; monitor metrics monthly.
+          - **Data leakage**: information from the outcome or the future sneaks into training (e.g. using "discharge medication" to predict admission diagnosis, or scaling with statistics from the whole dataset including test). Leakage gives falsely excellent results.
+
+          Modify: deliberately include a leaking variable and observe the suspiciously high accuracy; then remove it.
+      own-data:
+        title: Documentation for reproducibility
+        body: |
+          Document your project so another person can repeat it: dataset version and source, preprocessing steps (code), random seeds, model type and settings, validation method, metrics, software versions, and known limitations. A **model card** summarises intended use, performance by subgroup, ethical considerations and caveats.
+      interpret:
+        title: Auditing a model
+        body: |
+          A **model audit** independently checks: data quality and representativeness, leakage, validation method, performance in subgroups (fairness), calibration, robustness to small changes, explainability, documentation, compliance with privacy and regulatory requirements, and monitoring plan. Audits should be repeated after major changes or drift. Treat an audit as a quality review, like a GMP audit for software.
+    build:
+      title: Model card and audit checklist
+      brief: Write a model card for a model you built, then audit a peer's model using a checklist covering data splits, leakage, drift plan, fairness and documentation.
+    misconceptions:
+      - Validation set and test set are the same thing
+      - A model that worked well at launch will keep working forever
+    evidence:
+      look_for: [separates data splits, detects leakage, documents for reproducibility]
+
+- n: 2
+  title: Regulatory framework and explainable AI
+  hours: 6
+  topics:
+  - title: AI in regulatory submissions, explainable AI, transparency and interpretability
+    type: [T9, T10]
+    learn:
+      rule-and-reason:
+        title: Why regulators care how AI decides
+        body: |
+          AI is used across the medicine lifecycle: target discovery, trial design and recruitment, safety signal detection, manufacturing control, and as **software as a medical device (SaMD)**. When AI outputs support regulatory decisions (e.g. a model predicting dissolution used to justify a change), regulators expect **credibility**: defined context of use, validated performance, data quality, and the ability to understand outputs.
+
+          **Explainable AI (XAI)**: methods that help humans understand model decisions:
+          - **Interpretable models** (linear/logistic regression, decision trees).
+          - **Post-hoc explanations**: feature importance, **SHAP** values, **LIME**, partial dependence plots, saliency maps for images.
+
+          **Transparency**: openness about data, design and limits. **Interpretability**: how well a person can understand why a specific output was produced.
+      scenario-judgement:
+        title: How much explanation is enough?
+        body: |
+          1. A model ranks compounds for lab screening. (Low risk; basic explanation acceptable.)
+          2. A model recommends warfarin doses. (High risk; clinicians need clear reasons and limits.)
+          3. A deep learning image model flags tablet defects on a production line. (Needs validation and monitoring; heat maps can show what it "looks at".)
+          4. A black-box model rejects batches without explanation. (QA cannot accept decisions it cannot investigate.)
+      mock-audit:
+        title: Explainability review
+        body: |
+          Review a dummy model submission: stated context of use, training data description, validation results, explanation method used, examples of individual explanations, checks that explanations are clinically/chemically plausible, human oversight, and limitations. Record where an expert reviewer would ask questions.
+    build:
+      title: Explainability report
+      brief: Apply SHAP or feature importance to a model you built, explain three individual predictions in plain language, and judge whether the explanations are scientifically plausible.
+    misconceptions:
+      - Explainable AI means showing the computer code
+      - Complex models can never be explained at all
+    evidence:
+      look_for: [defines XAI methods, matches explanation need to risk, checks plausibility]
+
+  - title: Regulatory guidance on AI - EU AI Act, FDA and CDSCO frameworks, risk-based classification and accountability
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Risk-based regulation
+        body: |
+          - **EU AI Act** (adopted 2024, phased application): classifies AI by risk: **unacceptable** (banned, e.g. social scoring), **high-risk** (including AI in medical devices and many healthcare uses: strict requirements on data, documentation, human oversight, accuracy, cybersecurity, conformity assessment), **limited risk** (transparency duties, e.g. chatbots must disclose they are AI), **minimal risk**.
+          - **USFDA**: AI/ML-enabled medical devices reviewed as SaMD; guidance on **predetermined change control plans** for models that update; discussion papers and draft guidance on AI in drug development and manufacturing; Good Machine Learning Practice principles (with Health Canada and MHRA).
+          - **India**: CDSCO regulates software meeting the medical device definition under the **Medical Devices Rules, 2017** (risk classes A–D); **ICMR Ethical Guidelines for Application of AI in Biomedical Research and Healthcare (2023)**; **DPDP Act 2023** for personal data; NITI Aayog responsible AI principles.
+      scenario-judgement:
+        title: Who is accountable?
+        body: |
+          1. A hospital buys an AI tool that recommends antibiotic doses; a patient is harmed by a wrong recommendation that the pharmacist accepted without review. (Shared accountability: vendor for product, hospital for validation and governance, professional for clinical judgement.)
+          2. A company changes its model monthly without telling users. (Needs change control; regulators expect documented change plans.)
+          3. An app gives diabetes medication advice directly to patients without approval. (May be an unapproved medical device; regulatory and safety concern.)
+      mock-audit:
+        title: Risk classification exercise
+        body: |
+          Classify six pharmacy AI uses (inventory forecasting, chatbot answering OTC questions, ADR prediction alert, dose calculator, tablet defect detection, marketing analytics) under a risk-based approach. For each: risk level, key requirements (validation, human oversight, transparency, data protection), and who signs off. Note where Indian rules are still evolving.
+    build:
+      title: AI regulatory compliance matrix
+      brief: Build a matrix comparing EU AI Act, FDA and Indian approaches, and classify six pharmacy AI applications by risk with required controls and accountability.
+    misconceptions:
+      - All AI software in healthcare is regulated the same way
+      - Using an approved AI tool removes the professional's responsibility
+    evidence:
+      look_for: [compares frameworks, assigns risk classes, defines accountability]
+
+- n: 3
+  title: AI in pharmacy automation and supply chain
+  hours: 6
+  topics:
+  - title: Automated dispensing systems and medication adherence monitoring
+    type: [T10, T8]
+    learn:
+      run:
+        title: Machines that dispense
+        body: |
+          **Automated dispensing systems**: pharmacy robots that pick and pack medicines, **automated dispensing cabinets** on wards, unit-dose packaging machines, IV compounding robots, barcode verification. AI adds: image recognition to verify tablets, prediction of ward needs, optimisation of picking routes.
+
+          **Adherence monitoring**: smart pill bottles and blister packs, refill data analysis, mobile app reminders, ingestible sensors, and AI models predicting who is likely to stop treatment.
+
+          Run: analyse a dummy dataset of refill dates to compute **proportion of days covered (PDC)** for 100 patients and flag those below 80%.
+      modify:
+        title: Predicting non-adherence
+        body: |
+          Fit a logistic regression predicting PDC < 80% from age, number of medicines, cost, side-effect reports, distance to pharmacy. Modify the threshold for flagging and see how many patients would get a pharmacist call. Balance pharmacist workload with catching at-risk patients.
+      own-data:
+        title: Pharmacy workflow redesign
+        body: |
+          Choose one pharmacy (hospital or community). Map where automation could reduce errors or time (e.g. barcode scanning at dispensing, robot for high-volume items). Estimate time saved per day and risks introduced (system failure, wrong stock loading, over-reliance). Propose a backup procedure.
+      interpret:
+        title: Limits and legal issues
+        body: |
+          Automation reduces some errors but creates new ones (wrong drug loaded into a cabinet affects every dispense). Adherence monitoring raises **privacy** concerns (tracking behaviour), needs **consent** under DPDP Act, and must avoid blaming patients. Legal responsibility for dispensing remains with the registered pharmacist. Keep human checks for high-alert medicines.
+    build:
+      title: Adherence prediction and automation plan
+      brief: Calculate PDC from dummy refill data, build a non-adherence risk model with a chosen flag threshold, and propose an automation plan for a pharmacy with safeguards and privacy controls.
+    misconceptions:
+      - Automated dispensing removes all dispensing errors
+      - Monitoring patients' adherence needs no consent
+    evidence:
+      look_for: [computes PDC, sets workload-aware threshold, addresses privacy and safety]
+
+  - title: Inventory prediction, demand forecasting, supply chain risk prediction and predictive logistics
+    type: [T10, T5]
+    learn:
+      run:
+        title: Forecasting demand
+        body: |
+          Pharmacies and manufacturers must predict demand to avoid stock-outs and expiry waste. Methods:
+          - **Naive** (next month = last month).
+          - **Moving average** (average of last n periods).
+          - **Exponential smoothing** (more weight on recent data; Holt–Winters adds trend and seasonality).
+          - **Regression-based** (demand vs time, season, price, disease outbreaks).
+          - **ARIMA** and machine learning models (random forest, gradient boosting) for complex patterns.
+
+          Run: forecast monthly demand for paracetamol syrup in a district using 3 years of dummy data with a seasonal monsoon fever peak.
+      modify:
+        title: Compare forecasting methods
+        body: |
+          Fit a moving average, Holt–Winters and a regression with month dummies. Compare **MAPE** (mean absolute percentage error) on the last 6 months held out. Add a variable (rainfall or dengue cases) and see if accuracy improves. Use the forecast to set reorder levels (BP706T).
+      own-data:
+        title: Supply chain risk model
+        body: |
+          Build a simple risk score for supply disruption of key medicines: single-source API (often imported), past delays, supplier quality issues, demand volatility, shelf life, cold-chain needs. Rank 20 medicines and propose actions for the top 5 (second supplier, safety stock, local sourcing). Predictive logistics uses similar models for route planning and temperature excursion risk.
+      interpret:
+        title: Advantages and limits
+        body: |
+          Good forecasts reduce stock-outs, expiries and costs. But models fail with sudden shocks (pandemics, export bans, recalls), and data from one region may not suit another. Combine forecasts with human knowledge (local outbreaks, new prescribers). Protect supplier and patient data, and document assumptions.
+    build:
+      title: Demand forecast and supply risk report
+      brief: Compare three forecasting methods on dummy medicine sales data using MAPE, set reorder levels from the best forecast, and build a supply disruption risk ranking with mitigation actions.
+    misconceptions:
+      - The most complex forecasting model is always most accurate
+      - Forecasts can predict sudden supply shocks
+    evidence:
+      look_for: [compares forecast methods with MAPE, links forecast to inventory, ranks supply risks]
+
+- n: 4
+  title: AI in public health and real-world data analytics
+  hours: 6
+  topics:
+  - title: Real-world data sources, population-level risk modelling and regression in epidemiology
+    type: [T10, T5]
+    learn:
+      run:
+        title: Data for public health
+        body: |
+          **Real-world data sources**: EHRs, insurance claims (e.g. PM-JAY), disease **surveillance systems** (India's **IDSP/IHIP** for outbreaks), **Ni-kshay** (TB), **HMIS**, **NFHS** (National Family Health Survey), immunisation records (U-WIN), pharmacy sales, registries.
+
+          **Population-level risk models** estimate disease burden or risk across districts: e.g. predicting diabetes prevalence by district from age structure, obesity rates and urbanisation.
+
+          Run: use public NFHS-style district indicators (dummy or real) to fit a linear regression predicting district diabetes prevalence.
+      modify:
+        title: Epidemiological regression
+        body: |
+          - **Linear regression**: continuous outcomes (prevalence %).
+          - **Logistic regression**: individual risk (disease yes/no) with **odds ratios**.
+          - **Poisson regression**: counts or rates (cases per 100,000), with population as offset.
+
+          Modify: add or remove predictors, check for **confounding** (age adjustment), and test interactions (urban × obesity).
+      own-data:
+        title: Your district analysis
+        body: |
+          Choose 30 districts (e.g. Tamil Nadu and neighbouring states) and 4 indicators from public data. Fit a model, map the residuals (districts with more or fewer cases than predicted), and suggest one explanation for the largest residuals (data quality, local factors).
+      interpret:
+        title: Ecological fallacy and data limits
+        body: |
+          Associations at district level do not prove the same relationship for individuals (**ecological fallacy**). Surveillance data are affected by testing rates and reporting completeness. Privacy must be protected even in aggregated data (small counts can identify people). Results guide where to look and act, not final conclusions.
+    build:
+      title: Population risk model
+      brief: Fit a regression model of disease prevalence across districts using public indicators, interpret coefficients and residuals, and discuss confounding and the ecological fallacy.
+    misconceptions:
+      - District-level associations apply directly to individuals
+      - Surveillance data show the true number of all cases
+    evidence:
+      look_for: [names RWD sources, selects regression type, interprets with ecological caution]
+
+  - title: AI in outbreak prediction and vaccination forecasting, with epidemiological case studies
+    type: [T10, T8]
+    learn:
+      run:
+        title: Predicting outbreaks and vaccine needs
+        body: |
+          AI and statistical models help predict:
+          - **Outbreaks**: dengue cases from rainfall, temperature and past cases; influenza from search trends and clinic visits.
+          - **Vaccination demand and coverage**: doses needed by district and month, drop-out risk, cold-chain capacity.
+          - **AMR trends**: rising resistance from lab data.
+
+          Run: model weekly dengue cases in a city using lagged rainfall and temperature (dummy data), and forecast the next 8 weeks.
+      modify:
+        title: Case studies to explore
+        body: |
+          - **COVID-19 vaccination hesitancy**: survey and social media analysis identified concerns by region and age, guiding communication.
+          - **Diabetes prevalence forecasting**: projections using age, obesity and urbanisation trends support planning of screening and drug supply.
+          - **Antibiotic resistance trends**: ICMR AMRSN data show rising resistance in *E. coli* and *Klebsiella*; models forecast future resistance to guide stewardship (BP706T).
+
+          Modify the dengue model by adding a lag of 2 vs 4 weeks for rainfall and compare accuracy.
+      own-data:
+        title: Vaccination forecasting exercise
+        body: |
+          Using dummy district data (births, population, previous coverage, drop-out rates), forecast doses of a routine vaccine needed next quarter, add wastage factors (e.g. multi-dose vial wastage), and check cold-chain capacity. Present your forecast with a range (best and worst case).
+      interpret:
+        title: Responsible use in public health
+        body: |
+          Famous failures (e.g. search-trend flu prediction overestimating cases) show models can drift when behaviour changes. Forecasts should be updated, combined with field surveillance, and communicated with uncertainty. Ethical issues: privacy in contact data, stigma of "hotspot" labelling, equity in resource allocation. Pharmacists can contribute pharmacy sales signals (e.g. sudden rise in antipyretic sales) as an early warning.
+    build:
+      title: Public health forecasting brief
+      brief: Build a simple outbreak or vaccine-demand forecast with uncertainty from dummy data, analyse one case study of AI in epidemiology, and list ethical safeguards.
+    misconceptions:
+      - Outbreak prediction models stay accurate without updating
+      - AI forecasts remove the need for field surveillance
+    evidence:
+      look_for: [uses lagged predictors, reports uncertainty, discusses ethics and equity]
+
+- n: 5
+  title: Guided project - translational AI in pharmacy
+  hours: 6
+  topics:
+  - title: Guided project - build, validate and present a translational AI implementation plan
+    type: [T10, T11]
+    learn:
+      run:
+        title: Choose and build
+        body: |
+          Individually or in groups, implement a supervised ML model (linear regression, logistic regression or another) using real-world or public pharmacy data from: **formulation** (stability forecasting, dissolution), **PK** (dose prediction), **ADR detection**, **QC** (batch failure), **automation** (demand prediction), or **public health** (disease risk, adherence).
+
+          Steps: define the problem and users → obtain data with proper permissions → preprocess → train → validate (cross-validation and held-out test) → evaluate with suitable metrics.
+      modify:
+        title: Stress-test the model
+        body: |
+          Test robustness: performance by subgroup (fairness), sensitivity to missing data, calibration, effect of removing the top feature, simulated drift (apply to a later time period or different site). Record how performance changes and what that means for real use.
+      own-data:
+        title: Regulatory and ethical analysis
+        body: |
+          For your model, write:
+          - **Context of use** and risk classification (is it a medical device? high risk under EU AI Act terms?).
+          - **Regulatory implications** (validation evidence, change control, documentation).
+          - **Ethical risks**: bias, privacy (DPDP Act), consent, transparency, misuse.
+          - **Human oversight**: who reviews outputs, how errors are reported.
+      interpret:
+        title: Present an implementation plan
+        body: |
+          Present a structured **AI implementation plan** for peer and faculty review: problem, data, model, validation results with honest limitations, regulatory pathway, ethical safeguards, deployment workflow, monitoring and audit plan, and expected benefit (time saved, errors prevented). Reviewers score feasibility, rigour, safety and ethics. Revise the plan from feedback. This completes the journey from a classroom model to responsible use in pharmacy practice or industry.
+    build:
+      title: Translational AI implementation plan
+      brief: Build and validate a supervised model on pharmacy data, stress-test it, analyse regulatory and ethical implications, and present a full implementation and monitoring plan for review.
+    misconceptions:
+      - A model with good test accuracy is ready for real-world use
+      - Ethics review can be done after deployment
+    evidence:
+      look_for: [validates and stress-tests model, analyses regulation and ethics, presents monitoring plan]

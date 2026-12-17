@@ -1,0 +1,597 @@
+# BP103T Healthcare Psychology and Communication Skills (PCI 2026, Sem I). DRAFT for faculty review.
+# Role plays use fictional patients. Mental-health content is educational; students are told where to seek support.
+code: BP103T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to psychology in healthcare
+  hours: 3
+  topics:
+  - title: Scope and branches of psychology in healthcare
+    type: [T8, null]
+    learn:
+      case:
+        title: Why a pharmacist needs psychology
+        body: |
+          Two patients receive the same blood pressure tablets. One takes them every day; the other stops after a week because "I feel fine". The medicine is identical; the difference is in beliefs, memory, fears and habits.
+
+          **Psychology** studies behaviour and mental processes. Branches relevant to healthcare:
+
+          - **Clinical psychology:** assessment and treatment of mental disorders.
+          - **Health psychology:** how thoughts and behaviour affect health and illness (adherence, smoking, diet).
+          - **Behavioural psychology:** how behaviour is learned and changed.
+          - **Developmental psychology:** how people change across the life span (children, adolescents, older adults).
+      roleplay:
+        title: The patient who stopped
+        body: |
+          In pairs, one plays a 55-year-old man who stopped his BP tablets because he felt well; the other plays the pharmacist.
+
+          Aim to understand before advising: ask what he believes the tablets do, what worries him, and what would help him remember. Avoid lecturing. Swap roles and repeat.
+      apply-tool:
+        title: Asking open questions
+        body: |
+          **Open questions** invite explanation; **closed questions** get yes/no:
+
+          | Closed | Open |
+          |---|---|
+          | Are you taking your tablets? | How are you finding the tablets so far? |
+          | Do you have side effects? | What have you noticed since you started them? |
+
+          Use open questions to explore, then closed questions to confirm specific facts (dose, timing).
+      reflect:
+        title: Reflection
+        body: |
+          After the role play, write:
+
+          - One belief the "patient" held that you had not expected.
+          - One question that opened up the conversation.
+          - One moment where you started advising too early.
+
+          Keep these reflections in your journal; you will look back at them at the end of the semester.
+    build:
+      title: Adherence conversation guide
+      brief: Write a one-page guide of open questions a pharmacist can use to understand why a patient stopped a medicine, tested in two role plays.
+    misconceptions:
+      - Patients stop medicines mainly because they are careless
+      - Giving more information always improves adherence
+    evidence:
+      look_for: [uses open questions, explores beliefs before advising, specific reflection]
+
+  - title: Sensation, perception and attention
+    type: [T8, T2]
+    learn:
+      case:
+        title: Same label, different reading
+        body: |
+          **Sensation** is the detection of stimuli by the senses; **perception** is how the brain organises and interprets them; **attention** selects what we notice.
+
+          A busy pharmacist sees "Losartan 50" but the box says "Lorazepam". Similar-looking, similar-sounding names (**LASA** drugs) cause errors because perception fills in what we expect and attention is stretched. An older patient may not see small print on a label at all.
+      roleplay:
+        title: Dispensing under pressure
+        body: |
+          One student acts as a pharmacist dispensing from a list while another interrupts with questions every 30 seconds. Afterwards, check how many items were picked correctly and where attention slipped.
+
+          Discuss what helps: reading the label aloud, checking at a separate point, reducing interruptions during picking.
+      apply-tool:
+        title: Designing for perception
+        body: |
+          Practical ways to support perception and attention:
+
+          - **Tall Man lettering** on shelves (hydrOXYzine vs hydrALAZINE).
+          - Separating LASA drugs on the shelf.
+          - **Large-print** labels and pictograms for older or low-literacy patients.
+          - Checking with a second person for high-risk medicines.
+          - "**Read back**" of verbal orders.
+      reflect:
+        title: Noticing your own attention
+        body: |
+          Write about one time this week when you missed something because you expected something else (a misread bus number, a message). Link it to perception and attention, and to one safety habit you will practise in the dispensing lab.
+    build:
+      title: LASA shelf poster
+      brief: Create a poster of ten look-alike sound-alike drug pairs using Tall Man lettering, with one safety tip each.
+    misconceptions:
+      - Errors happen only to careless people
+      - What we see is an exact copy of what is there
+    evidence:
+      look_for: [links an error to perception or attention, proposes a system fix]
+
+  - title: Learning, memory, emotion and motivation
+    type: [T8, null]
+    learn:
+      case:
+        title: Why patients forget
+        body: |
+          Patients forget a large share of what they are told in a consultation, often within minutes, and the forgetting is greater when they are anxious or given too much at once.
+
+          - **Learning** builds habits through repetition and links to existing routines.
+          - **Memory** has stages: encoding, storage, retrieval. Information that is meaningful, simple and repeated is remembered better.
+          - **Emotion** (fear, worry) narrows attention and blocks encoding.
+          - **Motivation** depends on what the person values and expects.
+      roleplay:
+        title: Counselling an anxious mother
+        body: |
+          A mother whose child has just been diagnosed with asthma is anxious and receives an inhaler with five instructions. Role-play two versions: one with all instructions at once, one with the two most important points first, a demonstration, and teach-back.
+
+          Compare what the "mother" remembers after two minutes.
+      apply-tool:
+        title: Making advice memorable
+        body: |
+          - Give the **most important instruction first** and repeat it at the end.
+          - Limit to **two or three key points** per visit.
+          - Link the medicine to an existing habit ("with breakfast", "after brushing your teeth").
+          - Use **written and pictorial** reminders.
+          - Use **teach-back**: "Can you show me how you will use it at home?"
+      reflect:
+        title: What made it stick
+        body: |
+          Reflect: in which version did the "mother" remember more, and why? What emotion did you notice in her, and how did you respond to it before giving information?
+    build:
+      title: Two-point counselling card
+      brief: Design a counselling card for a common medicine that shows only the two most important points with a pictogram, and test recall with three classmates.
+    misconceptions:
+      - Patients remember most of what they are told
+      - Fear always motivates people to follow advice
+    evidence:
+      look_for: [prioritises key points, uses teach-back, notices emotion]
+
+- n: 2
+  title: Developmental and behavioural psychology
+  hours: 3
+  topics:
+  - title: Developmental stages and personality
+    type: [T8, null]
+    learn:
+      case:
+        title: Patients at different ages
+        body: |
+          People think and cope differently across the life span. Erikson described stages with central tasks (trust in infancy, identity in adolescence, generativity in middle age, integrity in old age). Piaget described how children's thinking develops from concrete to abstract.
+
+          **Personality** describes stable patterns of thinking and behaving. The **Big Five** traits (openness, conscientiousness, extraversion, agreeableness, neuroticism) help explain why some patients follow plans closely and others resist them.
+      roleplay:
+        title: Same medicine, three ages
+        body: |
+          Counsel three "patients" about the same antibiotic course: a 7-year-old with her father, a 16-year-old who wants to manage on his own, and a 78-year-old who lives alone.
+
+          Adapt your words, who you address, and what you check (who will give the doses, how the teenager will remember, whether the older patient can open the container).
+      apply-tool:
+        title: Age-appropriate communication
+        body: |
+          | Age group | Helps |
+          |---|---|
+          | Children | simple words, involve the carer, pictures, taste and dose-measuring help |
+          | Adolescents | respect independence, confidentiality where allowed, practical reminders |
+          | Adults | link to work and routines |
+          | Older adults | large print, check hearing and vision, simplify regimens, involve family if the patient agrees |
+      reflect:
+        title: Reflection
+        body: |
+          Which of the three conversations felt hardest, and why? What did you change in your language between them? Note one habit to keep for each age group.
+    build:
+      title: Life-span counselling guide
+      brief: Write a short guide on adapting counselling for children, adolescents, adults and older adults, with one example script each.
+    misconceptions:
+      - Children can be counselled like small adults
+      - Personality traits make some patients impossible to help
+    evidence:
+      look_for: [adapts language by age, involves carers appropriately]
+
+  - title: Illness perception, anxiety, depression and somatization
+    type: [T8, null]
+    learn:
+      case:
+        title: How people make sense of illness
+        body: |
+          **Illness perception** is a person's own model of their illness: what it is, what caused it, how long it will last, how much it affects them and whether it can be controlled. These beliefs predict adherence better than knowledge alone.
+
+          Common psychological problems seen in healthcare:
+
+          - **Anxiety:** excessive worry, restlessness, palpitations.
+          - **Depression:** persistent low mood, loss of interest, poor sleep, low energy, sometimes thoughts of self-harm.
+          - **Somatization:** psychological distress expressed as physical symptoms (headaches, stomach pain) without a matching physical cause.
+      roleplay:
+        title: The repeated headache visit
+        body: |
+          A 35-year-old woman comes for headache tablets for the third time this month. She mentions poor sleep and that "everything feels heavy".
+
+          Practise listening without judgement, asking gently about mood and sleep, and suggesting she speak to a doctor. Do not diagnose. If she mentions thoughts of self-harm, the next step is urgent help, not counselling at the counter.
+      apply-tool:
+        title: Recognise, respond, refer
+        body: |
+          - **Recognise:** repeated visits, mismatch between complaint and request, low mood, poor sleep.
+          - **Respond:** private space, calm tone, open questions, no dismissive phrases ("it's all in your head").
+          - **Refer:** to a doctor or mental health service; share helpline information where appropriate (for example Tele-MANAS, 14416).
+          - Be alert to requests for large quantities of medicines that could be harmful.
+      reflect:
+        title: Your own wellbeing
+        body: |
+          Reflect on what you felt during the role play. Healthcare students also experience stress and low mood. If you or a classmate are struggling, talk to a teacher, a counsellor or a helpline. Asking for help is a professional skill too.
+    build:
+      title: Mental health referral card
+      brief: Create a discreet referral card for a pharmacy counter with local mental health services and helpline numbers, checked by your teacher.
+    misconceptions:
+      - Physical symptoms with no physical cause are imaginary
+      - Asking about mood upsets patients and should be avoided
+    evidence:
+      look_for: [recognises warning signs, refers without diagnosing, non-judgemental language]
+
+  - title: Coping, resilience and stress management
+    type: [T8, null]
+    learn:
+      case:
+        title: How people cope
+        body: |
+          **Stress** is the response to demands that seem to exceed our resources. **Coping** is what we do about it:
+
+          - **Problem-focused coping:** change the situation (make a study plan, ask for help).
+          - **Emotion-focused coping:** change how we feel (talk to a friend, relax, exercise).
+          - **Avoidance:** ignoring the problem; useful briefly, harmful if it continues.
+
+          **Resilience** is the ability to recover from difficulty. It grows with social support, sleep, physical activity and realistic thinking.
+      roleplay:
+        title: Exam stress at the pharmacy
+        body: |
+          A student asks for "something to stay awake for exams". Role-play a conversation that explores the stress behind the request, explains why stimulants and sleep loss harm memory, and offers practical alternatives.
+      apply-tool:
+        title: Simple evidence-based techniques
+        body: |
+          - **Breathing:** slow breathing, about six breaths per minute, for a few minutes.
+          - **Sleep routine:** fixed wake-up time, no screens 30 minutes before bed.
+          - **Activity:** a 20-minute walk.
+          - **Planning:** break large tasks into small steps with deadlines.
+          - **Support:** talk to someone you trust.
+      reflect:
+        title: Your coping plan
+        body: |
+          Write your own plan for the next exam period: one problem-focused step, one emotion-focused step, and the person you will contact if stress becomes too much.
+    build:
+      title: Exam-season wellbeing guide
+      brief: Make a wellbeing guide for first-year students with five evidence-based coping techniques and where to get help on campus.
+    misconceptions:
+      - Avoiding a stressful problem is always unhealthy
+      - Staying awake longer improves exam performance
+    evidence:
+      look_for: [distinguishes coping types, offers practical alternatives]
+
+- n: 3
+  title: Foundations of health communication
+  hours: 3
+  topics:
+  - title: Communication models and types
+    type: [T8, null]
+    learn:
+      case:
+        title: Sender, message, receiver
+        body: |
+          The basic model: a **sender** encodes a **message**, sends it through a **channel**, and a **receiver** decodes it; **feedback** shows whether it was understood; **noise** (physical, language, emotional) interferes.
+
+          Types of health communication:
+
+          - **Interpersonal:** pharmacist and patient.
+          - **Group:** a diabetes education session.
+          - **Mass:** posters, radio, social media campaigns.
+          - **Telehealth:** phone or video consultations, where body language is limited.
+      roleplay:
+        title: The same message, three channels
+        body: |
+          Deliver the same advice ("take this medicine after food, twice a day, for five days") face to face, by phone and as a written note. Ask the receiver to repeat it each time. Note what got lost in each channel.
+      apply-tool:
+        title: Checking the loop is closed
+        body: |
+          The message has not been communicated until feedback confirms it:
+
+          - Ask the person to explain it back (**teach-back**).
+          - In telehealth, ask them to read the label to you.
+          - For written materials, test them with a few people from the target audience before printing.
+      reflect:
+        title: Reflection
+        body: |
+          Which channel lost the most information, and why? Which kind of noise did you notice (language, distraction, anxiety)? What would you change next time?
+    build:
+      title: Telehealth counselling script
+      brief: Write a phone counselling script that includes identity check, key points and teach-back, tested with a classmate.
+    misconceptions:
+      - Communication is complete once the message is sent
+      - Written information is always understood
+    evidence:
+      look_for: [closes the loop with feedback, identifies noise]
+
+  - title: Barriers to communication
+    type: [T8, null]
+    learn:
+      case:
+        title: What gets in the way
+        body: |
+          Barriers can be:
+
+          - **Physical:** noise, lack of privacy, a crowded counter.
+          - **Language:** medical jargon, a different first language.
+          - **Sensory:** poor hearing or vision.
+          - **Psychological:** anxiety, anger, embarrassment (about sexual health or mental illness).
+          - **Cultural:** beliefs about illness, gender norms, family decision-making.
+          - **Health literacy:** difficulty understanding health information.
+      roleplay:
+        title: Removing a barrier
+        body: |
+          A man who speaks only Telugu comes to a Chennai pharmacy for his wife's medicine. In role play, find ways to communicate safely: pictograms, a family member (with consent), simple words, demonstrating.
+      apply-tool:
+        title: Practical fixes
+        body: |
+          | Barrier | Fix |
+          |---|---|
+          | Jargon | plain words ("high blood pressure", not "hypertension") |
+          | Language | interpreter, pictograms, bilingual labels |
+          | Privacy | a quiet corner or counselling room |
+          | Hearing | face the patient, speak clearly, write key points |
+          | Low literacy | pictures, demonstration, teach-back |
+      reflect:
+        title: Reflection
+        body: |
+          Which barrier did you find hardest to overcome, and what did you learn about your own assumptions? Did you check understanding with teach-back, or did you assume the message got through? Note one fix you will carry into your next counselling session.
+    build:
+      title: Pictogram set
+      brief: Design a set of eight medicine-use pictograms (with food, at night, shake well and others) and test whether five people understand them without words.
+    misconceptions:
+      - Speaking louder solves language barriers
+      - Educated patients always understand medical terms
+    evidence:
+      look_for: [identifies barrier type, chooses fitting fix]
+
+  - title: Active listening, questioning, empathy and culturally appropriate communication
+    type: [T8, null]
+    learn:
+      case:
+        title: Listening as a skill
+        body: |
+          **Active listening** means giving full attention, showing it (eye contact, nodding), not interrupting, and confirming understanding by **paraphrasing** ("So you are worried the tablets will harm your kidneys?").
+
+          **Empathy** is understanding the other person's feelings and showing that you do ("That sounds frightening"). It differs from sympathy (feeling sorry for someone).
+
+          **Culturally appropriate communication** respects beliefs, language, gender norms and family roles, without stereotyping.
+      roleplay:
+        title: Practising paraphrase
+        body: |
+          In threes (patient, pharmacist, observer): the patient describes a worry about a medicine for two minutes. The pharmacist only listens, then paraphrases and names the feeling. The observer notes interruptions and closed questions. Rotate roles.
+      apply-tool:
+        title: Useful phrases
+        body: |
+          - Opening: "What would you like to talk about today?"
+          - Exploring: "Tell me more about that."
+          - Paraphrasing: "It sounds like..."
+          - Empathy: "I can see this has been worrying you."
+          - Checking: "Have I understood that correctly?"
+          - Culture: "Is there anything about your beliefs or routines I should keep in mind?"
+      reflect:
+        title: Observer feedback
+        body: |
+          Write down the observer's feedback and one listening habit you will change. Repeat the exercise in two weeks and compare.
+    build:
+      title: Listening skills video
+      brief: Record (with consent) a two-minute role play showing active listening and paraphrasing, then annotate what worked.
+    misconceptions:
+      - Empathy means agreeing with the patient
+      - Listening is passive
+    evidence:
+      look_for: [paraphrases accurately, names feelings, fewer interruptions over time]
+
+- n: 4
+  title: Professional communication in healthcare settings
+  hours: 3
+  topics:
+  - title: Communicating with patients, caregivers and healthcare teams
+    type: [T8, T9]
+    learn:
+      case:
+        title: Many people, one patient
+        body: |
+          Safe care depends on clear communication between patients, caregivers, doctors, nurses and pharmacists. Many medication errors happen at **handovers**: shift changes, transfers and discharge.
+
+          Structured tools help. **SBAR** organises a message to a colleague: **Situation** (what is happening), **Background** (relevant history), **Assessment** (what you think), **Recommendation** (what you suggest).
+      roleplay:
+        title: Calling a prescriber
+        body: |
+          You notice a prescription for an antibiotic at twice the usual dose for a child. Role-play the phone call to the doctor using SBAR. The "doctor" is busy and slightly impatient. Stay polite, specific and clear about what you need.
+      apply-tool:
+        title: SBAR in practice
+        body: |
+          Example:
+
+          - **S:** "I'm calling about Ravi Kumar, 8 years, prescribed amoxicillin."
+          - **B:** "He weighs 24 kg; the prescription is for 1 g three times a day."
+          - **A:** "This seems higher than the usual dose for his weight."
+          - **R:** "Could you please confirm the intended dose?"
+
+          Record the outcome of the call.
+      reflect:
+        title: Reflection
+        body: |
+          How did you feel questioning a senior professional? What helped you stay clear and respectful? Raising concerns is part of a pharmacist's duty, not a challenge to authority.
+    build:
+      title: SBAR card
+      brief: Make a pocket SBAR card with two worked examples from pharmacy practice.
+    misconceptions:
+      - Pharmacists should not question doctors' prescriptions
+      - Handovers are informal chats
+    evidence:
+      look_for: [structured SBAR message, polite and specific request]
+
+  - title: Breaking difficult news, confidentiality and consent
+    type: [T8, T9]
+    learn:
+      case:
+        title: Hard conversations
+        body: |
+          Pharmacists sometimes deliver difficult news: a medicine is unavailable, a treatment will be lifelong, a side effect is serious. The **SPIKES** approach structures it: **S**etting (privacy), **P**erception (what they know), **I**nvitation (how much they want to know), **K**nowledge (give it simply, in small pieces), **E**motions (respond with empathy), **S**trategy and summary (next steps).
+
+          **Confidentiality:** patient information is shared only with those who need it for care, or with consent, or where the law requires. **Consent:** people must agree to services voluntarily, with understanding.
+      roleplay:
+        title: Lifelong treatment
+        body: |
+          A 24-year-old has been told she needs lifelong thyroid tablets and is upset. Use SPIKES to discuss what this means and answer her questions. A second scenario: her colleague phones to ask what medicine she collected. Practise refusing politely.
+      apply-tool:
+        title: Practical rules
+        body: |
+          - Use a private area; lower your voice.
+          - Never discuss a patient where others can hear.
+          - Confirm identity before discussing medicines on the phone.
+          - Ask before involving family.
+          - Records are stored securely and accessed only when needed.
+      reflect:
+        title: Reflection
+        body: |
+          What emotion did the "patient" show, and how did you respond? Did you pause long enough after giving the news, or rush to fill the silence? Note one phrase that helped, and one moment where confidentiality could have slipped.
+    build:
+      title: Confidentiality checklist
+      brief: Create a confidentiality and consent checklist for a community pharmacy, including phone enquiries and family members.
+    misconceptions:
+      - Family members are always entitled to a patient's information
+      - Giving all information quickly is kind
+    evidence:
+      look_for: [applies SPIKES steps, protects confidentiality in the phone scenario]
+
+  - title: Patient records, reports and digital communication tools
+    type: [T8, T9]
+    learn:
+      case:
+        title: Writing it down well
+        body: |
+          Records support continuity of care and legal accountability. Good records are **accurate, timely, legible, objective and signed**. Common documents: patient medication records, intervention logs, adverse drug reaction reports, discharge summaries.
+
+          Digital tools (electronic health records, e-prescriptions, telepharmacy, messaging apps) speed communication but bring privacy risks. India's **Digital Personal Data Protection Act, 2023** sets duties for handling personal data.
+      roleplay:
+        title: Documenting an intervention
+        body: |
+          After the SBAR call about Ravi's antibiotic dose, write the intervention record: date, patient ID, problem found, action taken, prescriber's response, outcome, your name. Exchange records with a classmate and check whether someone else could understand exactly what happened.
+      apply-tool:
+        title: Objective writing
+        body: |
+          | Subjective (avoid) | Objective (use) |
+          |---|---|
+          | "Patient seemed confused" | "Patient could not state her medicine times" |
+          | "Dose was wrong" | "Prescribed 1 g TDS; weight 24 kg; prescriber contacted 10:15; dose changed to 500 mg TDS" |
+
+          Never share patient details in personal messaging groups.
+      reflect:
+        title: Reflection
+        body: |
+          What did your classmate find unclear in your record? Rewrite it. Note one rule you will follow when using messaging apps for work.
+    build:
+      title: Intervention log template
+      brief: Design a pharmacy intervention log template with fields and an example entry, written objectively.
+    misconceptions:
+      - Records are only needed for legal reasons
+      - Sharing patient details in a private chat group is acceptable
+    evidence:
+      look_for: [objective, complete record; privacy-aware digital use]
+
+- n: 5
+  title: Health psychology and behavioural interventions
+  hours: 3
+  topics:
+  - title: Health belief models, illness behaviour and psychosomatic illness
+    type: [T8, null]
+    learn:
+      case:
+        title: Why people do or do not act
+        body: |
+          The **Health Belief Model** says people act on health advice when they believe they are susceptible, the condition is serious, the action will help, the barriers are low, there is a cue to action, and they feel able to do it (self-efficacy).
+
+          **Illness behaviour** is how people notice, interpret and act on symptoms (seeking care early or late). **Psychosomatic illness** describes physical conditions influenced by psychological factors; the mind–body connection runs through stress hormones and the autonomic nervous system (BP104T).
+      roleplay:
+        title: Diabetes screening at a camp
+        body: |
+          At a screening camp, a 45-year-old man with a family history of diabetes refuses a blood sugar test: "I feel fine, and I don't want to know." Use the Health Belief Model to understand which belief is blocking him, and respond to that belief.
+      apply-tool:
+        title: Mapping beliefs
+        body: |
+          | HBM element | His belief | Your response |
+          |---|---|---|
+          | Susceptibility | "Not me" | family history raises risk |
+          | Severity | "Sugar is common" | complications are preventable if found early |
+          | Barriers | "Fear of the result" | early detection makes management easier |
+          | Cue to action | none | free test today |
+          | Self-efficacy | "I can't change my diet" | small, specific steps |
+      reflect:
+        title: Reflection
+        body: |
+          Which belief was strongest, and did your response address it or something else? Did you argue with him or explore his view first? Write what you would try differently, and one sentence that seemed to move him.
+    build:
+      title: Screening camp message
+      brief: Design a short screening-camp message for diabetes based on the Health Belief Model, tested with five people.
+    misconceptions:
+      - Knowing the facts is enough to change behaviour
+      - Psychosomatic illness is not real illness
+    evidence:
+      look_for: [identifies the blocking belief, targeted response]
+
+  - title: CBT, the transtheoretical model and behaviour change
+    type: [T8, null]
+    learn:
+      case:
+        title: Change happens in stages
+        body: |
+          The **transtheoretical model (stages of change)**: **precontemplation** (not considering change), **contemplation** (thinking about it), **preparation** (planning), **action** (changing), **maintenance** (keeping it up), and often **relapse**. Advice works best when it fits the person's stage.
+
+          **Cognitive behavioural therapy (CBT)** helps people notice unhelpful thoughts ("I always fail"), test them against evidence, and change behaviour step by step. Trained professionals deliver CBT; pharmacists can use its simple principles in brief conversations.
+      roleplay:
+        title: A smoker at the counter
+        body: |
+          Three smokers ask for cough syrup. One has never thought of quitting, one is thinking about it, one has set a date. Role-play a brief conversation matched to each stage (the "5 A's": Ask, Advise, Assess, Assist, Arrange).
+      apply-tool:
+        title: Stage-matched responses
+        body: |
+          | Stage | Pharmacist's aim |
+          |---|---|
+          | Precontemplation | raise awareness gently, leave the door open |
+          | Contemplation | explore pros and cons, build confidence |
+          | Preparation | agree a plan and a date, discuss support |
+          | Action | support, manage cravings, refer to a quit service |
+          | Maintenance | praise, plan for risky situations |
+      reflect:
+        title: Reflection
+        body: |
+          Which smoker was hardest to talk to? Did you push the precontemplation smoker too hard? Note one sentence that worked well.
+    build:
+      title: Quit-smoking stage cards
+      brief: Create counter cards with stage-matched brief messages for tobacco cessation, including the national quitline number.
+    misconceptions:
+      - Everyone who smokes is ready to quit if told the risks
+      - Relapse means failure
+    evidence:
+      look_for: [matches response to stage, uses 5 A's]
+
+  - title: Psychological first aid, crisis communication and stigma reduction
+    type: [T8, null]
+    learn:
+      case:
+        title: Helping in the first hours
+        body: |
+          **Psychological first aid (PFA)** is humane, practical support for people in distress after a crisis (an accident, a disaster, a sudden death). Its principles: **Look** (check safety and urgent needs), **Listen** (approach, listen, calm), **Link** (connect to services and loved ones). It is not therapy and does not force people to talk about the event.
+
+          **Stigma** about mental illness, HIV, leprosy or tuberculosis stops people seeking care. Language matters: "a person with schizophrenia", not "a schizophrenic".
+      roleplay:
+        title: After a road accident
+        body: |
+          A woman runs into the pharmacy shaking after witnessing a road accident outside. Practise Look, Listen, Link: make sure she is safe, offer a seat and water, listen, and help her contact family. Do not press for details.
+      apply-tool:
+        title: Words that reduce stigma
+        body: |
+          | Avoid | Use |
+          |---|---|
+          | "mental patient" | "person with a mental health condition" |
+          | "committed suicide" | "died by suicide" |
+          | "AIDS victim" | "person living with HIV" |
+          | "leper" | "person affected by leprosy" |
+
+          Treat every patient with the same respect at the counter, regardless of their diagnosis.
+      reflect:
+        title: Reflection
+        body: |
+          Reflect on a word or attitude about illness that you grew up hearing. How might it affect someone seeking help? What will you say instead?
+    build:
+      title: Stigma-free language guide
+      brief: Create a bilingual language guide for health professionals with ten person-first phrases, and present it to your class.
+    misconceptions:
+      - Psychological first aid means making people talk about the event
+      - Stigma does not affect health outcomes
+    evidence:
+      look_for: [applies Look-Listen-Link, uses person-first language]

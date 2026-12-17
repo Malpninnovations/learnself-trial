@@ -1,0 +1,582 @@
+# BP704T Modern Analytical Techniques (PCI 2026, Sem VII). DRAFT for faculty review.
+# Chemical shift and fragment values are typical teaching values; always compare with reference spectra.
+code: BP704T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: NMR spectroscopy and mass spectrometry
+  hours: 10
+  topics:
+  - title: Proton NMR - principles, solvents, chemical shift, spin-spin coupling and relaxation
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: What NMR tells us
+        body: |
+          Nuclei with spin (¹H, ¹³C) behave like tiny magnets. In a strong magnetic field (B₀) they align with or against it; radiofrequency energy flips them (**resonance**). The exact frequency depends on the electronic environment, so NMR reveals **how many kinds of H**, **how many of each**, and **which are neighbours**.
+
+          Limits: needs milligram amounts of fairly pure sample; mixtures give overlapping signals; low sensitivity compared with MS.
+      choose-method:
+        title: Key parameters
+        body: |
+          - **Solvents**: deuterated (CDCl₃, DMSO-d₆, D₂O, CD₃OD) so solvent H does not swamp the spectrum; **TMS** as reference (δ 0 ppm).
+          - **Chemical shift (δ, ppm)**: shielded H appear upfield (low δ), deshielded downfield. Typical: alkyl 0.9–1.5; next to C=O 2.0–2.5; O–CH₃ 3.3–4.0; alkene 4.5–6.5; aromatic 6.5–8.5; aldehyde 9–10; COOH 10–13.
+          - **Factors**: electronegativity, anisotropy (aromatic rings, C=O), hydrogen bonding, solvent.
+          - **Integration**: area ∝ number of H.
+          - **Spin–spin coupling**: n + 1 rule (n neighbouring equivalent H → n + 1 peaks); **coupling constant J** (Hz): same J in coupled partners.
+          - **Relaxation**: T1 (spin–lattice), T2 (spin–spin) affect signal shape and timing.
+      replicate:
+        title: Reading a spectrum step by step
+        body: |
+          1. Count signals (kinds of H).
+          2. Read δ for each (environment).
+          3. Integrate (number of H).
+          4. Read multiplicity and J (neighbours).
+          5. Check exchangeable H (OH, NH) by D₂O shake (they disappear).
+          6. Assemble fragments and check against molecular formula.
+
+          In BP709P-1 you interpret ¹H NMR spectra of known compounds.
+      interpret:
+        title: Worked example - ethyl acetate
+        body: |
+          CH₃COOCH₂CH₃ shows three signals:
+          - δ 2.0 (s, 3H): CH₃ next to C=O, no neighbours → singlet.
+          - δ 4.1 (q, 2H): O–CH₂ deshielded by oxygen; 3 neighbours → quartet.
+          - δ 1.2 (t, 3H): CH₃ next to CH₂; 2 neighbours → triplet.
+
+          Quartet and triplet share the same J (about 7 Hz), confirming they are coupled.
+      judge-and-investigate:
+        title: Surprises in spectra
+        body: |
+          An extra singlet at δ 7.26 in CDCl₃ is residual CHCl₃; a peak near δ 1.56 is water in CDCl₃; δ 2.50 is DMSO; δ 3.33 is water in DMSO. Broad, shifting peaks suggest OH/NH exchange. Complex, overlapping multiplets may need higher-field instruments or 2D NMR (COSY). Always compare with a reference before concluding impurity.
+    build:
+      title: Proton NMR interpretation set
+      brief: Interpret the proton NMR spectra of two known drugs, assigning every signal by shift, integration and multiplicity, and identify solvent and water peaks.
+    misconceptions:
+      - Every peak in an NMR spectrum belongs to the compound
+      - The n plus 1 rule counts the hydrogens on the same carbon
+    evidence:
+      lab: [BP709P-1]
+      look_for: [assigns shifts and multiplicity, uses integration, recognises solvent peaks]
+
+  - title: Carbon-13 NMR, FT-NMR instrumentation and applications
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Seeing the carbon skeleton
+        body: |
+          **¹³C NMR** shows each unique carbon environment. Only about 1.1% of carbon is ¹³C and it is less sensitive, so more scans are needed. Spectra are usually **proton-decoupled** (each carbon appears as a single line). Integration is not reliable for counting carbons in routine spectra.
+
+          Typical shifts: alkyl 10–40 ppm; C–O 50–80; alkyne 65–90; alkene/aromatic 100–160; C=O (esters, acids, amides) 160–185; ketones/aldehydes 190–220.
+      choose-method:
+        title: Extra experiments
+        body: |
+          - **DEPT** (90 and 135): distinguishes CH₃, CH₂, CH and quaternary C.
+          - **2D NMR**: **COSY** (H–H coupling), **HSQC** (H attached to which C), **HMBC** (H to C two to three bonds away), **NOESY** (H close in space).
+
+          **FT-NMR instrument**: superconducting magnet (e.g. 400–600 MHz for ¹H), RF transmitter, probe, receiver; a short RF **pulse** excites all nuclei; the decaying signal (FID) is converted by **Fourier transform** into a spectrum. Many scans are averaged to improve signal-to-noise.
+      replicate:
+        title: Interpreting a ¹³C spectrum
+        body: |
+          1. Count lines → number of unique carbons (symmetry reduces the count).
+          2. Assign regions (carbonyl, aromatic, C–O, alkyl).
+          3. Use DEPT to classify each carbon.
+          4. Combine with ¹H NMR and MS to propose the structure.
+
+          In BP709P-2 you interpret ¹³C spectra of known compounds.
+      interpret:
+        title: Worked example - paracetamol
+        body: |
+          Paracetamol (C₈H₉NO₂) shows about 6 carbon signals (the two pairs of aromatic CH are equivalent by symmetry): C=O near 168 ppm, C–OH aromatic about 153, C–N aromatic about 131, two aromatic CH pairs about 121 and 115, and CH₃ about 24 ppm. Eight carbons, six signals: symmetry explains the difference.
+      judge-and-investigate:
+        title: Applications and judgement
+        body: |
+          NMR applications: structure elucidation of new compounds and natural products (BP601T), identity tests, **quantitative NMR (qNMR)** for purity without a reference standard of the same compound, polymorph and salt studies (solid-state NMR), impurity identification, metabolomics. Judge: missing quaternary carbons may simply be weak signals; check longer acquisition before concluding.
+    build:
+      title: Carbon NMR and DEPT exercise
+      brief: Interpret carbon-13 and DEPT spectra of two known compounds, relate signal count to symmetry, and combine with proton NMR to confirm structures.
+    misconceptions:
+      - Carbon NMR peak heights show the number of carbons
+      - Each carbon in a molecule always gives a separate signal
+    evidence:
+      lab: [BP709P-2]
+      look_for: [assigns carbon regions, uses DEPT, explains symmetry]
+
+  - title: Mass spectrometry - ionisation techniques, analysers and detectors
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Weighing molecules
+        body: |
+          A **mass spectrometer** converts molecules into **ions**, separates them by **mass-to-charge ratio (m/z)**, and detects them. It gives **molecular weight**, **formula** (high resolution), and **structural fragments**. Very sensitive (picogram–nanogram) and couples with GC and LC.
+
+          Limits: ionisation efficiency varies between compounds; isomers may give similar spectra; quantitation needs standards.
+      choose-method:
+        title: Ionisation techniques
+        body: |
+          - **Electron impact (EI)**: 70 eV electrons; hard ionisation, many fragments, library-searchable (GC-MS); molecular ion may be weak.
+          - **Chemical ionisation (CI)**: reagent gas (methane, ammonia); soft, gives [M+H]⁺.
+          - **Fast atom bombardment (FAB)**: older soft method for polar, non-volatile compounds in a matrix (glycerol).
+          - **MALDI** (matrix-assisted laser desorption/ionisation): large biomolecules (proteins, peptides), often with TOF.
+          - **API** (atmospheric pressure ionisation): **ESI** (electrospray; polar, ionic, large molecules; multiply charged proteins) and **APCI** (less polar small molecules); used in LC-MS.
+      replicate:
+        title: Analysers and detectors
+        body: |
+          - **Quadrupole**: four rods with RF/DC voltages filter one m/z at a time; robust, used for quantitation (triple quadrupole for MS/MS).
+          - **Time of flight (TOF)**: ions accelerated, lighter ones arrive first; high mass range and resolution.
+          - **Ion trap**: traps ions and ejects them sequentially; MSⁿ capability.
+          - Others: Orbitrap, magnetic sector, FT-ICR (very high resolution).
+          - **Detectors**: electron multiplier, Faraday cup, microchannel plate.
+
+          Keep the system under high vacuum, calibrate mass accuracy with standards before runs.
+      interpret:
+        title: Choosing a setup
+        body: |
+          - Volatile solvent residues → GC-EI-MS with library match.
+          - Drug in plasma at ng/mL → LC-ESI-triple quadrupole (MRM mode).
+          - Intact monoclonal antibody → ESI-TOF or Orbitrap (deconvolute multiple charges).
+          - Peptide mapping or bacterial identification → MALDI-TOF.
+      judge-and-investigate:
+        title: Pitfalls
+        body: |
+          **Ion suppression** in ESI: co-eluting matrix components reduce analyte signal (important in bioanalysis); use internal standards (stable isotope-labelled) and good sample clean-up. Adducts ([M+Na]⁺ at M + 23, [M+K]⁺ at M + 39) can be mistaken for different compounds. Check isotope patterns (Cl gives M and M + 2 in 3:1; Br 1:1).
+    build:
+      title: MS technique selector
+      brief: For six analytical problems choose ionisation, analyser and mode with reasons, and identify adducts and isotope patterns in two given spectra.
+    misconceptions:
+      - Electron impact ionisation is best for proteins
+      - An m/z value always equals the molecular weight
+    evidence:
+      look_for: [matches ionisation to analyte, explains analysers, recognises adducts and isotopes]
+
+  - title: Mass spectral fragmentation, rules and applications
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Breaking molecules on purpose
+        body: |
+          In EI-MS, the **molecular ion (M⁺•)** often breaks into fragments. The pattern is a fingerprint and gives clues about structure. The tallest peak is the **base peak** (100% relative abundance). The molecular ion indicates molecular weight (if present).
+
+          Limit: interpretation needs practice; similar compounds may fragment similarly; soft ionisation gives few fragments unless MS/MS is used.
+      choose-method:
+        title: Fragmentation rules
+        body: |
+          - **Nitrogen rule**: an odd molecular mass means an odd number of nitrogen atoms.
+          - **Stable ions form preferentially**: tertiary carbocations, acylium ions (R–C≡O⁺), benzylic/tropylium (m/z 91), allylic ions.
+          - **α-cleavage**: next to heteroatoms (amines, ethers, carbonyls).
+          - **McLafferty rearrangement**: carbonyl compounds with a γ-hydrogen lose an alkene.
+          - **Loss of small molecules**: H₂O (18), CO (28), CH₃ (15), C₂H₄ (28), Cl (35/37).
+          - **Isotope peaks**: M + 1 (¹³C ~1.1% per carbon), M + 2 for Cl, Br, S.
+      replicate:
+        title: Interpreting step by step
+        body: |
+          1. Find M⁺• (highest significant m/z; check nitrogen rule).
+          2. Look for isotope patterns (Cl, Br).
+          3. Calculate losses from M (M − 15, M − 18, M − 29, M − 43…).
+          4. Identify characteristic ions (91 benzyl, 77 phenyl, 43 acetyl, 105 benzoyl).
+          5. Propose fragments and check they add up.
+
+          In BP709P-3 you interpret mass spectra of known compounds.
+      interpret:
+        title: Worked example - acetophenone
+        body: |
+          Acetophenone (C₆H₅COCH₃, MW 120): M⁺• at m/z **120**; loss of CH₃ (15) gives benzoyl ion **105** (base peak, stable acylium); loss of CO (28) from 105 gives phenyl ion **77**; m/z 43 (CH₃CO⁺) small. Even MW, no nitrogen: consistent with nitrogen rule.
+      judge-and-investigate:
+        title: Applications
+        body: |
+          Applications: molecular weight and formula confirmation, impurity and degradant identification (ICH Q3), metabolite identification, bioanalysis, doping and forensic analysis, proteomics, peptide mapping of biosimilars. If the proposed structure's fragments do not match, check for co-eluting impurities, rearrangements and adducts before rejecting it; compare with library and reference spectra.
+    build:
+      title: Mass spectrum interpretation set
+      brief: Interpret EI mass spectra of two known drugs, identify the molecular ion, base peak and key fragments with losses, and check the nitrogen rule and isotope patterns.
+    misconceptions:
+      - The base peak is always the molecular ion
+      - Fragments appear randomly without rules
+    evidence:
+      lab: [BP709P-3]
+      look_for: [applies nitrogen rule, explains fragments by losses, identifies stable ions]
+
+- n: 2
+  title: X-ray diffraction and thermal analysis
+  hours: 8
+  topics:
+  - title: X-ray diffraction - origin of X-rays, crystals, single crystal and powder diffraction, and applications
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Reading crystal order
+        body: |
+          **X-rays** are produced when fast electrons hit a metal target (e.g. Cu Kα, λ = 1.5406 Å): continuous radiation plus characteristic lines from inner-shell transitions. Crystals have regularly repeating units (**unit cells**, **lattices**, 7 crystal systems). X-rays scattered by planes of atoms interfere constructively when **Bragg's law** is satisfied: **nλ = 2d sin θ**.
+
+          XRD answers: Is the solid crystalline or amorphous? Which polymorph? What is the exact 3D structure? Limits: amorphous materials give only broad halos; small amounts of a second form may be missed.
+      choose-method:
+        title: Techniques
+        body: |
+          - **Single-crystal XRD**: one good crystal; gives complete 3D structure, bond lengths, absolute configuration (rotating crystal and diffractometer methods).
+          - **Powder XRD (PXRD)**: powdered sample; pattern of 2θ peaks is a **fingerprint** of the crystal form. Routine for polymorph identification, crystallinity, salt/cocrystal screening, and QC.
+      replicate:
+        title: Calculating d-spacing
+        body: |
+          A PXRD peak at 2θ = 20.0° with Cu Kα (λ = 1.5406 Å): θ = 10.0°, sin θ = 0.1736.
+          d = λ/(2 sin θ) = 1.5406/0.3473 = **4.44 Å** (first order, n = 1).
+
+          Record patterns with the same sample preparation (particle size, packing) to avoid **preferred orientation** changing peak intensities.
+      interpret:
+        title: Polymorph identification
+        body: |
+          Two batches of an API: batch A matches the reference Form I pattern; batch B shows extra peaks at 2θ 8.5° and 17.2° matching Form II. Conclusion: batch B contains Form II, which may dissolve differently (BP602T: chloramphenicol palmitate, ritonavir case). In BP709P-4 you interpret an XRD pattern.
+      judge-and-investigate:
+        title: Applications and caution
+        body: |
+          Applications: polymorph and solvate identification, crystallinity of amorphous solid dispersions (BP504T), excipient compatibility, patent protection of crystal forms (BP603T), structure of new drugs. A broad hump (halo) with no sharp peaks shows **amorphous** material. Combine with DSC and microscopy to confirm form changes.
+    build:
+      title: PXRD polymorph report
+      brief: Interpret powder XRD patterns of two API batches, calculate d-spacings for key peaks with Bragg's law, identify the polymorph and comment on crystallinity.
+    misconceptions:
+      - XRD gives useful sharp peaks for amorphous solids
+      - Peak intensity alone identifies a polymorph
+    evidence:
+      lab: [BP709P-4]
+      look_for: [applies Bragg's law, compares patterns to reference, distinguishes crystalline and amorphous]
+
+  - title: Thermal analysis - TGA, DSC and DTA
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Watching what heat does
+        body: |
+          Thermal analysis measures a property as temperature changes:
+          - **TGA** (thermogravimetric analysis): **mass change** (loss of water, solvent, decomposition).
+          - **DSC** (differential scanning calorimetry): **heat flow** difference between sample and reference (melting, crystallisation, glass transition, polymorphic transitions).
+          - **DTA** (differential thermal analysis): **temperature difference** between sample and reference.
+
+          Limits: overlapping events, heating rate effects, small samples may not represent batches.
+      choose-method:
+        title: Instruments and factors
+        body: |
+          - **TGA**: sensitive microbalance in a furnace, purge gas (N₂ or air).
+          - **DSC types**: **heat-flux DSC** (one furnace, measures temperature difference converted to heat flow) and **power-compensated DSC** (separate furnaces, measures power needed to keep equal temperatures); **modulated DSC** separates reversing (Tg) and non-reversing events.
+          - **DTA**: older, qualitative.
+
+          Factors affecting results: heating rate, sample mass and particle size, pan type (open, crimped, hermetic), purge gas, calibration (indium, melting point 156.6 °C).
+      replicate:
+        title: Running DSC
+        body: |
+          Calibrate with indium, weigh 2–5 mg sample into an aluminium pan, crimp lid, run against an empty reference pan at 10 °C/min under nitrogen. Record onset temperature, peak temperature and enthalpy (J/g) of each event. Repeat for reproducibility. In BP709P-5 you interpret a DSC thermogram.
+      interpret:
+        title: Reading a thermogram
+        body: |
+          - **Endotherm** (downward in many conventions): melting, dehydration, evaporation.
+          - **Exotherm**: crystallisation, decomposition (some), oxidation.
+          - **Step change in baseline**: **glass transition (Tg)** of amorphous material.
+
+          Example: a hydrate shows a TGA mass loss of 4.7% near 100 °C with a matching DSC endotherm → loss of water of crystallisation; then a sharp endotherm at the drug's melting point. A drug–excipient mixture whose melting peak disappears or shifts may indicate an **interaction**.
+      judge-and-investigate:
+        title: Applications and checks
+        body: |
+          Applications: purity (melting point depression), polymorph screening, hydrate/solvate characterisation, drug–excipient compatibility, amorphous content and Tg of solid dispersions, stability, lyophilisation cycle design. Before concluding incompatibility, check whether the excipient simply dissolves the drug on melting; confirm by XRD, IR or HPLC after storage.
+    build:
+      title: Thermal analysis interpretation
+      brief: Interpret DSC and TGA curves of a drug, its hydrate and a drug-excipient mixture, identify each thermal event and judge whether an interaction is likely.
+    misconceptions:
+      - Every DSC peak is a melting point
+      - A shifted melting peak in a mixture always proves chemical incompatibility
+    evidence:
+      lab: [BP709P-5]
+      look_for: [identifies endotherms exotherms and Tg, correlates TGA and DSC, judges compatibility carefully]
+
+- n: 3
+  title: Advanced chromatography and hyphenated techniques
+  hours: 10
+  topics:
+  - title: UPLC and nano-LC - principles, advantages and applications
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Smaller particles, faster separations
+        body: |
+          **UPLC/UHPLC** (ultra-high performance LC) uses columns packed with **sub-2 μm particles** and systems that withstand very high pressures (up to about 1000–1300 bar). Smaller particles give higher efficiency (van Deemter curve stays flat at higher flow), so separations are **faster**, **sharper** and use **less solvent**.
+
+          **Nano-LC**: very narrow columns (about 75 μm internal diameter) and nL/min flows; extremely sensitive with MS (proteomics, small samples).
+
+          Limits: high pressure needs special equipment; more sensitive to particulates (filter samples); method transfer from HPLC needs scaling.
+      choose-method:
+        title: When to use which
+        body: |
+          - Routine QC with existing pharmacopoeial HPLC methods → **HPLC** (method validated).
+          - High-throughput assays, impurity profiling, stability-indicating methods → **UPLC** (shorter run times, better resolution).
+          - Proteomics, peptide mapping of biologics, tiny biological samples → **nano-LC-MS**.
+          - Green chemistry goal → UPLC (lower solvent use, BP704T unit IV).
+      replicate:
+        title: Transferring a method
+        body: |
+          When moving from HPLC (150 × 4.6 mm, 5 μm) to UPLC (50 × 2.1 mm, 1.7 μm), keep the ratio **L/dp** similar, scale **flow rate** by the square of column diameters (and particle size), scale injection volume by column volume, and adjust gradient times. Check system suitability on the new system (BP605T).
+      interpret:
+        title: Comparing results
+        body: |
+          An impurity method takes 30 min on HPLC and 6 min on UPLC with resolution between critical peaks rising from 1.8 to 2.5 and solvent use falling about 80%. Interpretation: UPLC improves throughput and greenness while meeting suitability; regulatory filings must be updated if the release method changes.
+      judge-and-investigate:
+        title: Troubleshooting
+        body: |
+          Pressure spikes → blocked in-line filter or frit (filter samples through 0.2 μm). Band broadening → extra-column volume too large (use narrow tubing, small detector cells). Carryover → needle wash optimisation. Judge whether faster methods remain robust under small changes (ICH Q2/Q14).
+    build:
+      title: HPLC to UPLC transfer plan
+      brief: Scale a given HPLC method to UPLC conditions with calculations for flow, injection and gradient, and compare run time, resolution and solvent use.
+    misconceptions:
+      - UPLC can run on any standard HPLC system
+      - Faster separations always mean poorer resolution
+    evidence:
+      lab: [BP709P-13]
+      look_for: [explains particle size effect, scales method parameters, compares performance]
+
+  - title: Hyphenated techniques - GC-MS, LC-MS/MS and ICP-MS
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Separate, then identify
+        body: |
+          **Hyphenated techniques** couple a separation method with a detector that identifies compounds:
+          - **GC-MS**: volatile and semi-volatile compounds; EI libraries (NIST) for identification.
+          - **LC-MS/MS**: non-volatile, polar and large molecules; triple quadrupole for highly selective quantitation.
+          - **ICP-MS** (inductively coupled plasma MS): **elemental** analysis at ppb–ppt levels.
+
+          Limits: costly instruments, matrix effects, need skilled operators.
+      choose-method:
+        title: Applications
+        body: |
+          - **GC-MS**: residual solvents (with headspace, BP709P-12), essential oil profiling, pesticide residues, drugs of abuse, nitrosamine impurities (some).
+          - **LC-MS/MS**: bioanalysis of drugs in plasma (BA/BE studies), metabolite identification, genotoxic impurities such as **nitrosamines** (NDMA, NDEA) at very low limits, degradation products.
+          - **ICP-MS**: elemental impurities per **ICH Q3D** (Pb, As, Cd, Hg, Co, V, Ni and catalysts like Pd, Pt), heavy metals in herbals.
+      replicate:
+        title: MRM in LC-MS/MS
+        body: |
+          In **multiple reaction monitoring (MRM)**, Q1 selects the precursor ion (e.g. [M+H]⁺), Q2 fragments it (collision cell), Q3 selects a specific product ion. Each analyte has a "transition" (precursor → product). Use a **stable isotope-labelled internal standard** with its own transition. Optimise collision energy for each transition.
+      interpret:
+        title: Reading results
+        body: |
+          NDMA in a sartan API: LC-MS/MS shows a peak at the right retention time with transitions 75 → 43 and 75 → 58 in the expected ratio; calculated 0.05 ppm against an acceptable intake-based limit. Interpretation: identity confirmed by two transitions and ratio; quantified below limit. ICP-MS result: lead 0.2 μg/g in a herbal capsule vs permitted daily exposure-based limit → judge compliance from daily dose.
+      judge-and-investigate:
+        title: Judging hyphenated data
+        body: |
+          A single matching mass is not enough for identity: check retention time, ion ratios and, for unknowns, high-resolution accurate mass and MS/MS fragments. Investigate unexpectedly high results for contamination (solvents, plastics, glassware for metals) by running procedural blanks. Ion suppression must be assessed in method validation (matrix effect).
+    build:
+      title: Hyphenated technique application map
+      brief: Match ten pharmaceutical analytical problems to GC-MS, LC-MS/MS or ICP-MS with reasons, and interpret a given MRM dataset for an impurity.
+    misconceptions:
+      - A single matching m/z value proves a compound's identity
+      - ICP-MS can identify organic impurities
+    evidence:
+      lab: [BP709P-12]
+      look_for: [matches technique to analyte, explains MRM, confirms identity with multiple criteria]
+
+  - title: Supercritical fluid chromatography and flash chromatography
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Two useful alternatives
+        body: |
+          **Supercritical fluid chromatography (SFC)**: mobile phase is mainly **supercritical CO₂** (above 31 °C and 74 bar), often with a small amount of methanol modifier. Supercritical fluids have low viscosity and high diffusivity: **fast, efficient** separations with little organic solvent. Strong in **chiral separations** and preparative purification.
+
+          **Flash chromatography**: rapid **preparative** column chromatography using pressurised gas or pumps to push solvent through silica (or C18) cartridges; used to purify synthetic intermediates and natural products in grams.
+
+          Limits: SFC is less suited to very polar compounds; flash gives lower resolution than HPLC.
+      choose-method:
+        title: When to choose them
+        body: |
+          - Separate enantiomers of a chiral drug quickly and greenly → **chiral SFC**.
+          - Purify 5 g of a synthetic intermediate after a reaction → **flash chromatography**.
+          - Isolate a natural product fraction before preparative HPLC → flash (BP601T).
+          - Remove lipophilic compounds or extract with CO₂ → supercritical fluid **extraction** (related technique, e.g. decaffeination, essential oils).
+      replicate:
+        title: Running a flash column well
+        body: |
+          Develop conditions by TLC first (target Rf about 0.2–0.35 for the desired compound), choose cartridge size by sample load (about 1–10% of silica weight depending on difficulty), dry-load or wet-load the sample, run a gradient, monitor fractions by UV detector or TLC, combine pure fractions, evaporate.
+      interpret:
+        title: Comparing outcomes
+        body: |
+          A racemic drug separated by chiral HPLC in 25 min using hexane–isopropanol versus chiral SFC in 6 min using CO₂ with 15% methanol, with similar resolution. Interpretation: SFC is faster and greener; for preparative work it also allows easier solvent removal (CO₂ evaporates).
+      judge-and-investigate:
+        title: Problems
+        body: |
+          SFC: poor peak shape for basic compounds → add additive (diethylamine); pressure and temperature must be controlled to keep supercritical state. Flash: co-elution → shallower gradient or different solvent system; cracked bed → avoid dry cartridges and pressure shocks. Confirm purity of collected fractions by HPLC.
+    build:
+      title: Purification strategy plan
+      brief: Plan a purification for a chiral drug and a synthetic intermediate, choosing between SFC, flash and preparative HPLC with TLC-based method development and purity checks.
+    misconceptions:
+      - Supercritical CO2 behaves exactly like a normal gas
+      - Flash chromatography gives the same resolution as analytical HPLC
+    evidence:
+      look_for: [explains supercritical properties, uses TLC to plan flash, compares techniques]
+
+- n: 4
+  title: Green analytical chemistry, bioanalytical methods and immunoassays
+  hours: 12
+  topics:
+  - title: Green analytical chemistry - green solvents and greenness assessment tools
+    type: [T7, T4]
+    learn:
+      question-and-limit:
+        title: Analysis with less harm
+        body: |
+          **Green analytical chemistry (GAC)** reduces the environmental and health impact of analysis: fewer and safer solvents, less waste, less energy, smaller samples, direct analysis where possible. A QC lab running HPLC all day can use hundreds of litres of acetonitrile per year.
+
+          Limit: greener methods must still meet validation criteria; sometimes a toxic reagent has no good substitute yet.
+      choose-method:
+        title: Green solvents and tools
+        body: |
+          **Green solvents**: water, ethanol, bio-based solvents (2-methyltetrahydrofuran, ethyl lactate, Cyrene), **supercritical CO₂**, **ionic liquids**, **deep eutectic solvents (DES)** (e.g. choline chloride + urea or + glycerol), **natural DES (NADES)**.
+
+          **Greenness assessment tools**: **NEMI** (National Environmental Methods Index pictogram), **Analytical Eco-Scale** (penalty points from 100), **GAPI** (Green Analytical Procedure Index, coloured pictogram), **AGREE** (score 0–1 based on 12 GAC principles), and **BAGI** (blue applicability index for practicality).
+      replicate:
+        title: Preparing a deep eutectic solvent
+        body: |
+          Mix choline chloride and glycerol in a 1:2 molar ratio, heat at about 80 °C with stirring until a clear liquid forms. Evaluate: appearance, viscosity, density, pH, water content, solubility of a test drug, stability on storage (BP709P-6). Use it, for example, to extract curcumin or as a diluent in a UV method (BP709P-7).
+      interpret:
+        title: Scoring a method
+        body: |
+          Compare two HPLC methods for the same drug: Method A uses acetonitrile–phosphate buffer, 30 min run, 1.0 mL/min; Method B uses ethanol–water, 8 min run on a shorter column, 0.4 mL/min. Calculate solvent use per run (30 mL vs 3.2 mL) and score both with AGREE. Method B scores higher, provided its validation parameters (accuracy, precision, specificity) are acceptable.
+      judge-and-investigate:
+        title: Trade-offs
+        body: |
+          Ethanol has higher viscosity and UV cut-off than acetonitrile, which can raise pressure and limit low-wavelength detection. DES can be viscous and hard to inject. Judge greenness together with performance and practicality; document the reasons when a less green reagent is unavoidable.
+    build:
+      title: Green method makeover
+      brief: Redesign an existing UV or HPLC method to use a greener solvent, prepare and evaluate a deep eutectic solvent, and compare old and new methods with AGREE or GAPI scores.
+    misconceptions:
+      - Any solvent from a natural source is automatically green
+      - Greener methods do not need validation
+    evidence:
+      lab: [BP709P-6, BP709P-7]
+      look_for: [names green solvents and tools, prepares and evaluates DES, balances greenness with performance]
+
+  - title: Bioanalytical methods - extraction (SPE, LLE, PPT), microsomal and MTT assays, and BA/BE and biosimilar context
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Measuring drugs in biological fluids
+        body: |
+          **Bioanalysis** measures drugs and metabolites in plasma, serum, urine or tissues, supporting PK, BA/BE (BP602T), TDM and toxicology. Biological matrices contain proteins, lipids and salts that interfere, so **sample preparation** and **validation** (ICH M10 bioanalytical guideline: selectivity, accuracy, precision, calibration, LLOQ, matrix effect, recovery, stability) are essential.
+      choose-method:
+        title: Extraction techniques
+        body: |
+          - **Protein precipitation (PPT/PPE)**: add acetonitrile or methanol (about 3:1) to plasma, vortex, centrifuge, analyse supernatant. Fast, cheap, less clean.
+          - **Liquid–liquid extraction (LLE)**: adjust pH to make the drug un-ionised, extract into an immiscible solvent (ethyl acetate, MTBE), evaporate, reconstitute. Cleaner, good recovery for lipophilic drugs.
+          - **Solid phase extraction (SPE)**: condition cartridge → load sample → wash interferences → elute analyte. Cleanest, can concentrate, selectable sorbents (C18, mixed-mode ion exchange).
+
+          BCS class (BP602T) and drug properties guide extraction and BE design.
+      replicate:
+        title: Running and validating
+        body: |
+          For each technique (BP709P-8, -9, -10): spike blank plasma with known drug concentrations, extract with an internal standard, analyse by HPLC or UV (BP709P-14), and calculate **recovery** = (response of extracted sample / response of unextracted standard at same concentration) × 100.
+
+          **Microsomal assays**: incubate drug with liver microsomes + NADPH; measure disappearance over time → intrinsic clearance and CYP interactions. **MTT assay** (BP709P-11): living cells reduce yellow MTT to purple formazan; absorbance at about 570 nm shows **cell viability** and cytotoxicity (IC₅₀).
+      interpret:
+        title: Worked recovery and viability
+        body: |
+          Extracted sample peak area 41,000; unextracted standard 50,000 → recovery **82%**. Consistent recovery (e.g. 80–85% across levels, CV < 15%) matters more than 100%.
+
+          MTT: control absorbance 0.80; treated 0.36 → viability = 0.36/0.80 × 100 = **45%**.
+
+          Context: these methods support **BA/BE protocols** (crossover design, sampling schedule, validated assay) and **biosimilar** characterisation (ligand-binding assays for biologics, cell-based potency assays).
+      judge-and-investigate:
+        title: Problems in bioanalysis
+        body: |
+          Low recovery → wrong pH in LLE, breakthrough in SPE, analyte binding to proteins. High variability → inconsistent pipetting, matrix effect. Unstable analyte → check freeze–thaw, bench-top and long-term stability. In MTT, coloured test compounds or reducing agents can give false readings; include compound-only controls.
+    build:
+      title: Extraction comparison study
+      brief: Extract a drug from spiked plasma by PPT, LLE and SPE, calculate recovery and precision for each, choose the best method for a BE study and explain one MTT viability calculation.
+    misconceptions:
+      - Recovery must be 100 percent for a valid bioanalytical method
+      - The MTT assay directly counts living cells
+    evidence:
+      lab: [BP709P-8, BP709P-9, BP709P-10, BP709P-11, BP709P-14]
+      look_for: [compares extraction techniques, calculates recovery and viability, links to BE validation]
+
+  - title: Radioimmunoassay and ELISA - components, principles, methods, limitations and applications
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Antibodies as detectors
+        body: |
+          **Immunoassays** use the specific binding of **antibodies** to **antigens** to measure substances at very low levels (hormones, drugs, proteins, antibodies).
+
+          - **Radioimmunoassay (RIA)**: a **radiolabelled** antigen (¹²⁵I, ³H) competes with unlabelled sample antigen for limited antibody; bound radioactivity falls as sample concentration rises.
+          - **ELISA** (enzyme-linked immunosorbent assay): an **enzyme** label (HRP, alkaline phosphatase) converts a substrate (TMB) into a coloured product read by a plate reader.
+
+          Limits: cross-reactivity with similar molecules, hook effect at very high concentrations, matrix interference.
+      choose-method:
+        title: Types of ELISA
+        body: |
+          - **Direct**: labelled primary antibody binds antigen on the plate.
+          - **Indirect**: unlabelled primary + labelled secondary antibody (detects antibodies in serum, e.g. HIV, dengue IgG).
+          - **Sandwich**: capture antibody, antigen, labelled detection antibody (proteins, cytokines; most sensitive).
+          - **Competitive**: sample antigen competes with labelled antigen (small molecules, drugs, hormones).
+
+          RIA components: antibody, radiolabelled antigen, standards, separation of bound and free (charcoal, second antibody), gamma counter.
+      replicate:
+        title: Running a sandwich ELISA
+        body: |
+          Coat plate with capture antibody → block (BSA) → add standards and samples → wash → add enzyme-labelled detection antibody → wash → add substrate → stop with acid → read absorbance at 450 nm. Run standards and samples in duplicate, include blanks and controls, fit a **4-parameter logistic** standard curve.
+      interpret:
+        title: Reading the curve
+        body: |
+          In a sandwich ELISA, signal **rises** with concentration; in competitive ELISA and RIA, signal **falls**. A sample above the top standard must be diluted and re-run (do not extrapolate). Duplicate CV above about 15–20% suggests pipetting or washing problems.
+      judge-and-investigate:
+        title: Applications and choosing
+        body: |
+          Applications: hormone assays (insulin, thyroid hormones), therapeutic drug monitoring (digoxin, immunosuppressants), diagnostic tests (HIV, hepatitis, dengue), vaccine potency and immunogenicity, anti-drug antibodies for biologics and biosimilars. RIA has largely been replaced by ELISA and chemiluminescence because of radiation hazards, waste disposal and licensing; RIA remains in some specialised labs. Investigate unexpected results for cross-reactivity (digoxin-like substances) or heterophile antibodies.
+    build:
+      title: Immunoassay interpretation
+      brief: Fit a standard curve to given ELISA data, calculate sample concentrations with dilution correction, compare sandwich and competitive formats, and explain why ELISA replaced RIA in most labs.
+    misconceptions:
+      - In every immunoassay the signal increases with concentration
+      - Immunoassays are perfectly specific
+    evidence:
+      look_for: [distinguishes assay formats, uses standard curve correctly, recognises cross-reactivity]
+
+- n: 5
+  title: Microscopy-based analytical techniques
+  hours: 5
+  topics:
+  - title: Optical microscopy, scanning electron microscopy and transmission electron microscopy
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Seeing particles and surfaces
+        body: |
+          Microscopy shows **size, shape, surface and internal structure** of particles, crystals, cells and formulations.
+
+          - **Optical (light) microscopy**: visible light and glass lenses; resolution about 0.2 μm. Variants: polarised light (crystallinity, birefringence), phase contrast, fluorescence, hot-stage microscopy (melting, form changes).
+          - **Scanning electron microscopy (SEM)**: electron beam scans the surface; secondary electrons give 3D-like **surface topography**; resolution down to nanometres; EDX adds elemental analysis.
+          - **Transmission electron microscopy (TEM)**: electrons pass through very thin samples; shows **internal structure** and nanoparticles at very high resolution.
+
+          Limits: small fields of view (sampling bias), sample preparation artefacts, SEM/TEM need vacuum and conductive coating (or special modes).
+      choose-method:
+        title: Choosing a microscope
+        body: |
+          - Particle size and shape of an API powder → **optical microscopy** with image analysis (or laser diffraction for distributions).
+          - Crystalline vs amorphous in a solid dispersion → **polarised light microscopy**.
+          - Surface of microspheres, tablet cross-sections, coating defects → **SEM**.
+          - Size and lamellarity of liposomes, nanoparticle morphology → **TEM** (negative staining or cryo-TEM).
+          - Herbal powder identification → optical microscopy (BP502T).
+      replicate:
+        title: Preparing samples
+        body: |
+          - Optical: disperse particles in a non-solvent liquid (mineral oil) on a slide, calibrate eyepiece micrometer with a stage micrometer, measure at least a few hundred particles.
+          - SEM: mount on stub with carbon tape, sputter-coat with gold or carbon (non-conductive samples), image at suitable kV.
+          - TEM: place diluted sample on carbon-coated copper grid, negatively stain (uranyl acetate or phosphotungstic acid), dry, image.
+      interpret:
+        title: Reading images
+        body: |
+          SEM of microspheres shows smooth, spherical particles 50–80 μm with few pores → good for sustained release. After dissolution, pores appear → drug release by diffusion through channels. TEM of liposomes shows spherical vesicles about 100–150 nm with a bilayer → matches DLS size. Always include a **scale bar** and report how many particles were measured.
+      judge-and-investigate:
+        title: Artefacts and judgement
+        body: |
+          Drying and vacuum can shrink or collapse soft samples (liposomes, hydrogels) → use cryo-SEM or cryo-TEM. Aggregates may form during drying on the grid. A few images can mislead: image several random fields. Combine microscopy with bulk methods (laser diffraction, DLS, XRD) for reliable conclusions.
+    build:
+      title: Microscopy characterisation report
+      brief: Characterise a powder or microsphere sample by optical microscopy with particle size measurement, and interpret given SEM and TEM images with scale bars, noting possible artefacts.
+    misconceptions:
+      - One microscope image represents the whole sample
+      - Electron microscopes can image any wet sample directly
+    evidence:
+      look_for: [matches microscope to question, measures particles correctly, recognises artefacts]

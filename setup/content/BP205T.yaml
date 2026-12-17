@@ -1,0 +1,864 @@
+# BP205T Pharmacognosy and Phytochemistry (PCI 2026, Sem II). DRAFT for faculty review.
+# Botanical names follow current usage with older names in brackets where commonly used in Indian texts.
+code: BP205T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Metabolic pathways and biogenetic studies
+  hours: 10
+  topics:
+  - title: Primary and secondary metabolites and the shikimic acid pathway
+    type: [T1, null]
+    learn:
+      rule:
+        title: What plants make, and why
+        body: |
+          **Primary metabolites** (sugars, amino acids, fatty acids, nucleotides) are needed by every plant cell to live and grow. **Secondary metabolites** (alkaloids, glycosides, volatile oils, tannins, flavonoids, resins) are made by particular plants for defence, signalling or attraction. Most medicinal plant drugs are secondary metabolites.
+
+          All secondary metabolites come from a few **building pathways**: the **shikimic acid pathway**, the **acetate pathways** (acetate-malonate and mevalonate) and **amino acid pathways**.
+
+          The **shikimic acid pathway**: phosphoenolpyruvate + erythrose-4-phosphate → **shikimic acid** → **chorismic acid** → the aromatic amino acids **phenylalanine, tyrosine, tryptophan**. Phenylalanine → (phenylalanine ammonia lyase) → **cinnamic acid** → phenylpropanoids, coumarins, lignans, and (with acetate units) flavonoids and tannins.
+      predict:
+        title: Predict the origin
+        body: |
+          Predict which pathway supplies the main skeleton of: eugenol (clove), cinnamaldehyde (cinnamon), quercetin (a flavonoid), gallic acid (in tannins). Write your answer before reading on.
+      reveal-compare:
+        title: Shikimate products
+        body: |
+          | Compound | Source | Origin |
+          |---|---|---|
+          | Eugenol | Clove | Phenylpropanoid (shikimate via cinnamic acid) |
+          | Cinnamaldehyde | Cinnamon | Phenylpropanoid (shikimate) |
+          | Quercetin | Many plants | Mixed: B-ring and C3 bridge from shikimate, A-ring from acetate-malonate |
+          | Gallic acid | Tannins, myrobalan | Directly from shikimate (dehydroshikimic acid) |
+
+          Flavonoids are a reminder that many natural products have **mixed** origins.
+      vary-one-group:
+        title: Animals lack this pathway
+        body: |
+          Humans cannot make phenylalanine or tryptophan: we lack the shikimic acid pathway, which is why these are **essential amino acids** (BP202T).
+
+          The herbicide **glyphosate** blocks EPSP synthase, an enzyme in this pathway. It kills plants but has low direct toxicity to the same enzyme in humans, because we do not have it. A whole pathway absent in one kingdom becomes a selective target.
+      real-drug-anchor:
+        title: Shikimic acid itself as a drug starting material
+        body: |
+          **Shikimic acid** extracted from **star anise** (*Illicium verum*) was the original starting material for **oseltamivir** (an anti-influenza drug). During flu pandemics, demand for star anise rose sharply; producers later developed fermentation routes using engineered *E. coli*.
+
+          A plant pathway intermediate became a strategic medicine supply.
+    build:
+      title: Pathway tree
+      brief: Draw a tree with the shikimic acid pathway as the trunk and branches leading to eight plant compounds studied this semester, each with its source plant.
+    misconceptions:
+      - Secondary metabolites are unimportant waste products
+      - All aromatic compounds in plants come only from the shikimic pathway
+    evidence:
+      look_for: [separates primary and secondary metabolites, traces products to shikimate]
+
+  - title: Acetate pathways and amino acid pathways
+    type: [T1, null]
+    learn:
+      rule:
+        title: Two more routes
+        body: |
+          **Acetate-malonate pathway**: acetyl-CoA + malonyl-CoA units join head-to-tail → **polyketides** → fatty acids, **anthraquinones** (senna, aloe), and the A-ring of flavonoids.
+
+          **Mevalonate pathway** (and the plastid **MEP pathway**): acetyl-CoA → HMG-CoA → **mevalonic acid** → **isopentenyl pyrophosphate (IPP, C₅)**. C₅ units join to form **terpenoids**: monoterpenes C₁₀ (citral, menthol), sesquiterpenes C₁₅ (artemisinin), diterpenes C₂₀ (taxol), triterpenes C₃₀ (glycyrrhizin) and **steroids** (cardiac glycosides, diosgenin).
+
+          **Amino acid pathways** give **alkaloids**, usually keeping the nitrogen:
+
+          - Ornithine → tropane alkaloids (atropine), nicotine
+          - Lysine → piperidine alkaloids (lobeline)
+          - Tyrosine → isoquinoline alkaloids (morphine, codeine, papaverine)
+          - Tryptophan → indole alkaloids (reserpine, vincristine, quinine)
+      predict:
+        title: Count the carbons
+        body: |
+          Citral has 10 carbons; artemisinin has 15; glycyrrhetinic acid (the aglycone of glycyrrhizin) has 30. Predict how many C₅ units (IPP) each is built from, and which terpene class each belongs to.
+      reveal-compare:
+        title: Isoprene arithmetic
+        body: |
+          - Citral: 2 units → **monoterpene**.
+          - Artemisinin: 3 units → **sesquiterpene** (lactone with a peroxide bridge).
+          - Glycyrrhetinic acid: 6 units → **triterpene**.
+
+          This **isoprene rule** lets you sort thousands of terpenoids. Similarly, the nitrogen-containing ring of an alkaloid often reveals the amino acid it came from.
+      vary-one-group:
+        title: Same pathway in humans
+        body: |
+          Humans use the **mevalonate pathway** to make cholesterol. **Statins** block HMG-CoA reductase, the same step plants use to start terpenoids.
+
+          Plants also make **sterols** by this route, and some (diosgenin from *Dioscorea*) were historically converted chemically into steroid hormones and contraceptives.
+      real-drug-anchor:
+        title: Medicines from each pathway
+        body: |
+          | Pathway | Medicine | Plant |
+          |---|---|---|
+          | Acetate-malonate | Sennosides (laxative) | Senna |
+          | Mevalonate (terpenoid) | Artemisinin (antimalarial) | *Artemisia annua* |
+          | Mevalonate (steroid) | Digoxin (heart failure) | *Digitalis lanata* |
+          | Amino acid (tyrosine) | Morphine (pain) | Opium poppy |
+          | Amino acid (tryptophan) | Vincristine (leukaemia) | *Catharanthus roseus* |
+    build:
+      title: Biogenetic classification table
+      brief: Classify fifteen plant drugs from this course by biosynthetic pathway, showing the precursor and the key structural clue for each.
+    misconceptions:
+      - Terpenoids contain nitrogen
+      - All alkaloids come from the same amino acid
+    evidence:
+      look_for: [applies isoprene rule, links alkaloid to amino acid precursor]
+
+  - title: Radioactive isotopes in biogenetic studies, pathway prediction tools and CRISPR/Cas9
+    type: [T1, T10]
+    learn:
+      rule:
+        title: Tracing how plants build molecules
+        body: |
+          To prove a pathway, scientists **feed a labelled precursor** and see where the label ends up.
+
+          - **Radioactive isotopes**: ¹⁴C, ³H (tritium), ³²P, ³⁵S. Detected by scintillation counting or autoradiography.
+          - **Stable isotopes**: ¹³C, ¹⁵N, ²H. Detected by **NMR** and **mass spectrometry**; safer and show the exact atom position.
+
+          Methods: **precursor-product sequence** (feed, harvest at intervals), **competitive feeding** (two possible precursors), **grafting**, and studies with **isolated enzymes** or mutants.
+      predict:
+        title: Design a feeding experiment
+        body: |
+          You suspect that morphine in the opium poppy comes from tyrosine. Predict what you would feed, how you would label it, what you would isolate, and what result would support your idea. Which result would argue against it?
+      reveal-compare:
+        title: How it was done
+        body: |
+          Feed **¹⁴C-labelled tyrosine** to poppy plants; after some days isolate morphine, purify it to constant radioactivity, and degrade it chemically to locate the labelled carbon. Finding the label at the predicted positions supports tyrosine as precursor. No label, or label scattered randomly (after the tyrosine was broken down and recycled), would not support it.
+
+          Today the same question is answered with ¹³C-tyrosine and NMR, or by identifying each enzyme gene.
+      vary-one-group:
+        title: Pathway prediction tools and gene editing
+        body: |
+          - **Databases and tools** (KEGG, PlantCyc, plantiSMASH) predict pathways and find clusters of biosynthetic genes from a plant's genome sequence.
+          - **CRISPR/Cas9**: a guide RNA directs the Cas9 enzyme to cut a specific gene. Knocking out a suspected pathway gene and seeing the product disappear **confirms** that gene's role. Editing can also **increase** yields, for example of artemisinin in *Artemisia*, or block unwanted compounds.
+
+          Gene tools have replaced much isotope work, but feeding studies are still used to confirm intermediates.
+      real-drug-anchor:
+        title: From pathway to factory
+        body: |
+          Once a pathway's genes are known, they can be moved into microbes. **Semi-synthetic artemisinin**: engineered yeast produces artemisinic acid, which is chemically converted to artemisinin, giving a supply that does not depend on harvests.
+
+          Safety note: radioactive tracer work needs licensed facilities under the Atomic Energy Regulatory Board (AERB) in India.
+    build:
+      title: Two-way experiment plan
+      brief: Plan one isotope feeding experiment and one CRISPR knockout experiment to test the same pathway step for a plant drug of your choice, listing expected results and how each would be detected.
+    misconceptions:
+      - Only radioactive isotopes can trace pathways
+      - CRISPR adds foreign genes to every edited plant
+    evidence:
+      look_for: [designs feeding with correct controls, explains CRISPR knockout logic]
+
+- n: 2
+  title: Primary metabolites
+  hours: 12
+  topics:
+  - title: Carbohydrate drugs - acacia, agar, tragacanth and honey
+    type: [T6, T4]
+    learn:
+      observe-describe:
+        title: Look, touch, smell
+        body: |
+          | Drug | Biological source | Family | What you see |
+          |---|---|---|---|
+          | **Acacia** (gum arabic) | Dried gummy exudate of *Acacia senegal* (*Senegalia senegal*) | Fabaceae | Round or ovoid tears, cracked surface, whitish-yellow |
+          | **Agar** | Dried colloidal extract of red algae *Gelidium*, *Gracilaria* | Gelidiaceae, Gracilariaceae | Thin translucent strips or powder |
+          | **Tragacanth** | Dried gummy exudate of *Astragalus gummifer* | Fabaceae | Flat ribbon-like flakes with ridges |
+          | **Honey** | Sugary secretion stored by honeybee *Apis mellifera* and others | Apidae | Thick, sweet, yellow-brown liquid |
+
+          Record colour, shape, size, odour and taste for each in your practical book.
+      compare-lookalikes:
+        title: Telling gums apart
+        body: |
+          All three plant products swell or dissolve in water and are used as suspending agents, but they differ:
+
+          - **Acacia** dissolves almost completely to a clear, sticky, **low-viscosity** solution; contains an **oxidase enzyme**.
+          - **Tragacanth** swells to a **highly viscous** gel (its insoluble part, **bassorin**, swells; **tragacanthin** dissolves).
+          - **Agar** does not dissolve in cold water; it dissolves in **boiling water** and sets to a **firm gel** on cooling (1–1.5%).
+
+          Viscosity, solubility and gelling behaviour are quick first clues.
+      identify-by-key:
+        title: Identification tests
+        body: |
+          - **Agar**: with iodine solution → **crimson to deep violet**; with **ruthenium red** → pink (agar is a sulphated galactan).
+          - **Acacia**: aqueous solution with **lead subacetate** → white precipitate; the **oxidase** test confirms acacia's enzyme.
+          - **Tragacanth**: heat with **20% NaOH** → **canary-yellow** colour; with ferric chloride → deep yellow precipitate.
+          - **Honey**: Benedict's positive (reducing sugars); **Fiehe's test** detects added artificial invert sugar (resorcinol + HCl → cherry-red = adulterated).
+
+          Follow your BP210P manual for exact reagents and quantities.
+      confirm-test:
+        title: Uses and cautions
+        body: |
+          - **Acacia**: suspending agent, emulsifier, tablet binder. Its oxidase can destroy easily oxidised drugs (adrenaline, morphine, phenol) unless heated to inactivate it.
+          - **Tragacanth**: suspending agent for insoluble powders, emulsifier, binder.
+          - **Agar**: bulk laxative, microbial culture media, suspending agent.
+          - **Honey**: demulcent and vehicle in cough syrups and linctuses; wound dressing (medical-grade honey). Honey must **not be given to infants under one year** because it may carry *Clostridium botulinum* spores.
+    build:
+      title: Gum identification key
+      brief: Build a dichotomous identification key for acacia, agar, tragacanth and honey using appearance, solubility, viscosity and one chemical test each, and verify it on your practical samples.
+    misconceptions:
+      - Agar dissolves in cold water like acacia
+      - Honey is safe for all ages
+    evidence:
+      lab: [BP210P-1]
+      look_for: [records macroscopic features, uses confirmatory tests, states acacia oxidase caution]
+
+  - title: Proteins and enzymes - gelatin, casein and proteolytic enzymes
+    type: [T6, T1]
+    learn:
+      observe-describe:
+        title: Sources and appearance
+        body: |
+          - **Gelatin**: obtained by partial hydrolysis of **collagen** from animal skin, tendons and bones. Faintly yellow sheets, flakes or powder; swells in cold water, dissolves in hot water, sets to a gel on cooling. **Type A** (acid-processed, isoelectric point about 7–9) and **Type B** (alkali-processed, isoelectric point about 4.7–5.2).
+          - **Casein**: the main protein of milk (about 80% of milk protein), precipitated by acid at pH about 4.6. White amorphous powder.
+          - **Proteolytic enzymes**: papain from unripe papaya latex (*Carica papaya*, Caricaceae); bromelain from pineapple stem (*Ananas comosus*, Bromeliaceae); serratiopeptidase from the bacterium *Serratia marcescens*; pepsin from pig or cattle stomach lining; streptokinase from β-haemolytic streptococci; urokinase from human urine or kidney cell cultures.
+      compare-lookalikes:
+        title: Similar proteins, different jobs
+        body: |
+          | Enzyme | Main use |
+          |---|---|
+          | Papain, bromelain, pepsin | Digestive aids; papain as a meat tenderiser; bromelain for wound debridement |
+          | Serratiopeptidase | Marketed as anti-inflammatory; clinical evidence is limited |
+          | Streptokinase, urokinase | Thrombolytics: dissolve blood clots in MI and pulmonary embolism |
+
+          Streptokinase is a bacterial protein and can cause **allergic reactions** and **antibodies** that block repeat use; urokinase is human-derived and less antigenic.
+      identify-by-key:
+        title: Tests for gelatin and casein
+        body: |
+          - **Gelatin**: with **tannic acid** → buff precipitate; with **picric acid** → yellow precipitate; heat with soda lime → **ammonia** smell (nitrogen present). Biuret positive.
+          - **Casein**: biuret positive (violet); **Millon's test** positive (tyrosine); precipitates at its isoelectric point with dilute acetic acid.
+          - **Enzymes**: tested by **activity assays**: papain and pepsin digest a protein substrate (milk clotting or casein digestion), measured under set conditions.
+      confirm-test:
+        title: Gelatin in pharmacy
+        body: |
+          Gelatin is everywhere in dosage forms: **hard and soft capsule shells**, **glycero-gelatin** suppository and pessary bases, **absorbable gelatin sponges** (to stop bleeding in surgery), and as a **plasma expander** (modified gelatin).
+
+          Patients may ask whether capsules contain animal gelatin for religious or vegetarian reasons; **HPMC (vegetarian) capsules** are an alternative, and pharmacists should check the product information.
+    build:
+      title: Protein-in-pharmacy chart
+      brief: Make a chart of gelatin, casein and six proteolytic enzymes listing source, one identity test or assay, one pharmaceutical use, and one caution.
+    misconceptions:
+      - All gelatin is the same regardless of processing
+      - Streptokinase can be given repeatedly without risk
+    evidence:
+      lab: [BP207P-1]
+      look_for: [names sources correctly, uses protein tests, links gelatin types to uses]
+
+  - title: Lipids - castor oil, olive oil, cocoa butter, wool fat and beeswax
+    type: [T6, T4]
+    learn:
+      observe-describe:
+        title: Five lipid drugs
+        body: |
+          | Drug | Source | Family | Key constituent |
+          |---|---|---|---|
+          | **Castor oil** | Seeds of *Ricinus communis* | Euphorbiaceae | Ricinolein (glyceride of **ricinoleic acid**, about 85–90%) |
+          | **Olive oil** | Ripe fruit of *Olea europaea* | Oleaceae | Triolein (**oleic acid** 55–83%) |
+          | **Cocoa butter** (theobroma oil) | Roasted seeds of *Theobroma cacao* | Malvaceae (Sterculiaceae) | Mixed glycerides of stearic, palmitic, oleic acids |
+          | **Wool fat** (anhydrous lanolin) | Purified fat from sheep's wool, *Ovis aries* | Bovidae | Esters of **cholesterol** and lanosterol |
+          | **Beeswax** | Honeycomb of *Apis mellifera* | Apidae | Myricyl palmitate (a wax ester) |
+
+          Fixed oils and fats are esters of glycerol; waxes are esters of long-chain alcohols.
+      compare-lookalikes:
+        title: Telling the oils and fats apart
+        body: |
+          - **Castor oil** is unusually **viscous** and, unlike most fixed oils, is **soluble in alcohol** (because of the OH group on ricinoleic acid).
+          - **Olive oil** is a **non-drying** oil and gives a positive **elaidin test** (sodium nitrite + nitric acid converts liquid oleic esters to solid elaidic esters).
+          - **Cocoa butter** is solid at room temperature but **melts at about 30–35 °C**, just below body temperature.
+          - **Wool fat** absorbs about **twice its weight of water**; beeswax does not.
+      identify-by-key:
+        title: Chemical tests
+        body: |
+          - **Castor oil**: soluble in an equal volume of ethanol; high **acetyl value**.
+          - **Olive oil**: elaidin test positive.
+          - **Wool fat**: dissolve in chloroform, add acetic anhydride and conc. H₂SO₄ (**Liebermann-Burchard** test) → green colour (cholesterol).
+          - **Beeswax**: saponification and acid values confirm identity and detect adulteration with paraffin wax or fats.
+
+          Pharmacopoeial constants (acid, iodine, saponification values) are the quantitative identity check.
+      confirm-test:
+        title: Uses and formulation cautions
+        body: |
+          - **Castor oil**: stimulant purgative (ricinoleic acid); its derivative **polyoxyl 35 castor oil** solubilises drugs in injections but can cause anaphylaxis. The seeds contain toxic **ricin**, removed during processing.
+          - **Olive oil**: emollient, ear-wax softener, vehicle for oily injections.
+          - **Cocoa butter**: **suppository base**. It is **polymorphic**: overheating gives unstable low-melting forms, so suppositories fail to set. Melt gently below about 36 °C.
+          - **Wool fat**: water-in-oil ointment bases; a known contact allergen.
+          - **Beeswax**: stiffening agent; with borax forms the emulsifier in cold cream.
+    build:
+      title: Lipid excipient selector
+      brief: For four formulation needs (suppository, water-in-oil ointment, oily injection vehicle, stiff cream), choose the best lipid from this topic, justify with its properties, and list one test to confirm its identity.
+    misconceptions:
+      - All fixed oils are insoluble in alcohol
+      - Cocoa butter can be melted at any temperature without effect
+    evidence:
+      lab: [BP210P-2]
+      look_for: [uses solubility and melting clues, explains cocoa butter polymorphism]
+
+- n: 3
+  title: Secondary metabolites
+  hours: 12
+  topics:
+  - title: Alkaloid drugs - vinca, rauwolfia and opium
+    type: [T6, T3]
+    learn:
+      observe-describe:
+        title: Three alkaloid drugs
+        body: |
+          **Alkaloids** are nitrogen-containing, usually basic, often bitter plant compounds with strong effects on the body.
+
+          | Drug | Source | Family | Main alkaloids |
+          |---|---|---|---|
+          | **Vinca** (periwinkle, *nithyakalyani*) | Whole plant of *Catharanthus roseus* | Apocynaceae | **Vinblastine, vincristine** (dimeric indole), vindoline, catharanthine |
+          | **Rauwolfia** (sarpagandha) | Dried roots of *Rauvolfia serpentina* | Apocynaceae | **Reserpine**, ajmaline, serpentine |
+          | **Opium** | Air-dried latex from unripe capsules of *Papaver somniferum* | Papaveraceae | **Morphine** (about 10%), codeine, thebaine, papaverine, noscapine |
+      compare-lookalikes:
+        title: Rauwolfia and its substitutes
+        body: |
+          *R. serpentina* roots are often adulterated with or substituted by *R. tetraphylla* and *R. vomitoria*, which have different alkaloid profiles. Clues: root diameter, bark colour, the type and amount of starch and the presence of fibres in the powder, and a **TLC fingerprint** against reference reserpine.
+
+          Rauwolfia is **threatened in the wild**; cultivated sources are encouraged by India's National Medicinal Plants Board. In the TS of a **vinca leaf** (BP210P), record the epidermis, palisade and spongy layers, midrib vascular bundle and trichomes.
+      identify-by-key:
+        title: Identification
+        body: |
+          - **General alkaloid tests**: Dragendorff's (orange), Mayer's (cream), Wagner's (reddish-brown), Hager's (yellow) precipitates.
+          - **Opium**: **meconic acid test**: aqueous extract + ferric chloride → **deep red** colour that is **not discharged** by mercuric chloride (unlike thiocyanate).
+          - **Rauwolfia**: reserpine gives a violet-red colour with vanillin in acetic acid and HCl; powder shows **fluorescence** under UV.
+          - **Vinca alkaloids**: confirmed by TLC/HPLC against reference standards (they are present in very small amounts, around 0.0002% of dry leaf for vincristine).
+      confirm-test:
+        title: Uses and legal controls
+        body: |
+          - **Vincristine and vinblastine** block microtubules (mitotic spindle) → used in leukaemias and lymphomas. **Vincristine is fatal if given into the spinal canal**: syringes are labelled "For intravenous use only, fatal if given by other routes".
+          - **Reserpine** depletes noradrenaline stores; once an antihypertensive, now limited by depression and other side effects. **Ajmaline** is an antiarrhythmic.
+          - **Morphine** (severe pain), **codeine** (cough, mild pain), **papaverine** (smooth muscle relaxant), **noscapine** (cough).
+
+          Opium cultivation in India is licensed and controlled under the **NDPS Act, 1985**; pharmacies keep strict records of narcotic drugs.
+    build:
+      title: Alkaloid monograph cards
+      brief: Write monograph cards for vinca, rauwolfia and opium with source, family, macroscopy, chief alkaloids, one identity test, uses and one safety or legal point.
+    misconceptions:
+      - All alkaloids are poisons with no medical use
+      - Vincristine can be given by any injection route
+    evidence:
+      lab: [BP210P-4]
+      look_for: [names chief alkaloids, uses meconic acid test, states vincristine route warning]
+
+  - title: Volatile oil drugs - lemongrass, clove, cinnamon and fennel
+    type: [T6, T1]
+    learn:
+      observe-describe:
+        title: Four aromatic drugs
+        body: |
+          | Drug | Source | Family | Main constituent |
+          |---|---|---|---|
+          | **Lemongrass** | Leaves of *Cymbopogon flexuosus* (East Indian) and *C. citratus* (West Indian) | Poaceae | **Citral** (70–85%) |
+          | **Clove** | Dried flower buds of *Syzygium aromaticum* | Myrtaceae | Volatile oil 15–20%, mostly **eugenol** (70–90%) |
+          | **Cinnamon** | Dried inner bark of *Cinnamomum verum* (*C. zeylanicum*) | Lauraceae | **Cinnamaldehyde** (60–75%), eugenol |
+          | **Fennel** | Dried ripe fruits (cremocarps) of *Foeniculum vulgare* | Apiaceae | **Anethole** (50–60%), fenchone |
+
+          Note smell, taste, colour and shape; volatile oils evaporate at room temperature and give the drug its odour.
+      compare-lookalikes:
+        title: Cinnamon versus cassia
+        body: |
+          **Ceylon cinnamon** (*C. verum*) is thin, paper-like quills packed one inside another, light brown, cork removed, sweet aroma. **Cassia** (*C. cassia*) is thick, single rough quills, darker, often with cork.
+
+          Cassia contains much more **coumarin**, which can harm the liver at high regular intake. Many "cinnamon" powders sold in markets are cassia: a good topic for your field-collected sample evaluation (BP210P-16).
+      identify-by-key:
+        title: Microscopy and tests
+        body: |
+          - **Clove**: powder shows **oil glands**, small **triangular pollen grains** (diagnostic), calcium oxalate clusters; alcoholic extract + ferric chloride → **blue** (phenolic eugenol).
+          - **Cinnamon**: TS of bark shows **sclereids** and phloem fibres; with phloroglucinol-HCl, lignified cells turn **red**; mucilage and starch present.
+          - **Fennel**: TS of mericarp shows **vittae** (oil ducts; usually 4 on the dorsal side and 2 on the commissural side); powder shows the **"parquetry" layer** of the inner epidermis, a classic Apiaceae feature.
+          - **Lemongrass oil**: citral confirmed by TLC (BP210P-11) and GC.
+      confirm-test:
+        title: Uses
+        body: |
+          - **Clove oil**: dental pain relief and antiseptic (eugenol is in dental cements with zinc oxide); carminative.
+          - **Cinnamon**: carminative, flavouring, mild antimicrobial.
+          - **Fennel**: carminative (gripe water), flavouring, mild expectorant.
+          - **Lemongrass oil**: perfumery, insect repellents; citral is the starting material for **ionones** and **vitamin A** synthesis. Kerala is a major producer.
+
+          Volatile oils are isolated by **hydro- or steam distillation** (Clevenger apparatus) and stored in full, tightly closed, light-resistant containers.
+    build:
+      title: Spice identification kit
+      brief: Make an identification kit sheet for clove, cinnamon, cassia and fennel with macroscopic features, two microscopic markers and one chemical test each, and test a market sample against it.
+    misconceptions:
+      - Cassia and Ceylon cinnamon are identical
+      - Volatile oils are fixed oils that smell
+    evidence:
+      lab: [BP210P-5, BP210P-6, BP210P-7, BP210P-11]
+      look_for: [names diagnostic microscopy, distinguishes cinnamon from cassia]
+
+  - title: Tannin drugs - myrobalans, catechu and pomegranate
+    type: [T6, T1]
+    learn:
+      observe-describe:
+        title: Astringent drugs
+        body: |
+          **Tannins** are polyphenols that bind and precipitate proteins, giving an **astringent** (puckering) feel.
+
+          | Drug | Source | Family | Main constituents |
+          |---|---|---|---|
+          | **Myrobalans** (*kadukkai*, haritaki) | Dried ripe fruits of *Terminalia chebula* | Combretaceae | Chebulinic and chebulagic acids (hydrolysable tannins) |
+          | **Black catechu** (*kattha*) | Extract of heartwood of *Senegalia catechu* (*Acacia catechu*) | Fabaceae | Catechin, catechutannic acid |
+          | **Pale catechu** (gambier) | Extract of leaves of *Uncaria gambir* | Rubiaceae | Catechins |
+          | **Pomegranate** | Fruit rind and bark of *Punica granatum* | Lythraceae | Punicalagins, ellagic acid; bark alkaloids (pelletierine) |
+      compare-lookalikes:
+        title: Hydrolysable versus condensed tannins
+        body: |
+          | | Hydrolysable | Condensed (proanthocyanidins) |
+          |---|---|---|
+          | Made of | Gallic or ellagic acid esters of sugar | Flavan-3-ol (catechin) units |
+          | On acid hydrolysis | Gallic/ellagic acid + sugar | Red insoluble **phlobaphenes** |
+          | Ferric chloride | **Blue-black** | **Green-black** |
+          | Examples | Myrobalan, pomegranate | Catechu |
+      identify-by-key:
+        title: Tests
+        body: |
+          - **General tannin tests**: ferric chloride (blue- or green-black); **gelatin solution** → precipitate; lead acetate → precipitate; **Goldbeater's skin test** (skin turns brown and does not wash off).
+          - **Catechu**: **matchstick test**: dip a matchstick in catechu solution, dry, moisten with conc. HCl and warm near a flame → **pink to red** (catechin reacting with the lignin of the wood).
+      confirm-test:
+        title: Uses
+        body: |
+          - **Myrobalan**: one of the three fruits of **Triphala**; astringent, mild laxative in Ayurveda; also used in tanning and dyeing.
+          - **Catechu**: astringent in diarrhoea and sore throat lozenges; used with betel leaf.
+          - **Pomegranate rind**: astringent for diarrhoea; bark historically for tapeworm.
+
+          Tannins also cause **incompatibilities**: they precipitate alkaloids, gelatin and iron salts, so they should not be mixed with these in liquid formulations.
+    build:
+      title: Tannin class test record
+      brief: Run ferric chloride, gelatin and matchstick tests on myrobalan, catechu and pomegranate rind, record results, and classify each tannin as hydrolysable or condensed with reasons.
+    misconceptions:
+      - All tannins give the same colour with ferric chloride
+      - Tannins can be mixed freely with alkaloid salts in liquid medicines
+    evidence:
+      lab: [BP210P-3]
+      look_for: [classifies tannin type, performs matchstick test, notes incompatibility]
+
+  - title: Resin drugs - guggul and asafoetida
+    type: [T6, null]
+    learn:
+      observe-describe:
+        title: Oleo-gum-resins
+        body: |
+          **Resins** are complex mixtures of terpenoid acids, alcohols and esters, insoluble in water but soluble in alcohol. Many occur with gums and volatile oils as **oleo-gum-resins**.
+
+          | Drug | Source | Family | Key constituents |
+          |---|---|---|---|
+          | **Guggul** | Oleo-gum-resin from the bark of *Commiphora wightii* (*C. mukul*) | Burseraceae | **Guggulsterones E and Z** |
+          | **Asafoetida** (*perungayam*, hing) | Oleo-gum-resin from roots and rhizomes of *Ferula assa-foetida*, *F. foetida* | Apiaceae | Resin (ferulic acid esters), gum, **volatile oil with sulphur compounds** (disulphides) |
+
+          Asafoetida has an intense, garlic-like smell from its sulphur compounds.
+      compare-lookalikes:
+        title: Market asafoetida is often compounded
+        body: |
+          Pure asafoetida occurs as tears or masses that are yellowish-white when fresh and turn pinkish-brown on exposure. Most kitchen "hing" is **compounded asafoetida**: resin mixed with gum arabic, wheat or rice flour and sometimes turmeric.
+
+          Adulterants to look for: excess starch (blue with iodine), gum arabic, sand (high ash), other resins. Guggul may be adulterated with other *Commiphora* resins.
+      identify-by-key:
+        title: Tests
+        body: |
+          - **Asafoetida**: boil a little with HCl, filter, add **ammonia** → **blue fluorescence** under UV (umbelliferone). A fresh fracture with conc. H₂SO₄ gives a red-brown colour. Determine **total ash** and **alcohol-soluble extractive** to judge purity.
+          - **Guggul**: TLC or HPLC for guggulsterones against a reference standard; alcohol-soluble extractive value.
+          - **General resin test**: pour an alcoholic extract into water → **turbidity or precipitate** as the resin separates.
+      confirm-test:
+        title: Uses and cautions
+        body: |
+          - **Asafoetida**: carminative, flavour; traditionally for flatulence and colic.
+          - **Guggul**: used in Ayurveda for joint pain, obesity and high cholesterol; clinical trials on lowering cholesterol have given mixed results. It may interact with thyroid and anticoagulant medicines.
+
+          *C. wightii* is **critically endangered** from over-tapping; sustainable sourcing matters.
+    build:
+      title: Hing purity test
+      brief: Evaluate two market asafoetida samples using appearance, starch test, ash value, alcohol-soluble extractive and the umbelliferone fluorescence test, and report which is closer to pharmacopoeial quality.
+    misconceptions:
+      - All market hing is pure asafoetida
+      - Resins dissolve in water
+    evidence:
+      lab: [BP210P-3, BP210P-16]
+      look_for: [detects adulteration, performs umbelliferone test]
+
+  - title: Glycoside drugs - senna, liquorice and digitalis
+    type: [T6, T3]
+    learn:
+      observe-describe:
+        title: Three glycoside drugs
+        body: |
+          A **glycoside** = sugar (glycone) + non-sugar part (**aglycone**). The aglycone usually decides the action.
+
+          | Drug | Source | Family | Glycosides |
+          |---|---|---|---|
+          | **Senna** | Dried leaflets of *Senna alexandrina* (*Cassia angustifolia*, Tinnevelly senna) | Fabaceae | **Sennosides A and B** (dianthrone, anthraquinone type) |
+          | **Liquorice** (*athimathuram*) | Dried roots and stolons of *Glycyrrhiza glabra* | Fabaceae | **Glycyrrhizin** (triterpenoid saponin), flavonoids |
+          | **Digitalis** | Dried leaves of *Digitalis purpurea* (and *D. lanata* for digoxin) | Plantaginaceae | **Cardiac glycosides**: digitoxin, gitoxin (digoxin from *D. lanata*) |
+
+          **Tinnevelly senna** is cultivated in southern Tamil Nadu around Tirunelveli and Thoothukudi.
+      compare-lookalikes:
+        title: Senna and its adulterants
+        body: |
+          Tinnevelly senna leaflets are larger, unequal at the base, with paracytic stomata and warty unicellular trichomes. Alexandrian senna leaflets are smaller and more lanceolate.
+
+          Adulterants include **Cassia obovata** (leaflets rounded at the tip) and argel leaves (*Solenostemma argel*). Microscopy (stomatal index, vein-islet number) and TLC of sennosides confirm identity. In BP210P you also examine a **liquorice root** TS: look for cork, fibre groups with **crystal sheaths** (prisms of calcium oxalate), medullary rays and xylem vessels.
+      identify-by-key:
+        title: Chemical tests
+        body: |
+          - **Senna**: **Borntrager's test**: extract with chloroform (or benzene), separate, shake with dilute ammonia → **pink-red** ammonia layer (free anthraquinones). **Modified Borntrager's**: hydrolyse first with FeCl₃ and HCl for C-glycosides.
+          - **Liquorice**: with 80% H₂SO₄ → **orange-yellow**; sweet taste; froth test (saponin).
+          - **Digitalis**: **Keller-Kiliani test** (deoxysugar): extract in glacial acetic acid with a trace of FeCl₃, underlay conc. H₂SO₄ → **reddish-brown ring** at the junction, upper layer turns bluish-green. **Legal's test** (unsaturated lactone): sodium nitroprusside + NaOH → **pink-red**.
+      confirm-test:
+        title: Uses and dangers
+        body: |
+          - **Senna**: stimulant laxative; sennosides are converted by colon bacteria to the active rhein anthrone; acts in 6–12 hours. Not for long-term daily use without advice.
+          - **Liquorice**: demulcent, expectorant, flavouring; glycyrrhizin is about 50 times sweeter than sugar. Large amounts cause **pseudo-aldosteronism** (high BP, low potassium), dangerous with digoxin or diuretics.
+          - **Digitalis / digoxin**: increases force of heart contraction (inhibits Na⁺/K⁺-ATPase). **Narrow therapeutic index**: toxicity (nausea, visual changes, arrhythmias) is more likely with **low potassium**, kidney impairment and many interacting drugs. Levels are monitored.
+    build:
+      title: Glycoside test panel
+      brief: Perform and photograph Borntrager's, Keller-Kiliani and the liquorice sulphuric acid test, explain which part of each molecule each test detects, and add one clinical safety point per drug.
+    misconceptions:
+      - The sugar part of a glycoside causes its effect
+      - Herbal liquorice is safe in any amount
+    evidence:
+      lab: [BP210P-9, BP210P-14]
+      look_for: [performs glycoside tests, links aglycone to action, explains digoxin-potassium risk]
+
+  - title: Phenylpropanoid and flavonoid drugs - green tea, ginkgo and flax seed
+    type: [T6, T1]
+    learn:
+      observe-describe:
+        title: Three phenolic drugs
+        body: |
+          | Drug | Source | Family | Key constituents |
+          |---|---|---|---|
+          | **Green tea** | Unfermented dried leaves of *Camellia sinensis* | Theaceae | **Catechins** (especially **EGCG**), caffeine (2–4%) |
+          | **Ginkgo** | Dried leaves of *Ginkgo biloba* | Ginkgoaceae | **Flavonol glycosides** (quercetin, kaempferol), **terpene lactones** (ginkgolides, bilobalide) |
+          | **Flax seed** (linseed, *ali vithai*) | Dried ripe seeds of *Linum usitatissimum* | Linaceae | **α-Linolenic acid** (omega-3) in the oil, **lignans** (SDG), mucilage |
+
+          Green tea is steamed or pan-fired soon after picking to inactivate oxidising enzymes; black tea is fermented (oxidised), converting catechins to theaflavins.
+      compare-lookalikes:
+        title: Standardised versus raw
+        body: |
+          Raw ginkgo leaves contain **ginkgolic acids**, which are allergenic. Medicinal ginkgo uses a **standardised extract** (for example, about 24% flavone glycosides and 6% terpene lactones, with ginkgolic acids limited to very low levels). A capsule of powdered leaf is not equivalent.
+
+          Similarly, green tea extracts are standardised for EGCG content; highly concentrated extracts have been linked to liver injury, unlike drinking the tea.
+      identify-by-key:
+        title: Tests
+        body: |
+          - **Flavonoids**: **Shinoda test** (magnesium turnings + conc. HCl → pink to red); alkaline reagent (yellow with NaOH, fading with acid).
+          - **Caffeine**: **murexide test** (evaporate with HCl and KClO₃, then ammonia → purple). You isolate caffeine from tea in BP210P-12.
+          - **Flax seed**: swells strongly in water (mucilage; swelling index); oil has a high **iodine value** (drying oil).
+      confirm-test:
+        title: Uses and interactions
+        body: |
+          - **Green tea**: antioxidant; beverage; caffeine stimulant.
+          - **Ginkgo**: used for memory and circulation problems, with weak evidence. **Bleeding risk** with warfarin, aspirin and other anticoagulants; stop before surgery.
+          - **Flax seed**: bulk laxative (take with plenty of water), omega-3 source for vegetarians. Contains small amounts of cyanogenic glycosides, so it is eaten in moderate amounts and usually cooked or ground.
+    build:
+      title: Herbal interaction checker
+      brief: Prepare a pharmacy reference card for green tea extract, ginkgo and flax seed listing standardisation markers, uses, and interactions with common prescription medicines.
+    misconceptions:
+      - Herbal extracts are always safe because they are natural
+      - Ginkgo leaf powder equals a standardised ginkgo extract
+    evidence:
+      lab: [BP210P-12, BP210P-13]
+      look_for: [names standardisation markers, flags anticoagulant interaction]
+
+  - title: Iridoids, other terpenoids and naphthoquinones - gentian and artemisia
+    type: [T6, T3]
+    learn:
+      observe-describe:
+        title: Bitter and antimalarial drugs
+        body: |
+          | Drug | Source | Family | Key constituents |
+          |---|---|---|---|
+          | **Gentian** | Dried rhizomes and roots of *Gentiana lutea* | Gentianaceae | **Secoiridoid bitter glycosides**: gentiopicroside, **amarogentin** (among the most bitter natural compounds) |
+          | **Artemisia** (sweet wormwood) | Dried leaves and flowering tops of *Artemisia annua* | Asteraceae | **Artemisinin**: sesquiterpene lactone with an **endoperoxide bridge** |
+
+          **Naphthoquinones** are coloured compounds such as **lawsone** (henna, *Lawsonia inermis*) and **plumbagin** (*Plumbago zeylanica*, *chitrakam*).
+      compare-lookalikes:
+        title: Not every Artemisia is the same
+        body: |
+          Many *Artemisia* species grow in India (*A. vulgaris*, *A. nilagirica*, *A. absinthium*), but only *A. annua* contains useful amounts of **artemisinin**, and its content varies widely with variety and harvest time (often 0.1–1% of dry leaf).
+
+          Gentian is bitter and yellow-brown in section; its bitterness is measured as a **bitterness value** against quinine as reference.
+      identify-by-key:
+        title: Tests
+        body: |
+          - **Gentian**: **bitterness value** test; TLC for gentiopicroside.
+          - **Artemisinin**: TLC with a vanillin-sulphuric acid or anisaldehyde spray and heating; HPLC for content. The peroxide bridge can be shown by its reaction with iodide (liberates iodine).
+          - **Naphthoquinones**: Borntrager-type test (red-violet colour with alkali).
+      confirm-test:
+        title: Uses
+        body: |
+          - **Gentian**: bitter tonic to stimulate appetite and digestion.
+          - **Artemisinin derivatives** (artesunate, artemether) are the backbone of treatment for **falciparum malaria**, always given as **artemisinin-based combination therapy (ACT)** to prevent resistance (for example artemether-lumefantrine). Artemisinin was discovered by **Tu Youyou** from a traditional Chinese text (Nobel Prize 2015).
+          - **Lawsone** gives henna its red-brown dye; **plumbagin** is studied for anticancer and antimicrobial activity.
+    build:
+      title: From plant to ACT timeline
+      brief: Make a timeline from Artemisia annua leaf to an ACT tablet, including extraction, semi-synthesis, the role of the peroxide bridge, and why monotherapy is avoided.
+    misconceptions:
+      - Artemisinin can be used alone to treat malaria
+      - All Artemisia species contain artemisinin
+    evidence:
+      look_for: [names artemisinin structure feature, explains ACT rationale]
+
+- n: 4
+  title: Extraction methods for medicinal plants
+  hours: 12
+  topics:
+  - title: Conventional extraction methods
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Why the method matters
+        body: |
+          The goal of extraction is to get the **active constituents** out of the plant into a solvent, in good yield, without destroying them, and with as few unwanted substances as possible.
+
+          The right method depends on: the **tissue** (soft leaf or hard bark), the **stability** of the constituent (heat-sensitive or not), the **solvent** (water, ethanol, hexane), and the **scale** and **cost**.
+      design-with-reasons:
+        title: Matching method to material
+        body: |
+          | Method | How | Best for |
+          |---|---|---|
+          | **Infusion** | Pour boiling or cold water on drug, stand briefly | Soft, easily extracted tissues (tea, flowers) |
+          | **Decoction** | Boil in water about 15 min | Hard, woody, heat-stable drugs (Ayurvedic *kashayam*) |
+          | **Digestion** | Maceration with gentle heat (35–40 °C) | Where mild warmth helps without damage |
+          | **Maceration** | Soak in solvent in a closed vessel, shake, about 7 days; press the marc | Tinctures of soft drugs; simple equipment |
+          | **Percolation** | Fresh solvent flows slowly through a packed column | Exhaustive extraction; tinctures and liquid extracts |
+          | **Reflux** | Boil with solvent; vapour condenses back | Faster hot extraction of stable compounds |
+          | **Distillation** (hydro, steam) | Volatile oils carried over with steam | Clove, lemongrass, eucalyptus oils |
+          | **Soxhlet** | Continuous hot extraction with a recycling solvent | Exhaustive lab extraction of heat-stable compounds |
+          | **Successive solvent** | Extract the same drug with solvents of increasing polarity (petroleum ether → chloroform → ethyl acetate → methanol → water) | Separating compound classes |
+      make:
+        title: Make it in the lab
+        body: |
+          In BP210P-10 you extract the same powdered drug by **maceration**, **decoction** and **Soxhlet** and compare yields.
+
+          Keep variables fixed: same weight of drug (for example 10 g), same particle size (sieve number), same total solvent volume, same drying of the extract. Record the weight of dry extract and calculate:
+
+          **% yield = (weight of dry extract ÷ weight of drug) × 100**
+      test:
+        title: Compare the results
+        body: |
+          Typically Soxhlet gives the highest yield of total extractives, decoction is good for water-soluble constituents, and maceration gives the lowest yield but is gentlest.
+
+          But **yield is not quality**: a higher yield may contain more unwanted material or degraded actives. Compare the extracts by **TLC** against a marker compound: is the marker present, and how strong is its spot?
+      fix:
+        title: When it goes wrong
+        body: |
+          - Low yield: particles too coarse, too little solvent, too short a time, or the wrong solvent polarity.
+          - Degraded product: too much heat for a thermolabile compound (glycosides, some alkaloids, vitamins): switch from Soxhlet or decoction to cold maceration or percolation.
+          - Channelling in percolation: poorly packed drug lets solvent run down one path; moisten the powder (imbibition) and pack evenly.
+
+          Write the change you would make and why.
+    build:
+      title: Extraction comparison report
+      brief: Compare maceration, decoction and Soxhlet extraction of one drug with percentage yields, TLC of a marker compound, and a recommendation on which method to use and why.
+    misconceptions:
+      - The method with the highest yield always gives the best extract
+      - Soxhlet extraction is suitable for every constituent
+    evidence:
+      lab: [BP210P-10]
+      look_for: [calculates percent yield, compares marker by TLC, matches method to stability]
+
+  - title: Modern methods of extraction
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Why go beyond the classics
+        body: |
+          Conventional methods can be slow, use large volumes of organic solvent, and expose compounds to heat for hours. Industry and regulators want **faster, cleaner, greener** extraction with less solvent residue and better reproducibility.
+      design-with-reasons:
+        title: Five modern techniques
+        body: |
+          | Method | Principle | Advantage | Example |
+          |---|---|---|---|
+          | **Supercritical fluid extraction (SFE)** | CO₂ above 31 °C and 74 bar behaves like both gas and liquid | No toxic residue; tunable by pressure; gentle | Decaffeinating coffee and tea; hop extracts |
+          | **Microwave-assisted (MAE)** | Microwaves heat water inside cells, rupturing them | Minutes instead of hours | Polyphenols, essential oils |
+          | **Ultrasound-assisted (UAE)** | Cavitation bubbles collapse and break cell walls | Low temperature, simple | Flavonoids, alkaloids |
+          | **Enzyme-assisted (EAE)** | Cellulase, pectinase digest cell walls | Mild, aqueous | Pectin, oils, polyphenols |
+          | **Pressurised liquid (PLE)** | Solvent kept liquid above its boiling point by pressure | Fast, less solvent, automated | Pesticide residues, phytochemicals |
+      make:
+        title: A simple ultrasound trial
+        body: |
+          With a laboratory ultrasonic bath, extract a powdered drug (for example, 2 g of green tea) in 20 mL of 50% ethanol for 15 minutes. Run a parallel maceration for 15 minutes without ultrasound.
+
+          Filter both, evaporate equal volumes, and weigh the residues. Keep the bath temperature recorded, since ultrasound warms the water.
+      test:
+        title: Judge by more than weight
+        body: |
+          Compare yield **and** a marker (catechins by TLC or a simple Folin-Ciocalteu total phenol assay). Note the time and solvent used per gram of extract.
+
+          Modern methods often match or beat classic methods in a fraction of the time, but the equipment cost and scale-up must be considered.
+      fix:
+        title: Problems and remedies
+        body: |
+          - **SFE** extracts mainly non-polar compounds: add a small amount of ethanol as a **co-solvent** for more polar ones.
+          - **MAE** can overheat and degrade compounds: control power and use pulsed heating.
+          - **UAE** can generate free radicals that oxidise sensitive compounds at long times: keep sonication short.
+          - **EAE**: enzyme activity depends on pH and temperature: use the enzyme's optimum (BP202T).
+    build:
+      title: Green extraction proposal
+      brief: Write a one-page proposal to replace a hexane-based extraction of a plant drug with a modern method, comparing yield, solvent use, time, residue and cost.
+    misconceptions:
+      - Supercritical CO2 extracts polar compounds well without modification
+      - Modern methods always give higher yields than conventional ones
+    evidence:
+      look_for: [explains supercritical state, matches method to compound polarity]
+
+- n: 5
+  title: Isolation, identification and characterisation techniques
+  hours: 14
+  topics:
+  - title: Separation and isolation - planar, column, preparative TLC and flash chromatography
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Separating a mixture
+        body: |
+          A plant extract may contain hundreds of compounds. **Chromatography** separates them because each distributes differently between a **stationary phase** (silica gel, alumina, paper) and a **mobile phase** (solvent).
+
+          - **Planar**: paper and **thin-layer chromatography (TLC)**: quick, cheap, for identification and checking fractions.
+          - **Column chromatography**: separates grams of extract on a packed column.
+          - **Preparative TLC**: thick layers (0.5–2 mm) to isolate milligrams; scrape off and elute the band.
+          - **Flash chromatography**: column with pressure-driven flow and fine silica; fast, now often automated.
+      choose-method:
+        title: Which technique?
+        body: |
+          - Checking which fractions contain caffeine → **analytical TLC**.
+          - Isolating 30 mg of a pure flavonoid for a test → **preparative TLC** or flash.
+          - Separating 10 g of crude extract into fractions → **column** or flash.
+
+          On silica (polar), **non-polar compounds move faster**; increase solvent polarity gradually (**gradient elution**) to bring off more polar compounds.
+      replicate:
+        title: Running TLC well
+        body: |
+          1. Spot small, concentrated spots 1.5 cm from the bottom; let them dry.
+          2. Saturate the chamber with mobile phase vapour (filter paper lining, 15–30 min).
+          3. Develop until the front is about 1 cm from the top; mark it at once.
+          4. Visualise under UV 254/366 nm and with a spray reagent.
+
+          **Rf = distance moved by spot ÷ distance moved by solvent front**. Run the sample and a **reference standard** on the same plate, in duplicate.
+      interpret:
+        title: What Rf tells you
+        body: |
+          Matching Rf and colour with a reference on the same plate **supports** identity but does not prove it: different compounds can share an Rf in one system. Confirm in a second solvent system or by spectroscopy.
+
+          Rf values depend on layer thickness, humidity, chamber saturation and temperature, so compare only within the same plate.
+      judge-and-investigate:
+        title: Troubleshooting plates
+        body: |
+          - **Streaking**: too much sample, or an acid or base dragging on silica (add a drop of acetic acid or ammonia to the mobile phase).
+          - **Spots run at the front**: solvent too polar.
+          - **Spots stay at the baseline**: solvent not polar enough.
+          - **Uneven front**: chamber not saturated or plate touching the wall.
+
+          Record the problem and the change you made in your practical book.
+    build:
+      title: TLC method card
+      brief: Develop a TLC method for one marker compound (for example caffeine or a volatile oil constituent), record Rf in two solvent systems with photographs, and list the troubleshooting steps you needed.
+    misconceptions:
+      - Same Rf proves two compounds are identical
+      - More sample always gives a better TLC spot
+    evidence:
+      lab: [BP210P-11, BP210P-12, BP210P-13]
+      look_for: [calculates Rf with reference, adjusts polarity sensibly]
+
+  - title: Identification techniques, TLC/HPTLC fingerprinting and marker compounds
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Is it the right plant, and is it good enough?
+        body: |
+          Identification answers: **is this the right plant** and **does it contain enough of what matters**? Tools:
+
+          - **Phytochemical tests**: class-level clues (alkaloid, flavonoid).
+          - **Chromatography**: TLC, **HPTLC**, HPLC, GC (for volatile oils).
+          - **Spectroscopy**: UV-Vis (conjugation), IR (functional groups), NMR (structure), mass spectrometry (mass and fragments).
+
+          Limit: a single test cannot prove identity; combine macroscopy, microscopy and chemistry.
+      choose-method:
+        title: Fingerprints and markers
+        body: |
+          A **chromatographic fingerprint** (TLC or HPTLC) is the overall pattern of bands from an extract. It identifies the plant even when the active constituent is unknown, and reveals substitution.
+
+          **Markers** are reference compounds used for identity or quantity:
+
+          - **Active markers**: contribute to the effect (sennosides in senna, artemisinin).
+          - **Analytical markers**: chosen for identification only (a characteristic compound with no proven activity).
+
+          Reference standards come from pharmacopoeias (IP, Ayurvedic Pharmacopoeia of India).
+      replicate:
+        title: HPTLC
+        body: |
+          HPTLC uses finer, uniform plates, **automated band application**, controlled development and **densitometric scanning**. This gives sharper bands, better reproducibility and **quantitative** results (area under each peak).
+
+          Run reference standard bands at several amounts to make a calibration curve, and run samples in duplicate on the same plate.
+      interpret:
+        title: Reading a fingerprint
+        body: |
+          Compare the sample track with the authentic reference track band by band: same bands, same Rf, same colours under UV and after derivatisation.
+
+          Extra bands may mean adulteration or contamination; missing bands may mean substitution, poor storage or a different chemotype. Quantify the marker and compare with the pharmacopoeial limit (for example, a minimum percentage of sennosides).
+      judge-and-investigate:
+        title: A market sample fails
+        body: |
+          A market "senna" sample shows the right bands but the sennoside content is half the limit. Possible causes: old stock, poor storage (light and moisture), a lower-quality grade, or partial substitution.
+
+          Next steps: check moisture and foreign matter, examine microscopy for adulterant leaves, retest a fresh sample, and record the batch. This is the logic of the experiential-learning experiment BP210P-16.
+    build:
+      title: Herbal identity dossier
+      brief: For one market-collected herbal drug, build an identity dossier combining macroscopy, microscopy, one chemical test, a TLC fingerprint against a reference, and a pass or fail decision against pharmacopoeial standards.
+    misconceptions:
+      - Fingerprints are only useful when the active compound is known
+      - A marker compound is always the active ingredient
+    evidence:
+      lab: [BP210P-16]
+      look_for: [compares fingerprint to reference, separates active and analytical markers, judges against standard]
+
+  - title: Screening and analysis of major metabolite classes
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: What does the extract contain?
+        body: |
+          **Preliminary phytochemical screening** uses simple colour and precipitation tests to tell which **classes** of compounds an extract contains. It is fast and cheap, but **qualitative**: it cannot tell you which compound, or how much, and false positives occur (proteins can precipitate with alkaloid reagents).
+      choose-method:
+        title: The screening panel
+        body: |
+          | Class | Test | Positive |
+          |---|---|---|
+          | **Alkaloids** | Dragendorff's, Mayer's, Wagner's, Hager's | Orange, cream, reddish-brown, yellow precipitate |
+          | **Glycosides** (anthraquinone, cardiac) | Borntrager's; Keller-Kiliani; Legal's | Pink ammonia layer; brown ring; pink-red |
+          | **Saponins** | Froth test (shake with water) | Stable foam for 10 minutes or more |
+          | **Tannins** | Ferric chloride; gelatin | Blue/green-black; precipitate |
+          | **Resins** | Pour alcoholic extract into water | Turbidity |
+          | **Flavonoids** | Shinoda (Mg + HCl); alkaline reagent | Pink-red; yellow fading with acid |
+          | **Phenolics** | Ferric chloride | Blue, green or violet |
+          | **Steroids/triterpenes** | Salkowski (CHCl₃ + H₂SO₄); Liebermann-Burchard | Red lower layer; green or blue-green |
+      replicate:
+        title: Run it properly
+        body: |
+          Prepare the extract at a stated concentration, use a **blank** (solvent alone) and a **positive control** (a known drug for each class) alongside every test. Note the time to colour change and the intensity (+, ++, +++).
+
+          Perform each test in duplicate; a result that appears once and not again is not reliable.
+      interpret:
+        title: Reading the panel
+        body: |
+          A Tulsi stem extract that is positive for flavonoids, phenolics, tannins and terpenoids, and negative for alkaloids, gives a **chemical profile** that guides the next step: which compounds to isolate and which solvent to use.
+
+          Report it as "presence of" classes, never as proof of a particular compound or activity.
+      judge-and-investigate:
+        title: False results
+        body: |
+          - **False positive alkaloid test**: proteins and some other nitrogen compounds precipitate with Mayer's reagent: remove proteins first or confirm with two reagents.
+          - **False negative**: extract too dilute, wrong pH (alkaloids extract best after basifying), or wrong solvent for the class.
+          - **Colour masking**: chlorophyll hides colour changes: decolourise with charcoal or partition first.
+    build:
+      title: Phytochemical profile report
+      brief: Screen one plant extract for all eight classes with blanks and positive controls, present a results table with intensities, and discuss two possible false results.
+    misconceptions:
+      - Screening tests identify the exact compound present
+      - A positive froth test alone proves saponins
+    evidence:
+      lab: [BP210P-8]
+      look_for: [uses blanks and controls, reports classes not compounds, recognises false results]

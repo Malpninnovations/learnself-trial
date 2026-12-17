@@ -1,0 +1,781 @@
+# BP102T General Pharmacy (PCI 2026, Sem I). DRAFT for faculty review.
+code: BP102T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to the profession of pharmacy
+  hours: 9
+  topics:
+  - title: History and scope of the pharmacy profession in India
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Why pharmacy is a regulated profession
+        body: |
+          Medicines can heal or harm, so society controls who may make, sell and dispense them.
+
+          Key milestones in India:
+
+          - **1932:** the first university pharmacy course starts at Banaras Hindu University under Prof. M. L. Schroff, often called the father of pharmacy education in India.
+          - **1940:** the **Drugs and Cosmetics Act** regulates the import, manufacture, sale and distribution of drugs.
+          - **1948:** the **Pharmacy Act** regulates the profession; only **registered pharmacists** may compound and dispense.
+          - **1949:** the **Pharmacy Council of India (PCI)** is set up to regulate pharmacy education and practice.
+          - **1955:** the first **Indian Pharmacopoeia** is published.
+
+          The rule exists for one reason: the person handing over a medicine must be trained to check that it is the right medicine, for the right person, used the right way.
+      scenario-judgement:
+        title: Where pharmacists work today
+        body: |
+          A B.Pharm graduate can work in many settings, each with its own responsibility:
+
+          - **Community pharmacy:** dispensing, counselling, screening (BP, blood sugar), referring.
+          - **Hospital and clinical pharmacy:** checking prescriptions, monitoring therapy, drug information.
+          - **Industry:** formulation, production, quality control and assurance, regulatory affairs.
+          - **Research, academia, pharmacovigilance, public health programmes.**
+
+          Consider: a customer asks a shop assistant (not a pharmacist) to "give the same antibiotic as last time". The law and patient safety both point the same way: a registered pharmacist must check whether a valid prescription exists and whether the medicine is appropriate.
+      mock-audit:
+        title: Checking a community pharmacy
+        body: |
+          When you visit a pharmacy during an industrial or community visit, observe and note:
+
+          - Is the **registration certificate** of the pharmacist displayed? Is the pharmacist present?
+          - Are prescription-only medicines kept separately and sold only on prescription?
+          - Are medicines stored at the right temperature (cold chain for insulin and vaccines)?
+          - Are expired medicines removed and segregated?
+
+          Write down what you observed, which rule each point relates to, and why the rule protects patients. Observation first, judgement second.
+    build:
+      title: Pharmacy timeline
+      brief: Make an illustrated timeline of pharmacy in India from 1932 to today, adding one Tamil Nadu milestone you research yourself.
+    misconceptions:
+      - Anyone who works in a medical shop is a pharmacist
+      - The Pharmacy Act and the Drugs and Cosmetics Act do the same job
+    evidence:
+      look_for: [explains the reason behind a rule, applies the rule to a new scenario]
+
+  - title: Pharmacopoeias and monographs
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: What a pharmacopoeia is for
+        body: |
+          A **pharmacopoeia** is the official book of standards for medicines: what a substance is, how pure it must be, and how to test it.
+
+          - **IP:** Indian Pharmacopoeia, published by the Indian Pharmacopoeia Commission (Ghaziabad); legally binding in India.
+          - **BP:** British Pharmacopoeia. **USP–NF:** United States Pharmacopeia–National Formulary. **Ph. Int.:** International Pharmacopoeia (WHO).
+          - **BPC:** British Pharmaceutical Codex, with formulas for many classical preparations.
+          - **NFI:** National Formulary of India, a prescriber's guide to medicines.
+
+          Each **monograph** answers one question: does this sample meet the standard? It gives identity, assay limits (for example, "not less than 98.0% and not more than 101.0%"), impurity limits and storage conditions.
+      choose-method:
+        title: Reading the structure of the IP
+        body: |
+          The IP is organised in **volumes**: general notices (how to read everything else), general chapters (methods such as limit tests, pH, dissolution), and **monographs** for drug substances, dosage forms, herbal products and vaccines.
+
+          A typical monograph section order: title, chemical formula, **category**, **dose** (where given), **description**, **solubility**, **identification**, **tests** (pH, related substances, loss on drying), **assay**, **storage**, **labelling**.
+
+          The general notices decide how words are read: "about", "freely soluble", "protect from light" each have exact meanings.
+      replicate:
+        title: Same test, same result
+        body: |
+          A standard is only useful if any trained analyst in any laboratory gets the same answer. That is why the pharmacopoeia specifies exact reagents, temperatures, times and apparatus, and why results are reported with the number of decimal places the limit uses.
+
+          When you follow a monograph in practicals, follow it exactly, record any deviation, and repeat a test whose result surprises you before you conclude.
+      interpret:
+        title: Studying one monograph
+        body: |
+          Take the IP monograph for **paracetamol** (or the one your teacher assigns) and read it as an analyst:
+
+          - What does the **identification** test prove, and what can it not prove?
+          - What is the **assay** limit, and what would a result of 97.5% mean?
+          - Which **impurity** is controlled, and why might it form (for example, from the starting material or degradation)?
+          - Which **storage** conditions protect it?
+
+          Writing these answers in your own words is how a monograph becomes a working tool instead of a page.
+      judge-and-investigate:
+        title: When a sample fails
+        body: |
+          If a batch fails one monograph test, it fails the standard, even if all other tests pass. The investigation asks:
+
+          1. Was the test done correctly (reagent, calculation, instrument)?
+          2. If the test was correct, what went wrong with the product (raw material, process, storage)?
+
+          A result is never "adjusted" to pass. Honest reporting of a failure is a professional duty, and the habit starts in your first practical.
+    build:
+      title: Monograph decoder
+      brief: Pick one IP monograph and make a one-page decoder explaining each section in plain language and why it is there.
+    misconceptions:
+      - All pharmacopoeias have identical standards
+      - Passing most tests is enough for a batch to pass
+    evidence:
+      look_for: [reads assay limits correctly, explains purpose of each monograph section]
+
+  - title: Prescriptions - structure, handling and Latin terms
+    type: [T8, T9]
+    learn:
+      case:
+        title: A prescription arrives
+        body: |
+          A prescription is a written order from a registered medical practitioner. Its parts:
+
+          - **Superscription:** date, patient's name, age, sex, address, and the symbol **Rx** ("take thou").
+          - **Inscription:** the medicine names and strengths.
+          - **Subscription:** directions to the pharmacist (dosage form, quantity).
+          - **Signatura (Sig.):** directions for the patient.
+          - Prescriber's name, signature and registration number.
+
+          Read every prescription through from top to bottom before you pick any medicine.
+      roleplay:
+        title: Handling it at the counter
+        body: |
+          Practise the steps in pairs:
+
+          1. **Receive** it and greet the patient; confirm the patient's name and age.
+          2. **Check legality:** prescriber details, date, signature.
+          3. **Check the content:** right drug, strength, dose, frequency, duration; look for unclear handwriting, missing information or a dose that looks wrong.
+          4. **Prepare and label** the medicine.
+          5. **Counsel:** how and when to take it, what to expect, what to avoid, when to come back.
+          6. **Record** as required.
+
+          If anything is unclear, contact the prescriber. Never guess.
+      apply-tool:
+        title: Latin terms still in use
+        body: |
+          Some abbreviations still appear on prescriptions:
+
+          | Term | Meaning |
+          |---|---|
+          | o.d. | once daily |
+          | b.d. / b.i.d. | twice daily |
+          | t.d.s. / t.i.d. | three times daily |
+          | q.i.d. | four times daily |
+          | h.s. | at bedtime |
+          | a.c. / p.c. | before / after food |
+          | s.o.s. | if needed |
+          | stat | immediately |
+
+          Ambiguous abbreviations cause errors (for example, "q.d." misread as "q.i.d."), so many hospitals now ask prescribers to write instructions in full.
+      reflect:
+        title: After the role play
+        body: |
+          Write a short reflection after each counselling role play:
+
+          - What did you check, and what did you nearly miss?
+          - Did the "patient" repeat the instructions back correctly (teach-back)?
+          - What would you do differently next time?
+
+          Reflection turns practice into skill. Over the semester, your reflections show how your checking and communication grow.
+    build:
+      title: Prescription checking checklist
+      brief: Design a pocket checklist for prescription checking in the order you would actually use it at a counter, tested in a role play with a classmate.
+    misconceptions:
+      - b.d. means "before dinner"
+      - If handwriting is unclear, choosing the most likely drug is acceptable
+    evidence:
+      look_for: [spots errors in a prescription, uses teach-back, writes specific reflections]
+
+- n: 2
+  title: Pharmaceutical calculations and introduction to dosage forms
+  hours: 9
+  topics:
+  - title: Metric system, alligation, proof spirit and dilutions
+    type: [T5, T4]
+    learn:
+      estimate:
+        title: Estimate before you calculate
+        body: |
+          Most calculation errors in pharmacy are errors of **size**: a decimal point in the wrong place gives ten times the intended amount. So before any calculation, estimate the answer roughly.
+
+          Metric basics: 1 kg = 1,000 g; 1 g = 1,000 mg; 1 mg = 1,000 µg; 1 L = 1,000 mL. Percentages: **% w/v** = g in 100 mL; **% w/w** = g in 100 g; **% v/v** = mL in 100 mL.
+
+          Example estimate: you need 70% alcohol from 95% and 45% alcohol. Since 70% is exactly midway between 95 and 45, expect roughly equal volumes of each.
+      calculate-with-units:
+        title: Alligation, dilution and proof spirit
+        body: |
+          **Alligation** (mixing two strengths to get a third): write the strengths and subtract diagonally.
+
+          95% → 70 − 45 = **25 parts**; 45% → 95 − 70 = **25 parts**. Ratio 25 : 25 = 1 : 1, matching the estimate.
+
+          **Dilution:** C₁ × V₁ = C₂ × V₂. To make 500 mL of 5% w/v from a 20% w/v stock: V₁ = 5 × 500 ÷ 20 = **125 mL** of stock, made up to 500 mL.
+
+          **Proof spirit:** in the British system, 100 proof spirit contains 57.06% v/v ethanol. Proof strength ≈ % v/v × 1.753. So 90% v/v alcohol ≈ 157.8 proof (57.8 **over proof**); 40% v/v ≈ 70 proof (30 **under proof**).
+      plausibility-check:
+        title: Does the answer make sense?
+        body: |
+          After every calculation, check:
+
+          - **Units:** did mg stay mg and mL stay mL throughout?
+          - **Direction:** a dilution must give a weaker solution and a larger volume, never the reverse.
+          - **Size:** is the answer close to your estimate? If you expected about 100 mL and got 1,250 mL, find the error before you weigh anything.
+          - **Reverse check:** put your answer back into the formula and confirm it gives the strength you wanted.
+      plot-first:
+        title: Seeing dilution on a graph
+        body: |
+          Plot concentration (y-axis) against total volume (x-axis) for a fixed amount of drug. The curve falls steeply at first and then flattens: doubling the volume always halves the concentration.
+
+          For serial dilutions (1 in 10, then 1 in 10 again), plot concentration on a **log scale**: each step falls by the same distance. This picture helps you check long dilution series in microbiology and analysis later, where a missed step changes the answer tenfold.
+    build:
+      title: Dilution and alligation calculator
+      brief: Build a small calculator (Python or spreadsheet) for dilution and alligation that shows the units and an estimate check, tested on ten worked examples.
+    misconceptions:
+      - Percent w/v and w/w are interchangeable
+      - Proof spirit means 100% alcohol
+    evidence:
+      lab: [BP107P-1]
+      look_for: [estimate close to final answer, units at each step, reverse check done]
+
+  - title: Isotonic solutions
+    type: [T5, T4]
+    learn:
+      estimate:
+        title: Why isotonicity matters
+        body: |
+          Eye drops and injections should have about the same osmotic pressure as body fluids (about 280–300 mOsm/kg), or they sting, damage cells or cause haemolysis. Solutions with the same freezing point as blood (−0.52 °C) or tears are **isotonic**.
+
+          Estimate: 0.9% w/v sodium chloride is isotonic. A drug solution of low strength is usually **hypotonic**, so some sodium chloride must be added; the question is how much.
+      calculate-with-units:
+        title: Freezing point and sodium chloride equivalent methods
+        body: |
+          **Freezing point depression method:** a 1% w/v NaCl solution lowers the freezing point by **0.576 °C**. Plasma's freezing point is −0.52 °C.
+
+          NaCl needed (% w/v) = (0.52 − a) ÷ 0.576, where *a* is the freezing point depression already caused by the drug.
+
+          Example: a drug solution depresses the freezing point by 0.09 °C. NaCl needed = (0.52 − 0.09) ÷ 0.576 = **0.75% w/v**.
+
+          **Sodium chloride equivalent (E) method:** E is the grams of NaCl that have the same osmotic effect as 1 g of the drug. NaCl needed per 100 mL = 0.9 − (grams of drug per 100 mL × E).
+      plausibility-check:
+        title: Checking the result
+        body: |
+          - The NaCl you add must always be **less than 0.9%**, because the drug already contributes some tonicity.
+          - If your answer is negative, the solution is already **hypertonic** from the drug; adding salt would make it worse.
+          - Check that the freezing point depression values come from the same concentration you are using (most tables are for 1% w/v).
+      plot-first:
+        title: Tonicity as a line
+        body: |
+          Plot freezing point depression against drug concentration: for dilute solutions it is close to a straight line through zero. Mark −0.52 °C (isotonic) on it. The distance between your drug's line and that mark at your concentration is what the NaCl must supply.
+
+          The same picture explains why concentrated eye drops are uncomfortable: they sit far above the isotonic line.
+    build:
+      title: Isotonicity worksheet tool
+      brief: Make a spreadsheet that calculates the NaCl needed by both methods for a list of drugs, with warnings for hypertonic results.
+    misconceptions:
+      - Adding 0.9% NaCl to any drug solution makes it isotonic
+      - Isotonic and isohydric mean the same
+    evidence:
+      look_for: [correct formula use, catches negative result as hypertonic]
+
+  - title: Posology - doses by age, body weight and body surface area
+    type: [T5, T8]
+    learn:
+      estimate:
+        title: Why doses change between people
+        body: |
+          **Posology** is the study of dose. The same dose does not suit everyone: children, older adults, pregnant women and people with kidney or liver disease handle medicines differently. A child is not a small adult; body composition and organ maturity change how drugs are absorbed, distributed and removed.
+
+          This topic teaches the classical calculations so you can **check** a dose and recognise an error. Actual doses always come from current references and the prescriber; pharmacists do not invent doses.
+      calculate-with-units:
+        title: Classical rules and modern practice
+        body: |
+          Classical rules (for checking and understanding only):
+
+          - **Young's rule** (1–12 years): child dose = age ÷ (age + 12) × adult dose.
+          - **Clark's rule:** child dose = weight (lb) ÷ 150 × adult dose.
+          - **Fried's rule** (infants): dose = age (months) ÷ 150 × adult dose.
+          - **Body surface area:** child dose = BSA (m²) ÷ 1.73 × adult dose.
+
+          Modern practice uses **mg/kg** or **mg/m²** doses from references. Worked check: a reference dose of 15 mg/kg for an 18 kg child gives 15 × 18 = **270 mg** per dose.
+      plausibility-check:
+        title: Is this dose believable?
+        body: |
+          - A child's calculated dose should never be **more than the adult dose**.
+          - Compare the answer with the reference range: is it inside it?
+          - Check the **frequency**: a correct single dose given four times a day instead of twice is still an error.
+          - Check the **weight unit**: lb versus kg differ by a factor of 2.2.
+          - When in doubt, the pharmacist asks the prescriber; a calculation is never a reason to change a prescription unilaterally.
+      plot-first:
+        title: Rules compared on one graph
+        body: |
+          Plot the fraction of the adult dose from Young's rule against age (1–12 years), and the fraction from the BSA method for typical weights at the same ages. The curves differ, especially at the extremes.
+
+          This is why classical rules are now used only for rough checking: the graph shows how much they can disagree. Precise dosing uses weight or surface area with current references.
+    build:
+      title: Dose-check tool (educational)
+      brief: Build a tool that compares a prescribed paediatric dose against a reference mg/kg range and flags doses that exceed the adult dose. For learning only, not for real patients.
+    misconceptions:
+      - Children can be given a fraction of the adult dose by age alone
+      - A calculated dose overrides the prescription
+    evidence:
+      look_for: [checks against adult maximum, uses kg correctly, flags frequency errors]
+
+  - title: Routes of administration, dosage forms, APIs and excipients
+    type: [T4, T3]
+    learn:
+      patient-need:
+        title: Start with the patient
+        body: |
+          A **dosage form** is the way a drug is given: tablet, syrup, cream, injection, eye drop. The choice starts with the patient and the purpose:
+
+          - A 3-year-old cannot swallow a tablet: a syrup or suspension.
+          - An unconscious patient cannot take anything by mouth: an injection.
+          - A skin rash needs local action: a cream or ointment.
+          - A drug destroyed by stomach acid needs protection (enteric coating) or another route.
+
+          **Routes:** oral, sublingual and buccal, rectal, topical, transdermal, inhalation, parenteral (intravenous, intramuscular, subcutaneous), ophthalmic, nasal, otic. Each has advantages (speed, convenience, local effect) and disadvantages (first-pass loss, discomfort, need for sterility).
+      design-with-reasons:
+        title: The drug and its helpers
+        body: |
+          A medicine has the **active pharmaceutical ingredient (API)** plus **excipients**, each with a job:
+
+          - **Diluents/fillers** (lactose, microcrystalline cellulose): give bulk.
+          - **Binders** (starch paste, PVP): hold granules together.
+          - **Disintegrants** (starch, croscarmellose): help a tablet break up.
+          - **Lubricants** (magnesium stearate): stop sticking to machines.
+          - **Preservatives** (parabens), **sweeteners**, **flavours**, **colours**, **buffers**, **suspending and emulsifying agents**.
+
+          Every excipient must be justified. "Inert" is a misleading word: excipients affect stability, release and sometimes safety.
+      make:
+        title: Classifying dosage forms
+        body: |
+          Dosage forms are grouped by physical state:
+
+          - **Solid:** powders, granules, tablets, capsules, pills.
+          - **Liquid:** solutions, syrups, elixirs, suspensions, emulsions, drops.
+          - **Semisolid:** ointments, creams, gels, pastes, suppositories.
+          - **Gaseous:** inhalations, aerosols.
+          - **Sterile:** injections, eye preparations.
+
+          In this subject you will make examples from each group in the General Pharmacy practicals.
+      test:
+        title: How we know a dosage form works
+        body: |
+          Each dosage form has quality tests matching its purpose: tablets are tested for **weight uniformity, hardness, friability and disintegration**; suspensions for **sedimentation and redispersibility**; emulsions for **type and stability**; ointments for **spreadability and uniformity**.
+
+          A dosage form that looks fine but fails its test will not deliver the right dose to the patient.
+      fix:
+        title: When the dosage form is wrong for the patient
+        body: |
+          Common problems and fixes:
+
+          - **Bitter syrup refused by a child:** sweetener and flavour, or taste-masked granules.
+          - **Tablet too large for an older adult:** a smaller strength taken twice, a dispersible tablet, or a liquid (if one exists and is appropriate).
+          - **Crushing a modified-release tablet:** dangerous, because the whole dose is released at once. The fix is a different product, not crushing.
+
+          Changing a dosage form changes how the medicine behaves; it needs pharmaceutical reasoning, not convenience alone.
+    build:
+      title: Dosage-form choice cards
+      brief: Make cards for five patient situations showing which dosage form and route you would choose and the reasons, including which excipients matter.
+    misconceptions:
+      - Excipients are completely inert
+      - Any tablet can be crushed if the patient cannot swallow it
+    evidence:
+      look_for: [justifies form from patient need, names excipient functions]
+
+- n: 3
+  title: Solid dosage forms
+  hours: 9
+  topics:
+  - title: Powders - dusting, effervescent, efflorescent, hygroscopic and eutectic
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: When a powder is the right choice
+        body: |
+          Powders suit large doses, quick dissolution, external dusting, and patients who cannot swallow tablets. Their weaknesses: dose accuracy (for bulk powders), taste, and sensitivity to moisture.
+
+          Types you will prepare:
+
+          - **Dusting powders:** for skin; must be fine, free-flowing and (for wounds) sterile.
+          - **Effervescent powders and granules:** release CO₂ in water, giving a pleasant drink and faster dissolution.
+          - **Divided powders:** individually wrapped doses.
+      design-with-reasons:
+        title: Problem powders and how to handle them
+        body: |
+          - **Efflorescent** substances lose water of crystallisation and become damp or caked (sodium carbonate decahydrate). Use the anhydrous form or adjust the weight.
+          - **Hygroscopic and deliquescent** substances absorb moisture from air, deliquescent ones until they dissolve (calcium chloride). Pack in airtight containers and handle quickly.
+          - **Eutectic mixtures** liquefy when mixed because together they melt below room temperature (camphor with menthol or phenol). Mix each with an inert absorbent (light magnesium oxide or kaolin) first, then combine.
+          - **Explosive combinations** (strong oxidising agents with reducing agents) must never be triturated together.
+      make:
+        title: Making effervescent granules
+        body: |
+          Effervescent granules combine an acid (citric and tartaric acids) and a base (sodium bicarbonate). In the **fusion method**, the water of crystallisation of citric acid monohydrate is released on gentle heating and acts as the binder; the damp mass is passed through a sieve and dried at low temperature.
+
+          Ratio matters: the acids must fully neutralise the bicarbonate. Too little acid leaves a soapy taste; too much leaves sourness. Work in a dry room and store the product in a tightly closed container, because moisture starts the reaction early.
+      test:
+        title: Checking powder quality
+        body: |
+          - **Fineness:** passes the specified sieve.
+          - **Flow:** angle of repose (lower angle, better flow; below about 30° is good).
+          - **Uniformity** of divided powders by weight.
+          - **Effervescence:** time to dissolve completely, and absence of grittiness.
+          - **Moisture content** for hygroscopic products.
+      fix:
+        title: When powders go wrong
+        body: |
+          | Problem | Likely cause | Fix |
+          |---|---|---|
+          | Caking in the jar | moisture uptake | airtight pack, desiccant, dry handling |
+          | Granules fizz in the container | damp air during making | dry room, dry equipment, quick packing |
+          | Mixture turns pasty | eutectic formation | separate absorbent trituration |
+          | Patient gets uneven doses | poor mixing | geometric dilution (equal portions doubling each step) |
+    build:
+      title: Problem-powder guide
+      brief: Make an illustrated guide to efflorescent, deliquescent, eutectic and explosive mixtures with the safe handling technique for each, based on your practical observations.
+    misconceptions:
+      - Hygroscopic and efflorescent mean the same
+      - Eutectic mixtures are a sign of chemical reaction
+    evidence:
+      lab: [BP107P-4]
+      look_for: [explains acid-base ratio, records and explains a powder defect]
+
+  - title: Tablets, pills and capsules
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Why tablets and capsules dominate
+        body: |
+          Tablets and capsules give an exact dose, are stable, portable, cheap to make and easy to take. They are less suitable for small children, people with swallowing difficulty, and drugs needing very fast action.
+
+          **Capsules** hide bitter taste and suit powders that are hard to compress. **Moulded tablets** (made by moulding a moist mass) and **pills** (small spherical oral forms) are older forms, but they explain the basics of solid dosing.
+      design-with-reasons:
+        title: Choosing a capsule
+        body: |
+          **Hard gelatin capsules** have two pieces (body and cap) and come in sizes **000 (largest) to 5 (smallest)**. Size 0 holds roughly 0.68 mL, about 400–600 mg of a typical powder. Choose the size from the volume of the fill, not just its weight: a fluffy powder needs a bigger capsule than a dense one of the same weight.
+
+          **Soft gelatin capsules** are one-piece, plasticised shells (with glycerol or sorbitol) holding liquids or pastes, such as vitamin E or cod liver oil.
+
+          Vegetarian capsules made from HPMC are an option where gelatin is not acceptable to patients.
+      make:
+        title: Filling capsules by hand
+        body: |
+          1. Weigh the powder for the total number of capsules plus a small excess.
+          2. Mix by **geometric dilution** if the drug amount is small.
+          3. Fill using the **punch method** (pressing the open body into a powder bed) or a hand-filling machine.
+          4. Close, clean the outside, and check weights.
+
+          Moulded tablets are made by moistening the powder, pressing it into mould cavities, ejecting and drying.
+      test:
+        title: Quality tests
+        body: |
+          - **Uniformity of weight:** weigh 20 units; most must fall within the IP percentage limit of the average weight.
+          - **Disintegration:** time for units to break up in a basket-rack apparatus in water or buffer at 37 °C.
+          - **Hardness and friability** for tablets (friability: weight loss after tumbling; usually not more than 1%).
+          - **Appearance:** no cracks, dents or leaking capsules.
+      fix:
+        title: Fixing common defects
+        body: |
+          | Defect | Likely cause | Fix |
+          |---|---|---|
+          | Capsule weights vary a lot | uneven powder flow, poor technique | glidant, consistent punching |
+          | Capsules soften and stick | humid storage | dry storage, desiccant |
+          | Capsules become brittle | very dry storage | controlled humidity |
+          | Tablets crumble | too little binder | adjust binder or pressure |
+    build:
+      title: Capsule size selector
+      brief: Make a size-selection chart that converts fill weight and bulk density to the right capsule size, tested against your practical fills.
+    misconceptions:
+      - Capsule size is chosen by drug weight alone
+      - Capsule 5 is the largest size
+    evidence:
+      look_for: [selects size by volume, explains a weight-variation result]
+
+- n: 4
+  title: Monophasic and biphasic liquids
+  hours: 9
+  topics:
+  - title: Monophasic liquids - aromatic waters, syrups, elixirs and other solutions
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Liquids for children and for local use
+        body: |
+          Solutions are easy to swallow and act quickly because the drug is already dissolved. They suit children, older adults and local use (mouthwashes, gargles, ear, eye and nasal drops). Their weaknesses: bulk, taste, shorter stability and the need for accurate measuring devices.
+
+          Types: **aromatic waters** (saturated solutions of volatile oils), **syrups** (concentrated sugar solutions), **elixirs** (sweetened hydro-alcoholic solutions), **linctuses** (viscous preparations for cough), **gargles and mouthwashes**, **throat paints**, **liniments and lotions** (external), **enemas**, **drops**, and **tinctures** (alcoholic extracts of crude drugs).
+      design-with-reasons:
+        title: Why simple syrup preserves itself
+        body: |
+          **Simple Syrup IP** contains 66.7% w/w sucrose. At this concentration there is too little free water for microbes to grow, so it is **self-preserving**. Dilute it and microbes can grow, so diluted syrups need a preservative.
+
+          Other design choices: **alcohol** in elixirs dissolves drugs that do not dissolve in water; **glycerin** adds viscosity and sweetness; **buffers** keep pH where the drug is stable. Labels for external liquids must say "For external use only".
+      make:
+        title: Preparing solutions correctly
+        body: |
+          General steps: dissolve the drug in a portion of the vehicle (warming only if the drug is heat-stable), add other ingredients in a sensible order, filter if required, then **make up to the final volume**.
+
+          For simple syrup: dissolve sucrose in purified water with gentle heat, avoid overheating (sucrose **inverts** to glucose and fructose and caramelises, giving a yellow colour), strain, and make up to weight.
+      test:
+        title: Checking a liquid
+        body: |
+          - **Clarity and colour:** no particles, no unexpected colour change.
+          - **pH** within the stated range.
+          - **Volume or weight** correct.
+          - **Specific gravity** for syrups (Simple Syrup IP about 1.313).
+          - **Microbial limits** for multi-dose preparations.
+      fix:
+        title: Troubleshooting solutions
+        body: |
+          | Problem | Cause | Fix |
+          |---|---|---|
+          | Syrup turns yellow | overheating, inversion | gentle heat, shorter time |
+          | Crystals form on standing | supersaturation, cold storage | correct concentration, store as directed |
+          | Mould growth | dilution below self-preserving strength | add preservative, avoid diluting |
+          | Cloudiness in an elixir | alcohol too low for drug | adjust co-solvent ratio |
+    build:
+      title: Child-friendly syrup label
+      brief: Design a clear bilingual label and measuring instructions for a children's syrup, including storage and "shake/do not dilute" advice where relevant.
+    misconceptions:
+      - Simple syrup always needs a preservative
+      - Heating always helps dissolve ingredients safely
+    evidence:
+      lab: [BP107P-2, BP107P-3, BP107P-7]
+      look_for: [explains self-preservation, records and explains colour change]
+
+  - title: Suspensions
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: When the drug will not dissolve
+        body: |
+          A **suspension** is a dispersion of fine insoluble solid particles in a liquid. It is used when a drug is insoluble, unstable in solution, or tastes bad dissolved (insoluble forms taste less). Examples: antacid suspensions, paediatric antibiotic suspensions.
+
+          The patient-facing challenge: particles settle, so the dose depends on shaking well. A good suspension settles slowly and redisperses easily.
+      design-with-reasons:
+        title: Controlling settling
+        body: |
+          **Stokes' law** explains settling: velocity is proportional to the **square of particle size** and to the density difference, and inversely proportional to **viscosity**. So: reduce particle size, raise viscosity (suspending agents such as tragacanth, xanthan gum, methylcellulose), and reduce the density difference.
+
+          **Flocculated** suspensions form loose clusters that settle fast but redisperse easily. **Deflocculated** particles settle slowly but pack into a hard **cake** that may not redisperse. Controlled flocculation (with electrolytes or surfactants) is often the best compromise.
+      make:
+        title: Making a suspension
+        body: |
+          1. Reduce particle size by trituration.
+          2. Wet the powder with a **wetting agent** (glycerin or a surfactant) to form a smooth paste.
+          3. Add the suspending agent dispersion gradually with trituration.
+          4. Add other ingredients and make up to volume.
+          5. Label "**Shake well before use**".
+      test:
+        title: Sedimentation volume
+        body: |
+          **Sedimentation volume F = Vu ÷ Vo**, where Vu is the final settled volume and Vo the original total volume. F closer to 1 is better (a fluffy, large sediment).
+
+          Example: 100 mL suspension settles to a sediment of 45 mL. F = 45 ÷ 100 = **0.45**.
+
+          Also test **redispersibility** (number of inversions to resuspend) and observe for caking over days.
+      fix:
+        title: Fixing a caked suspension
+        body: |
+          | Problem | Cause | Fix |
+          |---|---|---|
+          | Hard cake at the bottom | deflocculated particles packing | controlled flocculation |
+          | Settles in minutes | large particles, low viscosity | finer particles, more suspending agent |
+          | Too thick to pour | excess suspending agent | reduce concentration |
+          | Particles float | poor wetting | wetting agent |
+    build:
+      title: Sedimentation study
+      brief: Prepare two versions of a suspension (with and without a flocculating agent), plot sedimentation volume against time, and explain which is better for patients.
+    misconceptions:
+      - Slower settling is always better
+      - A suspension that cakes is acceptable if shaken hard
+    evidence:
+      look_for: [applies Stokes' law, calculates F, explains flocculation trade-off]
+
+  - title: Emulsions
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Mixing oil and water for patients
+        body: |
+          An **emulsion** is a dispersion of one liquid in another with which it does not mix, stabilised by an **emulsifying agent**. Oil-in-water (**o/w**) emulsions mask oily taste for oral use (liquid paraffin emulsion) and wash off skin easily; water-in-oil (**w/o**) emulsions are occlusive and moisturising for dry skin.
+      design-with-reasons:
+        title: Choosing the emulsifier
+        body: |
+          Emulsifying agents: natural gums (acacia, tragacanth), surfactants (polysorbates, sorbitan esters), and finely divided solids (bentonite).
+
+          The **HLB value** (hydrophile–lipophile balance) guides surfactant choice: **3–6** favours w/o emulsions; **8–18** favours o/w emulsions. The phase in which the emulsifier is more soluble tends to become the continuous phase (Bancroft's rule).
+      make:
+        title: Preparing an emulsion
+        body: |
+          - **Dry gum method:** oil : water : gum = 4 : 2 : 1 for fixed oils. Triturate the gum with oil, add all the water at once and triturate rapidly until a clicking primary emulsion forms, then dilute.
+          - **Wet gum method:** gum is mixed with water first, then oil added gradually.
+
+          Speed and correct proportions in the primary emulsion decide whether it forms at all.
+      test:
+        title: Identifying the emulsion type
+        body: |
+          - **Dilution test:** an o/w emulsion mixes with water; a w/o emulsion mixes with oil.
+          - **Dye test:** a water-soluble dye (amaranth) colours the continuous phase of an o/w emulsion; viewed under the microscope, the background is coloured.
+          - **Conductivity test:** o/w conducts electricity (water continuous); w/o does not.
+
+          Use at least two tests: one alone can mislead.
+      fix:
+        title: When emulsions fail
+        body: |
+          | Instability | What happens | Reversible? | Fix |
+          |---|---|---|---|
+          | Creaming | droplets rise or settle | yes, by shaking | smaller droplets, more viscosity |
+          | Cracking (breaking) | droplets merge, oil separates | no | right emulsifier and ratio |
+          | Phase inversion | o/w becomes w/o | sometimes | correct phase-volume ratio and HLB |
+    build:
+      title: Emulsion type detective
+      brief: Prepare one o/w and one w/o emulsion, identify each with two tests, photograph the dye test under the microscope, and explain the results.
+    misconceptions:
+      - Creaming and cracking are the same
+      - One identification test is always enough
+    evidence:
+      look_for: [uses two tests to confirm type, separates reversible from irreversible instability]
+
+- n: 5
+  title: Semisolid dosage forms
+  hours: 9
+  topics:
+  - title: Ointments, ointment bases and pastes
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: What the skin needs
+        body: |
+          **Ointments** are greasy semisolids for the skin or mucous membranes. They protect, soften and hold the drug against the skin. Very dry, scaly skin (psoriasis, BP104T) benefits from occlusive, greasy bases; weeping or hairy areas suit lighter, washable products.
+
+          **Pastes** contain a high proportion of powder (often 25% or more). They are stiff, absorb secretions and stay where they are applied, such as zinc oxide paste for nappy rash.
+      design-with-reasons:
+        title: Four kinds of ointment base
+        body: |
+          | Base type | Example | Character |
+          |---|---|---|
+          | Hydrocarbon (oleaginous) | white soft paraffin | very occlusive, greasy, not washable |
+          | Absorption | wool fat (lanolin) | absorbs some water, occlusive |
+          | Water-removable (emulsifying) | emulsifying ointment | washes off, less greasy |
+          | Water-soluble | macrogols (PEG) | non-greasy, washable, not occlusive |
+
+          The base decides how much the drug is released and how acceptable the product is to the patient.
+      make:
+        title: Making an ointment
+        body: |
+          - **Trituration method:** insoluble powders are levigated with a little base (or liquid paraffin) on a slab, then incorporated into the rest.
+          - **Fusion method:** bases with different melting points are melted together, starting with the highest-melting one, then stirred until cool; heat-sensitive or volatile ingredients are added as the base cools.
+
+          Sulphur ointment IP and non-staining iodine ointment are made in your practicals.
+      test:
+        title: Checking an ointment
+        body: |
+          - **Uniformity:** no grittiness when spread thinly on a glass plate.
+          - **Spreadability:** spreads easily without tearing the skin.
+          - **Consistency** at room and body temperature.
+          - **Drug content** and **microbial limits**.
+      fix:
+        title: Troubleshooting ointments
+        body: |
+          | Problem | Cause | Fix |
+          |---|---|---|
+          | Gritty feel | powder not finely levigated | levigate first |
+          | Too hard in winter, runny in summer | base ratio | adjust soft/hard paraffin ratio |
+          | Separation after cooling | stopped stirring too early | stir until set |
+          | Patient refuses greasy product | base choice | water-removable base if suitable |
+    build:
+      title: Base selection guide
+      brief: Make a guide matching skin conditions (dry, weeping, hairy area, face) to suitable bases with reasons.
+    misconceptions:
+      - Ointments and creams are the same
+      - All bases release drugs equally
+    evidence:
+      lab: [BP107P-6]
+      look_for: [justifies base choice, records texture defect and cause]
+
+  - title: Creams and gels
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Lighter products for everyday use
+        body: |
+          **Creams** are semisolid emulsions: **aqueous creams** (o/w) are light, cooling and washable; **oily creams** (w/o) are more moisturising. **Gels** are semisolid systems in which a liquid is held in a 3D network of a gelling agent; they are clear, non-greasy and cooling, ideal for hairy areas and the face.
+
+          Patients use products they like the feel of, so acceptability is part of effectiveness.
+      design-with-reasons:
+        title: Ingredients and their jobs
+        body: |
+          - **Creams:** oil phase, water phase, emulsifier, and a **preservative** (water allows microbial growth).
+          - **Gels:** gelling agents such as carbomer (needs neutralising, often with triethanolamine, to thicken), hydroxyethyl cellulose, or sodium alginate.
+          - Humectants (glycerin, propylene glycol) prevent drying out.
+          - Penetration enhancers may help a drug pass the skin barrier.
+      make:
+        title: Preparing a cream and a gel
+        body: |
+          **Cream:** heat the oil and water phases separately to about 70 °C, add one to the other with stirring, and keep stirring until cool. Add heat-sensitive ingredients below about 40 °C.
+
+          **Carbomer gel:** sprinkle carbomer on water while stirring to avoid lumps, allow it to hydrate, then neutralise gradually; the dispersion thickens suddenly as pH rises toward neutral.
+      test:
+        title: Testing creams and gels
+        body: |
+          - **pH** compatible with skin (roughly 5–7).
+          - **Viscosity** and spreadability.
+          - **Phase separation** after centrifugation or temperature cycling.
+          - **Clarity** of gels, absence of air bubbles.
+          - **Preservative efficacy** for water-containing products.
+      fix:
+        title: Fixing creams and gels
+        body: |
+          | Problem | Cause | Fix |
+          |---|---|---|
+          | Cream separates | phases at different temperatures, wrong emulsifier | match temperatures, review emulsifier |
+          | Lumpy gel | carbomer dumped in at once | sprinkle slowly, allow hydration |
+          | Gel too thin | not neutralised | adjust pH |
+          | Grainy cream | waxes crystallised on cooling | stir steadily while cooling |
+    build:
+      title: Herbal gel prototype
+      brief: Design (on paper first, then in the lab with teacher approval) a simple aloe-based gel, with each ingredient justified and a test plan.
+    misconceptions:
+      - Gels and creams are both emulsions
+      - Water-containing products do not need preservatives
+    evidence:
+      look_for: [justifies each ingredient, explains carbomer thickening]
+
+  - title: Suppositories and pessaries
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: When the rectal or vaginal route helps
+        body: |
+          **Suppositories** (rectal) and **pessaries** (vaginal) melt or dissolve in body cavities. They suit vomiting patients, young children who refuse oral medicines, local action (haemorrhoids, constipation, vaginal infections) and some drugs that irritate the stomach. Cultural acceptability varies, so counselling must be sensitive and clear.
+      design-with-reasons:
+        title: Choosing a base
+        body: |
+          - **Fatty bases:** **theobroma oil (cocoa butter)** melts just below body temperature (about 34 °C). It is **polymorphic**: overheating gives an unstable form that will not set properly, so it is melted gently over warm water and never fully liquefied at high heat.
+          - **Water-soluble bases:** **glycerol–gelatin** (dissolves slowly in body fluids; used for pessaries and glycerol suppositories) and **macrogols (PEG)** (do not need body heat; can irritate mucosa).
+
+          Ideal base: melts or dissolves in the body, non-irritant, stable, compatible with the drug.
+      make:
+        title: Calibrating the mould and using displacement value
+        body: |
+          A mould labelled "1 g" holds 1 g of **base** only. A drug takes up space, so the amount of base must be reduced.
+
+          **Displacement value (DV)** = number of parts of drug that displace one part of base.
+
+          Base needed = (number of suppositories × mould capacity) − (total drug weight ÷ DV).
+
+          Example: 10 suppositories, 1 g mould, 200 mg drug each (2 g total), DV = 4: base = 10 − (2 ÷ 4) = **9.5 g**. Make for a few extra to allow for losses.
+      test:
+        title: Testing suppositories
+        body: |
+          - **Uniformity of weight.**
+          - **Melting range** or **disintegration** at body temperature.
+          - **Appearance:** no cracks, fat bloom or air holes.
+          - **Hardness / breaking strength:** survives handling and insertion.
+      fix:
+        title: Common faults
+        body: |
+          | Fault | Cause | Fix |
+          |---|---|---|
+          | Will not set (cocoa butter) | overheated base, unstable polymorph | melt gently, seed with solid base |
+          | Cracks on cooling | rapid chilling | cool slowly |
+          | Wrong drug content | DV ignored | calculate with DV |
+          | Sticks to mould | mould not lubricated (for some bases) | lubricate with suitable agent |
+    build:
+      title: Displacement value calculator
+      brief: Build a calculator for suppository base weight using displacement values, check it against your practical batch, and explain any difference.
+    misconceptions:
+      - A 1 g mould always holds 1 g of any formulation
+      - Cocoa butter should be fully melted at high heat
+    evidence:
+      lab: [BP107P-5]
+      look_for: [applies DV correctly, explains polymorphism failure]

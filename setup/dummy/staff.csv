@@ -1,0 +1,10 @@
+full_name,email,role,subjects,sections
+Dr. S. Meenakshi,meenakshi@staff.example.com,teacher,BP104T;BP109P,A;B
+Mr. R. Karthik,karthik@staff.example.com,teacher,BP102T;BP107P,A;B
+Dr. P. Lavanya,lavanya@staff.example.com,teacher,BP105T;BP110P,A;B
+Ms. K. Revathi,revathi@staff.example.com,teacher,BP106T;BP111P,A;B
+Mr. A. Suresh,suresh@staff.example.com,teacher,BP101T,A;B
+Dr. J. Priya,priya@staff.example.com,teacher,BP103T;BP108P,A;B
+Dr. V. Ramesh,principal@staff.example.com,admin,,
+LearnSelf Team,team@learnself.example.com,team,,
+Dr. N. Senthil,senthil@staff.example.com,teacher,BP304T;BP309P;BP504T;BP509P;BP704T;BP709P,2025:A;2024:A;2023:A

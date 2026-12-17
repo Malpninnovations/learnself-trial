@@ -1,0 +1,647 @@
+# BP301T Introduction to Machine Learning in Pharmaceutical Sciences (PCI 2026, Sem III). DRAFT for faculty review.
+# All datasets are dummy or public teaching data. Models are for learning only, never for real patient decisions.
+code: BP301T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Foundations of machine learning
+  hours: 6
+  topics:
+  - title: AI, machine learning and data science - types of learning
+    type: [T10, null]
+    learn:
+      run:
+        title: Three words, three meanings
+        body: |
+          - **Artificial intelligence (AI)**: computer systems doing tasks that normally need human judgement.
+          - **Machine learning (ML)**: a part of AI where the computer **learns patterns from data** instead of following hand-written rules.
+          - **Data science**: collecting, cleaning, analysing and communicating data, using statistics and ML.
+
+          Three types of ML:
+
+          | Type | Learns from | Pharmacy example |
+          |---|---|---|
+          | **Supervised** | Examples with known answers (labels) | Predict whether a patient will have an ADR |
+          | **Unsupervised** | Data without answers | Group drugs by similar properties |
+          | **Reinforcement** | Rewards from trying actions | Adjust a dosing strategy in a simulation |
+      modify:
+        title: Rules versus learning
+        body: |
+          A rule-based program: "If creatinine clearance is below 30, flag the metformin prescription." A person wrote that rule.
+
+          An ML model is given thousands of past prescriptions with outcomes and **finds its own pattern**, possibly using many variables at once.
+
+          Change the task and decide which approach fits: checking a maximum dose (rule), predicting which patients will stop taking their medicine (ML), sorting 500 herbal extracts into similar groups without labels (unsupervised ML).
+      own-data:
+        title: Spot ML around you
+        body: |
+          List three ML systems you meet in daily life (phone keyboard suggestions, spam filters, video recommendations) and, for each, write: what is the input, what is the output, and is it supervised or unsupervised?
+
+          Then list two pharmacy tasks where ML could help, and one where a simple rule is better.
+      interpret:
+        title: What ML can and cannot do
+        body: |
+          ML finds **patterns in past data**. It does not understand biology, and it can only be as good as the data it learned from. If the training data come only from adult men in one city, predictions for women or children may be wrong.
+
+          Write one sentence on why a pharmacist must still check every ML suggestion about a patient.
+    build:
+      title: ML task cards
+      brief: Make six cards describing pharmacy tasks, each labelled as rule-based, supervised, unsupervised or reinforcement learning, with the input, output and one risk of using ML for it.
+    misconceptions:
+      - AI and machine learning are the same thing
+      - Machine learning models understand the biology behind their predictions
+    evidence:
+      look_for: [classifies learning type, separates rule-based from learned]
+
+  - title: Features, labels, training and testing data, and the ML workflow
+    type: [T10, null]
+    learn:
+      run:
+        title: A small labelled dataset
+        body: |
+          ```python
+          import pandas as pd
+          df = pd.DataFrame({
+            "age": [45, 62, 38, 71, 55, 29],
+            "egfr": [92, 48, 105, 35, 70, 110],
+            "n_drugs": [2, 7, 1, 9, 4, 1],
+            "adr": [0, 1, 0, 1, 0, 0]})     # label: 1 = had an ADR
+          X = df[["age", "egfr", "n_drugs"]]  # features
+          y = df["adr"]                        # label
+          print(X.shape, y.value_counts())
+          ```
+
+          **Features** are the inputs (age, eGFR, number of drugs); the **label** is the answer you want to predict (ADR yes/no).
+      modify:
+        title: Split before you learn
+        body: |
+          ```python
+          from sklearn.model_selection import train_test_split
+          X_train, X_test, y_train, y_test = train_test_split(
+              X, y, test_size=0.3, random_state=42, stratify=y)
+          ```
+
+          The model learns only from the **training set**; the **test set** is kept aside, like an exam paper the student has not seen. Change `test_size` to 0.2 and `random_state` to another number and see how the split changes.
+      own-data:
+        title: The ML workflow
+        body: |
+          1. Define the question (what will be predicted, and why).
+          2. Collect and clean data (missing values, units, duplicates).
+          3. Choose features and label.
+          4. Split into training and test sets.
+          5. Train a model.
+          6. Evaluate on the test set.
+          7. Interpret, and check for bias and errors.
+          8. Use with care, and monitor.
+
+          Write these eight steps for a question of your own, such as predicting tablet hardness from compression force and binder level.
+      interpret:
+        title: Why the test set must stay hidden
+        body: |
+          If you tune the model while looking at the test results, the test set is no longer an honest exam. The model may look excellent on paper and fail on new patients. This is called **data leakage**.
+
+          A common leak in health data: the same patient's visits appearing in both training and test sets. Split by patient, not by visit.
+    build:
+      title: Workflow notebook
+      brief: Build a notebook that loads a dummy dataset, names features and label, splits it with stratification, and explains each workflow step in a Markdown cell.
+    misconceptions:
+      - Testing on the training data shows how well a model works
+      - More features always make a better model
+    evidence:
+      look_for: [separates features from label, splits before training, recognises leakage]
+
+  - title: Model building, overfitting, underfitting and the bias-variance trade-off
+    type: [T10, T5]
+    learn:
+      run:
+        title: Fit three models
+        body: |
+          ```python
+          import numpy as np
+          from sklearn.preprocessing import PolynomialFeatures
+          from sklearn.linear_model import LinearRegression
+          from sklearn.pipeline import make_pipeline
+          rng = np.random.default_rng(0)
+          x = np.linspace(0, 10, 20).reshape(-1, 1)
+          y = 5 + 2*x.ravel() + rng.normal(0, 2, 20)
+          for deg in (1, 3, 15):
+              m = make_pipeline(PolynomialFeatures(deg), LinearRegression()).fit(x, y)
+              print(deg, round(m.score(x, y), 3))
+          ```
+
+          The degree-15 model scores highest on training data. Is it the best model?
+      modify:
+        title: Test on new points
+        body: |
+          Generate 20 new points from the same rule and score each model on them. The degree-15 curve, which bent to pass through every noisy training point, usually does **worst** on new data.
+
+          - **Underfitting**: too simple; misses the pattern (high **bias**).
+          - **Overfitting**: too complex; memorises noise (high **variance**).
+          - The best model sits between: the **bias-variance trade-off**.
+      own-data:
+        title: Watch the gap
+        body: |
+          Plot training score and test score against model complexity (degree 1 to 15). The training score keeps rising; the test score rises, then falls.
+
+          The point where the test score peaks is the right complexity. A large gap between training and test performance is the warning sign of overfitting.
+      interpret:
+        title: Remedies
+        body: |
+          For overfitting: more data, fewer features, simpler models, **regularisation**, and **cross-validation** (repeating the split several ways and averaging).
+
+          For underfitting: better features, a more flexible model.
+
+          In pharmacy data, samples are often small (a few hundred patients), so overfitting is a real risk. Be suspicious of any model that is nearly perfect on training data.
+    build:
+      title: Complexity curve
+      brief: Plot training and test error against model complexity for a dummy dissolution dataset, mark the underfit, good and overfit regions, and explain the choice in words.
+    misconceptions:
+      - The model with the best training score is the best model
+      - Overfitting can be fixed by training longer on the same data
+    evidence:
+      look_for: [compares train and test scores, identifies overfitting, names remedies]
+
+- n: 2
+  title: Regression models in healthcare
+  hours: 6
+  topics:
+  - title: Linear and multiple linear regression and interpreting coefficients
+    type: [T10, T5]
+    learn:
+      run:
+        title: Predicting a continuous value
+        body: |
+          **Regression** predicts a number. **Simple linear regression** uses one feature: y = b₀ + b₁x. **Multiple linear regression** uses several: y = b₀ + b₁x₁ + b₂x₂ + …
+
+          ```python
+          from sklearn.linear_model import LinearRegression
+          import pandas as pd
+          df = pd.DataFrame({"force_kN": [5,8,10,12,15,18],
+                             "binder_pct": [2,2,3,3,4,4],
+                             "hardness_kg": [3.1,4.2,5.4,6.0,7.6,8.5]})
+          m = LinearRegression().fit(df[["force_kN","binder_pct"]], df["hardness_kg"])
+          print(m.intercept_, m.coef_)
+          ```
+      modify:
+        title: Reading the coefficients
+        body: |
+          Each coefficient is the change in the predicted value for **one unit** increase in that feature, **holding the others constant**.
+
+          If the force coefficient is 0.30, each extra kN of compression force predicts about 0.30 kg more hardness at the same binder level. State the units every time.
+
+          Change the units of force from kN to N and rerun: the coefficient changes by a factor of 1000, but the predictions do not.
+      own-data:
+        title: Dose and response
+        body: |
+          Use the dose-response data from BP201T (log dose against % inhibition). Fit a linear regression with log₂(dose) as the feature and interpret the slope: "each doubling of dose increases inhibition by about 10.6 percentage points."
+
+          Then add a second feature (for example, body weight) to dummy data and see how the first coefficient changes.
+      interpret:
+        title: Cautions
+        body: |
+          - Coefficients show **association**, not cause.
+          - When features are strongly related to each other (**multicollinearity**: weight and BMI), coefficients become unstable and hard to interpret.
+          - Do not extrapolate beyond the range of the data.
+          - Scale matters: compare feature importance only after **standardising** features.
+    build:
+      title: Hardness predictor
+      brief: Fit a multiple linear regression for tablet hardness from compression force and binder level on dummy data, interpret each coefficient with units, and state its limits.
+    misconceptions:
+      - A larger coefficient always means a more important feature
+      - Regression coefficients prove cause and effect
+    evidence:
+      look_for: [interprets coefficient with units and holding others constant, notes collinearity]
+
+  - title: Residuals, goodness of fit and performance metrics
+    type: [T10, T5]
+    learn:
+      run:
+        title: How wrong is the model?
+        body: |
+          A **residual** = actual − predicted. Three actual dissolution values (80, 85, 90%) and predictions (82, 84, 86%) give residuals −2, +1, +4.
+
+          ```python
+          from sklearn.metrics import mean_squared_error, r2_score
+          import numpy as np
+          y, p = np.array([80,85,90]), np.array([82,84,86])
+          mse = mean_squared_error(y, p); print(mse, np.sqrt(mse), r2_score(y, p))
+          ```
+      modify:
+        title: MSE, RMSE and R²
+        body: |
+          - **MSE** (mean squared error) = mean of squared residuals = (4 + 1 + 16) ÷ 3 = **7.0 (%²)**
+          - **RMSE** = √MSE = **2.65%**: the typical size of an error, in the original units.
+          - **R²** = proportion of variation in y explained by the model (1 = perfect; 0 = no better than predicting the mean; can be negative on test data for a bad model).
+
+          Change one prediction to be 10 points off and see how much MSE jumps: squaring punishes large errors heavily.
+      own-data:
+        title: Plot the residuals
+        body: |
+          Plot residuals against predicted values for your hardness or dissolution model. A good model shows a random cloud around zero. Patterns mean trouble:
+
+          - a curve → the relationship is not linear;
+          - a funnel (spread grows) → errors larger at high values;
+          - one far point → an outlier or data entry error.
+      interpret:
+        title: Is the error acceptable?
+        body: |
+          Judge metrics against the **task**, not in the abstract. An RMSE of 2.65% in predicting dissolution may be fine for screening formulations but not for releasing a batch, where the specification may be "not less than 80% in 30 minutes".
+
+          Always report metrics on the **test set**, and compare with a simple baseline (predicting the mean).
+    build:
+      title: Metric report card
+      brief: Calculate MSE, RMSE and R2 on training and test sets for a dummy regression model, compare with a mean-only baseline, plot residuals, and judge whether the model is fit for a stated purpose.
+    misconceptions:
+      - A high R squared means the model is correct
+      - MSE is in the same units as the data
+    evidence:
+      look_for: [computes metrics correctly, reads residual plot, compares to baseline]
+
+  - title: Regression on pharmaceutical data with scikit-learn
+    type: [T10, T4]
+    learn:
+      run:
+        title: Predicting dissolution
+        body: |
+          A dummy dataset `dissolution.csv` has 60 formulations with features: drug particle size (µm), disintegrant (%), lubricant (%), compression force (kN), and the label: % dissolved at 30 minutes.
+
+          ```python
+          import pandas as pd
+          from sklearn.model_selection import train_test_split
+          from sklearn.linear_model import LinearRegression
+          from sklearn.metrics import mean_squared_error, r2_score
+          df = pd.read_csv("dissolution.csv")
+          X, y = df.drop(columns="diss30"), df["diss30"]
+          Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=1)
+          m = LinearRegression().fit(Xtr, ytr)
+          print(r2_score(yte, m.predict(Xte)))
+          ```
+      modify:
+        title: Scale and compare
+        body: |
+          Wrap the model in a pipeline with `StandardScaler()` and print the coefficients again. Now they are comparable: which feature has the largest effect on dissolution?
+
+          Expected pattern from pharmaceutics: more disintegrant and smaller particles increase dissolution; more magnesium stearate (lubricant) decreases it. Check whether your model agrees.
+      own-data:
+        title: Estimating a PK parameter
+        body: |
+          From BP309P hypothetical plasma data, the elimination phase follows ln C = ln C₀ − k·t. Fit a linear regression of **ln(concentration)** on **time** using only the terminal points: the slope is **−k**, and **t½ = 0.693 ÷ k**.
+
+          This is ML's simplest tool doing a classic pharmacokinetic job.
+      interpret:
+        title: When the model disagrees with science
+        body: |
+          If the model says more lubricant **increases** dissolution, do not accept it blindly. Check for data errors, too few samples, or correlated features (perhaps batches with more lubricant also had more disintegrant).
+
+          A useful model must make **scientific sense** as well as fit the numbers. Domain knowledge is the pharmacist's contribution to ML.
+    build:
+      title: Dissolution model notebook
+      brief: Build and evaluate a scaled linear regression for dummy dissolution data, rank feature effects, compare with pharmaceutics knowledge, and estimate k and half-life from PK data with a log-linear fit.
+    misconceptions:
+      - Unscaled coefficients can be compared directly
+      - A model that fits well must be scientifically correct
+    evidence:
+      lab: [BP309P-14]
+      look_for: [uses pipeline with scaling, checks against domain knowledge, derives half-life from slope]
+
+- n: 3
+  title: Classification models in clinical applications
+  hours: 6
+  topics:
+  - title: Logistic regression, probability output and threshold selection
+    type: [T10, T5]
+    learn:
+      run:
+        title: Predicting yes or no
+        body: |
+          **Classification** predicts a category (ADR yes/no). **Logistic regression** gives a **probability** between 0 and 1 using the S-shaped logistic function:
+
+          p = 1 ÷ (1 + e^−(b₀ + b₁x₁ + …))
+
+          ```python
+          from sklearn.linear_model import LogisticRegression
+          clf = LogisticRegression().fit(X_train, y_train)
+          p = clf.predict_proba(X_test)[:, 1]   # probability of ADR
+          pred = (p >= 0.5).astype(int)
+          ```
+      modify:
+        title: Move the threshold
+        body: |
+          The default threshold is 0.5. Lower it to 0.3: more patients are flagged, catching more true ADRs but also more false alarms. Raise it to 0.7: fewer false alarms, more missed ADRs.
+
+          Run your model at thresholds 0.3, 0.5 and 0.7 and count how many patients are flagged each time.
+      own-data:
+        title: Choose a threshold for a purpose
+        body: |
+          Two uses of the same ADR model:
+
+          1. A **screening alert** so a pharmacist reviews the prescription: missing a true ADR is costly, a review is cheap → use a **low threshold**.
+          2. A decision to **stop a useful drug**: a false alarm harms the patient → use a **high threshold** and human review.
+
+          Write the threshold you would choose for each and why.
+      interpret:
+        title: Reading the coefficients
+        body: |
+          Logistic coefficients act on the **log-odds**. e^(coefficient) is an **odds ratio** (BP201T): if the coefficient for "number of drugs" is 0.4, each extra drug multiplies the odds of an ADR by e^0.4 ≈ **1.49**.
+
+          A probability of 0.8 does not mean the patient "will" have an ADR; it means that among similar patients, about 8 in 10 did in the training data.
+    build:
+      title: Threshold explorer
+      brief: Train a logistic regression on dummy ADR data, report odds ratios for each feature, and show how flagged patients, missed ADRs and false alarms change across five thresholds.
+    misconceptions:
+      - A threshold of 0.5 is always correct
+      - A predicted probability is a certainty for that patient
+    evidence:
+      look_for: [converts coefficient to odds ratio, chooses threshold by purpose]
+
+  - title: Confusion matrix, accuracy, sensitivity, specificity, precision and recall
+    type: [T10, T5]
+    learn:
+      run:
+        title: Four boxes
+        body: |
+          An ADR model is tested on 200 patients (40 actually had an ADR):
+
+          | | Predicted ADR | Predicted no ADR |
+          |---|---|---|
+          | **Actual ADR** | 30 (TP) | 10 (FN) |
+          | **Actual no ADR** | 20 (FP) | 140 (TN) |
+
+          ```python
+          from sklearn.metrics import confusion_matrix, classification_report
+          print(confusion_matrix(y_test, pred))
+          print(classification_report(y_test, pred))
+          ```
+      modify:
+        title: Calculate the metrics
+        body: |
+          - **Accuracy** = (TP + TN) ÷ all = 170 ÷ 200 = **0.85**
+          - **Sensitivity (recall)** = TP ÷ (TP + FN) = 30 ÷ 40 = **0.75**
+          - **Specificity** = TN ÷ (TN + FP) = 140 ÷ 160 = **0.875**
+          - **Precision** = TP ÷ (TP + FP) = 30 ÷ 50 = **0.60**
+          - **F1 score** = 2 × precision × recall ÷ (precision + recall) = **0.67**
+
+          Now change FN to 0 and TP to 40: recompute and see which metrics change.
+      own-data:
+        title: The accuracy trap
+        body: |
+          If only 2% of patients have a rare ADR, a "model" that always predicts **no ADR** is 98% accurate, and useless: it catches none.
+
+          For rare outcomes, look at **sensitivity, precision and F1**, not accuracy. Build this lazy model on dummy data and show its confusion matrix.
+      interpret:
+        title: Which error matters more?
+        body: |
+          - **False negative** (missed ADR): patient harmed.
+          - **False positive** (false alarm): extra work, "alert fatigue" (staff start ignoring alerts).
+
+          Precision tells the pharmacist: "when this alert fires, how often is it right?" Sensitivity tells: "of all real ADRs, how many does it catch?" Both matter; the balance depends on the use. Compare with predictive value in BP201T: precision is the same idea as PPV.
+    build:
+      title: Metrics calculator
+      brief: Write a function that takes TP, FP, FN and TN and returns all six metrics, test it on three dummy confusion matrices including a rare-event case, and explain which metric you would report for each.
+    misconceptions:
+      - High accuracy means a good model for rare events
+      - Precision and recall measure the same thing
+    evidence:
+      look_for: [computes all metrics, recognises accuracy trap, links precision to PPV]
+
+  - title: ROC curve, AUC and k-nearest neighbours
+    type: [T10, null]
+    learn:
+      run:
+        title: All thresholds at once
+        body: |
+          The **ROC curve** plots **sensitivity** (true positive rate) against **1 − specificity** (false positive rate) for every possible threshold.
+
+          ```python
+          from sklearn.metrics import roc_curve, roc_auc_score
+          import matplotlib.pyplot as plt
+          fpr, tpr, thr = roc_curve(y_test, p)
+          plt.plot(fpr, tpr); plt.plot([0,1],[0,1],"--")
+          plt.xlabel("False positive rate"); plt.ylabel("Sensitivity"); plt.show()
+          print(roc_auc_score(y_test, p))
+          ```
+      modify:
+        title: Reading AUC
+        body: |
+          **AUC** (area under the ROC curve) is the probability that the model ranks a randomly chosen patient with the outcome above one without it.
+
+          - 0.5: no better than chance (the diagonal line)
+          - 0.7–0.8: acceptable
+          - 0.8–0.9: good
+          - above 0.9: excellent (check for leakage!)
+
+          Shuffle the labels and recompute AUC: it should drop to about 0.5.
+      own-data:
+        title: k-nearest neighbours
+        body: |
+          **kNN** classifies a new patient by looking at the **k most similar** patients in the training data and taking a vote.
+
+          ```python
+          from sklearn.neighbors import KNeighborsClassifier
+          from sklearn.pipeline import make_pipeline
+          from sklearn.preprocessing import StandardScaler
+          knn = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).fit(X_train, y_train)
+          ```
+
+          Try k = 1, 5 and 25. k = 1 overfits (copies the nearest neighbour's noise); very large k underfits.
+      interpret:
+        title: Why scaling matters for kNN
+        body: |
+          kNN measures distance. Without scaling, a feature measured in large numbers (platelet count, 150 000–450 000) swamps one in small numbers (creatinine, 0.6–1.2), so "similar" just means "similar platelet count". Always scale first.
+
+          Compare the AUC of logistic regression and kNN on the same test set and explain which you would trust and why.
+    build:
+      title: ROC comparison
+      brief: Plot ROC curves for logistic regression and kNN on the same dummy clinical dataset, report AUCs, and show the effect of scaling and of k on kNN.
+    misconceptions:
+      - AUC depends on the chosen threshold
+      - kNN works well without scaling features
+    evidence:
+      look_for: [reads AUC correctly, scales before kNN, tunes k sensibly]
+
+- n: 4
+  title: Tree-based models and ensemble learning
+  hours: 6
+  topics:
+  - title: Decision trees - splitting, decision paths and feature importance
+    type: [T10, null]
+    learn:
+      run:
+        title: A flowchart learned from data
+        body: |
+          A **decision tree** asks a series of yes/no questions: "Is eGFR below 45? → Is the patient on more than 6 drugs? → high ADR risk."
+
+          ```python
+          from sklearn.tree import DecisionTreeClassifier, plot_tree
+          tree = DecisionTreeClassifier(max_depth=3, random_state=0).fit(X_train, y_train)
+          plot_tree(tree, feature_names=X.columns, class_names=["no ADR","ADR"], filled=True)
+          ```
+
+          At each node the tree picks the split that best separates the classes, measured by **Gini impurity** or **entropy**.
+      modify:
+        title: Depth controls complexity
+        body: |
+          Train trees with `max_depth` = 2, 4 and no limit. Compare training and test accuracy.
+
+          A very deep tree can end with leaves holding one patient each: perfect training accuracy, poor test accuracy (overfitting). Limits such as `max_depth` and `min_samples_leaf` keep trees general.
+      own-data:
+        title: Follow one patient's path
+        body: |
+          Pick one test patient and trace the path from the root to a leaf. Write the rule in plain words, for example: "eGFR 38 (below 45) and 8 drugs (above 6) → high risk; 9 of 11 similar training patients had an ADR."
+
+          This **decision path** is why trees are popular in healthcare: the reasoning can be read and checked.
+      interpret:
+        title: Feature importance
+        body: |
+          `tree.feature_importances_` shows how much each feature reduced impurity across the tree. It helps explain the model, but:
+
+          - it shows importance **to this model**, not causation;
+          - correlated features share or steal importance;
+          - small changes in data can produce a very different tree (trees are **unstable**).
+    build:
+      title: Readable ADR tree
+      brief: Train a depth-limited decision tree on dummy ADR data, draw it, write three decision paths in plain words, and list the feature importances with a caution about interpretation.
+    misconceptions:
+      - Deeper trees are always more accurate on new data
+      - Feature importance shows which factor causes the outcome
+    evidence:
+      look_for: [limits depth, translates path into words, cautions about importance]
+
+  - title: Random forest, ensembles, advantages and limitations
+    type: [T10, null]
+    learn:
+      run:
+        title: Many trees vote
+        body: |
+          An **ensemble** combines many models. A **random forest** builds hundreds of trees, each on a random sample of patients (**bagging**) and using a random subset of features at each split. The forest takes a **majority vote** (classification) or average (regression).
+
+          ```python
+          from sklearn.ensemble import RandomForestClassifier
+          rf = RandomForestClassifier(n_estimators=300, max_depth=6, random_state=0).fit(X_train, y_train)
+          print(rf.score(X_test, y_test))
+          ```
+      modify:
+        title: Compare with one tree
+        body: |
+          Compare test accuracy and AUC of a single deep tree and the random forest. The forest is usually more accurate and **much more stable**: random errors of individual trees cancel out.
+
+          Change `n_estimators` from 10 to 300: performance improves, then levels off.
+      own-data:
+        title: ADR risk stratification
+        body: |
+          Use the forest's probabilities to place patients in **low, medium and high** risk bands (for example below 0.2, 0.2–0.5, above 0.5). Count how many real ADRs fall in each band.
+
+          A useful stratification puts most ADRs in the high band while keeping it small enough for pharmacists to review.
+      interpret:
+        title: Strengths and limits of trees
+        body: |
+          **Advantages**: handle non-linear relationships and interactions, need little data preparation (no scaling), work with mixed data types, give feature importance.
+
+          **Limitations**: a single tree is unstable; forests are harder to explain (hundreds of trees); can overfit noisy small datasets; probabilities may be poorly calibrated; and like every model they repeat any bias present in the data.
+    build:
+      title: Risk band report
+      brief: Train a random forest on dummy ADR data, compare it with a single tree, create three risk bands, and report how many true ADRs fall in each band with a recommendation for pharmacist review.
+    misconceptions:
+      - A random forest is just one big tree
+      - Ensembles remove all bias from data
+    evidence:
+      look_for: [explains bagging and voting, compares stability, builds risk bands]
+
+- n: 5
+  title: Unsupervised learning and practical case studies
+  hours: 6
+  topics:
+  - title: Unsupervised learning and K-means clustering
+    type: [T10, T5]
+    learn:
+      run:
+        title: Finding groups without labels
+        body: |
+          **Unsupervised learning** looks for structure in data with no answers given. **Clustering** puts similar items in the same group.
+
+          **K-means**:
+          1. Choose k (the number of clusters).
+          2. Place k centres at random.
+          3. Assign each point to its nearest centre.
+          4. Move each centre to the mean of its points.
+          5. Repeat 3–4 until nothing changes.
+
+          ```python
+          from sklearn.cluster import KMeans
+          from sklearn.preprocessing import StandardScaler
+          Xs = StandardScaler().fit_transform(drugs[["logP","mol_wt","hbd","hba"]])
+          km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(Xs)
+          drugs["cluster"] = km.labels_
+          ```
+      modify:
+        title: Choosing k
+        body: |
+          - **Elbow method**: plot inertia (within-cluster spread) against k from 1 to 10; choose the "elbow" where improvement slows.
+          - **Silhouette score** (−1 to 1): how well each point fits its own cluster compared with the next nearest; higher is better.
+
+          Compute both for k = 2 to 8 and pick a k that is supported by both and makes practical sense.
+      own-data:
+        title: Grouping drugs by properties
+        body: |
+          Using a dummy table of 40 drugs with log P, molecular weight, hydrogen bond donors and acceptors, cluster them and look at each group. You might find a cluster of small polar drugs, one of large lipophilic drugs, and so on.
+
+          Compare clusters with **Lipinski's rule of five** (molecular weight ≤ 500, log P ≤ 5, H-bond donors ≤ 5, acceptors ≤ 10): do the rule-breakers cluster together?
+      interpret:
+        title: Naming clusters honestly
+        body: |
+          K-means always returns k groups, even if no real groups exist. You must **name and check** each cluster using domain knowledge: what do its members share?
+
+          Limitations: needs scaling; assumes round, similar-sized clusters; sensitive to outliers and starting points (use several `n_init` runs).
+    build:
+      title: Drug property clusters
+      brief: Cluster a dummy set of drugs by physicochemical properties, choose k with elbow and silhouette methods, describe each cluster in words, and relate them to Lipinski's rule of five.
+    misconceptions:
+      - K-means finds the true number of groups automatically
+      - Clusters always have a real-world meaning
+    evidence:
+      look_for: [scales before clustering, justifies k, interprets clusters with domain knowledge]
+
+  - title: Mini case study - patient segmentation and integrated ML workflow
+    type: [T10, T11]
+    learn:
+      run:
+        title: The case
+        body: |
+          A dummy dataset of 300 anonymised patients with type 2 diabetes attending a community pharmacy: age, BMI, HbA1c, number of medicines, missed refills per year, and whether HbA1c improved after 6 months.
+
+          Questions:
+          1. Can patients be **grouped** to tailor counselling? (clustering)
+          2. Can we **predict** who will not improve? (classification)
+          3. Can we **estimate** next HbA1c? (regression)
+      modify:
+        title: Build each part
+        body: |
+          - **Cluster** on scaled BMI, HbA1c, medicine count and missed refills; choose k; name the groups (for example "young, poor adherence", "older, many medicines").
+          - **Classify** "not improved" with logistic regression and a random forest; compare AUC.
+          - **Regress** 6-month HbA1c with linear regression; report RMSE in % HbA1c units.
+
+          Keep one test set for all three and never tune on it.
+      own-data:
+        title: Turn results into action
+        body: |
+          For each patient group, propose one pharmacy action: refill reminders for poor adherence, a medicine review for patients on many drugs, diet counselling for high BMI.
+
+          Write who would act, how often, and how you would measure whether it helped. A model is useful only if it changes what someone does.
+      interpret:
+        title: Fairness and privacy check
+        body: |
+          Before using any model with real patients:
+
+          - Is the data **consented** and **de-identified** under India's DPDP Act, 2023?
+          - Does the model work equally well for women and men, younger and older patients? Compare metrics by group.
+          - Who is responsible if it is wrong? A pharmacist must review each output.
+
+          End your case with a one-paragraph summary for a non-technical pharmacy manager.
+    build:
+      title: Integrated case notebook
+      brief: Complete the diabetes pharmacy case with clustering, classification and regression on one dummy dataset, propose actions for each patient group, and add a fairness and privacy checklist.
+    misconceptions:
+      - A good model automatically improves patient care
+      - De-identified data needs no further protection
+    evidence:
+      look_for: [integrates three model types, links outputs to actions, checks fairness by group]

@@ -1,0 +1,421 @@
+# BP303T Ethics and Universal Human Values (PCI 2026, Sem III). DRAFT for faculty review.
+# Based on the Universal Human Values framework used in Indian higher education. Activities are reflective; no answers are marked right or wrong.
+code: BP303T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to value education
+  hours: 3
+  topics:
+  - title: Concept, need, content and process of value education
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: What value education is
+        body: |
+          **Values** are what we consider important and worth living by: honesty, respect, care, responsibility. **Value education** helps us understand what is truly valuable for a fulfilling human life, and to live by it.
+
+          **Why it is needed**: skills tell us *how* to do things; values tell us *what* is worth doing. A skilled pharmacist without values might sell antibiotics without a prescription for profit. Skills and values must go together.
+
+          **Content**: understanding ourselves, our relationships, society and nature, and how they fit together in harmony.
+
+          **Process**: not memorising rules, but **self-exploration**: checking ideas against your own natural acceptance and your experience.
+      scenario-judgement:
+        title: Skill without values
+        body: |
+          Discuss each situation in small groups:
+
+          1. A pharmacist knows how to calculate doses perfectly but is rude to elderly patients.
+          2. A student is excellent at practicals but copies lab records from a friend.
+          3. A company makes high-quality tablets but releases untreated effluent into a river.
+
+          For each, name the skill that is present and the value that is missing, and say who is harmed.
+      mock-audit:
+        title: Check your own day
+        body: |
+          Keep a simple log for one day of moments when you made a choice that involved a value (honesty, punctuality, kindness, responsibility). For each, note what you did and whether it felt right to you.
+
+          This is not an exam: there are no marks for "good" answers. The aim is to notice how often values are part of ordinary decisions.
+      case:
+        title: Values in pharmacy
+        body: |
+          The **Pharmacy Council of India's code of ethics** for pharmacists asks them to put patient welfare first, keep confidentiality, avoid conflicts of interest, and maintain competence. These are values written into professional rules.
+
+          Compare one item in that code with a value you hold personally. Do they agree?
+    build:
+      title: Skills and values map
+      brief: Make a two-column map of five professional skills a pharmacist needs and the value that should guide each, with one example of what goes wrong when the value is missing.
+    misconceptions:
+      - Value education means memorising moral rules
+      - Technical skill is enough to be a good professional
+    evidence:
+      look_for: [separates skills from values, gives own examples]
+
+  - title: Applying human values in everyday life
+    type: [T8, null]
+    learn:
+      case:
+        title: Small moments, real values
+        body: |
+          Values show in ordinary moments:
+
+          - Returning extra change at a shop.
+          - Admitting a mistake in a lab calculation instead of adjusting the data.
+          - Listening fully when a friend is upset.
+          - Waiting your turn in the canteen queue.
+          - Switching off fans and lights when leaving the classroom.
+
+          Each is a choice between short-term convenience and something we accept as right on reflection.
+      roleplay:
+        title: The pharmacy counter
+        body: |
+          Act out three short scenes at a pharmacy counter:
+
+          1. A customer asks for a strong antibiotic without a prescription "because the doctor is far away".
+          2. A regular customer offers a gift for "keeping her husband's medicines confidential".
+          3. A tired colleague dispenses quickly and skips counselling.
+
+          After each scene, the group names the value at stake (patient safety, integrity, care) and suggests a respectful response.
+      apply-tool:
+        title: A simple decision check
+        body: |
+          Before a difficult choice, ask four questions:
+
+          1. Is it **true** and honest?
+          2. Is it **fair** to everyone affected?
+          3. Will it build **trust** and good relationships?
+          4. Would I be comfortable if my family or patients knew?
+
+          Apply the check to one real choice you face this week and write what you decided.
+      reflect:
+        title: Living what you believe
+        body: |
+          It is easy to agree with values and harder to live them, especially under pressure from deadlines or friends. Write a short, private reflection on one value you find easy to live and one you find hard, and one small step to practise the harder one.
+    build:
+      title: Values in action diary
+      brief: Keep a one-week diary of everyday decisions involving values, apply the four-question check to three of them, and write a short reflection on what you learned about yourself.
+    misconceptions:
+      - Values matter only in big decisions
+      - Being honest always makes things harder
+    evidence:
+      look_for: [identifies values in daily situations, applies decision check, reflects honestly]
+
+- n: 2
+  title: Self-exploration and human aspirations
+  hours: 3
+  topics:
+  - title: Self-exploration as the means of value education
+    type: [T8, null]
+    learn:
+      case:
+        title: Natural acceptance
+        body: |
+          **Self-exploration** means checking ideas for yourself rather than accepting them because someone said so. Two tools:
+
+          - **Natural acceptance**: what you find acceptable deep within, consistently, without needing to be convinced. For example, ask yourself: "Do I naturally want to be respected, or disrespected?" The answer is the same for everyone, always.
+          - **Experiential validation**: testing the idea in your own living and seeing whether it leads to happiness and good relationships.
+
+          Value education proposes, you explore, and you accept only what passes both checks.
+      roleplay:
+        title: Two voices
+        body: |
+          In pairs, one student states a common belief ("happiness comes from having more money"; "being feared earns respect"). The other asks gentle questions: "Is this always true? How does it feel in practice? What do you naturally want?"
+
+          Swap roles. The aim is not to win but to see how beliefs change when examined.
+      apply-tool:
+        title: Desire, thought and expectation
+        body: |
+          Pick one strong wish you have (a particular job, a phone, recognition). Ask:
+
+          1. **What** exactly do I want?
+          2. **Why** do I want it: what feeling do I expect from it?
+          3. Is that feeling **lasting** or **temporary**?
+          4. Is there another way to reach that feeling?
+
+          Write your answers. Many wishes turn out to be about respect, security or belonging.
+      reflect:
+        title: Beliefs from outside
+        body: |
+          Many of our beliefs come from family, friends, films and social media. Some are helpful, some are not. Reflect on one belief you have held since childhood and check it with natural acceptance. Keep this reflection private if you prefer.
+    build:
+      title: Self-exploration journal
+      brief: Write a short journal examining three beliefs you hold using natural acceptance and experiential validation, noting any belief you would now change.
+    misconceptions:
+      - Self-exploration means doing whatever you feel like
+      - Values must be accepted because an expert says so
+    evidence:
+      look_for: [uses natural acceptance, examines a personal belief]
+
+  - title: Positive attitude, self-confidence, happiness and prosperity
+    type: [T8, null]
+    learn:
+      case:
+        title: Two students after a failed exam
+        body: |
+          Two students fail the same internal test. One says, "I'm useless at pharmacology." The other says, "I didn't revise pharmacokinetics well; I'll practise problems this week."
+
+          The second student shows a **positive attitude** and real **self-confidence**: confidence based on understanding oneself and one's ability to improve, not on comparison with others or on boasting.
+      roleplay:
+        title: Happiness and prosperity
+        body: |
+          Act out a conversation between two cousins: one earns a high salary but feels stressed and lonely; the other earns modestly, lives with family and feels content.
+
+          The group then defines:
+
+          - **Happiness**: a state of being in **harmony** within and with others, which we want continuously.
+          - **Prosperity**: the **feeling** of having more than enough physical facilities, which depends on knowing what is enough, not just on how much we have.
+      apply-tool:
+        title: Needs list
+        body: |
+          Make two lists:
+
+          1. Physical facilities you **need** for a healthy, comfortable life (food, shelter, clothes, books, a device for study).
+          2. Things you want mainly for **comparison** or display.
+
+          Estimate whether your needs list is limited and achievable. Prosperity becomes possible when needs are clearly known.
+      reflect:
+        title: Sources of confidence
+        body: |
+          Reflect on what gives you confidence: marks, appearance, others' approval, or understanding and effort? Which source is steadier?
+
+          Write one sentence on how you could support a classmate who is losing confidence, without comparing them to others.
+    build:
+      title: Prosperity reflection
+      brief: Prepare a personal needs-versus-wants list, identify which items bring lasting happiness, and write a one-page reflection on the difference between happiness, prosperity and wealth.
+    misconceptions:
+      - More wealth always means more happiness
+      - Self-confidence means being better than others
+    evidence:
+      look_for: [distinguishes happiness and prosperity, separates needs from wants]
+
+- n: 3
+  title: Harmony in the human being
+  hours: 3
+  topics:
+  - title: The human being as the co-existence of the Self and the Body
+    type: [T8, T2]
+    learn:
+      case:
+        title: More than the physical body
+        body: |
+          A human being is the **co-existence of the Self ("I")** and the **Body**.
+
+          - The **Self** is the conscious entity that desires, thinks, feels, decides and understands.
+          - The **Body** is the physical, material part, an instrument of the Self.
+
+          They are different in nature but work together. When you eat, the Body digests; the Self decides what and how much to eat and enjoys the taste. Harmony between them means the Self takes responsible care of the Body (**self-regulation, sanyam**), and the Body stays in **health (swasthya)**.
+      roleplay:
+        title: The stressed student
+        body: |
+          A student studies late every night before exams, skips meals, drinks many cups of coffee, and gets headaches and poor sleep. Role-play a conversation between the student and a senior pharmacy student.
+
+          Explore: which needs belong to the Self (feeling secure, confident, at peace) and which to the Body (food, sleep, rest)? Are coffee and late nights meeting the Self's need for security, or harming the Body?
+      apply-tool:
+        title: Self-regulation in practice
+        body: |
+          For one week, track three Body activities you can regulate: sleep hours, meals, physical activity. Also note your mood and focus each day.
+
+          Look for links. In pharmacology terms, the Body has limits, much like a dose-response curve: too little or too much of something becomes harmful.
+      reflect:
+        title: Health and medicines
+        body: |
+          Many illnesses seen in pharmacies (type 2 diabetes, hypertension, acid reflux, insomnia) are linked to how people treat their bodies over years. Medicines help, but self-regulation in food, activity, sleep and substance use is equally important.
+
+          Reflect privately on one habit you would like to change for your Body's health. If you are struggling with stress or sleep, the college counsellor and Tele-MANAS (14416) are available.
+    build:
+      title: Self and Body tracker
+      brief: Track sleep, meals, activity, mood and focus for one week, identify one pattern linking Body care and the Self's state, and set one small self-regulation goal.
+    misconceptions:
+      - The Self and the Body are the same thing
+      - Health depends only on medicines
+    evidence:
+      look_for: [separates needs of Self and Body, links habits to wellbeing]
+
+- n: 4
+  title: Harmony in the individual and society
+  hours: 3
+  topics:
+  - title: Needs and activities of the Self and the Body
+    type: [T8, null]
+    learn:
+      case:
+        title: Two kinds of needs
+        body: |
+          | | Needs of the Self | Needs of the Body |
+          |---|---|---|
+          | Examples | Happiness, respect, trust, understanding | Food, water, clothing, shelter, medicines |
+          | Nature | Qualitative (feelings) | Quantitative (physical facilities) |
+          | Duration | Continuous | Temporary, limited |
+          | Fulfilled by | Right understanding and right feelings | Physical facilities |
+
+          A common mistake is trying to meet the Self's needs (respect, security) with physical things (expensive phones, brands). The need returns because it was never really met.
+      roleplay:
+        title: Activities of the Self and Body
+        body: |
+          Act out a morning routine. Classmates call out whether each action is:
+
+          - an activity of the **Self** alone (imagining, thinking, deciding, understanding);
+          - an activity of the **Body** alone (heartbeat, breathing, digestion);
+          - an activity **involving both** (eating, walking, speaking, writing).
+
+          Notice how most visible actions start with a decision in the Self.
+      apply-tool:
+        title: Match needs to means
+        body: |
+          List five things you spent money or time on last month. For each, ask: was this meeting a need of the Body, or trying to meet a need of the Self (such as respect or belonging)?
+
+          Where a Self need was involved, think of a better way to meet it, such as through a relationship, understanding or effort.
+      reflect:
+        title: What is enough?
+        body: |
+          Reflect: when the Body's needs are clear and limited, and the Self's needs are met through understanding and relationships, a person can feel prosperous even with modest means. Write a few lines on whether this matches your experience.
+    build:
+      title: Needs and means audit
+      brief: Audit one month of your spending and time, classify each item as a need of the Self or the Body, and propose one better way to meet a Self need you were trying to meet with things.
+    misconceptions:
+      - Physical facilities can fulfil the need for respect
+      - Needs of the Body are unlimited
+    evidence:
+      look_for: [classifies needs correctly, links means to needs]
+
+  - title: Family, relationships and the foundations of respect
+    type: [T8, null]
+    learn:
+      case:
+        title: The family as the first school
+        body: |
+          The **family** is the basic unit of human interaction, where we first learn trust, respect and care. Relationships rest on feelings, often described as:
+
+          **Trust** (the foundational value), **respect**, **affection**, **care**, **guidance**, **reverence**, **glory**, **gratitude** and **love** (the complete value).
+
+          **Trust** means being assured that the other person intends my happiness. A common gap: we judge ourselves by our **intentions** but others by their **competence**. Seeing others' good intentions builds trust.
+      roleplay:
+        title: A family disagreement
+        body: |
+          Act out a conversation: a student wants to change from B.Pharm to another course; a parent is upset.
+
+          First play it as an argument. Then replay it with each person stating the other's intention ("You want me to be secure", "You want to be happy in your work"). Notice how the conversation changes when intentions are recognised.
+      apply-tool:
+        title: Right evaluation
+        body: |
+          **Respect** means **right evaluation** of the other person: seeing them as a human being like oneself, with the same basic aspirations. Disrespect comes from:
+
+          - **over-evaluation** (flattery);
+          - **under-evaluation** (looking down);
+          - **otherwise-evaluation** (judging by caste, wealth, looks, marks).
+
+          Apply this to how pharmacists treat patients: an elderly villager and a wealthy businessman deserve the same respect and the same quality of counselling.
+      reflect:
+        title: Gratitude
+        body: |
+          Think of three people who helped you reach this course (family, a teacher, a friend). Write what each did and how you could express gratitude this month. Gratitude strengthens relationships, and it is good practice for a profession built on care.
+    build:
+      title: Relationship reflection
+      brief: Write a reflection on one important relationship using the ideas of trust (intention versus competence) and respect (right evaluation), with one concrete action to strengthen it.
+    misconceptions:
+      - Respect must be earned by status or achievement
+      - Trust means assuming people will never make mistakes
+    evidence:
+      look_for: [explains intention versus competence, applies right evaluation to patient care]
+
+- n: 5
+  title: Harmony in society and nature
+  hours: 3
+  topics:
+  - title: The comprehensive human goal and the five dimensions of human endeavour
+    type: [T8, null]
+    learn:
+      case:
+        title: What society needs
+        body: |
+          The **comprehensive human goal** has four parts:
+
+          1. **Right understanding** in every individual.
+          2. **Prosperity** in every family.
+          3. **Fearlessness (trust)** in society.
+          4. **Co-existence** with nature.
+
+          A society that achieves only prosperity without understanding or trust is not harmonious: people may be rich but afraid and in conflict.
+      roleplay:
+        title: Five dimensions in a town
+        body: |
+          Assign groups to the **five dimensions of human endeavour** and let each describe its role in a small town:
+
+          1. **Education and right living (sanskar)**
+          2. **Health and self-regulation**
+          3. **Production and work**
+          4. **Justice and preservation**
+          5. **Exchange and storage**
+
+          Ask: which dimension does a pharmacy mostly belong to? (Health and self-regulation, but also exchange, production and education through counselling.)
+      apply-tool:
+        title: Map your profession
+        body: |
+          Draw a diagram of the pharmacy profession touching each dimension:
+
+          - Education: counselling patients, training staff.
+          - Health: safe use of medicines, preventing illness.
+          - Production: manufacturing quality medicines.
+          - Justice: fair prices, honest dealing, regulation.
+          - Exchange: supply chains, access to medicines in rural areas.
+
+          Mark where you see the biggest gaps in India today.
+      reflect:
+        title: Your contribution
+        body: |
+          Write a short reflection: which part of the comprehensive human goal could you contribute to as a future pharmacist, and how? Be specific (for example, building trust by giving honest advice even when a cheaper generic means lower profit).
+    build:
+      title: Pharmacy and society map
+      brief: Create a diagram linking the pharmacy profession to the five dimensions of human endeavour and the four parts of the comprehensive human goal, marking two gaps and one action for each.
+    misconceptions:
+      - Prosperity alone makes a society harmonious
+      - A pharmacist's work is only about selling medicines
+    evidence:
+      look_for: [names the four goals and five dimensions, links profession to society]
+
+  - title: Harmony in nature, the four orders and holistic perception of existence
+    type: [T8, null]
+    learn:
+      case:
+        title: The four orders
+        body: |
+          Nature can be seen as four orders that depend on each other:
+
+          | Order | Examples | Gives to others |
+          |---|---|---|
+          | **Material** | Soil, water, air, minerals | Basis for plants, animals and humans |
+          | **Plant (pranic)** | Trees, crops, medicinal plants | Food, oxygen, medicines; enrich soil |
+          | **Animal** | Cattle, bees, birds | Pollination, nutrients, help in work |
+          | **Human** | People | Can understand and care for all orders |
+
+          The first three orders fulfil each other naturally. Humans can either support this cycle or break it, depending on understanding.
+      roleplay:
+        title: The medicinal plant debate
+        body: |
+          A herbal company wants to harvest wild *Rauvolfia* and *Commiphora* (guggul) from a forest near a tribal village (BP205T). Roles: company buyer, tribal elder, forest officer, pharmacognosy student.
+
+          Discuss how harvesting can continue without destroying the plants, and who benefits. Ideas: cultivation, sustainable collection limits, fair payment to collectors.
+      apply-tool:
+        title: Mutual fulfilment check
+        body: |
+          Pick one human activity linked to pharmacy (antibiotic manufacture, herbal harvesting, packaging production). Ask:
+
+          1. What does it take from the material, plant and animal orders?
+          2. What does it give back?
+          3. How could it be changed so that all orders are fulfilled?
+
+          Link your answer to BP302T (residues, green chemistry).
+      reflect:
+        title: Seeing the whole
+        body: |
+          **Holistic perception** means seeing ourselves as part of a larger existence where everything is connected: our health depends on clean water, healthy soil, plants and animals.
+
+          Reflect on one change in your own life that would better support harmony with nature, and how a pharmacist can encourage it in others.
+    build:
+      title: Four orders case study
+      brief: Write a short case study of one pharmacy-related activity showing what it takes from and gives to each of the four orders, and propose changes for mutual fulfilment.
+    misconceptions:
+      - Nature exists only to serve human needs
+      - Individual actions make no difference to harmony in nature
+    evidence:
+      look_for: [describes four orders, applies mutual fulfilment to a pharmacy example]

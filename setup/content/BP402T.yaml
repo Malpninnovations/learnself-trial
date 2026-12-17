@@ -1,0 +1,812 @@
+# BP402T Medicinal Chemistry (PCI 2026, Sem IV). DRAFT for faculty review.
+# Syntheses are outline routes for teaching; laboratory work follows the BP407P manual and safety rules.
+code: BP402T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Fundamentals of medicinal chemistry
+  hours: 7
+  topics:
+  - title: History, scope and physicochemical properties - ionisation, solubility, partition coefficient and hydrogen bonding
+    type: [T1, T5]
+    learn:
+      rule:
+        title: Structure decides action
+        body: |
+          **Medicinal chemistry** designs, makes and studies drugs, linking **chemical structure** to **biological activity** (structure-activity relationship, **SAR**). It grew from natural products (morphine, quinine), through dyes and sulphonamides (BP305T), to rational, target-based design.
+
+          Physicochemical properties decide whether a molecule reaches its target:
+          - **Ionisation (pKa)**: un-ionised forms cross membranes; ionised forms dissolve in water.
+          - **Solubility**: a drug must dissolve to be absorbed.
+          - **Partition coefficient (log P / log D)**: balance between water and lipid solubility.
+          - **Hydrogen bonding**: affects solubility, permeability and binding to receptors.
+      predict:
+        title: Will it cross the membrane?
+        body: |
+          Predict which is more likely to enter the brain, and why:
+
+          1. Atropine (tertiary amine) or ipratropium (quaternary ammonium)?
+          2. Morphine or heroin (diacetylmorphine)?
+          3. A drug with log P −1 or one with log P 2?
+      reveal-compare:
+        title: Answers
+        body: |
+          1. **Atropine**: it can exist un-ionised; ipratropium carries a permanent positive charge and stays out of the brain (no CNS effects when inhaled).
+          2. **Heroin**: acetylation masks two OH groups (fewer hydrogen-bond donors, higher log P), so it enters the brain faster, then is hydrolysed to morphine.
+          3. **log P 2**: moderate lipophilicity favours membrane crossing; very negative log P drugs stay in water.
+
+          Lipinski's guidelines (BP301T): molecular weight ≤ 500, log P ≤ 5, H-bond donors ≤ 5, acceptors ≤ 10 for good oral absorption.
+      vary-one-group:
+        title: Change one group, change the property
+        body: |
+          - Add **COOH** → more ionised at pH 7.4, more water-soluble, less brain entry.
+          - Convert **COOH to an ester** → prodrug with higher log P (enalapril).
+          - Add **halogen** → more lipophilic, sometimes longer half-life.
+          - Make a **salt** (hydrochloride, sodium) → faster dissolution without changing the active molecule.
+      real-drug-anchor:
+        title: Second-generation antihistamines
+        body: |
+          First-generation antihistamines (diphenhydramine) are lipophilic and enter the brain: drowsiness. **Cetirizine** adds a **carboxylic acid** (zwitterion at body pH) and is a P-gp substrate, so much less enters the brain: far less sedation. A single functional group change becomes a patient benefit (Unit V).
+    build:
+      title: Property prediction table
+      brief: For ten drugs, list pKa, log P, H-bond donors and acceptors from a database, predict oral absorption and brain entry, and explain two cases where one group change altered the clinical profile.
+    misconceptions:
+      - More lipophilic drugs are always better absorbed
+      - Salt formation changes the active drug molecule
+    evidence:
+      look_for: [links pKa and log P to distribution, applies Lipinski guidelines]
+
+  - title: Chelation, bioisosterism and protein binding
+    type: [T1, null]
+    learn:
+      rule:
+        title: Three more structure-linked properties
+        body: |
+          - **Chelation**: a ligand binds a metal ion at two or more points, forming a ring. Drugs can be chelators (EDTA, dimercaprol, penicillamine, deferoxamine) or be **chelated** by metal ions (tetracyclines and fluoroquinolones with Ca²⁺, Mg²⁺, Al³⁺, Fe²⁺).
+          - **Bioisosterism**: replacing an atom or group with another of similar size, shape and electronic properties to keep activity while improving another property. **Classical** bioisosteres share valency (–OH / –NH₂ / –CH₃; –O– / –S– / –CH₂–); **non-classical** have similar function but different atoms (COOH ↔ **tetrazole**; benzene ↔ thiophene).
+          - **Protein binding**: reversible binding to plasma proteins (BP304T); depends on lipophilicity and acidity.
+      predict:
+        title: Predict the interaction
+        body: |
+          A patient takes ciprofloxacin with an antacid containing aluminium hydroxide. Predict the effect on ciprofloxacin absorption and explain it using structure (the 3-carboxylic acid and 4-keto groups).
+      reveal-compare:
+        title: Chelation at work
+        body: |
+          Ciprofloxacin's **4-oxo and 3-carboxylic acid** groups form a chelate with Al³⁺ (and Ca²⁺, Mg²⁺, Fe²⁺), creating a poorly absorbed complex. Absorption can fall dramatically: separate doses by at least 2 hours before or 6 hours after such products.
+
+          The same chelation explains tooth staining by tetracyclines (binding calcium in developing teeth).
+      vary-one-group:
+        title: Bioisosteres in real drugs
+        body: |
+          | Original | Bioisostere | Example and benefit |
+          |---|---|---|
+          | –COOH | **Tetrazole** | Losartan: similar acidity, better oral activity |
+          | Benzene | **Thiophene** | Tenoxicam vs piroxicam |
+          | –H | **–F** | Fluorouracil: blocks thymidylate synthase |
+          | –CH= | **–N=** (aza) | Pyridine for benzene: more polar, may add H-bond |
+          | Amide | **Sulphonamide** | Changes acidity and stability |
+      real-drug-anchor:
+        title: Chelation as therapy
+        body: |
+          **Penicillamine** (Wilson's disease, copper), **deferoxamine** and **deferiprone** (iron overload in thalassaemia), **dimercaprol** and **succimer** (arsenic, lead), and **EDTA** (calcium disodium EDTA for lead) all use chelation (BP304T toxicology).
+
+          Design rule: the chelator's binding groups and ring size match the target metal's preferences.
+    build:
+      title: Bioisostere and chelation cards
+      brief: Make eight cards showing a drug, the bioisosteric change or chelating groups, the metal or property involved, and the clinical consequence or counselling point.
+    misconceptions:
+      - Bioisosteres must have identical atoms
+      - Chelation interactions only occur with iron
+    evidence:
+      look_for: [identifies chelating groups, gives bioisostere examples with purpose]
+
+  - title: Drug metabolism from a medicinal chemistry view - phase I and phase II reactions
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Predicting metabolites from structure
+        body: |
+          Medicinal chemists look at a structure and predict where it will be metabolised (**metabolic soft spots**):
+
+          **Phase I**:
+          - **Oxidation**: aromatic hydroxylation, benzylic and allylic oxidation, **N- and O-dealkylation**, S-oxidation, epoxidation.
+          - **Reduction**: nitro → amine, azo → amines, ketone → alcohol.
+          - **Hydrolysis**: esters (fast, plasma esterases) and amides (slower).
+
+          **Phase II**: **glucuronidation** (–OH, –COOH, –NH₂), **sulphation** (phenols), **acetylation** (aromatic amines, hydrazines), **methylation** (catechols by COMT), **glutathione** conjugation (electrophiles), **amino acid** conjugation (glycine with benzoic acid → hippuric acid).
+      predict:
+        title: Predict the metabolites
+        body: |
+          Predict the main metabolic reactions for:
+
+          1. Codeine (a methyl ether of morphine).
+          2. Procaine (an ester).
+          3. Isoniazid (a hydrazide).
+          4. Salicylic acid.
+      reveal-compare:
+        title: What happens
+        body: |
+          1. **O-demethylation** (CYP2D6) → morphine (active); N-demethylation; glucuronidation.
+          2. **Ester hydrolysis** by plasma pseudocholinesterase → p-aminobenzoic acid + diethylaminoethanol: very short action.
+          3. **N-acetylation** (NAT2): slow and fast acetylators differ in levels and side effects.
+          4. **Glycine conjugation** (salicyluric acid) and **glucuronidation**; these pathways saturate at high doses (zero-order kinetics in overdose).
+      vary-one-group:
+        title: Designing around metabolism
+        body: |
+          - Replace an **ester with an amide** → longer action (procaine → **lidocaine**, Unit II).
+          - Block a hydroxylation site with **fluorine** or **chlorine**.
+          - Add an **α-methyl** group next to an amine → resistance to MAO (ephedrine, amphetamine).
+          - Use a **deliberately labile ester** for an ultra-short drug (esmolol, remifentanil).
+          - Make a **prodrug** that is activated by metabolism (enalapril, clopidogrel).
+      real-drug-anchor:
+        title: When metabolism makes toxins
+        body: |
+          Some metabolites are reactive and toxic: paracetamol → NAPQI (liver), cyclophosphamide → acrolein (bladder; given with mesna), halothane → trifluoroacetyl adducts (hepatitis). Recognising structural alerts (aromatic amines, epoxide-forming double bonds, thiophenes) helps chemists avoid them in new drugs.
+    build:
+      title: Metabolic soft-spot map
+      brief: For six drug structures, circle the likely sites of phase I and II metabolism, name the reaction and enzyme, and suggest one structural change to slow or redirect each.
+    misconceptions:
+      - All metabolites are inactive
+      - Esters and amides are hydrolysed at the same rate
+    evidence:
+      look_for: [predicts metabolites from functional groups, proposes design changes]
+
+- n: 2
+  title: Drugs acting on the autonomic nervous system
+  hours: 15
+  topics:
+  - title: Adrenergic (sympathomimetic) agents - classification, SAR and synthesis
+    type: [T1, T3]
+    learn:
+      rule:
+        title: The phenylethylamine skeleton
+        body: |
+          Adrenergic agonists are built on **β-phenylethylamine**: a benzene ring, a two-carbon chain and an amine.
+
+          **SAR**:
+          - **3,4-Dihydroxy (catechol)** ring: maximal α and β activity, but destroyed by **COMT** and not active orally (noradrenaline, adrenaline, isoprenaline, dopamine, dobutamine).
+          - **N-substituent size** ↑ → α activity ↓, β activity ↑: noradrenaline (H, mainly α), adrenaline (CH₃, α and β), isoprenaline (isopropyl, β), **tert-butyl** (β₂ selective).
+          - **β-OH** (R configuration) on the side chain needed for direct action.
+          - **α-Methyl** → MAO resistance, longer action, oral activity (ephedrine, pseudoephedrine, metaraminol).
+          - Removing ring OH groups → more indirect action and CNS entry (amphetamine).
+      predict:
+        title: Make it β₂-selective and oral
+        body: |
+          Isoprenaline is a powerful bronchodilator but also speeds the heart and is inactive orally. Predict two structural changes to make a drug that is **β₂-selective**, resistant to COMT and active by mouth.
+      reveal-compare:
+        title: Salbutamol and terbutaline
+        body: |
+          1. Replace the catechol with a **resorcinol** (3,5-diOH: **terbutaline**) or a **saligenin** (3-CH₂OH, 4-OH: **salbutamol**): not a COMT substrate → longer action, oral activity.
+          2. Use a **tert-butyl** N-substituent → β₂ selectivity.
+
+          **Synthesis of salbutamol** (outline): Friedel-Crafts acylation of methyl salicylate with bromoacetyl chloride → bromoketone → substitution with N-benzyl-tert-butylamine → LiAlH₄ reduces ester and ketone → hydrogenolysis (H₂/Pd) removes the benzyl group → **salbutamol**.
+      vary-one-group:
+        title: Other members and phenylephrine
+        body: |
+          - **Phenylephrine**: only a 3-OH (no 4-OH) → α₁-selective, not a COMT substrate; nasal decongestant and mydriatic. **Synthesis** (outline): m-hydroxyacetophenone → α-bromination → reaction with N-methylbenzylamine → reduction of the ketone and removal of benzyl (H₂/Pd) → phenylephrine (the R-isomer is active).
+          - **Dobutamine**: β₁ (inotrope). **Dopamine**: D₁, β₁ and α effects rising with dose.
+          - **Imidazolines** (naphazoline, oxymetazoline, xylometazoline): α agonists, nasal decongestants; overuse → **rebound congestion**.
+          - **Clonidine** and **methyldopa** (via α-methylnoradrenaline): central α₂ agonists, lower blood pressure.
+          - **Hydroxyamphetamine**, **propylhexedrine**, **pseudoephedrine**: mixed or indirect actions.
+      real-drug-anchor:
+        title: Counselling points
+        body: |
+          - Salbutamol inhalers: tremor and palpitations at high doses (some β₁ effect).
+          - Pseudoephedrine and phenylephrine decongestants can raise blood pressure: caution in Selvam's hypertension.
+          - Topical nasal decongestants: maximum about 5–7 days of use to avoid rebound.
+          - Adrenaline in anaphylaxis: given IM into the thigh because it is inactive orally.
+    build:
+      title: Adrenergic SAR poster
+      brief: Draw the phenylethylamine skeleton and show how ring, side-chain and N-substituent changes produce noradrenaline, adrenaline, isoprenaline, salbutamol, phenylephrine and ephedrine, with selectivity and route for each, plus the salbutamol synthesis.
+    misconceptions:
+      - All catecholamines are active orally
+      - Larger N-substituents increase alpha activity
+    evidence:
+      look_for: [applies N-substituent rule, explains COMT resistance, outlines synthesis]
+
+  - title: Anti-adrenergic (sympatholytic) agents and SAR of beta-blockers
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Alpha- and beta-blockers
+        body: |
+          **α-Blockers**:
+          - **Tolazoline**, **phentolamine** (imidazolines): reversible, non-selective. **Tolazoline synthesis** (outline): benzyl cyanide + ethylenediamine (via an imino ether, with heat and acid) → **2-benzyl-2-imidazoline**.
+          - **Phenoxybenzamine**: irreversible (forms a reactive aziridinium ion); used in phaeochromocytoma.
+          - **Prazosin**: α₁-selective quinazoline; first-dose hypotension.
+          - **Dihydroergotamine**: ergot alkaloid, partial α effects.
+
+          **β-Blockers**: mostly **aryloxypropanolamines**: Ar–O–CH₂–CH(OH)–CH₂–NH–R.
+      predict:
+        title: Predict cardioselectivity and duration
+        body: |
+          Predict which β-blocker is more cardioselective and which is shortest-acting:
+
+          - Propranolol (naphthyloxy, no para substituent)
+          - Atenolol (para-acetamide)
+          - Esmolol (para-propanoate methyl **ester**)
+      reveal-compare:
+        title: β-Blocker SAR
+        body: |
+          - **–O–CH₂–** insertion (aryloxypropanolamine) gives higher potency than arylethanolamines.
+          - **Bulky secondary amine** (isopropyl, tert-butyl) is needed.
+          - **(S)-enantiomer** is the active one for aryloxypropanolamines.
+          - **Para-substitution** on the ring (amide in atenolol, ether in metoprolol, betaxolol, bisoprolol) → **β₁ (cardio)selectivity**.
+          - **Ester** (esmolol) → hydrolysed by red-cell esterases: **half-life about 9 minutes**, ideal for IV use in surgery.
+          - **Lipophilicity**: propranolol enters the brain (vivid dreams, fatigue), metabolised in the liver; atenolol is hydrophilic, renally excreted.
+          - **Labetalol** and **carvedilol** also block α₁ receptors (vasodilation).
+      vary-one-group:
+        title: Synthesis of propranolol
+        body: |
+          1. **1-Naphthol** + **epichlorohydrin** (with base) → 1-naphthyl glycidyl ether.
+          2. **Isopropylamine** opens the epoxide → **propranolol** (racemic).
+
+          The same two-step epoxide strategy, with different phenols and amines, makes most β-blockers: change the phenol to change selectivity.
+      real-drug-anchor:
+        title: Choosing a β-blocker for a patient
+        body: |
+          Selvam, with hypertension and previous MI, is given **metoprolol** or **bisoprolol** (β₁-selective) rather than propranolol, which could worsen bronchospasm in a patient with asthma and enter the brain more.
+
+          **Timolol** eye drops (glaucoma) can still be absorbed systemically and slow the pulse (Kamala). Never stop β-blockers suddenly (BP304T).
+    build:
+      title: Beta-blocker comparison chart
+      brief: Draw six beta-blockers, highlight the aryloxypropanolamine core and para substituent, and tabulate selectivity, lipophilicity, elimination route and one clinical choice point for each.
+    misconceptions:
+      - All beta-blockers are equally cardioselective
+      - The R-enantiomer of propranolol is the active form
+    evidence:
+      look_for: [applies para-substitution rule, explains esmolol, outlines propranolol synthesis]
+
+  - title: Cholinergic (parasympathomimetic) agents and anticholinesterases
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Acetylcholine and its stable cousins
+        body: |
+          **Acetylcholine** is too unstable (rapid hydrolysis by acetylcholinesterase) and non-selective for use as a drug.
+
+          **SAR of choline esters** (Ing's "rule of five"):
+          - A **quaternary ammonium** group is essential for activity.
+          - An **ethylene bridge** between N and ester.
+          - Changing the **acetyl ester to a carbamate** → resistant to AChE (**carbachol**, **bethanechol**).
+          - A **β-methyl** on the chain → muscarinic selectivity and AChE resistance (**methacholine**, **bethanechol**).
+
+          **Pilocarpine**: a natural imidazole alkaloid, muscarinic agonist (glaucoma, dry mouth).
+      predict:
+        title: Which would you choose?
+        body: |
+          For post-operative urinary retention you need a muscarinic agonist that resists hydrolysis and has little nicotinic action. Predict whether carbachol or bethanechol is the better choice, using the SAR rules.
+      reveal-compare:
+        title: Bethanechol wins
+        body: |
+          Both are carbamates (AChE-resistant), but **bethanechol** also has a **β-methyl**, making it **muscarinic-selective**. Carbachol keeps nicotinic activity.
+
+          **Carbachol synthesis** (outline): 2-chloroethanol + phosgene → 2-chloroethyl chloroformate → ammonia → 2-chloroethyl carbamate → **trimethylamine** quaternises the nitrogen → **carbachol (carbamoylcholine chloride)**.
+      vary-one-group:
+        title: Anticholinesterases
+        body: |
+          | Type | Drugs | Notes |
+          |---|---|---|
+          | **Reversible (carbamates)** | **Physostigmine** (tertiary: enters CNS), **neostigmine**, **pyridostigmine** (quaternary: no CNS) | Myasthenia gravis, reversal of neuromuscular block |
+          | **Short-acting** | **Edrophonium** | Diagnostic (Tensilon test) |
+          | **CNS** | **Tacrine** (Alzheimer's; withdrawn for liver toxicity) | Led to donepezil |
+          | **Irreversible organophosphates** | **Isoflurophate**, **echothiophate** (glaucoma), **parathion**, **malathion** (insecticides) | Phosphorylate the enzyme |
+          | **Reactivator** | **Pralidoxime** | Removes phosphate if given before "ageing" |
+          | **Others** | **Ambenonium** | Myasthenia gravis |
+
+          **Malathion** is safer for mammals because our carboxylesterases detoxify it, while insects activate it to malaoxon.
+      real-drug-anchor:
+        title: Organophosphate poisoning revisited
+        body: |
+          Parathion is a **prodrug**: desulphuration (P=S → P=O) in the liver forms paraoxon, the potent inhibitor. That is why poisoning symptoms can be delayed.
+
+          Treatment (BP203T, BP304T): **atropine** for muscarinic effects, **pralidoxime** early, supportive care. Pharmacists in agricultural districts stock atropine in large quantities.
+    build:
+      title: Cholinergic drug tree
+      brief: Draw acetylcholine and show the changes giving carbachol, methacholine and bethanechol, then classify eight anticholinesterases by reversibility and CNS entry with one use each, and outline the carbachol synthesis.
+    misconceptions:
+      - All anticholinesterases enter the brain
+      - Carbachol is muscarinic-selective
+    evidence:
+      look_for: [applies carbamate and beta-methyl rules, classifies anticholinesterases]
+
+  - title: Anticholinergic (parasympatholytic) agents and their SAR
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Blocking muscarinic receptors
+        body: |
+          **Natural belladonna alkaloids**: **atropine** (racemic hyoscyamine) and **scopolamine (hyoscine)**, tropane esters of tropic acid.
+
+          **SAR** of synthetic antimuscarinics: **amino alcohol ester** (or ether, amide) with:
+          - a **cationic head** (tertiary amine or quaternary ammonium),
+          - about **two carbons** to the ester oxygen,
+          - a **bulky acyl part** with two ring groups (aryl, cycloalkyl), often a **hydroxyl** on the α-carbon.
+
+          Bulky groups block the receptor; the OH adds hydrogen bonding.
+      predict:
+        title: Tertiary or quaternary?
+        body: |
+          Predict the difference in CNS effects and oral absorption between **atropine** (tertiary) and **ipratropium** or **glycopyrrolate** (quaternary). Which would you prefer for an asthma or COPD inhaler, and which for motion sickness?
+      reveal-compare:
+        title: Charge decides distribution
+        body: |
+          **Quaternary** drugs (ipratropium, glycopyrrolate, propantheline, clidinium, methantheline, isopropamide, tridihexethyl) are permanently charged: poor oral absorption, **no CNS effects**, good for inhaled bronchodilation or reducing secretions.
+
+          **Tertiary** drugs (atropine, scopolamine, benztropine, biperiden, procyclidine, orphenadrine, ethopropazine) enter the CNS: scopolamine for **motion sickness**; benztropine and others for **Parkinsonism** and antipsychotic-induced tremor.
+
+          **Ipratropium synthesis** (outline): **N-isopropylnoratropine** (made from nortropine, the isopropyl group and tropic acid) is **quaternised with methyl bromide** → ipratropium bromide.
+      vary-one-group:
+        title: Uses by group
+        body: |
+          | Use | Drugs |
+          |---|---|
+          | **Mydriatic / cycloplegic** (eye exam) | **Tropicamide** (short), **cyclopentolate**, **homatropine**, atropine (long) |
+          | **GI antispasmodic** | **Dicyclomine**, propantheline, clidinium, methantheline |
+          | **Bronchodilator** | **Ipratropium** (tiotropium is long-acting) |
+          | **Antiparkinsonian** | Benztropine, biperiden, procyclidine, ethopropazine |
+
+          **Dicyclomine synthesis** (outline): phenylacetonitrile + 1,5-dibromopentane → 1-phenylcyclohexanecarbonitrile → hydrolysis to the acid → ester with 2-diethylaminoethanol → catalytic hydrogenation of the phenyl ring to cyclohexyl → **dicyclomine**.
+      real-drug-anchor:
+        title: Anticholinergic burden in older people
+        body: |
+          "Dry as a bone, red as a beet, blind as a bat, mad as a hatter, hot as a hare": the effects of anticholinergic excess. Older adults like Kamala are vulnerable to confusion, constipation, urinary retention, blurred vision and falls.
+
+          Many unrelated drugs (some antihistamines, tricyclic antidepressants, bladder drugs) add to the **anticholinergic burden**; pharmacists review and reduce it. Atropine eye drops are also dangerous in angle-closure glaucoma.
+    build:
+      title: Antimuscarinic selection guide
+      brief: Classify fifteen antimuscarinic drugs as tertiary or quaternary, link each to its main use, and explain with SAR why quaternary drugs suit inhalers and tertiary drugs suit Parkinsonism, with the dicyclomine synthesis outline.
+    misconceptions:
+      - Quaternary antimuscarinics are well absorbed orally
+      - All antimuscarinics cause CNS effects
+    evidence:
+      look_for: [applies charge to distribution, matches drug to use, recognises anticholinergic burden]
+
+  - title: Local anaesthetics - classification, SAR and synthesis
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Three-part structure
+        body: |
+          Local anaesthetics block voltage-gated **Na⁺ channels** from inside the nerve. Typical structure:
+
+          **Lipophilic aromatic ring — intermediate chain (ester or amide) — hydrophilic amine (usually tertiary)**
+
+          - **Esters**: cocaine, **benzocaine**, butamben, **procaine**, butacaine, propoxycaine, tetracaine, benoxinate, hexylcaine, meprylcaine, cyclomethycaine, piperocaine.
+          - **Amides**: **lignocaine (lidocaine)**, mepivacaine, prilocaine, etidocaine, **dibucaine**.
+          - **Others**: phenacaine (amidine), diperodon (carbamate).
+      predict:
+        title: Predict duration and allergy
+        body: |
+          Predict which group (esters or amides) lasts longer and which causes more allergic reactions. Think about where each is broken down and what breakdown products form.
+      reveal-compare:
+        title: Esters versus amides
+        body: |
+          | | Esters | Amides |
+          |---|---|---|
+          | Metabolism | Plasma **pseudocholinesterase** (fast) | Liver (slower) |
+          | Duration | Shorter (except tetracaine) | Longer |
+          | Allergy | More common (**PABA** metabolite) | Rare |
+
+          **Other SAR**: **pKa** (about 7.6–9) controls onset (more un-ionised drug at tissue pH → faster); **lipophilicity** → potency; **protein binding** → duration. In **inflamed, acidic tissue**, more drug is ionised and cannot enter the nerve: anaesthesia works poorly in an abscess. **Benzocaine** has no basic amine: only for surface (topical) use.
+      vary-one-group:
+        title: Two syntheses
+        body: |
+          - **Procaine**: p-nitrobenzoyl chloride + 2-diethylaminoethanol → ester → reduce the nitro group (Fe/HCl or H₂/catalyst) → **procaine**.
+          - **Dibucaine (cinchocaine)**: 2-chloroquinoline-4-carbonyl chloride + N,N-diethylethylenediamine → amide → replace the 2-chloro with **butoxide** → **dibucaine** (very potent and toxic; topical use).
+
+          In BP407P-3 you prepare **benzocaine** (ethyl p-aminobenzoate) by esterifying p-aminobenzoic acid.
+      real-drug-anchor:
+        title: Safety in practice
+        body: |
+          - **Adrenaline** added to lidocaine causes vasoconstriction, prolonging action and reducing bleeding and toxicity; avoid in end-arteries (fingers, toes) traditionally.
+          - **Prilocaine** in high doses can cause **methaemoglobinaemia** (its metabolite o-toluidine).
+          - **Cocaine** also blocks noradrenaline reuptake (vasoconstriction, abuse potential).
+          - Systemic toxicity: tingling lips, seizures, cardiac arrest; **bupivacaine** is especially cardiotoxic. Maximum doses must be calculated by body weight.
+    build:
+      title: Local anaesthetic SAR map
+      brief: Draw the three-part structure and place ten local anaesthetics as ester or amide, linking pKa, lipophilicity and metabolism to onset, potency, duration and allergy, with the procaine synthesis.
+    misconceptions:
+      - Benzocaine works by injection like procaine
+      - Local anaesthetics work equally well in infected tissue
+    evidence:
+      lab: [BP407P-3]
+      look_for: [separates ester and amide properties, explains pKa and pH effects]
+
+- n: 3
+  title: Drugs acting on the cardiovascular system
+  hours: 9
+  topics:
+  - title: Anti-anginal agents - nitrates, calcium channel blockers and others
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Two main groups
+        body: |
+          - **Organic nitrates**: **amyl nitrite** (inhaled), **nitroglycerin (GTN)**, **pentaerythritol tetranitrate**, **isosorbide dinitrate (ISDN)** and mononitrate. They release **nitric oxide (NO)** → cGMP ↑ → vascular smooth muscle relaxation, mainly **veins** (less work for the heart).
+          - **Calcium channel blockers (CCBs)**: block L-type Ca²⁺ channels.
+            - **Dihydropyridines** (vascular): **nifedipine**, **amlodipine**, **felodipine**, **nicardipine**, **nimodipine** (cerebral vessels: subarachnoid haemorrhage).
+            - **Phenylalkylamine**: **verapamil** (heart > vessels).
+            - **Benzothiazepine**: **diltiazem** (intermediate).
+          - Others: **dipyridamole** (adenosine uptake / phosphodiesterase inhibition), **bepridil** (withdrawn in many markets: QT prolongation).
+      predict:
+        title: Dihydropyridine SAR
+        body: |
+          From BP305T you know the Hantzsch 1,4-dihydropyridine. Predict which features are essential for CCB activity: the N–H, the 3,5-ester groups, the aryl at C-4, oxidation to pyridine?
+      reveal-compare:
+        title: The DHP rules
+        body: |
+          - The **1,4-dihydropyridine** ring with an **unsubstituted N–H** is essential; **oxidation to pyridine abolishes activity** (light-sensitivity of nifedipine).
+          - **Ester groups at 3 and 5** are needed; **different esters** make C-4 chiral and change selectivity and duration (amlodipine's basic side chain gives a long half-life, about 35–50 hours).
+          - The **C-4 aryl** ring with an **ortho or meta electron-withdrawing group** (NO₂, Cl) increases activity.
+      vary-one-group:
+        title: Synthesis of isosorbide dinitrate
+        body: |
+          **Sorbitol** → acid-catalysed double dehydration → **isosorbide** (a dianhydro sugar alcohol) → **nitration** (nitric acid with sulphuric acid or acetic anhydride) → **isosorbide dinitrate**.
+
+          Nitrate esters are **explosive** in pure form; commercial ISDN is diluted with lactose. Store GTN sublingual tablets in the original glass bottle: it is volatile and adsorbs to plastic.
+      real-drug-anchor:
+        title: Counselling and interactions
+        body: |
+          - **GTN**: sit down before use (dizziness); if pain persists 5 minutes after a dose, call for help.
+          - **Tolerance**: allow a **nitrate-free interval** each day.
+          - **Never combine nitrates with PDE5 inhibitors** (sildenafil, tadalafil): severe hypotension.
+          - **Short-acting nifedipine** capsules can drop BP too fast; long-acting forms or amlodipine are preferred.
+          - **Verapamil + β-blocker**: risk of severe bradycardia and heart block.
+    build:
+      title: Anti-anginal drug cards
+      brief: Make cards for nitrates, dihydropyridine and non-dihydropyridine CCBs with structures, DHP SAR, the ISDN synthesis outline, and three counselling points each.
+    misconceptions:
+      - Nitrates mainly dilate arteries
+      - Oxidised nifedipine remains active
+    evidence:
+      look_for: [applies DHP SAR, explains nitrate mechanism and PDE5 interaction]
+
+  - title: Antihypertensive agents
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Classes in this unit
+        body: |
+          | Class | Drugs | Mechanism |
+          |---|---|---|
+          | **ACE inhibitors** | **Captopril**, **enalapril**, **lisinopril**, benazepril, quinapril | Block angiotensin-converting enzyme |
+          | **Central α₂ agonists** | **Clonidine**, guanabenz, **methyldopa** (as methyldopate for IV use) | Reduce sympathetic outflow |
+          | **Adrenergic neuron blockers** | **Guanethidine**, **reserpine** | Deplete or block noradrenaline release |
+          | **Vasodilators** | **Hydralazine**, **minoxidil**, **diazoxide**, **sodium nitroprusside** | Relax arterioles (nitroprusside: arteries and veins) |
+          | **β-blocker** | **Timolol** | β blockade (also glaucoma) |
+      predict:
+        title: Design an ACE inhibitor
+        body: |
+          ACE cleaves the C-terminal dipeptide from angiotensin I and contains a **zinc ion** in its active site. Predict three structural features an ACE inhibitor needs, based on the substrate's C-terminal **–Ala–Pro** structure.
+      reveal-compare:
+        title: ACE inhibitor SAR
+        body: |
+          1. A **zinc-binding group**: **thiol** (captopril), **carboxylate** (enalaprilat, lisinopril), or phosphinate (fosinopril).
+          2. A **proline-like ring** with a **terminal carboxylate** (binds the enzyme's positive pocket).
+          3. Side chains mimicking the dipeptide (methyl of alanine; lysine side chain in lisinopril).
+
+          **Captopril's thiol** causes taste disturbance and rash. **Enalapril** is an **ethyl ester prodrug** (better oral absorption) hydrolysed to enalaprilat; **lisinopril** is active as given.
+      vary-one-group:
+        title: Methyldopate and other notes
+        body: |
+          - **Methyldopate**: the **ethyl ester hydrochloride** of methyldopa, made by **Fischer esterification** (methyldopa + ethanol + HCl); water-soluble for IV use; hydrolysed in the body. Methyldopa remains used in pregnancy-related hypertension.
+          - **Sodium nitroprusside**: releases NO and **cyanide**; protect from light; monitor in prolonged infusions.
+          - **Minoxidil**: a prodrug (sulphated in the body), opens K⁺ channels; causes hair growth, so it is used topically for baldness.
+          - **Diazoxide**: also opens pancreatic K-ATP channels → raises blood glucose.
+          - **Hydralazine**: lupus-like syndrome in slow acetylators.
+      real-drug-anchor:
+        title: Selvam's ACE inhibitor revisited
+        body: |
+          Selvam takes ramipril (BP203T). Structural knowledge explains the counselling: dry cough (bradykinin build-up, since ACE also breaks down bradykinin), hyperkalaemia risk, kidney function checks, and avoidance in pregnancy (fetal toxicity). ACE inhibitors and ARBs should not be combined routinely.
+    build:
+      title: ACE inhibitor design sheet
+      brief: Draw captopril, enalapril and lisinopril, label the zinc-binding group, proline ring and prodrug ester, and explain one clinical difference that follows from each structure.
+    misconceptions:
+      - All ACE inhibitors are prodrugs
+      - Sodium nitroprusside is safe to infuse in light for long periods
+    evidence:
+      look_for: [identifies zinc binder and proline mimic, explains prodrug design]
+
+  - title: Drugs for congestive heart failure and anti-arrhythmic agents
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Heart failure drugs in this unit
+        body: |
+          - **Cardiac glycosides**: **digoxin**, **digitoxin** (BP205T). SAR: steroid nucleus with **cis A/B** and **cis C/D** ring fusion, **14β-OH**, **17β unsaturated lactone** (butenolide), **sugars at 3β** (improve solubility and potency).
+          - **Nesiritide**: recombinant **B-type natriuretic peptide** (vasodilation, natriuresis) for acute heart failure.
+          - **Endothelin receptor antagonists**: **bosentan** (oral; pulmonary arterial hypertension; liver toxicity, teratogenic) and **tezosentan** (IV, investigational for acute heart failure).
+      predict:
+        title: Digoxin or digitoxin?
+        body: |
+          Digitoxin lacks the 12-OH group present in digoxin. Predict which is more lipophilic, which is eliminated mainly by the liver, and which has the longer half-life.
+      reveal-compare:
+        title: One hydroxyl, big differences
+        body: |
+          **Digitoxin** (no 12-OH): more lipophilic, highly protein-bound, **hepatic** metabolism, **half-life about 5–7 days**.
+
+          **Digoxin** (12-OH): less lipophilic, **renal** excretion, **half-life about 36–48 hours**: dose must be reduced in kidney impairment (Kamala's eGFR).
+      vary-one-group:
+        title: Anti-arrhythmics (Vaughan Williams)
+        body: |
+          | Class | Action | Drugs |
+          |---|---|---|
+          | **IA** | Na⁺ block, prolong repolarisation | Quinidine sulphate, procainamide, **disopyramide** |
+          | **IB** | Na⁺ block, shorten repolarisation | Lidocaine, phenytoin, tocainide, mexiletine |
+          | **IC** | Strong Na⁺ block | Lorcainide (flecainide) |
+          | **II** | β-blockade | Propranolol, sotalol (also III) |
+          | **III** | K⁺ block, prolong action potential | **Amiodarone**, sotalol |
+          | **IV** | Ca²⁺ block | Verapamil, diltiazem |
+
+          **Disopyramide synthesis** (outline): phenylacetonitrile + 2-chloropyridine (NaNH₂) → α-phenyl-2-pyridylacetonitrile → alkylation with 2-(diisopropylamino)ethyl chloride → partial hydrolysis of the nitrile (conc. H₂SO₄) to the amide → **disopyramide**.
+      real-drug-anchor:
+        title: Structure-linked toxicities
+        body: |
+          - **Amiodarone** contains **iodine** (about 37% by weight): thyroid dysfunction; it is very lipophilic (huge Vd, half-life of weeks), with lung and liver toxicity and skin photosensitivity.
+          - **Disopyramide**: strong **anticholinergic** effects (dry mouth, urinary retention).
+          - **Procainamide**: lupus-like syndrome (acetylation).
+          - **Digoxin**: toxicity worsened by **hypokalaemia** (diuretics) and interactions (amiodarone, verapamil raise levels).
+    build:
+      title: Heart drug structure-toxicity table
+      brief: For digoxin, digitoxin, amiodarone, disopyramide and procainamide, link one structural feature to a pharmacokinetic property and one to a toxicity, and outline the disopyramide synthesis.
+    misconceptions:
+      - Digoxin and digitoxin have the same half-life
+      - All anti-arrhythmics work by blocking sodium channels
+    evidence:
+      look_for: [applies glycoside SAR, classifies anti-arrhythmics, links structure to toxicity]
+
+- n: 4
+  title: Drugs acting on blood and the renal system
+  hours: 6
+  topics:
+  - title: Antihyperlipidaemic agents, coagulants and anticoagulants
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Lipid-lowering classes
+        body: |
+          - **Statins** (**lovastatin**): HMG-CoA reductase inhibitors. Lovastatin is a **lactone prodrug** hydrolysed to the open **β-hydroxy acid**, which mimics the HMG-CoA → mevalonate intermediate.
+          - **Fibrates** (**fenofibrate**): **ester prodrug** hydrolysed to fenofibric acid; activates **PPAR-α** → lowers triglycerides, raises HDL.
+          - **Bile acid sequestrants** (**cholestyramine**, **colestipol**): insoluble **anion-exchange resins** that bind bile acids in the gut; the liver uses cholesterol to make more bile acids.
+      predict:
+        title: Predict the interaction
+        body: |
+          A patient takes cholestyramine and warfarin, digoxin and levothyroxine at the same time each morning. Predict what happens to these drugs, based on how a resin works.
+      reveal-compare:
+        title: Resins bind more than bile acids
+        body: |
+          Anion-exchange resins also bind many **acidic and lipophilic drugs** (warfarin, digoxin, levothyroxine, thiazides) and **fat-soluble vitamins** (A, D, E, K), reducing their absorption.
+
+          Advice: take other medicines **at least 1 hour before or 4–6 hours after** the resin.
+
+          **Fenofibrate synthesis** (outline): 4-chloro-4′-hydroxybenzophenone + **isopropyl 2-bromo-2-methylpropanoate** with K₂CO₃ (Williamson ether synthesis) → **fenofibrate**.
+      vary-one-group:
+        title: Coagulants and anticoagulants
+        body: |
+          - **Menadione** (vitamin K₃, synthetic naphthoquinone) and **acetomenadione** (menadiol diacetate): vitamin K activity; menadione can cause haemolysis in newborns and G6PD deficiency, so **phytonadione (K₁)** is preferred clinically.
+          - **Warfarin** (4-hydroxycoumarin) and **anisindione** (indandione): block **vitamin K epoxide reductase**, reducing active clotting factors II, VII, IX, X. Warfarin is racemic; **S-warfarin** is more potent (CYP2C9).
+          - **Clopidogrel**: thienopyridine **prodrug** activated by **CYP2C19** to a thiol that irreversibly blocks the platelet **P2Y₁₂** receptor.
+      real-drug-anchor:
+        title: Warfarin and vitamin K
+        body: |
+          Warfarin's structure resembles vitamin K, and its effect is reversed by **vitamin K₁** (and, urgently, by clotting factor concentrates). Patients should keep vitamin K intake **steady** (green leafy vegetables) rather than avoid it.
+
+          Statins: muscle pain counselling; avoid strong CYP3A4 inhibitors with simvastatin and lovastatin (BP304T).
+    build:
+      title: Blood-lipid and clotting drug sheet
+      brief: Draw lovastatin (lactone and open acid), fenofibrate, warfarin and clopidogrel, mark the prodrug or pharmacophore features, outline the fenofibrate synthesis, and add the key interaction for each.
+    misconceptions:
+      - Patients on warfarin must avoid all green vegetables
+      - Bile acid resins only affect cholesterol
+    evidence:
+      look_for: [identifies prodrug activation, explains resin binding interactions]
+
+  - title: Diuretics - classes, SAR and synthesis
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Where each class acts
+        body: |
+          | Class | Site | Drugs |
+          |---|---|---|
+          | **Carbonic anhydrase inhibitors** | Proximal tubule | **Acetazolamide**, methazolamide, dichlorphenamide |
+          | **Thiazides** | Distal tubule (Na⁺/Cl⁻ symporter) | Chlorothiazide, **hydrochlorothiazide**, hydroflumethiazide, cyclothiazide |
+          | **Loop diuretics** | Thick ascending limb (Na⁺/K⁺/2Cl⁻) | **Furosemide**, bumetanide, **ethacrynic acid** |
+          | **Potassium-sparing** | Collecting duct | **Spironolactone** (aldosterone antagonist), **triamterene**, **amiloride** (ENaC blockers) |
+          | **Osmotic** | Proximal tubule, loop | **Mannitol** |
+      predict:
+        title: Thiazide SAR
+        body: |
+          Chlorothiazide and hydrochlorothiazide differ only in the 3,4-bond (double in chlorothiazide, single in hydrochlorothiazide). Predict which is more potent. Then predict what happens if the sulphamoyl group at position 7 is removed.
+      reveal-compare:
+        title: The thiazide rules
+        body: |
+          - **Benzothiadiazine-1,1-dioxide** nucleus.
+          - **Unsubstituted sulphamoyl (–SO₂NH₂) at C-7** is **essential**: remove it → no diuretic activity.
+          - An **electron-withdrawing group at C-6** (Cl or CF₃) is needed.
+          - **Saturating the 3,4-double bond** (hydro-) increases potency about **tenfold**: hydrochlorothiazide > chlorothiazide.
+          - **Lipophilic groups at C-3** increase potency and duration (cyclothiazide); CF₃ at C-6 in hydroflumethiazide.
+      vary-one-group:
+        title: Two syntheses
+        body: |
+          - **Acetazolamide**: 2-amino-5-mercapto-1,3,4-thiadiazole → **acetylate** the amine → **oxidative chlorination** (Cl₂, aqueous acid) to the sulphonyl chloride → **ammonia** → acetazolamide. The **unsubstituted sulphonamide** binds the zinc of carbonic anhydrase.
+          - **Furosemide**: 2,4-dichlorobenzoic acid → **chlorosulphonation** → sulphonyl chloride → ammonia (sulphamoyl) → **furfurylamine** displaces the 2-chloro (nucleophilic aromatic substitution) → furosemide. In BP407P-9 you assay furosemide.
+      real-drug-anchor:
+        title: Structure-linked clinical points
+        body: |
+          - **Ethacrynic acid** has no sulphonamide (an α,β-unsaturated ketone acting as a Michael acceptor): useful in true **sulphonamide allergy**, but more **ototoxic**.
+          - **Spironolactone** (steroid): gynaecomastia (anti-androgen); monitor potassium.
+          - **Acetazolamide**: glaucoma, altitude sickness; causes metabolic acidosis.
+          - **Thiazides and loops**: low potassium (watch digoxin), raised uric acid (gout, Selvam), raised glucose.
+          - **Mannitol**: given IV for raised intracranial pressure.
+    build:
+      title: Diuretic SAR and site map
+      brief: Draw a nephron with each diuretic class at its site, draw the thiazide nucleus with the four SAR rules, and outline the acetazolamide and furosemide syntheses.
+    misconceptions:
+      - All diuretics contain a sulphonamide group
+      - Chlorothiazide is more potent than hydrochlorothiazide
+    evidence:
+      lab: [BP407P-9]
+      look_for: [applies thiazide SAR, matches class to nephron site, outlines syntheses]
+
+- n: 5
+  title: Autacoids and related drugs, and NSAIDs
+  hours: 8
+  topics:
+  - title: H1 antihistamines - classes, SAR and synthesis
+    type: [T1, T3]
+    learn:
+      rule:
+        title: The general antihistamine structure
+        body: |
+          Classical H₁ antagonists share: **Ar(Ar′)–X–C–C–N(R)₂**: two aromatic rings, a linking atom **X**, a two- (or three-) carbon chain, and a **tertiary amine**.
+
+          | Class (by X) | Drugs |
+          |---|---|
+          | **Ethanolamine ethers** (X = O) | **Diphenhydramine**, dimenhydrinate, doxylamine, clemastine, diphenylpyraline |
+          | **Ethylenediamines** (X = N) | Tripelennamine |
+          | **Alkylamines** (X = C) | **Chlorpheniramine**, triprolidine |
+          | **Piperazines** | Chlorcyclizine, meclizine, buclizine |
+          | **Phenothiazines** | **Promethazine**, trimeprazine |
+          | **Tricyclics / piperidines** | Cyproheptadine, azatidine, phenindamine |
+          | **Second generation** | Astemizole (withdrawn), **loratadine**, **cetirizine**, **levocetirizine** |
+      predict:
+        title: Sedation and motion sickness
+        body: |
+          Predict which of these would be best for motion sickness, which for daytime allergy, and which would cause the most sedation: dimenhydrinate, promethazine, cetirizine, meclizine.
+      reveal-compare:
+        title: Matching drug to use
+        body: |
+          - **Motion sickness**: dimenhydrinate (diphenhydramine salt with 8-chlorotheophylline), meclizine, promethazine (central antimuscarinic and antihistamine effects).
+          - **Daytime allergy**: **cetirizine** (zwitterionic, P-gp substrate, little brain entry), loratadine.
+          - **Most sedating**: promethazine (phenothiazine), diphenhydramine.
+
+          **Cromolyn** is not an antihistamine: it **stabilises mast cells**, preventing histamine release (prophylaxis only). **Astemizole** was withdrawn for QT prolongation.
+      vary-one-group:
+        title: Syntheses
+        body: |
+          - **Diphenhydramine**: **benzhydryl bromide** (bromodiphenylmethane) + **2-dimethylaminoethanol** → ether → diphenhydramine (Williamson-type).
+          - **Promethazine**: **phenothiazine** + **1-dimethylamino-2-chloropropane** with sodamide → N-alkylation → promethazine (the reaction can give isomeric products through an aziridinium intermediate).
+
+          **Triprolidine**: only the **E isomer** is highly active: geometry matters (BP305T).
+      real-drug-anchor:
+        title: Counselling
+        body: |
+          - First-generation antihistamines: drowsiness, impaired driving, additive with alcohol; anticholinergic effects in older people.
+          - **Promethazine** is not for children under 2 years (respiratory depression).
+          - Cough and cold combinations often contain sedating antihistamines: check the label to avoid duplication.
+          - Levocetirizine is the active **R-enantiomer** of cetirizine (a chiral switch).
+    build:
+      title: Antihistamine classification chart
+      brief: Classify twenty H1 antihistamines by structural class, mark sedating and non-sedating agents with the structural reason, and outline the diphenhydramine and promethazine syntheses.
+    misconceptions:
+      - Cromolyn blocks histamine receptors
+      - All antihistamines cause equal drowsiness
+    evidence:
+      look_for: [classifies by linking atom, explains sedation differences with structure]
+
+  - title: H2 antagonists and proton pump inhibitors
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Designing out of histamine
+        body: |
+          **H₂ antagonists** were designed rationally from histamine: keep a heteroaromatic ring, add a flexible chain, and replace the basic amine with a **polar, non-basic group**.
+
+          | Drug | Ring | Polar end group |
+          |---|---|---|
+          | **Cimetidine** | Imidazole | Cyanoguanidine |
+          | **Ranitidine** | Furan (with dimethylaminomethyl) | Nitroethenediamine |
+          | **Famotidine** | Thiazole (guanidinothiazole) | Sulphamoylamidine |
+
+          The **four-atom thioether chain** (–CH₂–S–CH₂–CH₂–) links ring and end group in all three.
+      predict:
+        title: Why move away from cimetidine?
+        body: |
+          Cimetidine's imidazole ring binds the haem iron of cytochrome P450. Predict the clinical consequence, and how changing the ring (as in ranitidine and famotidine) would help.
+      reveal-compare:
+        title: Fewer interactions
+        body: |
+          Cimetidine **inhibits several CYP enzymes** (raising levels of warfarin, theophylline, phenytoin) and has **anti-androgenic** effects (gynaecomastia). Replacing the imidazole with furan or thiazole removed most CYP inhibition. **Famotidine** is the most potent.
+
+          **Ranitidine** was withdrawn worldwide (2019–2020) after it was found to form the carcinogenic impurity **NDMA**: a reminder that structure-related degradation matters.
+
+          **Cimetidine synthesis** (outline): 4-methyl-5-(hydroxymethyl)imidazole + **cysteamine** (2-aminoethanethiol) → thioether amine → **dimethyl N-cyanodithioiminocarbonate** → **methylamine** → cimetidine.
+      vary-one-group:
+        title: Proton pump inhibitors
+        body: |
+          PPIs (**omeprazole**, **lansoprazole**, **rabeprazole**, **pantoprazole**) are **substituted benzimidazole sulphoxides** (pyridylmethylsulphinyl benzimidazoles). They are **prodrugs**:
+
+          In the acidic canaliculus of the parietal cell, the weakly basic drug is protonated, trapped and rearranged to a reactive **sulphenamide**, which forms a **covalent disulphide** with cysteines of the **H⁺/K⁺-ATPase**: irreversible inhibition.
+
+          Because they are **acid-labile**, oral PPIs are **enteric-coated** (BP306T). Differences: rabeprazole activates fastest; pantoprazole is most stable at near-neutral pH (IV form); esomeprazole is the S-isomer of omeprazole.
+      real-drug-anchor:
+        title: Counselling
+        body: |
+          - Take PPIs **30–60 minutes before breakfast** (pumps are active after a meal).
+          - Do not crush enteric-coated tablets; some capsules can be opened onto soft food.
+          - Long-term use: risk of low magnesium, B12 deficiency, fractures, *C. difficile* infection; review the need regularly.
+          - **Omeprazole and clopidogrel**: omeprazole inhibits CYP2C19 and can reduce clopidogrel activation; pantoprazole is preferred.
+    build:
+      title: Acid-suppression design story
+      brief: Tell the design story from histamine to cimetidine, ranitidine and famotidine with structures, then draw the PPI activation pathway to the covalent enzyme complex, adding three counselling points.
+    misconceptions:
+      - PPIs are active as swallowed
+      - All H2 antagonists inhibit cytochrome P450 equally
+    evidence:
+      look_for: [explains rational H2 design, describes PPI acid activation]
+
+  - title: NSAIDs and antipyretic-analgesics - classes and SAR
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Classes of NSAIDs
+        body: |
+          | Class | Drugs |
+          |---|---|
+          | **Salicylates** | Sodium salicylate, **aspirin**, diflunisal |
+          | **Anthranilic acids (fenamates)** | **Mefenamic acid**, meclofenamate, niflumic acid |
+          | **Aryl/heteroaryl acetic acids** | **Indomethacin**, sulindac, tolmetin, zomepirac, **diclofenac**, ketorolac |
+          | **Arylpropionic acids** | **Ibuprofen**, naproxen |
+          | **Oxicams (enolic acids)** | Piroxicam |
+          | **p-Aminophenols** | Phenacetin (withdrawn), **acetaminophen (paracetamol)** |
+          | **Pyrazolones** | Antipyrine, phenylbutazone |
+          | **COX-2 selective** | **Celecoxib**, **etoricoxib** |
+
+          Most NSAIDs inhibit **cyclo-oxygenase (COX)**, reducing prostaglandins (pain, fever, inflammation).
+      predict:
+        title: Predict SAR features
+        body: |
+          Look at ibuprofen, diclofenac, indomethacin and piroxicam. Predict the common feature responsible for binding COX and for their acidity. Then predict why celecoxib does not irritate the stomach as much.
+      reveal-compare:
+        title: General SAR
+        body: |
+          - An **acidic centre** (COOH, or an enolic OH in oxicams) about one carbon from a **flat aromatic ring**: binds Arg-120 in COX.
+          - In **arylpropionic acids**, an **α-methyl** creates a stereocentre: the **S-enantiomer** is active (naproxen is marketed as S).
+          - **COX-2 selectivity**: a bulky **sulphonamide** (celecoxib) or **methylsulphonyl** (etoricoxib) group fits a side pocket present in COX-2 but not COX-1 → less stomach injury, but **cardiovascular risk**.
+          - **Aspirin** irreversibly **acetylates** a serine in COX (antiplatelet effect lasts days).
+          - **Sulindac** is a **sulphoxide prodrug** reduced to the active sulphide.
+      vary-one-group:
+        title: Two syntheses
+        body: |
+          - **Mefenamic acid**: **2-chlorobenzoic acid** + **2,3-dimethylaniline** with copper catalyst and K₂CO₃ (**Ullmann condensation**) → mefenamic acid.
+          - **Ibuprofen** (BHC green route, BP204T): isobutylbenzene → Friedel-Crafts acylation → 4-isobutylacetophenone → hydrogenation to the alcohol → palladium-catalysed **carbonylation** → ibuprofen.
+
+          In BP407P you prepare aspirin and paracetamol, and assay aspirin, ibuprofen and paracetamol.
+      real-drug-anchor:
+        title: Withdrawn and risky NSAIDs
+        body: |
+          - **Phenacetin**: analgesic nephropathy and kidney cancer (withdrawn); its metabolite is paracetamol.
+          - **Zomepirac**: anaphylaxis (withdrawn). **Phenylbutazone**: agranulocytosis (now mostly veterinary).
+          - **Paracetamol**: weak peripheral COX inhibition; little anti-inflammatory effect; safest for most, but liver toxicity in overdose (BP304T).
+          - **All NSAIDs**: GI bleeding, kidney injury (the "triple whammy", BP203T), raised BP; caution in Selvam (heart disease, ACE inhibitor) and in older people.
+    build:
+      title: NSAID SAR and safety matrix
+      brief: Draw one drug from each NSAID class, mark the acidic centre and selectivity features, outline the mefenamic acid and ibuprofen syntheses, and add a safety column with the key risk for each class.
+    misconceptions:
+      - COX-2 selective drugs have no cardiovascular risk
+      - Paracetamol is a strong anti-inflammatory
+    evidence:
+      lab: [BP407P-1, BP407P-6, BP407P-7, BP407P-8, BP407P-10]
+      look_for: [identifies acidic pharmacophore, explains COX-2 selectivity, outlines syntheses]

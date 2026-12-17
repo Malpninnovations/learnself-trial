@@ -1,0 +1,827 @@
+# BP204T Pharmaceutical Organic Chemistry (PCI 2026, Sem II). DRAFT for faculty review.
+# Laboratory examples assume supervised practicals with the college's safety rules.
+code: BP204T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Alkanes and cycloalkanes
+  hours: 12
+  topics:
+  - title: Alkanes - methods of preparation
+    type: [T1, null]
+    learn:
+      rule:
+        title: Building saturated chains
+        body: |
+          **Alkanes** (CₙH₂ₙ₊₂) have only C–C and C–H single bonds; each carbon is sp³ with bond angles near 109.5°. Four classic ways to make them:
+
+          - **Wurtz reaction**: 2 R–X + 2 Na → R–R + 2 NaX (dry ether). Joins two alkyl groups.
+          - **Kolbe electrolysis**: 2 RCOO⁻Na⁺ → R–R + 2 CO₂ (at the anode). Sodium acetate gives ethane.
+          - **Clemmensen reduction**: C=O → CH₂ with zinc amalgam and conc. HCl (acid conditions).
+          - **Wolff-Kishner reduction**: C=O → CH₂ with hydrazine and KOH on heating (basic conditions).
+      predict:
+        title: Predict the products
+        body: |
+          1. Ethyl bromide with sodium in dry ether.
+          2. A mixture of methyl iodide and ethyl iodide with sodium.
+          3. Electrolysis of sodium propanoate.
+          4. Acetophenone (C₆H₅COCH₃) with Zn(Hg)/HCl.
+
+          For number 2, think about every way two alkyl groups can pair up.
+      reveal-compare:
+        title: What forms
+        body: |
+          1. **Butane** (C₂H₅–C₂H₅).
+          2. A **mixture**: ethane (CH₃–CH₃), propane (CH₃–C₂H₅) and butane (C₂H₅–C₂H₅). This is the main limit of Wurtz: unsymmetrical alkanes come out mixed and must be separated. Wurtz also cannot make methane.
+          3. **Butane** (two ethyl groups join) with CO₂.
+          4. **Ethylbenzene** (C₆H₅CH₂CH₃).
+
+          Compare with your predictions and note which step gives a clean product.
+      vary-one-group:
+        title: Acid or base?
+        body: |
+          Choose the reduction to suit the rest of the molecule. If the molecule has an **acid-sensitive** group (an acetal, some alcohols that dehydrate), Clemmensen's hot HCl would damage it, so use **Wolff-Kishner**. If it has a **base-sensitive** group (an ester that would hydrolyse), use **Clemmensen**.
+
+          This choice between "two routes to the same product" is a habit you will use throughout medicinal chemistry.
+      real-drug-anchor:
+        title: From ketone to alkyl chain in synthesis
+        body: |
+          Chemists often attach a chain to an aromatic ring by **Friedel-Crafts acylation** (Unit IV) and then remove the C=O by Clemmensen or Wolff-Kishner. This two-step route gives straight alkyl chains without the rearrangements of direct alkylation.
+
+          The same idea appears in routes to ibuprofen-type intermediates, where a 4-isobutylphenyl group is built on a benzene ring.
+    build:
+      title: Preparation route cards
+      brief: Make four reaction cards (Wurtz, Kolbe, Clemmensen, Wolff-Kishner) each with a general equation, one worked example, the conditions, and one limitation.
+    misconceptions:
+      - The Wurtz reaction gives a pure product from any two alkyl halides
+      - Clemmensen and Wolff-Kishner can be used interchangeably on any molecule
+    evidence:
+      lab: [BP209P-2]
+      look_for: [predicts Wurtz mixtures, chooses reduction by sensitivity]
+
+  - title: Reactions of alkanes, free radical halogenation and pharmaceutical paraffins
+    type: [T1, null]
+    learn:
+      rule:
+        title: Unreactive, but not inert
+        body: |
+          Alkanes are non-polar and resist acids, bases and most oxidising agents ("paraffin" means "little affinity"). They do react with **oxygen** (combustion), on **cracking** (heat breaks C–C bonds), and with **halogens under light or heat** by **free radical substitution**:
+
+          1. **Initiation**: Cl₂ → 2 Cl• (UV light).
+          2. **Propagation**: Cl• + CH₄ → HCl + •CH₃; •CH₃ + Cl₂ → CH₃Cl + Cl•.
+          3. **Termination**: two radicals combine (Cl• + Cl•, •CH₃ + Cl•, •CH₃ + •CH₃).
+
+          Radical stability: **tertiary > secondary > primary > methyl**.
+      predict:
+        title: Which hydrogen goes?
+        body: |
+          Propane (CH₃CH₂CH₃) has six primary and two secondary hydrogens. With chlorine in light, predict whether 1-chloropropane or 2-chloropropane will be the larger product. Then predict what changes with bromine.
+      reveal-compare:
+        title: Selectivity
+        body: |
+          With **chlorine**, roughly equal amounts form (about 45% 1-chloro, 55% 2-chloro): chlorine is very reactive and not very choosy, so the larger number of primary hydrogens almost balances the easier secondary ones.
+
+          With **bromine**, about **97% 2-bromopropane** forms. Bromine is less reactive and much more selective for the more stable secondary radical.
+
+          Rule of thumb: the less reactive the radical, the more selective the reaction.
+      vary-one-group:
+        title: Chain length changes the properties
+        body: |
+          | Product | Carbon chain | State | Use |
+          |---|---|---|---|
+          | Liquid paraffin | about C₁₄–C₁₈+ | Oily liquid | Laxative, emollient, vehicle |
+          | Soft paraffin (white/yellow petroleum jelly) | mixture | Semi-solid | Ointment base |
+          | Hard paraffin (paraffin wax) | about C₂₀–C₄₀ | Solid | Stiffening agent in ointments |
+
+          Longer chains mean stronger van der Waals forces and higher melting points.
+      real-drug-anchor:
+        title: Paraffins on the pharmacy shelf
+        body: |
+          **White soft paraffin** is the base of many ointments: it is inert, occlusive (keeps moisture in) and does not go rancid.
+
+          **Liquid paraffin** as a laxative has known risks: if inhaled (for example, given to a child lying down) it can cause lipoid pneumonia, and long-term use reduces absorption of fat-soluble vitamins A, D, E and K. Counselling covers both. Paraffin-based emollients soaked into clothing are also a **fire hazard** near open flames.
+    build:
+      title: Halogenation mechanism comic
+      brief: Draw the three stages of free radical chlorination of methane as a comic strip, then add a panel explaining why bromination of propane is more selective.
+    misconceptions:
+      - Alkanes do not react with anything
+      - Halogenation of alkanes gives one clean product
+    evidence:
+      look_for: [writes three mechanism stages, explains selectivity by radical stability]
+
+  - title: Cycloalkanes - Baeyer strain theory, Coulson-Moffitt and Sachse-Mohr theories
+    type: [T1, null]
+    learn:
+      rule:
+        title: Why ring size matters
+        body: |
+          **Baeyer's strain theory** (1885) assumed rings are **flat** and that bending the normal tetrahedral angle (109°28′) causes strain. Angle deviation = ½(109°28′ − ring angle):
+
+          | Ring | Flat angle | Deviation |
+          |---|---|---|
+          | Cyclopropane | 60° | 24°44′ |
+          | Cyclobutane | 90° | 9°44′ |
+          | Cyclopentane | 108° | 0°44′ |
+          | Cyclohexane | 120° | −5°16′ |
+
+          It predicts cyclopentane is the most stable and that large rings become increasingly strained.
+      predict:
+        title: Test the prediction
+        body: |
+          Baeyer predicts cyclohexane should be strained and cyclodecane very strained. Predict what heats of combustion per CH₂ group would show if he were right, then compare with real data: cyclohexane releases about the same energy per CH₂ as an open-chain alkane.
+      reveal-compare:
+        title: Where Baeyer was wrong
+        body: |
+          Real data show **cyclohexane is strain-free** and large rings are stable. Baeyer's error: rings of six or more carbons are **not flat**.
+
+          **Sachse-Mohr theory**: cyclohexane puckers into **chair** and **boat** forms in which every C–C–C angle is about 109.5°. The **chair** is the most stable (no eclipsed bonds); the boat has flagpole and eclipsing strain.
+
+          **Coulson-Moffitt modification**: in cyclopropane, carbon orbitals cannot point straight along the 60° C–C line, so they overlap at an angle, forming weaker **bent ("banana") bonds**. This explains why cyclopropane ring opens easily, like an alkene.
+      vary-one-group:
+        title: Build them
+        body: |
+          With ball-and-stick models (BP209P), build cyclopropane, cyclobutane, cyclopentane and cyclohexane. Feel the strain as you force the cyclopropane springs together.
+
+          Then flip cyclohexane between chair and boat, and identify the **axial** and **equatorial** hydrogens on the chair. A large group prefers the equatorial position to avoid crowding.
+      real-drug-anchor:
+        title: Rings in real drugs
+        body: |
+          - **Cyclopropane** rings appear in ciprofloxacin (on the ring nitrogen) and in some antivirals.
+          - **Cyclohexane** chairs shape many steroid drugs (prednisolone, testosterone) and the cyclohexyl ring in drugs such as tramadol.
+          - Cyclopropane itself was once an anaesthetic gas, abandoned because it is explosive.
+
+          Ring shape affects how a drug fits its receptor.
+    build:
+      title: Ring strain model report
+      brief: Build models of four cycloalkanes, measure or estimate their angles, compare with Baeyer's predictions, and explain the chair form with a labelled drawing of axial and equatorial positions.
+    misconceptions:
+      - All cycloalkanes are flat
+      - Cyclohexane is strained because 120 degrees is larger than 109.5 degrees
+    evidence:
+      lab: [BP209P-2]
+      look_for: [calculates angle deviation, explains chair conformation, states Baeyer's limitation]
+
+- n: 2
+  title: Alkenes and conjugated dienes
+  hours: 12
+  topics:
+  - title: Alkenes - methods of preparation
+    type: [T1, null]
+    learn:
+      rule:
+        title: Making a C=C bond
+        body: |
+          **Alkenes** (CₙH₂ₙ) contain a C=C double bond: one σ bond and one π bond; the carbons are sp² and flat.
+
+          - **Dehydration of alcohols**: alcohol + conc. H₂SO₄ (or H₃PO₄) with heat → alkene + water. Ease: tertiary > secondary > primary.
+          - **Dehydrohalogenation of alkyl halides**: R–CH₂–CH₂–X + alcoholic KOH → alkene + KX + H₂O.
+          - **Dehalogenation of vicinal dihalides**: R–CHX–CHX–R + Zn dust → alkene + ZnX₂.
+          - **Wittig reaction**: aldehyde or ketone + phosphorus ylide (Ph₃P=CHR) → alkene + Ph₃P=O. The C=C forms exactly where the C=O was.
+      predict:
+        title: Which alkene?
+        body: |
+          Predict the main product of:
+
+          1. Dehydration of 2-butanol with conc. H₂SO₄.
+          2. 2-Bromobutane with alcoholic KOH.
+          3. 1,2-Dibromopropane with zinc dust.
+          4. Cyclohexanone with Ph₃P=CH₂.
+      reveal-compare:
+        title: Products
+        body: |
+          1. **2-Butene** (major) with some 1-butene: the more substituted alkene forms preferentially (**Zaitsev's rule**, Unit III).
+          2. **2-Butene** (major), same reason.
+          3. **Propene**.
+          4. **Methylenecyclohexane**: the C=O becomes C=CH₂. Dehydrating an alcohol would give the ring-internal double bond instead.
+
+          The Wittig reaction gives no choice of position, which is its great advantage.
+      vary-one-group:
+        title: Change the conditions
+        body: |
+          Use a bulky base (potassium tert-butoxide) instead of KOH on 2-bromobutane, and the less substituted **1-butene** becomes the major product (Hofmann product), because the bulky base reaches the outer hydrogen more easily.
+
+          In dehydration, carbocations can **rearrange** to more stable ones, giving unexpected alkenes; Wittig avoids this.
+      real-drug-anchor:
+        title: Alkenes in medicines
+        body: |
+          The Wittig reaction is used industrially in the synthesis of **vitamin A (retinol)** and related retinoids, which have long chains of conjugated C=C bonds.
+
+          Alkenes are also found in tamoxifen (its active form depends on the geometry around a C=C bond) and in many natural products.
+    build:
+      title: Route chooser
+      brief: For three target alkenes, choose the best preparation method from the four studied, justify the choice, and write the equation with conditions.
+    misconceptions:
+      - Dehydration always gives the double bond at the original OH carbon
+      - Any base gives the same alkene from an alkyl halide
+    evidence:
+      look_for: [applies Zaitsev, recognises Wittig regiocontrol]
+
+  - title: Electrophilic addition, Markovnikov and anti-Markovnikov rules, and ozonolysis
+    type: [T1, null]
+    learn:
+      rule:
+        title: The π bond attracts electrophiles
+        body: |
+          The π electrons of an alkene are exposed and attack **electrophiles** (electron-seeking species). Addition of HBr:
+
+          1. H⁺ adds to one carbon, forming a **carbocation** on the other.
+          2. Br⁻ attacks the carbocation.
+
+          **Markovnikov's rule**: in adding HX to an unsymmetrical alkene, H goes to the carbon that already has more hydrogens, because this forms the **more stable carbocation**.
+
+          Other additions: H₂ (Ni or Pt catalyst), Br₂ (decolourises bromine water: a test for unsaturation), H₂O (acid catalyst → alcohol).
+      predict:
+        title: Predict the bromide
+        body: |
+          Propene reacts with HBr. Predict the product:
+
+          a) in the dark, without peroxides;
+          b) with a small amount of benzoyl peroxide in light.
+      reveal-compare:
+        title: Two products, two mechanisms
+        body: |
+          a) **2-Bromopropane** (Markovnikov), via the more stable secondary carbocation.
+
+          b) **1-Bromopropane** (anti-Markovnikov). Peroxides start a **free radical** chain: Br• adds first to the end carbon, forming the more stable secondary radical, which then takes H from HBr. This **peroxide (Kharasch) effect** works only with **HBr**, not HCl or HI.
+      vary-one-group:
+        title: Ozonolysis locates the double bond
+        body: |
+          Treat an alkene with **ozone**, then zinc and water: the C=C is cut and each carbon becomes a C=O.
+
+          - 2-Butene → 2 molecules of acetaldehyde.
+          - 2-Methyl-2-butene → acetone + acetaldehyde.
+
+          Working backwards from the carbonyl fragments tells you where the double bond was: a classic way to find structure.
+      real-drug-anchor:
+        title: Unsaturation and stability of medicines
+        body: |
+          Unsaturated fixed oils (olive oil, sesame oil) used in injections and ointments react slowly with oxygen at their C=C bonds and go **rancid**. Antioxidants (BHT, vitamin E) are added and containers are filled with nitrogen.
+
+          The bromine and **iodine value** tests in pharmacopoeias measure how much halogen adds to an oil: a higher value means more C=C bonds.
+    build:
+      title: Addition reaction map
+      brief: Draw one map from propene to its products with HBr (both conditions), H2O, Br2, H2 and ozonolysis, with the mechanism type for each arrow.
+    misconceptions:
+      - The peroxide effect works with all hydrogen halides
+      - Markovnikov's rule is about where the halogen goes rather than carbocation stability
+    evidence:
+      lab: [BP209P-1]
+      look_for: [explains carbocation stability, identifies peroxide effect, reverses ozonolysis]
+
+  - title: Conjugated dienes - stability, 1,2- and 1,4-addition and the Diels-Alder reaction
+    type: [T1, null]
+    learn:
+      rule:
+        title: When double bonds take turns
+        body: |
+          A **conjugated diene** has C=C–C=C: alternating double and single bonds, so the four p orbitals overlap and the π electrons spread over all four carbons (**delocalisation**). Isolated dienes (C=C–CH₂–C=C) do not.
+
+          Conjugation makes the molecule more stable: hydrogenating 1,3-butadiene releases about **239 kJ/mol**, about **15 kJ/mol less** than the roughly 254 kJ/mol expected for two isolated C=C bonds.
+
+          Electrophilic addition to a conjugated diene can give **1,2-addition** and **1,4-addition** products, because the intermediate is an **allylic carbocation** shared between two carbons.
+      predict:
+        title: Temperature decides
+        body: |
+          1,3-Butadiene reacts with one equivalent of HBr. Predict which product dominates at −80 °C and which at 40 °C: 3-bromo-1-butene (1,2-addition) or 1-bromo-2-butene (1,4-addition).
+      reveal-compare:
+        title: Kinetic versus thermodynamic control
+        body: |
+          - **At −80 °C**: mostly **1,2-product**. It forms faster (Br⁻ attacks the nearer carbon): **kinetic control**.
+          - **At 40 °C**: mostly **1,4-product**. The reaction becomes reversible and the more stable product (more substituted internal double bond) builds up: **thermodynamic control**.
+
+          The same intermediate gives different answers depending on conditions.
+      vary-one-group:
+        title: The Diels-Alder reaction
+        body: |
+          A conjugated diene (in its **s-cis** shape) reacts with an alkene (**dienophile**) in one concerted step to form a **cyclohexene** ring: a [4 + 2] cycloaddition.
+
+          1,3-Butadiene + maleic anhydride → a cyclohexene ring fused to the anhydride. **Electron-withdrawing groups** on the dienophile (C=O, CN) speed up the reaction. New bonds form on the same face, so stereochemistry is predictable.
+      real-drug-anchor:
+        title: Building rings for drugs
+        body: |
+          The Diels-Alder reaction builds six-membered rings in one step with predictable stereochemistry. It has been used in syntheses of **steroids**, **morphine** analogues, and in routes to **oseltamivir** (an anti-influenza drug).
+
+          Many natural products with fused rings are thought to be made in plants by enzyme-catalysed Diels-Alder reactions.
+    build:
+      title: Diene reaction worksheet
+      brief: Draw the allylic carbocation from butadiene and HBr with both resonance forms, show the 1,2- and 1,4-products, and draw two Diels-Alder products from given diene-dienophile pairs.
+    misconceptions:
+      - Conjugated and isolated dienes react the same way
+      - The most stable product always forms fastest
+    evidence:
+      look_for: [draws allylic resonance, separates kinetic and thermodynamic products, draws Diels-Alder ring]
+
+- n: 3
+  title: Alkyl halides - substitution and elimination
+  hours: 12
+  topics:
+  - title: Nucleophilic substitution - SN1 and SN2
+    type: [T1, null]
+    learn:
+      rule:
+        title: Two routes to swap a group
+        body: |
+          A **nucleophile** (electron-rich: OH⁻, CN⁻, NH₃, I⁻) replaces a **leaving group** (Br⁻, I⁻, Cl⁻, tosylate) on a carbon.
+
+          | | SN2 | SN1 |
+          |---|---|---|
+          | Steps | One, concerted | Two, via carbocation |
+          | Rate law | k[RX][Nu] (second order) | k[RX] (first order) |
+          | Substrate | Methyl > 1° > 2° (3° does not react) | 3° > 2° (1° rarely) |
+          | Stereochemistry | **Inversion** (backside attack, Walden inversion) | **Racemisation** (flat carbocation) |
+          | Best solvent | Polar aprotic (acetone, DMSO, DMF) | Polar protic (water, alcohols) |
+          | Rearrangement | No | Possible |
+      predict:
+        title: SN1 or SN2?
+        body: |
+          Predict the mechanism for each:
+
+          1. Methyl bromide + NaOH in acetone.
+          2. tert-Butyl bromide in water.
+          3. (R)-2-bromobutane + NaI in acetone: what is the configuration of the product?
+          4. (R)-2-bromobutane in aqueous ethanol (no strong nucleophile).
+      reveal-compare:
+        title: Answers with reasons
+        body: |
+          1. **SN2**: unhindered methyl, strong nucleophile, aprotic solvent.
+          2. **SN1**: tertiary carbon forms a stable carbocation; water stabilises ions and is a weak nucleophile.
+          3. **SN2** with **inversion**: (S)-2-iodobutane.
+          4. Mainly **SN1**: secondary, weak nucleophile, protic solvent; a near-racemic mixture of alcohol and ether products.
+
+          Secondary substrates sit in between: conditions decide.
+      vary-one-group:
+        title: Change the leaving group or solvent
+        body: |
+          Better leaving groups are **weak bases**: I⁻ > Br⁻ > Cl⁻ >> F⁻. Alkyl fluorides barely react.
+
+          A polar **protic** solvent surrounds small anions with hydrogen bonds, slowing SN2; a polar **aprotic** solvent leaves them "naked" and reactive. Switching the solvent from methanol to DMSO can speed an SN2 reaction many thousands of times.
+      real-drug-anchor:
+        title: Alkylating anticancer drugs
+        body: |
+          **Nitrogen mustards** (cyclophosphamide is activated to one in the body) and **busulfan** work by nucleophilic substitution: nitrogen atoms in **DNA guanine** act as nucleophiles and attack the drug's electrophilic carbon, displacing chloride or mesylate. Two such attacks cross-link DNA strands, stopping cell division.
+
+          The same chemistry makes them toxic to normal dividing cells and hazardous for staff to handle.
+    build:
+      title: Mechanism decision tree
+      brief: Build a decision tree that takes substrate, nucleophile, solvent and leaving group and predicts SN1 or SN2 with stereochemical outcome, then test it on six examples.
+    misconceptions:
+      - SN1 and SN2 differ only in speed
+      - Tertiary halides undergo SN2 readily
+    evidence:
+      look_for: [chooses mechanism from conditions, predicts inversion vs racemisation]
+
+  - title: Elimination - E1 and E2, Zaitsev's rule, and substitution versus elimination
+    type: [T1, null]
+    learn:
+      rule:
+        title: Removing H and X to make an alkene
+        body: |
+          | | E2 | E1 |
+          |---|---|---|
+          | Steps | One, concerted | Two, via carbocation |
+          | Rate law | k[RX][Base] | k[RX] |
+          | Base | Strong (OH⁻, RO⁻) | Weak or none |
+          | Geometry | H and X **anti-periplanar** | No requirement |
+          | Substrate | 3° > 2° > 1° | 3° > 2° |
+
+          **Zaitsev's (Saytzeff's) rule**: when more than one alkene can form, the **more substituted** (more stable) alkene is usually the major product.
+      predict:
+        title: Substitute or eliminate?
+        body: |
+          Predict the major product:
+
+          1. tert-Butyl bromide + sodium ethoxide in ethanol, heated.
+          2. Ethyl bromide + NaOH in water, room temperature.
+          3. 2-Bromobutane + potassium tert-butoxide.
+          4. 2-Bromo-2-methylbutane + ethanol, heated, no base.
+      reveal-compare:
+        title: The outcome
+        body: |
+          1. **E2 → 2-methylpropene**: tertiary, strong base, heat.
+          2. **SN2 → ethanol**: primary, unhindered, mild conditions.
+          3. **E2 → 1-butene** (Hofmann product) as major, because the bulky base takes the more accessible hydrogen.
+          4. **E1 → 2-methyl-2-butene** (Zaitsev product) mainly, with some SN1 ether.
+
+          General trends: **heat**, **strong or bulky bases** and **tertiary substrates** favour elimination; **good nucleophiles that are weak bases** (I⁻, CN⁻, N₃⁻) and **primary substrates** favour substitution.
+      vary-one-group:
+        title: The anti-periplanar requirement
+        body: |
+          In E2, the H and the leaving group must be on opposite sides, in the same plane. In a cyclohexane ring this means both must be **axial**. If the only hydrogen that can be axial with the leaving group gives the less substituted alkene, that alkene forms even though it breaks Zaitsev's rule.
+
+          Use your chair models from BP209P to check which hydrogens can line up.
+      real-drug-anchor:
+        title: Elimination as an impurity
+        body: |
+          During drug synthesis or storage, elimination can produce unwanted alkene **impurities**. For example, heating some halide or sulfonate intermediates in basic conditions forms alkene by-products that must be limited by the pharmacopoeia.
+
+          Process chemists choose temperature, base and solvent to favour the substitution they want and suppress elimination.
+    build:
+      title: SN vs E decision sheet
+      brief: Create a one-page sheet combining SN1, SN2, E1 and E2 that predicts the major product for given substrate, reagent and temperature, with eight worked examples.
+    misconceptions:
+      - Elimination always follows Zaitsev's rule
+      - Strong bases always give substitution
+    evidence:
+      look_for: [predicts SN vs E from conditions, applies Zaitsev and bulky-base exception]
+
+- n: 4
+  title: Benzene and its derivatives
+  hours: 12
+  topics:
+  - title: Structure of benzene, nomenclature, resonance and aromaticity
+    type: [T1, null]
+    learn:
+      rule:
+        title: A special ring
+        body: |
+          **Benzene** (C₆H₆) is a flat hexagon of six sp² carbons. All six C–C bonds are the **same length (139 pm)**, between a single (154 pm) and a double bond (134 pm). The six p orbitals overlap above and below the ring, so the six π electrons are **delocalised** over the whole ring.
+
+          Kekulé's two structures are **resonance forms**; the real molecule is a hybrid, drawn as a hexagon with a circle. Delocalisation gives about **150 kJ/mol resonance (stabilisation) energy**.
+
+          **Hückel's rule**: a ring is **aromatic** if it is cyclic, planar, fully conjugated and has **(4n + 2) π electrons** (2, 6, 10…).
+      predict:
+        title: Aromatic or not?
+        body: |
+          Predict whether each is aromatic: benzene, cyclobutadiene, cyclooctatetraene, pyridine, the cyclopentadienyl anion, naphthalene. Count the π electrons and check whether the ring can be flat.
+      reveal-compare:
+        title: Counting π electrons
+        body: |
+          | Compound | π electrons | Aromatic? |
+          |---|---|---|
+          | Benzene | 6 | Yes |
+          | Cyclobutadiene | 4 | No (antiaromatic, unstable) |
+          | Cyclooctatetraene | 8 | No (tub-shaped, not flat) |
+          | Pyridine | 6 | Yes (N lone pair not in the ring system) |
+          | Cyclopentadienyl anion | 6 | Yes |
+          | Naphthalene | 10 | Yes |
+
+          Aromatic rings resist addition reactions and prefer **substitution**, which keeps the stable π system.
+      vary-one-group:
+        title: Naming substituted benzenes
+        body: |
+          - One substituent: **chlorobenzene**, **nitrobenzene**; many have common names: **toluene** (CH₃), **phenol** (OH), **aniline** (NH₂), **benzoic acid** (COOH), **benzaldehyde** (CHO), **anisole** (OCH₃).
+          - Two substituents: **ortho (1,2-)**, **meta (1,3-)**, **para (1,4-)**. Example: 4-nitrophenol = p-nitrophenol.
+          - When one group gives the parent name, it takes position 1: 3-chloroaniline (m-chloroaniline).
+      real-drug-anchor:
+        title: Benzene rings in medicines
+        body: |
+          Most drugs contain at least one aromatic ring: **paracetamol** (para-substituted phenol with an amide), **aspirin** (ortho-substituted benzoic acid), **ibuprofen**, **diclofenac**, **sulphonamides**.
+
+          Benzene itself is a known human carcinogen (causes leukaemia) and is strictly limited as a residual solvent (ICH Class 1). Substituted aromatics in drugs are a different matter: each molecule is judged on its own safety.
+    build:
+      title: Aromaticity flashcards
+      brief: Make ten flashcards each showing a ring structure with the question "aromatic?", the π-electron count and the reason on the back, and name five drugs by their substituted benzene pattern.
+    misconceptions:
+      - Benzene has alternating single and double bonds that switch places
+      - Any ring with double bonds is aromatic
+    evidence:
+      lab: [BP209P-1, BP209P-2]
+      look_for: [applies Hückel rule with planarity check, names o/m/p correctly]
+
+  - title: Electrophilic aromatic substitution - nitration, halogenation and sulphonation
+    type: [T1, null]
+    learn:
+      rule:
+        title: Substitution, not addition
+        body: |
+          Aromatic rings react with strong **electrophiles** by **substitution**, keeping the aromatic system:
+
+          1. **Generate the electrophile** (E⁺).
+          2. The ring's π electrons attack E⁺, forming a **σ-complex (arenium ion)**, which has lost aromaticity but is resonance-stabilised.
+          3. A base removes **H⁺**, restoring aromaticity.
+
+          | Reaction | Reagents | Electrophile |
+          |---|---|---|
+          | Nitration | conc. HNO₃ + conc. H₂SO₄ | NO₂⁺ (nitronium ion) |
+          | Halogenation | Br₂ + FeBr₃ (or Cl₂ + FeCl₃) | Br⁺ (polarised Br–Br–FeBr₃) |
+          | Sulphonation | fuming H₂SO₄ (SO₃) | SO₃ or HSO₃⁺ |
+      predict:
+        title: Why does benzene not decolourise bromine water?
+        body: |
+          An alkene instantly decolourises bromine water by addition. Predict what happens when you shake benzene with bromine water, and what you would need to add to make benzene react with bromine.
+      reveal-compare:
+        title: The aromatic difference
+        body: |
+          Nothing happens with bromine water: Br₂ alone is not electrophilic enough to break into the stable aromatic ring.
+
+          With a **Lewis acid catalyst** (FeBr₃), bromine is polarised into a strong electrophile, and **bromobenzene** forms by substitution, with HBr given off. The ring's stability is why benzene needs harsher conditions than an alkene.
+      vary-one-group:
+        title: Sulphonation is reversible
+        body: |
+          Nitration and halogenation are effectively one-way. **Sulphonation is reversible**: heating benzenesulphonic acid with dilute acid and steam removes the SO₃H group (**desulphonation**).
+
+          Chemists use this as a temporary "blocking group": put SO₃H at a position to stop reaction there, carry out another substitution, then remove the SO₃H.
+      real-drug-anchor:
+        title: From nitrobenzene to medicines
+        body: |
+          Nitration followed by reduction (NO₂ → NH₂) is a key route to aromatic amines. **Paracetamol** is made industrially from phenol by nitration to p-nitrophenol, reduction to p-aminophenol, and acetylation.
+
+          Sulphonation of aromatic rings leads to **sulphonamides** (sulphamethoxazole) and sulphonylureas (glibenclamide), and makes dyes and drugs water-soluble.
+    build:
+      title: Paracetamol route poster
+      brief: Draw the three-step route from phenol to paracetamol, naming each reaction, its electrophile or reagent, and the conditions, with the arenium ion mechanism for the nitration step.
+    misconceptions:
+      - Benzene reacts with bromine water like an alkene
+      - The arenium ion is aromatic
+    evidence:
+      look_for: [writes three mechanism steps, identifies electrophile, explains catalyst need]
+
+  - title: Friedel-Crafts alkylation and acylation
+    type: [T1, null]
+    learn:
+      rule:
+        title: Adding carbon to the ring
+        body: |
+          - **Friedel-Crafts alkylation**: Ar–H + R–Cl → (AlCl₃) → Ar–R + HCl. AlCl₃ helps form a **carbocation** (R⁺) electrophile.
+          - **Friedel-Crafts acylation**: Ar–H + R–COCl → (AlCl₃) → Ar–CO–R + HCl. The electrophile is an **acylium ion** (R–C≡O⁺).
+
+          Acylation gives an aromatic **ketone**.
+      predict:
+        title: Predict the alkyl group
+        body: |
+          Benzene + 1-chloropropane + AlCl₃. Predict whether the main product is n-propylbenzene or isopropylbenzene (cumene). Then predict what happens if you use excess benzene versus excess chloropropane.
+      reveal-compare:
+        title: The limitations of alkylation
+        body: |
+          The main product is **isopropylbenzene**: the primary carbocation **rearranges** (hydride shift) to the more stable secondary carbocation.
+
+          Alkylation's three limitations:
+
+          1. **Rearrangement** of the carbocation.
+          2. **Polyalkylation**: the alkyl product is more reactive than benzene, so it reacts again (use excess benzene).
+          3. **Fails on deactivated rings** (nitrobenzene) and on rings with –NH₂ (the amine binds AlCl₃).
+      vary-one-group:
+        title: Acylation avoids the problems
+        body: |
+          The acylium ion **does not rearrange**, and the ketone product is **less reactive** than benzene (the C=O withdraws electrons), so there is no polyacylation.
+
+          To get **n-propylbenzene** cleanly: acylate with propanoyl chloride → propiophenone, then reduce the C=O to CH₂ by **Clemmensen** or **Wolff-Kishner** (Unit I).
+      real-drug-anchor:
+        title: Friedel-Crafts in drug synthesis
+        body: |
+          In the industrial **BHC (Boots-Hoechst-Celanese) synthesis of ibuprofen**, isobutylbenzene is acylated with acetic anhydride to 4-isobutylacetophenone, then converted to ibuprofen in two more steps. It is a celebrated example of green chemistry with high atom economy.
+
+          Friedel-Crafts acylation also appears in routes to ketoprofen and other aryl-ketone drugs.
+    build:
+      title: Two routes to n-propylbenzene
+      brief: Compare direct alkylation and acylation-then-reduction for making n-propylbenzene, showing mechanisms, expected products and why one route is better.
+    misconceptions:
+      - Friedel-Crafts alkylation gives the straight-chain product from a primary halide
+      - Friedel-Crafts reactions work on any aromatic ring
+    evidence:
+      look_for: [predicts rearrangement, lists three limitations, designs acylation-reduction route]
+
+  - title: Effect of substituents on reactivity and orientation
+    type: [T1, null]
+    learn:
+      rule:
+        title: Groups that steer the next attack
+        body: |
+          A group already on the ring changes **how fast** a second substitution occurs and **where** it goes.
+
+          | Group | Effect on rate | Directs to |
+          |---|---|---|
+          | –NH₂, –NHR, –OH, –OR | Strongly activating | ortho, para |
+          | –NHCOR, –alkyl (–CH₃) | Activating | ortho, para |
+          | –F, –Cl, –Br, –I | Deactivating | ortho, para |
+          | –CHO, –COR, –COOH, –COOR | Deactivating | meta |
+          | –CN, –SO₃H, –NO₂, –NR₃⁺ | Strongly deactivating | meta |
+      predict:
+        title: Where does the nitro go?
+        body: |
+          Predict the main products of nitrating:
+
+          1. Toluene.
+          2. Nitrobenzene.
+          3. Phenol (dilute HNO₃).
+          4. Chlorobenzene.
+
+          For each, also say whether it reacts faster or slower than benzene itself.
+      reveal-compare:
+        title: Products and reasons
+        body: |
+          1. **o- and p-nitrotoluene** (methyl donates electrons; faster than benzene).
+          2. **m-dinitrobenzene** (slow; NO₂ withdraws electrons).
+          3. **o- and p-nitrophenol** (very fast; even dilute acid works).
+          4. **o- and p-chloronitrobenzene** (slower than benzene).
+
+          The reason lies in the arenium ion: groups with lone pairs (–OH, –NH₂, halogens) can share them to stabilise the positive charge **only when attack is ortho or para**. Halogens withdraw electrons by induction (slow) but donate by resonance (o/p direction).
+      vary-one-group:
+        title: Taming the amino group
+        body: |
+          Aniline is so activated that bromine water gives **2,4,6-tribromoaniline** instantly. To get only one substituent, first **acetylate** it to acetanilide: –NHCOCH₃ is still o/p-directing but much less activating. Substitute, then remove the acetyl group by hydrolysis.
+
+          This "protect, react, deprotect" idea is central in synthesis.
+      real-drug-anchor:
+        title: Orientation decides the drug
+        body: |
+          **Sulphanilamide** is made from acetanilide by chlorosulphonation at the **para** position (the bulky acetamido group hinders ortho), then amination and deprotection. If the sulphonyl group went ortho, the product would lack the antibacterial shape.
+
+          In paracetamol synthesis, the para isomer of nitrophenol must be separated from the ortho isomer: orientation controls yield and purity.
+    build:
+      title: Substituent effect chart with drugs
+      brief: Make a colour-coded chart of ten substituents by activating or deactivating and o/p or m directing, with the resonance explanation for one of each, and show where the effect is used in the sulphanilamide route.
+    misconceptions:
+      - All deactivating groups are meta directors
+      - Activating groups only change speed, not position
+    evidence:
+      look_for: [predicts orientation, explains halogen anomaly, uses protecting group idea]
+
+- n: 5
+  title: Carbonyl compounds - aldehydes and ketones
+  hours: 12
+  topics:
+  - title: Preparation, properties and nucleophilic addition of aldehydes and ketones
+    type: [T1, null]
+    learn:
+      rule:
+        title: The polar C=O group
+        body: |
+          In the **carbonyl group**, oxygen pulls electrons, making the carbon **partly positive (electrophilic)**. Nucleophiles attack this carbon: **nucleophilic addition**.
+
+          **Preparation**: oxidation of primary alcohols (to aldehydes with PCC; stronger oxidants go on to acids) and secondary alcohols (to ketones); ozonolysis of alkenes; Friedel-Crafts acylation (aryl ketones); Rosenmund reduction (RCOCl + H₂, Pd/BaSO₄ → RCHO); hydration of alkynes.
+
+          **Properties**: polar, so boiling points are higher than alkanes of similar mass but lower than alcohols (no O–H hydrogen bonding between molecules). Small ones dissolve in water.
+      predict:
+        title: Which reacts faster?
+        body: |
+          Predict which reacts faster with HCN: formaldehyde, acetaldehyde or acetone. Consider the size of the groups around the C=O carbon and their electron-donating effect.
+      reveal-compare:
+        title: Aldehydes beat ketones
+        body: |
+          **Formaldehyde > acetaldehyde > acetone**. Alkyl groups donate electrons (making the carbon less positive) and crowd the approach of the nucleophile. Aldehydes have at most one alkyl group; ketones have two.
+
+          Key nucleophilic additions:
+
+          | Reagent | Product |
+          |---|---|
+          | HCN | Cyanohydrin |
+          | NaHSO₃ | Bisulphite adduct (crystalline; used to purify) |
+          | R–MgX (Grignard), then H₃O⁺ | Alcohol |
+          | ROH (acid) | Hemiacetal, then acetal |
+          | NH₂OH | Oxime |
+          | 2,4-Dinitrophenylhydrazine | Orange-yellow hydrazone (test for C=O) |
+      vary-one-group:
+        title: Tell aldehydes from ketones
+        body: |
+          Aldehydes are easily **oxidised**; ketones are not. So:
+
+          - **Tollens' reagent** (ammoniacal AgNO₃): aldehydes give a **silver mirror**.
+          - **Fehling's / Benedict's**: aliphatic aldehydes give a **red Cu₂O precipitate**.
+          - **Schiff's reagent**: aldehydes restore the pink-magenta colour.
+
+          Ketones give none of these (except α-hydroxy ketones such as fructose, which give positive Fehling's). You use these in BP209P functional group tests.
+      real-drug-anchor:
+        title: Carbonyls in drugs and the body
+        body: |
+          - **Glucose** exists mostly as a cyclic **hemiacetal**; this is why it gives a positive Benedict's test (the open-chain aldehyde form).
+          - **Formaldehyde** (formalin) preserves tissues by reacting with protein amino groups; it is also a carcinogen, so handle it in fume hoods.
+          - Many drugs contain ketones: **haloperidol**, **ketoprofen**, **hydrocortisone**.
+    build:
+      title: Carbonyl test flowchart
+      brief: Make a flowchart that uses 2,4-DNP, Tollens', Fehling's and Schiff's tests to identify an unknown as aldehyde, ketone or neither, and record your results for three BP209P unknowns.
+    misconceptions:
+      - Ketones are more reactive than aldehydes
+      - All carbonyl compounds give a silver mirror
+    evidence:
+      lab: [BP209P-1]
+      look_for: [explains electrophilic carbon, orders reactivity, uses tests to distinguish]
+
+  - title: Aldol and Cannizzaro reactions, crossed and plain
+    type: [T1, null]
+    learn:
+      rule:
+        title: Two base reactions of aldehydes
+        body: |
+          **Aldol condensation** needs an **α-hydrogen** (on the carbon next to C=O). Dilute base removes it to form an **enolate**, which attacks another carbonyl:
+
+          2 CH₃CHO → (dil. NaOH) → CH₃CH(OH)CH₂CHO (aldol, 3-hydroxybutanal) → (heat, −H₂O) → CH₃CH=CHCHO (crotonaldehyde).
+
+          **Cannizzaro reaction** happens with aldehydes **without α-hydrogens** (HCHO, C₆H₅CHO) in **concentrated** base: one molecule is oxidised to an acid salt, the other reduced to an alcohol (**disproportionation**), by direct **hydride transfer**:
+
+          2 C₆H₅CHO + NaOH → C₆H₅COONa + C₆H₅CH₂OH
+      predict:
+        title: Which reaction?
+        body: |
+          Predict what happens with each in base:
+
+          1. Propanal with dilute NaOH.
+          2. Formaldehyde with conc. NaOH.
+          3. Benzaldehyde + acetone with dilute NaOH.
+          4. Benzaldehyde + formaldehyde with conc. NaOH.
+      reveal-compare:
+        title: Results
+        body: |
+          1. **Aldol**: 3-hydroxy-2-methylpentanal, then 2-methyl-2-pentenal on heating.
+          2. **Cannizzaro**: sodium formate + methanol.
+          3. **Crossed aldol (Claisen-Schmidt)**: acetone (with α-H) forms the enolate and attacks benzaldehyde (no α-H) → **benzalacetone** (4-phenylbut-3-en-2-one). Only one partner can form an enolate, so there is one main product.
+          4. **Crossed Cannizzaro**: **formaldehyde is oxidised** (to formate) and benzaldehyde is reduced to **benzyl alcohol**. HCHO is the better hydride donor, so it is used as a cheap sacrificial reducing agent.
+      vary-one-group:
+        title: Why crossed aldols can be messy
+        body: |
+          If **both** aldehydes have α-hydrogens (acetaldehyde + propanal), four aldol products form: each can be the enolate, and each can be attacked. That is why useful crossed aldols pair one partner **without** α-H (benzaldehyde, formaldehyde) with one that has α-H.
+
+          Change the concentration of base: dilute favours aldol; concentrated base with no α-H favours Cannizzaro.
+      real-drug-anchor:
+        title: Aldol chemistry in life and medicine
+        body: |
+          - In glycolysis, **aldolase** catalyses a reverse aldol reaction, splitting fructose-1,6-bisphosphate into two 3-carbon sugars (BP202T).
+          - **Chalcones**, made by Claisen-Schmidt condensation of benzaldehydes and acetophenones, are studied as anti-inflammatory and antimicrobial leads and are the precursors of plant flavonoids.
+          - The crossed Cannizzaro with formaldehyde is used to make **pentaerythritol**, the starting material for the vasodilator pentaerythritol tetranitrate.
+    build:
+      title: Base reaction predictor
+      brief: Write a table of eight aldehyde or ketone pairs, predict aldol, crossed aldol or Cannizzaro for each with conditions, and draw the enolate mechanism for one aldol.
+    misconceptions:
+      - Any aldehyde undergoes the Cannizzaro reaction
+      - Crossed aldol always gives a single product
+    evidence:
+      look_for: [checks alpha-hydrogens first, identifies which partner is oxidised in crossed Cannizzaro]
+
+  - title: Benzoin and Perkin condensations, and oxidation and reduction of carbonyls
+    type: [T1, null]
+    learn:
+      rule:
+        title: Two named condensations and two directions of change
+        body: |
+          - **Benzoin condensation**: 2 C₆H₅CHO → (CN⁻ catalyst, aqueous ethanol) → C₆H₅CH(OH)COC₆H₅ (**benzoin**, an α-hydroxy ketone). Cyanide makes the aldehyde carbon temporarily nucleophilic ("umpolung", reversed polarity). **Thiamine (vitamin B1)** can replace toxic cyanide as catalyst.
+          - **Perkin reaction**: aromatic aldehyde + acid anhydride + sodium salt of the same acid, heated → **α,β-unsaturated aromatic acid**. Benzaldehyde + acetic anhydride + sodium acetate → **cinnamic acid**.
+          - **Oxidation**: aldehydes → carboxylic acids (KMnO₄, K₂Cr₂O₇, Tollens'). Ketones resist mild oxidants.
+          - **Reduction**: NaBH₄ or LiAlH₄ → alcohols (aldehyde → 1°, ketone → 2°); Clemmensen or Wolff-Kishner → CH₂.
+      predict:
+        title: Predict the products
+        body: |
+          1. Benzaldehyde + NaBH₄, then water.
+          2. Acetophenone + LiAlH₄, then water.
+          3. Benzaldehyde + acetic anhydride + sodium acetate, heated.
+          4. Acetaldehyde + Tollens' reagent.
+      reveal-compare:
+        title: Answers
+        body: |
+          1. **Benzyl alcohol** (primary).
+          2. **1-Phenylethanol** (secondary).
+          3. **Cinnamic acid** (trans-3-phenylprop-2-enoic acid).
+          4. **Acetate (acetic acid)** and a **silver mirror**.
+
+          Note: NaBH₄ is mild and safe in water or alcohols; LiAlH₄ is much stronger (also reduces esters and acids) and reacts violently with water, so it is used in dry ether.
+      vary-one-group:
+        title: Choose the reducing agent
+        body: |
+          A molecule has both a ketone and an ester. To reduce only the ketone to an alcohol, use **NaBH₄** (leaves the ester alone). To reduce both, use **LiAlH₄**. To remove the ketone oxygen completely while keeping the ester, use Clemmensen with care (acid may hydrolyse the ester) or protect the ester first.
+
+          Selectivity of reagents is a constant design choice in drug synthesis.
+      real-drug-anchor:
+        title: Cinnamic acid and benzoin in pharmacy
+        body: |
+          - **Cinnamic acid** and its esters occur in cinnamon, balsam of Tolu and Peru; they are used as flavours and in some topical preparations. Cinnamic acid derivatives are found in many plant phenylpropanoids (BP205T).
+          - **Benzoin** is oxidised to **benzil**, which condenses with urea to make **phenytoin**, the antiepileptic drug.
+
+          A named reaction in this unit leads directly to a medicine on the shelf.
+    build:
+      title: Phenytoin route sketch
+      brief: Sketch the route from benzaldehyde to benzoin, benzil and phenytoin, naming each reaction and reagent, and note the safer thiamine-catalysed alternative to cyanide.
+    misconceptions:
+      - NaBH4 and LiAlH4 reduce the same groups
+      - Ketones are oxidised as easily as aldehydes
+    evidence:
+      lab: [BP209P-3]
+      look_for: [predicts reduction products, chooses selective reagent, links benzoin to phenytoin]
+
+  - title: Pharmaceutical carbonyl compounds - chloral, paraldehyde and ketoprofen
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Three carbonyl medicines
+        body: |
+          - **Chloral (CCl₃CHO)** forms a stable crystalline hydrate, **chloral hydrate** CCl₃CH(OH)₂, unusual because most gem-diols lose water. The three electron-withdrawing chlorines make the C=O carbon very electrophilic and stabilise the hydrate. It is a **sedative-hypnotic**, now largely replaced but still used for sedation in some paediatric procedures.
+          - **Paraldehyde**: the cyclic **trimer** of acetaldehyde (2,4,6-trimethyl-1,3,5-trioxane), formed with acid catalyst. An old **anticonvulsant**, given rectally for prolonged seizures.
+          - **Ketoprofen**: an aryl-propionic acid **NSAID** containing a **benzophenone** (diaryl ketone) group.
+      predict:
+        title: Predict stability
+        body: |
+          Paraldehyde is an acetal-like cyclic trimer. Predict what happens to it on long storage in air and light, especially once opened. Then predict why it is given with a glass syringe rather than a plastic one.
+      reveal-compare:
+        title: Storage and handling
+        body: |
+          On storage, paraldehyde slowly **depolymerises** to acetaldehyde, which **oxidises to acetic acid**. Decomposed paraldehyde is brownish, smells of vinegar and is toxic: it must not be used.
+
+          Paraldehyde **dissolves some plastics and rubber**, so it is given with a glass syringe (or used within minutes in a polypropylene syringe as per local policy). It is excreted partly by the lungs, giving a characteristic smell on the breath.
+      vary-one-group:
+        title: The benzophenone part of ketoprofen
+        body: |
+          Compare ketoprofen with ibuprofen: both are propionic acid NSAIDs. Ketoprofen's extra **benzophenone** group absorbs UV light. This explains why **topical ketoprofen gel** can cause **photosensitivity** and photoallergic skin reactions where the treated skin is exposed to sunlight.
+
+          Same pharmacological class, different side-effect profile, explained by one functional group.
+      real-drug-anchor:
+        title: Counselling points
+        body: |
+          - **Ketoprofen gel**: wash hands after use; cover the area or avoid sun exposure during treatment and for two weeks after; stop if a rash appears.
+          - **Paraldehyde**: check appearance and expiry; store protected from light in a well-closed container.
+          - **Chloral hydrate**: an irritant to the stomach; given well diluted.
+    build:
+      title: Structure-to-counselling sheet
+      brief: For chloral hydrate, paraldehyde and ketoprofen, draw the structure, circle the carbonyl-derived feature, and link it to one stability or safety counselling point.
+    misconceptions:
+      - Gem-diols are always unstable
+      - All NSAIDs have the same side effects
+    evidence:
+      look_for: [explains chloral hydrate stability, links benzophenone to photosensitivity]

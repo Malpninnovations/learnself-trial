@@ -1,0 +1,365 @@
+# BP603T Intellectual Property Rights (PCI 2026, Sem VI). DRAFT for faculty review.
+# Fees, forms, timelines and case outcomes change; check the current Patents Act, Rules and the Indian Patent Office (ipindia.gov.in).
+code: BP603T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to intellectual property
+  hours: 6
+  topics:
+  - title: Intellectual property - definition, scope, types and history in India and worldwide
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Owning ideas
+        body: |
+          **Intellectual property (IP)** is a creation of the mind (inventions, brand names, writing, designs, secret know-how) that the law lets its owner control for a time. The reason: creators get a reward and the public gets the knowledge (patents must disclose the invention), encouraging innovation.
+
+          Types:
+          - **Patents**: inventions (20 years).
+          - **Trademarks**: brand names, logos (10 years, renewable).
+          - **Copyrights**: literary, artistic, software works (life of author + 60 years in India).
+          - **Industrial designs**: appearance (10 + 5 years).
+          - **Trade secrets**: confidential know-how (as long as kept secret).
+          - **Geographical indications (GI)**: products tied to a place.
+          - **Plant varieties** (PPV&FR Act) and **semiconductor layouts**.
+      scenario-judgement:
+        title: Which IP protects it?
+        body: |
+          1. A new process to make an API with 30% higher yield.
+          2. The name and logo of a new pain-relief gel.
+          3. A mobile app's code for medicine reminders.
+          4. The shape and colour pattern of a new inhaler.
+          5. The exact recipe and process conditions of a herbal syrup kept in-house.
+
+          Answers: (1) patent (process), (2) trademark, (3) copyright (and possibly patent if a technical invention), (4) industrial design, (5) trade secret.
+      mock-audit:
+        title: Timeline of IP law
+        body: |
+          Build a timeline: **Paris Convention** (1883, industrial property), **Berne Convention** (1886, copyright), India's **Patents and Designs Act 1911**, **Patents Act 1970** (process patents only for drugs, which built India's generic industry), **WIPO** (1967), **TRIPS** (1995, WTO), India's amendments **1999, 2002, 2005** (product patents for drugs restored), **Trade Marks Act 1999**, **Copyright Act 1957**, **Designs Act 2000**, **GI Act 1999**, **National IPR Policy 2016**. Mark which events changed Indian pharma most and why.
+    build:
+      title: IP type matcher
+      brief: List ten creations from a pharmaceutical company, assign the correct IP type, term and law to each, and place five key events on an IP law timeline.
+    misconceptions:
+      - Patents last forever if renewed
+      - All IP must be registered to be protected
+    evidence:
+      look_for: [matches creation to IP type, states terms, explains history]
+
+  - title: Role of intellectual property in the pharmaceutical industry
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Why pharma depends on IP
+        body: |
+          A new drug can take 10–15 years and very large sums to develop, while copying it once known is cheap. **Patents** give innovator companies a period of market exclusivity to recover costs. **Generic** companies enter after patent expiry, lowering prices sharply.
+
+          India's **1970 Act** (process patents only for medicines) allowed Indian firms to make cheaper versions using new processes, making India the "pharmacy of the world". Since **2005**, India grants product patents but with safeguards (Section 3(d), compulsory licensing, pre- and post-grant opposition).
+      scenario-judgement:
+        title: Balancing access and innovation
+        body: |
+          Discuss each situation:
+
+          1. A patented cancer drug costs more than most patients can afford in India.
+          2. A company makes a slightly modified salt of an old drug and seeks a new 20-year patent.
+          3. An Indian company invents a new drug delivery system for an off-patent drug.
+
+          Consider: patent rights, Section 3(d), compulsory licensing, voluntary licensing (e.g. Medicines Patent Pool licences for HIV and hepatitis C drugs), and whether the invention deserves protection.
+      mock-audit:
+        title: Company IP portfolio review
+        body: |
+          Review a dummy company's portfolio: product patents, process patents, formulation patents, trademarks for brands, copyright on labels and leaflets, trade secrets in manufacturing, licensing agreements. For each: owner, territory, expiry, enforcement risk. Identify which patent expiry will allow generic entry first, and how the company could extend value lawfully (new indications, better formulations with real benefit, brand strength).
+    build:
+      title: Access versus innovation brief
+      brief: Write a one-page brief on how IP shapes drug prices and innovation in India, using one patent expiry and one compulsory or voluntary licence example.
+    misconceptions:
+      - Patents only benefit large foreign companies
+      - Generic medicines are illegal copies
+    evidence:
+      look_for: [explains exclusivity rationale, describes Indian safeguards, uses real examples]
+
+- n: 2
+  title: Patents - fundamentals and process
+  hours: 6
+  topics:
+  - title: Patentability criteria and non-patentable inventions in India
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Three tests
+        body: |
+          An invention is patentable in India if it is:
+
+          1. **Novel**: not published or used anywhere in the world before the filing (priority) date.
+          2. **Inventive step (non-obvious)**: a technical advance or economic significance that is not obvious to a person skilled in the art.
+          3. **Industrially applicable (utility)**: can be made or used in industry.
+
+          And it must **not fall under Sections 3 and 4** of the Patents Act (non-patentable subject matter). Types: **product** and **process** patents; **patent of addition** (improvement of a patented invention).
+      scenario-judgement:
+        title: Section 3 in practice
+        body: |
+          Decide whether each is patentable in India:
+
+          1. A new salt of a known drug with the same efficacy (Section **3(d)**: new form of known substance without enhanced **therapeutic efficacy** → not patentable).
+          2. A method of treating diabetes by a new dosing schedule (Section **3(i)**: methods of treatment → not patentable).
+          3. A mixture of paracetamol and caffeine with only additive effect (Section **3(e)**: mere admixture → not patentable unless synergy).
+          4. Use of turmeric for wound healing known from tradition (Section **3(p)**: traditional knowledge → not patentable).
+          5. A newly discovered bacterium as found in nature (Section **3(c)**: discovery of living thing → not patentable).
+          6. A new chemical entity with proven activity → patentable.
+      mock-audit:
+        title: Prior art search
+        body: |
+          Before filing, search for **prior art**: patent databases (InPASS for India, Google Patents, Espacenet, WIPO Patentscope), scientific literature (PubMed), TKDL. Audit a dummy invention disclosure: list keywords, classification codes (IPC A61K for medicinal preparations), databases searched, closest prior art found, and your judgement on novelty and inventive step.
+    build:
+      title: Patentability assessment
+      brief: For three pharmaceutical inventions, conduct a prior art search, apply novelty, inventive step and industrial applicability tests and Section 3 exclusions, and give a reasoned opinion.
+    misconceptions:
+      - Any new form of a drug can be patented in India
+      - Medical treatment methods can be patented in India
+    evidence:
+      look_for: [applies three criteria, cites correct Section 3 clauses, documents prior art search]
+
+  - title: Filing a patent in India - procedure, rights and term
+    type: [T9, T11]
+    learn:
+      rule-and-reason:
+        title: Steps from idea to grant
+        body: |
+          1. **Prior art search** and invention disclosure.
+          2. **Filing**: provisional specification (Form 1 + Form 2), which fixes the priority date; complete specification within **12 months**.
+          3. **Publication** after 18 months from priority (earlier on request, Form 9).
+          4. **Request for examination** (Form 18) within **31 months** from priority date (expedited examination available to startups and some others).
+          5. **First Examination Report (FER)** → reply within the set period (6 months, extendable).
+          6. **Pre-grant opposition** (anyone, after publication, before grant).
+          7. **Grant** and publication; **post-grant opposition** within 1 year.
+          8. Pay **renewal fees** annually to keep it alive.
+
+          Foreign filing: **PCT** route (one international application, then national phases within 30/31 months).
+      scenario-judgement:
+        title: Timing decisions
+        body: |
+          1. A student plans to present an invention at a conference next month. What should she do first? (File at least a provisional application before disclosure; India has limited grace periods.)
+          2. A company forgets to pay the 6th-year renewal fee. (The patent lapses; restoration may be possible within 18 months with reasons.)
+          3. An invention made by an employee using company resources. (Usually owned by employer under contract.)
+      mock-audit:
+        title: Rights and term check
+        body: |
+          **Rights of a patentee**: exclusive right to prevent others from making, using, selling, offering for sale, or importing the patented product or process in India without consent; right to license, assign, mortgage. Term: **20 years from the filing date**, subject to renewal fees. Patentee must file a **working statement** (Form 27) on commercial working in India.
+
+          Audit a dummy patent file: dates (priority, filing, publication, grant), forms filed, renewal fees paid, Form 27 compliance, expiry date. Identify any risks.
+    build:
+      title: Patent filing timeline
+      brief: Draw a dated timeline for a sample invention from provisional filing to grant and expiry with forms, deadlines and opposition windows, including a PCT route.
+    misconceptions:
+      - A patent lasts 20 years from the date of grant
+      - Presenting an invention before filing does not affect patentability
+    evidence:
+      look_for: [sequences filing steps with deadlines, states rights and term, identifies timing risks]
+
+- n: 3
+  title: Patent laws and acts
+  hours: 6
+  topics:
+  - title: Indian Patents Act 1970, its amendments, and the TRIPS Agreement
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: How the law changed
+        body: |
+          - **Patents Act 1970**: product patents not allowed for food, medicines and chemicals; process patents for 5–7 years. This built India's generic industry.
+          - **TRIPS** (WTO, 1995): members must provide patents for products and processes in all fields of technology for at least 20 years, with flexibilities (compulsory licences, exceptions). India got a transition period until **2005**.
+          - **1999 amendment**: mailbox applications and exclusive marketing rights.
+          - **2002 amendment**: 20-year term, other changes.
+          - **2005 amendment**: product patents for drugs restored, **Section 3(d)** added, pre- and post-grant opposition strengthened.
+          - Patent Rules have since been amended (e.g. 2024 changes to timelines and Form 27).
+      scenario-judgement:
+        title: TRIPS flexibilities
+        body: |
+          Under TRIPS and the **Doha Declaration** (2001, on public health), countries may:
+          - Grant **compulsory licences** in public interest.
+          - Use **parallel imports**.
+          - Define patentability criteria strictly (like 3(d)).
+          - Allow **Bolar exemption** (Section 107A: generics can do research and regulatory testing before patent expiry, so they launch on day one after expiry).
+
+          Discuss: How did these flexibilities allow India to supply affordable HIV medicines globally?
+      mock-audit:
+        title: Comparing before and after 2005
+        body: |
+          Make a table comparing the pre-2005 and post-2005 positions on: product patents for drugs, term, opposition, Section 3(d), compulsory licensing, Bolar exemption. For each change, note its effect on Indian generic companies and on patients' access.
+    build:
+      title: Patent law change table
+      brief: Build a comparison table of the Indian patent regime before and after 2005 and list four TRIPS flexibilities with an Indian example of each.
+    misconceptions:
+      - TRIPS forbids compulsory licences
+      - India did not grant any pharmaceutical patents before 2005
+    evidence:
+      look_for: [explains amendments, lists TRIPS flexibilities, relates to access]
+
+  - title: Compulsory licensing, patent opposition and revocation - Indian pharmaceutical case studies
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Tools to correct the system
+        body: |
+          - **Compulsory licence (Section 84)**: after 3 years from grant, anyone may apply if (a) reasonable requirements of the public are not met, (b) the invention is not available at a reasonably affordable price, or (c) it is not worked in India. **Section 92** allows licences in national emergencies or public health crises.
+          - **Pre-grant opposition (Section 25(1))**: any person, before grant.
+          - **Post-grant opposition (Section 25(2))**: interested persons, within 1 year of grant.
+          - **Revocation (Section 64)**: by petition or counter-claim in court, on grounds such as lack of novelty or false information.
+      scenario-judgement:
+        title: Case studies
+        body: |
+          1. **Novartis v. Union of India (2013)**: Novartis sought a patent for the beta-crystalline form of **imatinib mesylate** (Glivec). The Supreme Court upheld rejection under **Section 3(d)**: no proof of enhanced therapeutic efficacy over the known substance.
+          2. **Natco v. Bayer (2012)**: India's first compulsory licence, for **sorafenib** (kidney and liver cancer). Bayer's price was very high and supply limited; Natco got a licence to sell at a much lower price, paying a royalty (set at 6%, later raised to 7% on appeal).
+          3. Opposition by patient groups has stopped or narrowed patents on some HIV and hepatitis C drug forms.
+
+          Discuss: what evidence decided each case?
+      mock-audit:
+        title: Prepare an opposition
+        body: |
+          Draft the outline of a pre-grant opposition against a dummy patent application claiming a "new polymorph of a known antidiabetic drug". Grounds: lack of novelty, obviousness, **3(d)** (no enhanced efficacy shown), insufficient disclosure. List the evidence you would attach (prior publications, earlier patents, data showing no efficacy difference).
+    build:
+      title: Case study analysis
+      brief: Analyse the Novartis and Natco cases on facts, legal provision, outcome and impact on access, and draft an opposition outline for a dummy polymorph patent.
+    misconceptions:
+      - Section 3(d) forbids all patents on modifications of known drugs
+      - A compulsory licence means the patent owner gets nothing
+    evidence:
+      look_for: [names correct sections, summarises case reasoning, structures opposition grounds]
+
+- n: 4
+  title: Other forms of intellectual property
+  hours: 6
+  topics:
+  - title: Trademarks, copyrights and industrial designs in pharma and scientific work
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Brand, expression and appearance
+        body: |
+          - **Trademark** (Trade Marks Act 1999): any sign distinguishing goods or services (name, logo, colour combination, shape). Registered in classes (Class 5 for pharmaceuticals). Term 10 years, renewable indefinitely.
+          - **Copyright** (Copyright Act 1957): original literary, artistic, musical, dramatic works, software, databases (as compilations). Automatic on creation; registration helps as evidence. Covers expression, not ideas.
+          - **Industrial design** (Designs Act 2000): new shape, pattern, ornament or colour of an article (e.g. inhaler body, tablet shape). Registered; 10 years + 5 years.
+      scenario-judgement:
+        title: Look-alike and sound-alike names
+        body: |
+          Drug brand names that look or sound alike cause **dispensing errors**. In **Cadila Healthcare v. Cadila Pharmaceuticals (2001)**, the Supreme Court said courts must be stricter about confusing similarity for medicines because confusion can harm health ("Falcigo" vs "Falcitab").
+
+          Judge: Is "Glucomet" for metformin likely to be confused with "Glucoment" for another drug? What would a pharmacist and a court consider?
+      mock-audit:
+        title: Protecting scientific work
+        body: |
+          In research: your **thesis, papers, figures, software code, databases** are protected by copyright; publishing a paper usually transfers or licenses copyright to the journal (check licence: CC-BY for open access). Using others' figures needs permission or a compatible licence; citing does not replace permission.
+
+          Audit a dummy research poster: images used (source, licence), data ownership, logos (trademark permission), and whether any invention was disclosed before patent filing.
+    build:
+      title: Brand and copyright clearance check
+      brief: Run a trademark search for a proposed drug brand name on the IP India database, assess confusion risk with three existing names, and audit a research poster for copyright compliance.
+    misconceptions:
+      - Copyright protects an idea itself
+      - A trademark can be any name even if it sounds like another medicine
+    evidence:
+      look_for: [distinguishes three IP types, assesses look-alike risk, checks licences in scientific work]
+
+  - title: Trade secrets and geographical indications in the pharmaceutical industry
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Secrets and places
+        body: |
+          **Trade secrets**: valuable information kept confidential (manufacturing know-how, process conditions, supplier lists, formulas, unpublished research data). India has no specific trade secret statute; protection comes through **contracts** (non-disclosure and confidentiality agreements, employment contracts) and court remedies for breach of confidence. Protection lasts as long as secrecy is maintained; reverse engineering is not illegal.
+
+          **Geographical indications** (GI Act 1999): identify goods originating from a region whose quality or reputation is linked to that place. Examples relevant to health: **Kandhamal Haladi** (turmeric, Odisha), **Erode Manjal** (turmeric, Tamil Nadu), **Navara rice** (Kerala, used in Ayurveda), **Malabar pepper**.
+      scenario-judgement:
+        title: Patent or trade secret?
+        body: |
+          1. A fermentation process whose conditions cannot be discovered from the final product.
+          2. A new drug molecule (anyone can analyse the tablet).
+          3. A herbal syrup recipe from a family firm.
+
+          Reasoning: (1) trade secret may be better (patent would disclose it and expire), (2) patent (product can be reverse-engineered), (3) trade secret plus trademark; consider GI if linked to a region's raw material.
+      mock-audit:
+        title: Secrecy audit
+        body: |
+          Audit a dummy company's trade secret practices: list of confidential information identified, access restricted (need-to-know), NDAs with employees, contractors and partners, exit interviews, document marking, IT controls (passwords, logs), visitor rules in the plant. For each gap, propose a fix. Also check whether any raw material comes from a GI-registered region and whether that adds marketing value.
+    build:
+      title: Protection strategy choice
+      brief: For four pharmaceutical innovations decide between patent, trade secret, trademark or GI protection with reasons, and complete a trade secret audit checklist.
+    misconceptions:
+      - Trade secrets are registered with the government
+      - Geographical indications are owned by a single company
+    evidence:
+      look_for: [compares secrecy and patent routes, names GI examples, audits confidentiality controls]
+
+- n: 5
+  title: IPR management and commercialisation
+  hours: 6
+  topics:
+  - title: Valuation and commercialisation of IP - technology transfer, licensing and collaborations
+    type: [T11, T9]
+    learn:
+      discover-problem:
+        title: A patent on the shelf earns nothing
+        body: |
+          Many university and company patents are never used. **Commercialisation** turns IP into products and income through: using it yourself, **licensing** (others pay to use it), **assignment** (selling it), **spin-off companies**, and **collaborations** (joint development).
+
+          **Technology transfer** moves knowledge from lab to industry: invention disclosure → patent → marketing to companies → licence negotiation → support for scale-up. Colleges have technology transfer offices (TTOs) and incubators.
+      validate:
+        title: How much is it worth?
+        body: |
+          IP **valuation** approaches:
+          - **Cost**: what it cost to develop (or replace).
+          - **Market**: what similar IP sold or licensed for.
+          - **Income**: present value of expected future earnings (discounted cash flow, adjusted for risk of failure).
+
+          Check: remaining patent life, strength of claims, market size, regulatory hurdles, freedom to operate (FTO: does using it infringe others' patents?).
+      prototype:
+        title: Licensing terms
+        body: |
+          A licence agreement covers: **scope** (field of use, territory), **exclusivity** (exclusive, sole, non-exclusive), **payments** (upfront fee, milestone payments, royalties as % of sales), **duration**, improvements, confidentiality, quality and regulatory responsibilities, termination.
+
+          Example: a university licenses a new nanoformulation patent to a company: upfront ₹10 lakh, milestones at Phase I and approval, 3% royalty on net sales, exclusive in India for oncology use.
+      pitch:
+        title: Pitch your technology
+        body: |
+          Prepare a two-page **technology offer** (non-confidential summary) for a dummy patented invention: problem solved, advantages, development stage, IP status (application number, territories), market, and what kind of partner you seek. Present it to a panel playing a pharma licensing team and negotiate key terms.
+    build:
+      title: Licensing term sheet
+      brief: Value a sample patented technology using the income approach with stated assumptions, and draft a licensing term sheet with scope, exclusivity and payment structure.
+    misconceptions:
+      - Getting a patent automatically brings income
+      - Exclusive licences are always best for the inventor
+    evidence:
+      look_for: [compares valuation approaches, drafts licence terms, checks freedom to operate]
+
+  - title: IP infringement, legal remedies and IP management practices in the pharmaceutical industry
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: When rights are violated
+        body: |
+          **Infringement**: making, using, selling or importing a patented invention without consent; using a deceptively similar trademark; copying copyrighted work.
+
+          **Remedies** in India: **injunctions** (interim and permanent, stopping sale), **damages** or account of profits, seizure or destruction of infringing goods, and for trademarks and copyright, criminal penalties. Patent suits are heard in **District Courts / High Courts** (Delhi High Court IP Division handles many pharma cases).
+
+          **Defences**: non-infringement, invalidity (counter-claim for revocation), Bolar exemption, prior user rights, licence.
+      scenario-judgement:
+        title: Pharma infringement scenarios
+        body: |
+          1. A generic company launches a drug one month before the patent expires. (Infringement; injunction likely.)
+          2. A generic company runs bioequivalence studies before expiry. (Allowed under Section 107A Bolar exemption.)
+          3. A company sells "Voveron" painkiller resembling "Voveran". (Trademark passing off; injunction.)
+          4. Evergreening concern: an innovator sues over a later polymorph patent; defendant counter-claims under 3(d).
+
+          Discuss the likely outcomes and evidence needed.
+      mock-audit:
+        title: IP management practice audit
+        body: |
+          Good IP management in a pharma company includes: invention disclosure system for scientists, lab notebooks (dated, signed, witnessed), regular patent landscaping, freedom-to-operate searches before launch, patent expiry watch for generics, brand portfolio management, licensing register, IP training, monitoring of infringements in the market, and clear IP clauses in employee and collaboration contracts. Audit a dummy company against this list and recommend three improvements.
+    build:
+      title: IP management plan
+      brief: Prepare an IP management plan for a small Indian pharma company including invention capture, FTO checks, patent watch, trademark monitoring and response steps for suspected infringement.
+    misconceptions:
+      - Testing a generic before patent expiry is always infringement
+      - Only patents can be infringed
+    evidence:
+      look_for: [identifies infringement and defences, applies Bolar exemption, designs management practices]

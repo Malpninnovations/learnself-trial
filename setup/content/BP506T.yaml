@@ -1,0 +1,1233 @@
+# BP506T Systemic Pharmacology II (PCI 2026, Sem V). DRAFT for faculty review.
+# Doses are typical adult examples for learning only; always check current national guidelines, the NFI and product labels.
+code: BP506T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Pharmacology of drugs acting on the central nervous system
+  hours: 10
+  topics:
+  - title: Neurohumoral transmission in the CNS - GABA, glutamate, glycine, serotonin and dopamine
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Brake and accelerator
+        body: |
+          CNS neurons talk through neurotransmitters released at synapses:
+
+          - **Glutamate**: main **excitatory** transmitter (NMDA, AMPA, kainate, metabotropic receptors); learning and memory.
+          - **GABA**: main **inhibitory** transmitter in the brain (GABA-A chloride channel, GABA-B G-protein receptor).
+          - **Glycine**: inhibitory in the spinal cord and brainstem (blocked by strychnine).
+          - **Dopamine**: movement (nigrostriatal), reward (mesolimbic), thinking (mesocortical), prolactin control (tuberoinfundibular).
+          - **Serotonin (5-HT)**: mood, sleep, appetite, vomiting (5-HT3).
+
+          Balance between excitation and inhibition keeps the brain stable.
+      break-point:
+        title: What happens when balance fails?
+        body: |
+          - Too little GABA or too much glutamate → **seizures**; excess glutamate kills neurons (**excitotoxicity**, stroke).
+          - Loss of nigrostriatal dopamine → **Parkinson's disease**.
+          - Overactive mesolimbic dopamine → positive symptoms of **schizophrenia**.
+          - Low serotonin and noradrenaline function → linked to **depression** (monoamine hypothesis, now seen as incomplete).
+          - Loss of cholinergic neurons → memory loss in **Alzheimer's disease**.
+      patient-thread:
+        title: Meet the patients of this unit
+        body: |
+          - **Selvam**, 62, retired bus driver in Madurai, has developing hand tremor and slow walking (Parkinson's).
+          - **Lakshmi**, 34, schoolteacher, has had low mood and poor sleep for three months.
+          - **Ravi**, 19, college student, had his first tonic-clonic seizure during exams.
+          - **Kamala**, 71, Ravi's grandmother, is becoming forgetful (early Alzheimer's).
+
+          For each, ask: which transmitter system is out of balance, and which drugs could restore it?
+      lab-value-link:
+        title: Measuring brain chemistry indirectly
+        body: |
+          We rarely measure brain transmitters directly in patients. Instead: **EEG** for seizures, **DaT scan** for dopamine terminals, cognitive scores (MMSE) for dementia, rating scales (PHQ-9 for depression). In animals, behavioural tests (BP510P) such as locomotor activity, elevated plus maze and maximal electroshock reveal drug effects on these systems.
+    build:
+      title: Transmitter-disease map
+      brief: Draw a brain map of five transmitter systems, link each to a disease when it fails, and list two drugs that act on each system.
+    misconceptions:
+      - Depression is simply caused by low serotonin
+      - GABA is excitatory in the adult brain
+    evidence:
+      lab: [BP510P-5]
+      look_for: [names transmitter roles, links imbalance to disease, uses patient thread]
+
+  - title: General anaesthetics and pre-anaesthetic medication
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Stages of anaesthesia
+        body: |
+          General anaesthesia gives **unconsciousness, analgesia, amnesia, muscle relaxation** and loss of reflexes. Guedel's classic stages (seen with ether): **I** analgesia, **II** excitement/delirium, **III** surgical anaesthesia (planes 1–4), **IV** medullary paralysis (respiratory and cardiac arrest). Modern fast agents pass through stage II quickly.
+      mechanism-chain:
+        title: How they work
+        body: |
+          Most anaesthetics **enhance GABA-A** inhibition (propofol, etomidate, barbiturates, inhaled agents) or **block NMDA** receptors (ketamine, nitrous oxide, xenon) → reduced neuronal firing in cortex, thalamus and spinal cord → unconsciousness and immobility.
+
+          Inhaled agents: uptake depends on **blood:gas partition coefficient** (low = fast induction and recovery) and potency on **MAC** (BP501T).
+      prototype:
+        title: Prototypes
+        body: |
+          - **Inhaled**: **sevoflurane** (pleasant, fast, used for induction in children), isoflurane, desflurane, **nitrous oxide** (analgesic, weak).
+          - **Intravenous**: **propofol** (fast, smooth recovery, antiemetic; pain on injection, hypotension), **thiopentone**, **ketamine** (dissociative, maintains BP and airway reflexes; hallucinations), **etomidate** (cardiovascularly stable; adrenal suppression), **midazolam**.
+
+          **Pre-anaesthetic medication**: benzodiazepines (anxiety, amnesia), opioids (analgesia), **glycopyrrolate/atropine** (reduce secretions, prevent bradycardia), antiemetics (ondansetron), **H2 blockers/PPIs** (reduce aspiration risk).
+      class-differences:
+        title: Choosing between agents
+        body: |
+          - Shocked trauma patient → **ketamine** or etomidate (maintain blood pressure).
+          - Day-case surgery → **propofol** + sevoflurane/desflurane (fast recovery, less nausea).
+          - Asthma patient → ketamine or sevoflurane (bronchodilation); avoid desflurane (airway irritation).
+          - Family history of **malignant hyperthermia** → avoid volatile agents and succinylcholine; treat crisis with **dantrolene**.
+      dose-response:
+        title: Narrow safety margins
+        body: |
+          Anaesthetics have **low therapeutic indices**: the dose that causes unconsciousness is not far from the dose that stops breathing. Doses are titrated to effect with continuous monitoring (ECG, SpO₂, end-tidal CO₂, BP). Elderly and sick patients need **lower doses** (smaller volume of distribution, slower circulation). Propofol infusion at high doses for days can cause **propofol infusion syndrome**.
+    build:
+      title: Anaesthesia plan card
+      brief: For three surgical patients with different conditions, choose pre-medication, induction and maintenance agents with reasons and list the monitoring needed.
+    misconceptions:
+      - Pre-anaesthetic medication is only for calming the patient
+      - All general anaesthetics lower blood pressure
+    evidence:
+      look_for: [explains GABA and NMDA mechanisms, matches agent to patient, notes narrow margin]
+
+  - title: Local anaesthetics
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Nerve conduction
+        body: |
+          Nerve impulses depend on **voltage-gated sodium channels** opening to let Na⁺ in. Small, unmyelinated pain fibres (C fibres) and thin myelinated (Aδ) fibres are blocked first; large motor fibres last. Order of loss: **pain → temperature → touch → pressure → motor**.
+      mechanism-chain:
+        title: Blocking the sodium channel from inside
+        body: |
+          The local anaesthetic (weak base) crosses the nerve membrane in its **unionised** form → inside, it becomes **ionised** → the ionised form binds inside the open/inactivated Na⁺ channel → blocks Na⁺ entry → no action potential → no pain signal.
+
+          **Use-dependent block**: frequently firing nerves (pain fibres) are blocked more.
+
+          In **inflamed tissue** (acidic pH), more drug is ionised outside and cannot enter: poor effect in abscesses.
+      prototype:
+        title: Esters and amides
+        body: |
+          - **Esters** (procaine, chloroprocaine, **tetracaine**, benzocaine): hydrolysed by plasma cholinesterase; short-acting; PABA metabolite → more allergies.
+          - **Amides** (**lidocaine/lignocaine**, bupivacaine, ropivacaine, prilocaine, articaine): metabolised in the liver; fewer allergies.
+
+          Uses: surface/topical, infiltration, nerve block, **spinal** and **epidural** anaesthesia, IV regional (Bier's block). Lignocaine is also an antiarrhythmic.
+      class-differences:
+        title: Choosing the agent
+        body: |
+          - Short procedures, dental work → **lignocaine** with adrenaline.
+          - Long surgery or labour epidural → **bupivacaine** (long-acting; most cardiotoxic) or **ropivacaine** (less cardiotoxic).
+          - Topical for skin before cannulation → **EMLA** (lignocaine + prilocaine).
+          - Prilocaine at high doses → **methaemoglobinaemia**.
+      dose-response:
+        title: Adrenaline and toxicity
+        body: |
+          **Adrenaline** (1:200,000) causes vasoconstriction → slower absorption → longer action and higher safe dose (lignocaine about 3 mg/kg plain, 7 mg/kg with adrenaline). Do **not** use adrenaline in end-arteries (fingers, toes, penis, ear lobes).
+
+          **Systemic toxicity** (accidental IV injection or overdose): tongue numbness, tinnitus, confusion, seizures, then cardiovascular collapse. Treatment: stop injection, airway, benzodiazepine for seizures, **lipid emulsion 20%** for severe toxicity (especially bupivacaine).
+    build:
+      title: Local anaesthetic safety sheet
+      brief: Calculate maximum safe volumes of 2% lignocaine with and without adrenaline for a 60 kg patient and write the stepwise management of systemic toxicity.
+    misconceptions:
+      - Local anaesthetics work better in infected tissue
+      - Adrenaline can be added for any site including fingers
+    evidence:
+      look_for: [explains ion trapping, calculates max dose, links class to metabolism]
+
+  - title: Sedative-hypnotics - benzodiazepines, Z-drugs, barbiturates and newer agents
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Sleep and arousal
+        body: |
+          Sleep has **NREM** (stages N1–N3, deep slow-wave sleep) and **REM** stages in 90-minute cycles. Wakefulness is driven by histamine, orexin, noradrenaline, serotonin and acetylcholine; sleep is promoted by GABAergic neurons and melatonin from the pineal gland. **Insomnia** is difficulty falling or staying asleep with daytime impairment.
+      mechanism-chain:
+        title: Enhancing GABA
+        body: |
+          **Benzodiazepines** bind the α/γ interface of GABA-A → increase **frequency** of Cl⁻ channel opening → hyperpolarisation → sedation, anxiolysis, anticonvulsant, muscle relaxation, amnesia.
+
+          **Barbiturates** increase **duration** of opening and at high doses open the channel directly → respiratory depression, coma.
+
+          **Z-drugs** (zolpidem, zopiclone) bind α1-containing GABA-A → mainly hypnotic. **Melatonin agonists** (ramelteon) and **orexin antagonists** (suvorexant) act on other sleep pathways.
+      prototype:
+        title: Prototypes and uses
+        body: |
+          - **Diazepam**: anxiety, status epilepticus, alcohol withdrawal, muscle spasm.
+          - **Lorazepam**: status epilepticus, anxiety (no active metabolites).
+          - **Midazolam**: procedural sedation.
+          - **Alprazolam**: panic disorder (high dependence risk).
+          - **Zolpidem**: short-term insomnia.
+          - **Phenobarbitone**: epilepsy (still used in India).
+
+          **Flumazenil** reverses benzodiazepine overdose (can precipitate seizures in dependent patients).
+      class-differences:
+        title: Choosing a hypnotic
+        body: |
+          First choice for chronic insomnia is **non-drug**: sleep hygiene and **CBT-I** (cognitive behavioural therapy for insomnia).
+
+          If drugs are needed: short courses (2–4 weeks), lowest dose. Short-acting agents for falling asleep; avoid long-acting agents in elderly (hangover, falls). Avoid benzodiazepines with alcohol, opioids, in sleep apnoea, and in pregnancy.
+      dose-response:
+        title: Dependence and the elderly
+        body: |
+          Benzodiazepines show **tolerance** within weeks and **dependence**; stopping suddenly causes rebound insomnia, anxiety and even seizures → taper slowly (e.g. 10–25% every 2 weeks).
+
+          In older patients, half-lives lengthen and sensitivity rises: falls, hip fractures, confusion. The **Beers criteria** list benzodiazepines and Z-drugs as drugs to avoid in older adults where possible.
+    build:
+      title: Insomnia counselling plan
+      brief: Write a sleep hygiene leaflet and a short-term hypnotic plan with a taper schedule for an adult with insomnia, explaining why long-acting benzodiazepines are avoided in the elderly.
+    misconceptions:
+      - Sleeping pills are the first treatment for long-term insomnia
+      - Benzodiazepines can be stopped suddenly after months of use
+    evidence:
+      lab: [BP510P-5, BP510P-6]
+      look_for: [distinguishes frequency and duration mechanisms, prefers non-drug first, plans taper]
+
+  - title: Alcohol and disulfiram
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: How the body handles ethanol
+        body: |
+          Ethanol is absorbed quickly from stomach and intestine, distributed into body water, and metabolised mainly in the liver: **ethanol → acetaldehyde** (alcohol dehydrogenase) → **acetate** (aldehyde dehydrogenase, ALDH). Metabolism follows **zero-order kinetics** at usual levels (about 8–10 g per hour), so blood levels rise steeply with more drinks.
+      mechanism-chain:
+        title: Effects on the brain and body
+        body: |
+          Ethanol **enhances GABA-A**, **inhibits NMDA** and releases dopamine and endorphins (reward). Acute: disinhibition → impaired judgement and coordination → sedation → coma and respiratory depression at high levels.
+
+          Chronic: liver damage (fatty liver → hepatitis → cirrhosis), pancreatitis, cardiomyopathy, **thiamine deficiency** (Wernicke–Korsakoff), cancers, dependence. **Withdrawal** (6–72 h after stopping): tremor, anxiety, seizures, **delirium tremens**.
+      prototype:
+        title: Treatment drugs
+        body: |
+          - **Withdrawal**: long-acting benzodiazepines (chlordiazepoxide, diazepam; lorazepam if liver disease), **thiamine** before glucose.
+          - **Disulfiram**: inhibits **ALDH** → acetaldehyde builds up if the patient drinks → flushing, headache, nausea, vomiting, palpitations, hypotension. Works as deterrent.
+          - **Naltrexone** (opioid antagonist, reduces craving), **acamprosate** (NMDA modulation, maintains abstinence), **baclofen** (sometimes used).
+      class-differences:
+        title: Choosing a relapse-prevention drug
+        body: |
+          - Motivated patient, supervised intake → **disulfiram** (needs commitment; avoid in heart disease, psychosis).
+          - Craving and heavy drinking → **naltrexone** (avoid if on opioids or with liver failure).
+          - Liver disease present → **acamprosate** (renal excretion; adjust in kidney disease).
+
+          Disulfiram-like reactions also occur with **metronidazole**, some cephalosporins, chlorpropamide: counsel patients.
+      dose-response:
+        title: Blood alcohol and danger
+        body: |
+          Approximate effects: 50 mg/dL impaired judgement; 100 mg/dL clear incoordination; 200–300 mg/dL confusion, vomiting; above 400 mg/dL coma and risk of death. India's legal driving limit is **30 mg per 100 mL** blood. Treatment of acute intoxication is supportive (airway, glucose, thiamine); **methanol** poisoning (adulterated liquor) needs **fomepizole** or ethanol and dialysis.
+    build:
+      title: Alcohol use disorder counselling
+      brief: Prepare a pharmacist counselling script for a patient starting disulfiram, including the reaction mechanism, hidden alcohol sources and interacting drugs.
+    misconceptions:
+      - Disulfiram reduces the craving for alcohol
+      - Coffee speeds up alcohol metabolism
+    evidence:
+      look_for: [explains ALDH block, chooses drug by patient profile, warns of hidden alcohol]
+
+  - title: Opioid analgesics and antagonists
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: The body's pain control system
+        body: |
+          Pain signals travel from nociceptors via the spinal dorsal horn to the brain. The body has **endogenous opioids** (endorphins, enkephalins, dynorphins) acting on **μ (mu), κ (kappa) and δ (delta)** receptors in the brain, spinal cord and gut. Descending pathways from the brainstem can turn down pain transmission.
+      mechanism-chain:
+        title: From receptor to analgesia
+        body: |
+          Opioid binds **μ receptor** (Gi-coupled) → ↓ cAMP, **opens K⁺ channels** (hyperpolarisation) and **closes Ca²⁺ channels** (less transmitter release) → reduced pain transmission and altered pain perception.
+
+          Same receptors cause **respiratory depression**, miosis, constipation, nausea, sedation, euphoria, itching, urinary retention and dependence.
+      prototype:
+        title: Prototypes
+        body: |
+          - **Strong agonists**: **morphine** (prototype), fentanyl, pethidine, methadone, oxycodone.
+          - **Weak agonists**: codeine, **tramadol** (also blocks serotonin and noradrenaline reuptake; seizures and serotonin syndrome risk).
+          - **Partial agonist**: **buprenorphine** (ceiling on respiratory depression; used in opioid substitution).
+          - **Agonist-antagonist**: pentazocine, butorphanol.
+          - **Antagonists**: **naloxone** (overdose reversal, short-acting), **naltrexone** (oral, long-acting).
+      class-differences:
+        title: Choosing in practice
+        body: |
+          - Severe cancer pain → **oral morphine** (WHO analgesic ladder; India's NDPS amendment made essential narcotic drugs easier to access for palliative care).
+          - Acute post-operative pain → morphine or fentanyl (IV, PCA).
+          - Moderate pain → tramadol or codeine (with paracetamol).
+          - Avoid **pethidine** for long-term use (norpethidine causes seizures).
+          - Opioid dependence → **methadone** or **buprenorphine** maintenance.
+      dose-response:
+        title: Tolerance and overdose
+        body: |
+          **Tolerance** develops to analgesia, euphoria and respiratory depression, but **not to constipation or miosis**: always prescribe a laxative with regular opioids.
+
+          **Overdose triad**: coma, **pinpoint pupils**, respiratory depression. Give **naloxone** 0.4 mg IV/IM/intranasal, repeat every 2–3 min; it may wear off before long-acting opioids, so monitor and repeat. In dependent patients naloxone precipitates withdrawal.
+    build:
+      title: Opioid prescribing checklist
+      brief: Write an opioid safety checklist for a cancer pain patient covering dose titration, laxative co-prescription, overdose signs, naloxone use and safe storage.
+    misconceptions:
+      - Patients become tolerant to opioid constipation
+      - Naloxone given once always fully reverses an overdose
+    evidence:
+      lab: [BP510P-1]
+      look_for: [explains μ receptor chain, matches opioid to pain type, manages overdose]
+
+  - title: Drugs used in epilepsy
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Seizures and their types
+        body: |
+          A **seizure** is abnormal, excessive, synchronous neuronal firing; **epilepsy** is a tendency to recurrent unprovoked seizures. Types:
+
+          - **Focal** (partial): start in one area; with or without impaired awareness; may spread (focal to bilateral tonic-clonic).
+          - **Generalised**: tonic-clonic, **absence** (brief staring, children), myoclonic, atonic.
+          - **Status epilepticus**: seizure ≥ 5 min or repeated without recovery: emergency.
+      mechanism-chain:
+        title: Three ways to calm the brain
+        body: |
+          1. **Block Na⁺ channels** (stabilise inactivated state): phenytoin, carbamazepine, oxcarbazepine, lamotrigine, lacosamide.
+          2. **Block T-type Ca²⁺ channels** (thalamus): ethosuximide, valproate → absence seizures.
+          3. **Enhance GABA**: benzodiazepines, phenobarbitone, vigabatrin (blocks GABA breakdown), tiagabine (blocks reuptake).
+          Others: **valproate** (several mechanisms), **levetiracetam** (SV2A protein), **topiramate** (several), **gabapentin/pregabalin** (α2δ subunit), perampanel (AMPA antagonist).
+      prototype:
+        title: Drug of choice by seizure type
+        body: |
+          - **Focal**: carbamazepine, lamotrigine, levetiracetam.
+          - **Generalised tonic-clonic**: valproate (not in women who may become pregnant), lamotrigine, levetiracetam.
+          - **Absence**: ethosuximide, valproate.
+          - **Myoclonic**: valproate, levetiracetam (avoid carbamazepine; it worsens myoclonic and absence).
+          - **Status epilepticus**: IV **lorazepam** or diazepam (or buccal/intranasal midazolam) → IV phenytoin/fosphenytoin, valproate or levetiracetam → anaesthesia.
+      class-differences:
+        title: Adverse effects and interactions
+        body: |
+          - **Phenytoin**: gum hypertrophy, hirsutism, ataxia, nystagmus, zero-order kinetics, enzyme inducer.
+          - **Carbamazepine**: rash and **SJS** (HLA-B*1502), hyponatraemia, enzyme inducer (autoinduction).
+          - **Valproate**: weight gain, tremor, hair loss, liver toxicity, **teratogenic** (neural tube defects, developmental delay), enzyme inhibitor.
+          - **Lamotrigine**: rash (slow titration).
+          - **Levetiracetam**: mood changes, few interactions.
+
+          Enzyme inducers reduce oral contraceptive effect.
+      dose-response:
+        title: Ravi's plan
+        body: |
+          Ravi (19) had a single tonic-clonic seizure. After a second one, his neurologist starts **levetiracetam** 500 mg twice daily, increasing as needed. Counselling: take every day, do not stop suddenly, avoid sleep deprivation and alcohol, no driving until seizure-free for the period set by law, and carry a seizure card.
+
+          **Therapeutic drug monitoring** is useful for phenytoin (10–20 mg/L), carbamazepine and valproate.
+    build:
+      title: Antiepileptic selection table
+      brief: Make a table of seizure types with first-choice and avoid drugs, mechanisms and key adverse effects, and counsel Ravi plus a young woman planning pregnancy.
+    misconceptions:
+      - Carbamazepine is suitable for every seizure type
+      - Valproate is the best choice for all young women with epilepsy
+    evidence:
+      lab: [BP510P-2, BP510P-3]
+      look_for: [matches drug to seizure type, explains three mechanisms, gives pregnancy-related advice]
+
+  - title: Drugs used in Parkinson's and Alzheimer's diseases
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Two neurodegenerative diseases
+        body: |
+          **Parkinson's disease**: loss of dopaminergic neurons in the **substantia nigra** → dopamine falls in the striatum while acetylcholine is relatively high → **tremor at rest, rigidity, bradykinesia**, postural instability.
+
+          **Alzheimer's disease**: amyloid-β plaques and tau tangles, loss of **cholinergic** neurons (nucleus basalis) and excessive glutamate activity → progressive memory loss and functional decline.
+      mechanism-chain:
+        title: Restore the balance
+        body: |
+          **Parkinson's**: raise dopamine signalling or lower acetylcholine.
+          - **Levodopa** (precursor, crosses BBB) + **carbidopa** (blocks peripheral dopa decarboxylase → more reaches brain, less nausea).
+          - Dopamine agonists: **pramipexole, ropinirole**, rotigotine patch.
+          - **MAO-B inhibitors**: selegiline, rasagiline; **COMT inhibitors**: entacapone.
+          - **Amantadine** (NMDA block, dopamine release), **anticholinergics** (trihexyphenidyl) for tremor.
+
+          **Alzheimer's**: **cholinesterase inhibitors** (donepezil, rivastigmine, galantamine) raise acetylcholine; **memantine** (NMDA antagonist) reduces excitotoxicity.
+      prototype:
+        title: Selvam and Kamala
+        body: |
+          **Selvam** (62, Parkinson's) starts **levodopa/carbidopa** 100/25 mg three times daily. After 5 years he develops "wearing-off" before each dose and jerky movements (**dyskinesias**) at peak.
+
+          **Kamala** (71, mild Alzheimer's) starts **donepezil** 5 mg at night, increased to 10 mg after 4–6 weeks. Watch for nausea, diarrhoea, slow heart rate (fainting) and vivid dreams.
+      class-differences:
+        title: Comparing options
+        body: |
+          - Younger Parkinson's patient → often start with **dopamine agonist** or MAO-B inhibitor to delay levodopa complications; risk of **impulse control disorders** (gambling) and sleep attacks.
+          - Older patient → **levodopa** first (most effective, fewer psychiatric effects).
+          - Avoid **anticholinergics** in the elderly (confusion).
+          - Avoid typical **antipsychotics** and metoclopramide in Parkinson's (block dopamine).
+          - Alzheimer's: drugs give modest symptomatic benefit only; newer anti-amyloid antibodies exist in some countries with strict selection and monitoring.
+      dose-response:
+        title: Managing fluctuations
+        body: |
+          For wearing-off: smaller, more frequent levodopa doses, add **entacapone** or an MAO-B inhibitor, controlled-release preparations. For dyskinesia: reduce dose, add **amantadine**. Take levodopa 30 minutes before meals (dietary protein competes for absorption). Never stop levodopa suddenly (risk of a neuroleptic-malignant-like syndrome).
+    build:
+      title: Neurodegeneration care plan
+      brief: Write care plans for Selvam and Kamala covering drug choice, dose timing, adverse effects to monitor, drugs to avoid and caregiver counselling points.
+    misconceptions:
+      - Levodopa slows the progression of Parkinson's disease
+      - Cholinesterase inhibitors cure Alzheimer's disease
+    evidence:
+      lab: [BP510P-8]
+      look_for: [explains carbidopa role, manages motor fluctuations, lists drugs to avoid]
+
+- n: 2
+  title: Pharmacology of drugs used in psychiatry
+  hours: 7
+  topics:
+  - title: Antipsychotics - typical and atypical
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Psychosis and dopamine pathways
+        body: |
+          **Schizophrenia** has **positive symptoms** (hallucinations, delusions, disordered thought), **negative symptoms** (blunted emotion, social withdrawal) and cognitive problems. The **dopamine hypothesis**: overactive mesolimbic dopamine (positive symptoms); underactive mesocortical dopamine (negative and cognitive). Glutamate (NMDA hypofunction) and serotonin also contribute.
+      mechanism-chain:
+        title: Blocking D2 and more
+        body: |
+          **Typical** antipsychotics block **D2** receptors in all pathways:
+          - Mesolimbic → reduce positive symptoms (benefit).
+          - Nigrostriatal → **extrapyramidal symptoms (EPS)**: acute dystonia, parkinsonism, akathisia, later **tardive dyskinesia**.
+          - Tuberoinfundibular → **hyperprolactinaemia** (galactorrhoea, amenorrhoea).
+
+          **Atypicals** add **5-HT2A** blockade (and some D2 partial agonism, e.g. aripiprazole) → fewer EPS, some benefit on negative symptoms.
+      prototype:
+        title: Prototypes
+        body: |
+          - **Typical**: chlorpromazine (low potency, sedating), **haloperidol** (high potency, more EPS), fluphenazine (depot).
+          - **Atypical**: **risperidone**, **olanzapine**, quetiapine, **aripiprazole**, ziprasidone, **clozapine** (for treatment-resistant schizophrenia).
+          - Uses: schizophrenia, acute mania, bipolar disorder, delirium (short-term), severe agitation, antiemetic (prochlorperazine).
+      class-differences:
+        title: Side-effect profiles drive choice
+        body: |
+          - **Olanzapine, clozapine**: weight gain, diabetes, dyslipidaemia (metabolic syndrome).
+          - **Risperidone**: prolactin rise, EPS at higher doses.
+          - **Aripiprazole**: less weight gain and prolactin; akathisia.
+          - **Clozapine**: **agranulocytosis** (regular blood count monitoring), seizures, myocarditis, constipation, hypersalivation.
+          - **Haloperidol**: EPS; QT prolongation.
+          - **Neuroleptic malignant syndrome** (any antipsychotic): fever, rigidity, autonomic instability, raised CK → stop drug, cool, dantrolene/bromocriptine.
+      dose-response:
+        title: Monitoring and adherence
+        body: |
+          Start low and titrate. Monitor weight, waist, glucose, lipids at baseline and regularly; ECG if QT risk. Treat acute dystonia with an anticholinergic (promethazine or trihexyphenidyl IM/oral). Poor adherence is the main cause of relapse: **long-acting injections** (haloperidol decanoate, paliperidone palmitate) help some patients.
+    build:
+      title: Antipsychotic monitoring schedule
+      brief: Prepare a monitoring schedule for a patient starting olanzapine and one starting clozapine, with tests, frequency and action thresholds.
+    misconceptions:
+      - Atypical antipsychotics have no serious side effects
+      - Antipsychotics are only used in schizophrenia
+    evidence:
+      lab: [BP510P-7]
+      look_for: [links pathways to effects, compares side-effect profiles, plans monitoring]
+
+  - title: Antidepressants and anti-anxiety drugs
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Depression and anxiety
+        body: |
+          **Major depression**: persistent low mood or loss of interest for ≥ 2 weeks with sleep, appetite, energy, concentration changes, guilt, and possibly suicidal thoughts. **Anxiety disorders** include generalised anxiety, panic disorder, social anxiety, OCD and PTSD. Monoamines (serotonin, noradrenaline), stress hormones, neuroplasticity (BDNF) and inflammation all play roles.
+      mechanism-chain:
+        title: Raising monoamine signalling
+        body: |
+          Most antidepressants increase synaptic serotonin and/or noradrenaline:
+          - **SSRIs** block serotonin reuptake (SERT).
+          - **SNRIs** block both SERT and NET.
+          - **TCAs** block SERT and NET plus muscarinic, H1 and α1 receptors (side effects).
+          - **MAO inhibitors** block breakdown.
+          - **Mirtazapine** blocks α2 autoreceptors; **bupropion** blocks dopamine/noradrenaline reuptake.
+
+          Reuptake block is immediate, but mood improves in **2–4 weeks**, as receptors and neuroplasticity adapt.
+      prototype:
+        title: Lakshmi's treatment
+        body: |
+          **Lakshmi** (34, depression, PHQ-9 score 17) starts **sertraline** 50 mg daily along with psychotherapy. Counselling: benefit takes 2–4 weeks; early nausea, headache and restlessness usually settle; continue at least 6–12 months after recovery; do not stop suddenly (discontinuation symptoms); report any worsening or suicidal thoughts at once.
+
+          **Anxiety**: SSRIs/SNRIs are first-line long-term; **buspirone** (5-HT1A partial agonist); benzodiazepines only short-term; **propranolol** for performance anxiety symptoms.
+      class-differences:
+        title: Comparing classes
+        body: |
+          - **SSRIs** (sertraline, escitalopram, fluoxetine): first-line; sexual dysfunction, GI upset, hyponatraemia in elderly, bleeding with NSAIDs.
+          - **SNRIs** (venlafaxine, duloxetine): also for neuropathic pain; raise BP.
+          - **TCAs** (amitriptyline, imipramine): **dangerous in overdose** (arrhythmias); anticholinergic; used at low dose for pain and migraine prevention.
+          - **MAOIs**: dietary **tyramine** (cheese reaction, hypertensive crisis) and drug interactions.
+          - **Mirtazapine**: sedation, weight gain (useful for poor sleep/appetite).
+      dose-response:
+        title: Serotonin syndrome and safety
+        body: |
+          Combining serotonergic drugs (SSRI + MAOI, tramadol, linezolid, triptans at high doses) can cause **serotonin syndrome**: agitation, tremor, clonus, hyperthermia, sweating, diarrhoea → stop drugs, supportive care, cyproheptadine.
+
+          In young people, antidepressants carry a warning for increased suicidal thinking early in treatment: close follow-up is needed. Dispense limited quantities when overdose risk is high.
+    build:
+      title: Antidepressant counselling script
+      brief: Write a counselling script for Lakshmi starting sertraline, and a table comparing SSRIs, SNRIs, TCAs and MAOIs on mechanism, side effects and overdose risk.
+    misconceptions:
+      - Antidepressants work from the first dose
+      - Antidepressants are addictive like benzodiazepines
+    evidence:
+      lab: [BP510P-4, BP510P-6]
+      look_for: [explains delayed onset, compares classes, recognises serotonin syndrome]
+
+  - title: Mood stabilisers, CNS stimulants and hallucinogens
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Bipolar disorder, ADHD and altered perception
+        body: |
+          **Bipolar disorder**: episodes of **mania** (elevated mood, reduced sleep need, grandiosity, risky behaviour) and depression. **ADHD**: inattention, hyperactivity and impulsivity linked to reduced dopamine/noradrenaline signalling in the prefrontal cortex. **Hallucinogens** distort perception mainly via **5-HT2A** receptors (LSD, psilocybin) or NMDA block (ketamine, phencyclidine).
+      mechanism-chain:
+        title: How each works
+        body: |
+          - **Lithium**: inhibits **inositol monophosphatase** (inositol depletion) and **GSK-3** → stabilises neuronal signalling; reduces mania and suicide risk.
+          - **Valproate, carbamazepine, lamotrigine**: anticonvulsant mood stabilisers (lamotrigine mainly for bipolar depression).
+          - **Atypical antipsychotics** treat acute mania.
+          - **CNS stimulants** (**methylphenidate**, amphetamines): block dopamine/noradrenaline reuptake or release them → better attention. **Modafinil** for narcolepsy. **Caffeine**: adenosine receptor antagonist.
+      prototype:
+        title: Lithium in practice
+        body: |
+          Lithium carbonate: target serum level **0.6–1.0 mmol/L** (12 hours after dose) for maintenance. Narrow therapeutic index.
+
+          Adverse effects: tremor, thirst, polyuria (nephrogenic diabetes insipidus), **hypothyroidism**, weight gain, kidney damage long-term, teratogenic (Ebstein's anomaly).
+
+          Toxicity (> 1.5 mmol/L): coarse tremor, vomiting, diarrhoea, ataxia, confusion, seizures.
+      class-differences:
+        title: Choosing and comparing
+        body: |
+          - Classic mania with family history of lithium response → **lithium**.
+          - Rapid cycling or mixed states → **valproate** (avoid in women of childbearing potential).
+          - Bipolar depression → **lamotrigine**, quetiapine.
+          - **ADHD**: methylphenidate first-line in children; **atomoxetine** (non-stimulant, NET inhibitor) if stimulant not suitable. Stimulants reduce appetite and growth; misuse potential (scheduled drugs).
+          - Hallucinogens have no routine therapeutic use in India; research on psilocybin continues elsewhere.
+      dose-response:
+        title: Lithium interactions
+        body: |
+          Lithium is handled like sodium by the kidney. **Dehydration**, low-salt diet, **thiazide diuretics**, **ACE inhibitors/ARBs** and **NSAIDs** all raise lithium levels → toxicity. Counsel: drink enough fluids (especially in Chennai summers), keep salt intake steady, avoid over-the-counter NSAIDs, report vomiting or diarrhoea. Check levels, kidney and thyroid function regularly.
+    build:
+      title: Lithium safety card
+      brief: Make a patient lithium safety card listing target level, toxicity signs, interacting drugs, hydration advice and monitoring schedule.
+    misconceptions:
+      - Lithium levels stay stable regardless of diet and fluids
+      - Stimulants make children with ADHD more hyperactive
+    evidence:
+      look_for: [states lithium range, identifies interactions, compares mood stabilisers]
+
+  - title: Substance abuse, drug addiction and principles of de-addiction
+    type: [T8, T3]
+    learn:
+      case:
+        title: Arun's story
+        body: |
+          Arun, 24, started using prescription tramadol tablets for back pain after an injury, then increased the dose for the "relaxed feeling". He now takes 8–10 tablets a day bought without prescription, misses work, and feels restless, sweaty and achy if he skips a day.
+
+          Key terms: **substance use disorder** (compulsive use despite harm), **tolerance**, **physical dependence** (withdrawal on stopping), **psychological dependence** (craving). All addictive drugs raise dopamine in the **mesolimbic reward pathway** (nucleus accumbens).
+      roleplay:
+        title: A pharmacy conversation
+        body: |
+          Role-play: Arun asks for tramadol without prescription. The pharmacist refuses to sell (legal and ethical duty: tramadol is controlled under the NDPS Act in India), but does not shame him.
+
+          Practise: express concern ("I've noticed you've come in often"), use open questions, offer information about de-addiction services (government de-addiction centres, Tele-MANAS helpline 14416), and encourage a doctor visit. Swap roles and discuss what felt helpful.
+      apply-tool:
+        title: Principles of de-addiction
+        body: |
+          1. **Assessment**: substance, amount, duration, mental and physical health (screening tools like AUDIT for alcohol, DAST for drugs).
+          2. **Detoxification**: managed withdrawal (benzodiazepines for alcohol; buprenorphine, methadone or clonidine for opioids).
+          3. **Relapse prevention**: medicines (naltrexone, acamprosate, disulfiram; **opioid substitution therapy** with buprenorphine or methadone), counselling (motivational interviewing, CBT), support groups.
+          4. **Rehabilitation**: family support, job, social reintegration.
+          5. **Harm reduction**: needle exchange, naloxone distribution.
+      reflect:
+        title: Stigma and the pharmacist's role
+        body: |
+          Addiction is a treatable health condition, not a moral failure. Stigma stops people seeking help. Reflect: Have you heard words like "addict" used in a way that pushes people away? How can pharmacists help: safe dispensing of controlled drugs, spotting early misuse (frequent early refills, multiple prescribers), counselling, referral, supporting patients on opioid substitution?
+    build:
+      title: De-addiction referral guide
+      brief: Prepare a one-page referral guide for a community pharmacy listing warning signs of misuse, a non-judgemental conversation script and local and national de-addiction resources.
+    misconceptions:
+      - Addiction is only a lack of willpower
+      - Prescription medicines cannot cause addiction
+    evidence:
+      look_for: [explains reward pathway, uses non-stigmatising language, outlines de-addiction steps]
+
+- n: 3
+  title: Chemotherapy
+  hours: 14
+  topics:
+  - title: Principles of chemotherapy - selective toxicity, classification, superinfection, combinations and antimicrobial resistance
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: Hitting the microbe, sparing the host
+        body: |
+          **Chemotherapy** is the use of chemicals to kill or inhibit microbes, parasites or cancer cells. **Antibiotics** are substances (originally from microbes) that act against bacteria; **antimicrobial agents** include all drugs against microbes. **Chemotherapeutic index** = maximum tolerated dose / minimum curative dose; higher is safer.
+
+          **Selective targeting** uses differences between microbe and host: bacterial **cell wall**, 70S **ribosome**, **folate synthesis**, DNA gyrase, ergosterol in fungi.
+      mechanism-chain:
+        title: Classification by mechanism
+        body: |
+          - **Cell wall synthesis**: β-lactams, vancomycin.
+          - **Cell membrane**: polymyxins, amphotericin B, azoles.
+          - **Protein synthesis**: aminoglycosides, tetracyclines (30S); macrolides, chloramphenicol, linezolid, clindamycin (50S).
+          - **Nucleic acid**: fluoroquinolones (gyrase), rifampicin (RNA polymerase), metronidazole.
+          - **Metabolism (folate)**: sulfonamides, trimethoprim.
+
+          **Bactericidal** (kill) versus **bacteriostatic** (stop growth; host immunity clears).
+      prototype:
+        title: Superinfection, prophylaxis and combinations
+        body: |
+          - **Superinfection**: new infection when broad-spectrum antibiotics destroy normal flora: oral/vaginal *Candida*, ***Clostridioides difficile*** colitis.
+          - **Chemoprophylaxis**: using drugs to prevent infection, e.g. surgical prophylaxis (cefazolin before incision), rheumatic fever prophylaxis (benzathine penicillin), HIV post-exposure prophylaxis, malaria prophylaxis for travellers.
+          - **Combinations**: to prevent resistance (TB), for synergy (β-lactam + aminoglycoside in endocarditis; cotrimoxazole), for broad cover in unknown severe infection, or to protect a drug (amoxicillin + clavulanate).
+      class-differences:
+        title: Antimicrobial resistance
+        body: |
+          **Mechanisms**: enzymatic inactivation (β-lactamases, ESBLs, carbapenemases like NDM-1, first described from India), altered target (MRSA's PBP2a), reduced entry (porin loss), **efflux pumps**, bypass pathways.
+
+          **Causes**: overuse and misuse (antibiotics for viral colds), incomplete courses, over-the-counter sale, use in animals and agriculture, poor infection control, sewage and pharmaceutical effluent.
+
+          **Prevention**: antimicrobial stewardship, **WHO AWaRe** (Access, Watch, Reserve) categories, India's **Red Line campaign** (Schedule H1 antibiotics need prescription), National Action Plan on AMR, vaccination, hygiene.
+      dose-response:
+        title: Time- and concentration-dependent killing
+        body: |
+          - **Time-dependent** (β-lactams): effect depends on time above MIC → frequent dosing or extended infusions.
+          - **Concentration-dependent** (aminoglycosides, fluoroquinolones): effect depends on peak/MIC → once-daily high dose; **post-antibiotic effect**.
+
+          Right drug, right dose, right duration: short courses are effective for many infections and reduce resistance; follow the prescriber and national treatment guidelines.
+    build:
+      title: AMR stewardship poster
+      brief: Make a poster for a pharmacy explaining four resistance mechanisms with one example each, the Red Line rule and five actions patients and pharmacists can take against AMR.
+    misconceptions:
+      - Antibiotics help in viral colds and flu
+      - Resistance means the patient's body becomes resistant to the antibiotic
+    evidence:
+      lab: [BP510P-14]
+      look_for: [classifies by target, explains resistance mechanisms, applies PK-PD dosing]
+
+  - title: Sulfonamides, cotrimoxazole and fluoroquinolones
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Folate and DNA supercoiling
+        body: |
+          Bacteria must **make their own folate** from PABA (humans absorb it from food), so blocking folate synthesis is selective. Bacteria also need **DNA gyrase** (topoisomerase II) and **topoisomerase IV** to relieve DNA supercoiling during replication; human topoisomerases differ.
+      mechanism-chain:
+        title: Sequential block and gyrase poisoning
+        body: |
+          **Sulfonamides** (PABA analogues) inhibit **dihydropteroate synthase**; **trimethoprim** inhibits bacterial **dihydrofolate reductase**. Together (**cotrimoxazole**, 5:1 sulfamethoxazole:trimethoprim) → **sequential blockade**, bactericidal synergy.
+
+          **Fluoroquinolones** trap gyrase/topo IV on cut DNA → double-strand breaks → bactericidal (BP501T).
+      prototype:
+        title: Uses
+        body: |
+          - **Cotrimoxazole**: UTI (where local resistance allows), *Pneumocystis jirovecii* pneumonia (treatment and prophylaxis in HIV), toxoplasmosis prophylaxis, some MRSA skin infections.
+          - **Sulfadiazine** + pyrimethamine: toxoplasmosis; **silver sulfadiazine**: burns; **sulfasalazine**: inflammatory bowel disease, rheumatoid arthritis.
+          - **Ciprofloxacin**: UTI, prostatitis, Gram-negative infections, some diarrhoeas.
+          - **Levofloxacin, moxifloxacin**: respiratory infections, MDR-TB.
+      class-differences:
+        title: Adverse effects
+        body: |
+          - **Sulfonamides**: rash up to **SJS/TEN**, crystalluria (drink fluids), haemolysis in G6PD deficiency, kernicterus in newborns (displace bilirubin), bone-marrow suppression; cotrimoxazole raises potassium.
+          - **Fluoroquinolones**: GI upset, CNS effects (dizziness, seizures), **tendinitis and tendon rupture** (higher with steroids and in elderly), **QT prolongation**, dysglycaemia, aortic aneurysm risk, photosensitivity; avoid in pregnancy and children unless needed.
+      dose-response:
+        title: Interactions
+        body: |
+          - Fluoroquinolones + **antacids, iron, calcium, zinc** → chelation, poor absorption (separate by 2–6 hours).
+          - Ciprofloxacin inhibits **CYP1A2** → raises theophylline and caffeine levels.
+          - Cotrimoxazole + **warfarin** → increased INR; + methotrexate → bone-marrow toxicity; + ACE inhibitors → hyperkalaemia.
+
+          Adjust doses in renal impairment.
+    build:
+      title: Interaction checker card
+      brief: List eight important interactions of cotrimoxazole and fluoroquinolones with mechanism, consequence and pharmacist action.
+    misconceptions:
+      - Fluoroquinolones are safe first choices for simple infections in everyone
+      - Sulfonamide rash is always mild
+    evidence:
+      lab: [BP510P-14]
+      look_for: [explains sequential block, lists serious adverse effects, manages chelation interaction]
+
+  - title: Penicillins, cephalosporins, carbapenems and monobactams
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: The bacterial cell wall
+        body: |
+          Bacteria have a **peptidoglycan** cell wall (thick in Gram-positive, thin with an outer membrane in Gram-negative). **Penicillin-binding proteins (PBPs)** cross-link peptidoglycan strands. Human cells have no cell wall, giving β-lactams high selectivity and a wide safety margin.
+      mechanism-chain:
+        title: From binding to bursting
+        body: |
+          β-Lactam binds and **acylates PBPs** → cross-linking stops → weak wall → autolysins continue breaking down wall → osmotic **lysis** → bactericidal, mainly against **growing** bacteria.
+
+          Resistance: **β-lactamases** (penicillinases, ESBLs, carbapenemases), altered PBPs (MRSA, penicillin-resistant pneumococci), porin loss and efflux in Gram-negatives.
+      prototype:
+        title: Prototypes and uses
+        body: |
+          - **Penicillin G** (benzylpenicillin): streptococcal infections, syphilis; **benzathine penicillin** for rheumatic fever prophylaxis.
+          - **Amoxicillin** (± clavulanate): respiratory, ear, sinus, UTI, dental infections, *H. pylori*.
+          - **Cloxacillin**: penicillinase-producing staphylococci.
+          - **Piperacillin-tazobactam**: hospital infections including *Pseudomonas*.
+          - **Cephalosporins**: 1st gen (**cefazolin**, cephalexin: skin, surgical prophylaxis), 2nd (cefuroxime), 3rd (**ceftriaxone**: meningitis, typhoid, gonorrhoea; **ceftazidime**: Pseudomonas), 4th (cefepime), 5th (ceftaroline: MRSA).
+          - **Carbapenems** (meropenem, imipenem + cilastatin, ertapenem): severe resistant infections (reserve).
+          - **Monobactam** (aztreonam): Gram-negatives, safe in most penicillin allergies.
+      class-differences:
+        title: Spectrum and safety
+        body: |
+          Moving from penicillin G → amoxicillin → 3rd-gen cephalosporins → carbapenems, the Gram-negative spectrum widens, but so does impact on gut flora and resistance pressure. Carbapenems are **WHO Reserve/Watch** drugs: use only when needed, guided by culture.
+
+          Adverse effects: **hypersensitivity** (rash to anaphylaxis; ask about allergy every time), diarrhoea and *C. difficile*, seizures at high doses (imipenem), ceftriaxone biliary sludge and calcium precipitation in neonates.
+      dose-response:
+        title: Dosing for time above MIC
+        body: |
+          β-Lactams are **time-dependent**: keep levels above MIC for a large part of the dosing interval. Short half-lives (about 1 h for many) → dose 3–4 times daily or as extended infusions in hospital. **Probenecid** blocks renal tubular secretion of penicillin, raising levels. Adjust doses in kidney impairment. Anaphylaxis: adrenaline 0.5 mg IM (adult) immediately.
+    build:
+      title: β-Lactam ladder chart
+      brief: Arrange penicillins, cephalosporin generations, carbapenems and aztreonam on a spectrum ladder with one indication, one resistance problem and one counselling point each.
+    misconceptions:
+      - Newer cephalosporins are always better than older ones
+      - Penicillin allergy history can be ignored if the rash was long ago
+    evidence:
+      lab: [BP510P-14]
+      look_for: [explains PBP mechanism, matches agent to infection, uses time-dependent dosing]
+
+  - title: Macrolides, tetracyclines, chloramphenicol, aminoglycosides and linezolid
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Bacterial ribosomes are different
+        body: |
+          Bacteria use **70S ribosomes** (30S + 50S subunits); human cytoplasmic ribosomes are **80S**. This difference allows selective inhibition of bacterial protein synthesis. Human **mitochondria** have bacteria-like ribosomes, which explains some toxicities (chloramphenicol bone-marrow effects, linezolid lactic acidosis).
+      mechanism-chain:
+        title: Where each drug acts
+        body: |
+          - **Aminoglycosides** (gentamicin, amikacin, streptomycin): bind **30S** → misreading of mRNA → faulty proteins → bactericidal; need oxygen-dependent transport (no effect on anaerobes).
+          - **Tetracyclines** (doxycycline, minocycline): bind **30S** → block tRNA attachment → bacteriostatic.
+          - **Macrolides** (erythromycin, clarithromycin, azithromycin): bind **50S** → block translocation → bacteriostatic.
+          - **Chloramphenicol**: **50S** peptidyl transferase.
+          - **Linezolid**: binds 50S at the 23S rRNA → blocks initiation complex.
+      prototype:
+        title: Uses
+        body: |
+          - **Azithromycin**: atypical pneumonia, typhoid (some areas), chlamydia, trachoma, pertussis.
+          - **Clarithromycin**: *H. pylori* triple therapy, respiratory infections.
+          - **Doxycycline**: scrub typhus (common in South India), leptospirosis, rickettsia, acne, malaria prophylaxis, cholera, Lyme disease.
+          - **Gentamicin/amikacin**: serious Gram-negative infections, endocarditis (synergy), MDR-TB (amikacin).
+          - **Chloramphenicol**: eye infections, bacterial meningitis when alternatives are unavailable.
+          - **Linezolid**: MRSA, VRE, MDR/XDR-TB.
+      class-differences:
+        title: Adverse effects that guide choice
+        body: |
+          - **Aminoglycosides**: **nephrotoxicity** and **ototoxicity** (irreversible; worse with loop diuretics), neuromuscular block.
+          - **Tetracyclines**: tooth staining and bone effects (avoid < 8 years, pregnancy), photosensitivity, oesophageal ulcers (take with water, sit upright).
+          - **Macrolides**: GI upset (erythromycin is a motilin agonist), **QT prolongation**, CYP3A4 inhibition (clarithromycin, erythromycin; not azithromycin).
+          - **Chloramphenicol**: dose-related bone-marrow suppression, rare aplastic anaemia, **grey baby syndrome**.
+          - **Linezolid**: thrombocytopenia (> 2 weeks), serotonin syndrome with SSRIs (weak MAO inhibitor), optic and peripheral neuropathy.
+      dose-response:
+        title: Once-daily aminoglycosides
+        body: |
+          Aminoglycosides show **concentration-dependent killing** and a long **post-antibiotic effect**, while toxicity relates to sustained trough levels. Therefore **once-daily dosing** (e.g. gentamicin 5–7 mg/kg) gives high peaks and low troughs: effective and less toxic. Monitor trough levels and kidney function; adjust for renal impairment.
+    build:
+      title: Protein synthesis inhibitor comparison
+      brief: Compare five classes by ribosome site, cidal or static action, key uses, major toxicity and monitoring, and choose one drug for three clinical cases.
+    misconceptions:
+      - Aminoglycosides work against anaerobic bacteria
+      - Azithromycin has the same drug interactions as clarithromycin
+    evidence:
+      lab: [BP510P-14]
+      look_for: [maps drugs to ribosome sites, links toxicity to monitoring, explains once-daily dosing]
+
+  - title: Chemotherapy of tuberculosis and leprosy
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: Slow, hidden bacteria
+        body: |
+          *Mycobacterium tuberculosis* grows slowly, hides inside macrophages and in caseous lesions, and has a waxy, mycolic acid-rich wall. Populations include actively dividing, slowly dividing and dormant bacilli, so long combination therapy is needed. *Mycobacterium leprae* infects skin and peripheral nerves, causing patches with loss of sensation and nerve damage.
+      mechanism-chain:
+        title: First-line TB drugs and targets
+        body: |
+          - **Isoniazid (H)**: blocks mycolic acid synthesis → kills dividing bacilli fast.
+          - **Rifampicin (R)**: blocks RNA polymerase → kills dividing and semi-dormant bacilli (sterilising).
+          - **Pyrazinamide (Z)**: active in acidic intracellular environment.
+          - **Ethambutol (E)**: blocks arabinogalactan synthesis; prevents resistance.
+
+          India's **NTEP** regimen for drug-sensitive TB: **2 months HRZE** (intensive) + **4 months HRE** (continuation), daily fixed-dose combinations by weight band.
+      prototype:
+        title: Drug-resistant TB and leprosy
+        body: |
+          - **MDR/RR-TB**: all-oral regimens with **bedaquiline**, **linezolid**, **levofloxacin/moxifloxacin**, **clofazimine**, cycloserine, delamanid, and shorter regimens such as **BPaLM** (bedaquiline, pretomanid, linezolid, moxifloxacin) as adopted by NTEP guidelines.
+          - **Leprosy** (WHO **multidrug therapy**, India's NLEP): rifampicin + dapsone + clofazimine; 6 months (paucibacillary) or 12 months (multibacillary). Single-dose rifampicin is given to contacts as post-exposure prophylaxis.
+      class-differences:
+        title: Adverse effects
+        body: |
+          - **Isoniazid**: peripheral neuropathy (give **pyridoxine**), hepatitis.
+          - **Rifampicin**: orange-red body fluids (stains contact lenses), hepatitis, flu-like syndrome, **strong CYP inducer** (reduces efficacy of oral contraceptives, warfarin, HIV drugs).
+          - **Pyrazinamide**: hepatitis, hyperuricaemia, joint pain.
+          - **Ethambutol**: **optic neuritis** (colour vision test).
+          - **Bedaquiline**: QT prolongation. **Linezolid**: neuropathy, anaemia.
+          - **Dapsone**: haemolysis (G6PD), **clofazimine**: skin discolouration.
+      dose-response:
+        title: Adherence is everything
+        body: |
+          Missing doses breeds resistance. NTEP supports patients through **Nikshay** (digital tracking), treatment supporters, **Ni-kshay Poshan Yojana** (nutrition support payment), and **99DOTS**-type adherence tools. Counsel: take the full course, report yellow eyes, dark urine, nausea, vision change, numbness. Monitor liver function in high-risk patients (alcohol use, liver disease, elderly).
+    build:
+      title: TB patient counselling guide
+      brief: Prepare a counselling guide in simple language for a new drug-sensitive TB patient covering regimen, colour change, side effects to report, interactions and support schemes.
+    misconceptions:
+      - TB can be cured with one strong antibiotic
+      - Stopping TB drugs when feeling better is safe
+    evidence:
+      look_for: [explains combination logic, recalls NTEP regimen, gives adherence counselling]
+
+  - title: Drugs for fungal, viral and helminthic infections
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Three kinds of invaders
+        body: |
+          - **Fungi**: eukaryotes with **ergosterol** membranes and chitin walls; superficial (ringworm, *Candida*) or systemic (cryptococcosis, aspergillosis, mucormycosis).
+          - **Viruses**: use host cells to replicate; drug targets are viral enzymes (polymerase, reverse transcriptase, protease, neuraminidase).
+          - **Helminths**: multicellular worms (roundworm, hookworm, tapeworm, filaria) with their own muscle and nerve systems.
+      mechanism-chain:
+        title: Mechanisms
+        body: |
+          - **Antifungals**: amphotericin B (binds ergosterol, pores); azoles (block ergosterol synthesis); terbinafine (squalene epoxidase); echinocandins (caspofungin: β-glucan wall synthesis); griseofulvin (microtubules).
+          - **Antivirals**: acyclovir (herpes DNA polymerase), oseltamivir (neuraminidase), tenofovir/lamivudine (reverse transcriptase), dolutegravir (integrase), protease inhibitors, sofosbuvir (HCV polymerase).
+          - **Anthelmintics**: albendazole/mebendazole (β-tubulin), pyrantel (depolarising paralysis), praziquantel (Ca²⁺ influx, spastic paralysis), ivermectin (Cl⁻ channels), diethylcarbamazine (filaria).
+      prototype:
+        title: Uses
+        body: |
+          - **Fluconazole**: candidiasis, cryptococcal meningitis maintenance. **Itraconazole**: dermatophytes, histoplasmosis. **Terbinafine**: nail fungus. **Liposomal amphotericin B**: mucormycosis, severe systemic infections.
+          - **Acyclovir/valacyclovir**: herpes, chickenpox, shingles. **Oseltamivir**: influenza. HIV: **TLD** (tenofovir + lamivudine + dolutegravir) first-line under NACO.
+          - **Albendazole**: roundworm, hookworm, neurocysticercosis; **DEC + albendazole (+ ivermectin)**: lymphatic filariasis mass drug administration; **praziquantel**: tapeworm, schistosomiasis.
+      class-differences:
+        title: Safety and interactions
+        body: |
+          - **Amphotericin B**: kidney damage, hypokalaemia, infusion reactions (liposomal forms safer).
+          - **Azoles**: CYP3A4 inhibition (interactions with statins, warfarin), liver toxicity, QT prolongation.
+          - **Acyclovir**: kidney crystals at high IV doses (hydrate).
+          - **Tenofovir**: kidney and bone; **dolutegravir**: weight gain, interaction with polyvalent cations.
+          - **Albendazole**: avoid in first trimester; in neurocysticercosis give with steroids (inflammation from dying cysts).
+      dose-response:
+        title: Duration matters
+        body: |
+          - Vaginal candidiasis: single fluconazole 150 mg dose.
+          - Tinea of nails: terbinafine 6–12 weeks.
+          - Herpes zoster: valacyclovir 1 g three times daily for 7 days, start within 72 hours of rash.
+          - HIV: lifelong ART with high adherence (≥ 95%) to keep viral load suppressed.
+          - Deworming: albendazole 400 mg single dose (200 mg for 1–2 years).
+    build:
+      title: Anti-infective quick reference
+      brief: Build a quick-reference table of ten fungal, viral and worm infections with drug of choice, dose duration, key adverse effect and one counselling point.
+    misconceptions:
+      - Antibiotics also treat fungal and viral infections
+      - Antiretroviral therapy can be stopped once the viral load is undetectable
+    evidence:
+      lab: [BP510P-15]
+      look_for: [explains selective targets, matches drug to infection, states duration]
+
+  - title: Drugs for urinary tract infections, malaria and amoebiasis
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Three common infections in India
+        body: |
+          - **UTI**: mostly *E. coli* ascending from the urethra; cystitis (lower) or pyelonephritis (upper, fever, flank pain). Common in women, pregnancy, diabetes, catheters.
+          - **Malaria**: *Plasmodium falciparum* (severe, cerebral malaria) and *P. vivax* (relapses from liver hypnozoites), spread by *Anopheles* mosquitoes.
+          - **Amoebiasis**: *Entamoeba histolytica* from contaminated food and water; dysentery and liver abscess.
+      mechanism-chain:
+        title: How the drugs work
+        body: |
+          - **UTI**: **nitrofurantoin** (reduced in bacteria to reactive intermediates; concentrates in urine), **fosfomycin** (cell wall), cotrimoxazole, fluoroquinolones, cephalosporins.
+          - **Malaria**: **artemisinins** (endoperoxide → free radicals), **chloroquine** (blocks haem polymerisation), **primaquine/tafenoquine** (liver stage), lumefantrine, mefloquine, quinine, sulfadoxine-pyrimethamine (folate).
+          - **Amoebiasis**: **metronidazole/tinidazole** (tissue amoebicides; nitro reduction in anaerobes) followed by **diloxanide furoate** or **paromomycin** (luminal amoebicides).
+      prototype:
+        title: Treatment examples
+        body: |
+          - Uncomplicated cystitis in a non-pregnant woman: **nitrofurantoin** 100 mg twice daily for 5 days (or fosfomycin single dose), guided by local resistance.
+          - *P. vivax*: **chloroquine** 3 days + **primaquine** 14 days (after G6PD test).
+          - *P. falciparum* (uncomplicated): ACT per national guidelines (artesunate + SP, or artemether-lumefantrine in north-east India) + single-dose primaquine.
+          - **Severe malaria**: IV **artesunate**.
+          - Amoebic liver abscess: metronidazole 7–10 days then a luminal agent.
+      class-differences:
+        title: Safety points
+        body: |
+          - **Nitrofurantoin**: avoid in poor kidney function (ineffective, toxic), pulmonary reactions and neuropathy with long use; brown urine.
+          - **Chloroquine**: itching (common in Africans and some Indians), retinopathy with long-term use.
+          - **Primaquine**: haemolysis in **G6PD deficiency**; avoid in pregnancy.
+          - **Quinine**: cinchonism (tinnitus, headache), hypoglycaemia.
+          - **Metronidazole**: metallic taste, disulfiram-like reaction with alcohol.
+      dose-response:
+        title: Pregnancy and children
+        body: |
+          In pregnancy: UTI is treated even without symptoms (nitrofurantoin avoided near term, cephalexin often used); malaria in the first trimester treated per national guidelines (quinine + clindamycin or ACT as now recommended), no primaquine. Children's antimalarial doses are by weight bands. Always check the current National Vector Borne Disease Control Programme drug policy.
+    build:
+      title: Case-based treatment plans
+      brief: Write treatment plans for a woman with cystitis, a vivax malaria patient and an amoebic dysentery patient, including tests before treatment and counselling.
+    misconceptions:
+      - Chloroquine alone fully cures vivax malaria
+      - Metronidazole alone clears all amoebic cysts from the gut
+    evidence:
+      lab: [BP510P-14]
+      look_for: [selects drug by organism and stage, includes G6PD check, explains luminal follow-up]
+
+  - title: Chemotherapy of neoplastic diseases
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: The cell cycle and cancer
+        body: |
+          Cancer cells divide uncontrollably due to mutations in **oncogenes** and **tumour suppressor genes**. The cell cycle has phases **G1 → S (DNA synthesis) → G2 → M (mitosis)**; resting cells are in **G0**. Fast-dividing normal cells (bone marrow, gut lining, hair follicles, gonads) are also damaged by anticancer drugs, explaining common toxicities.
+      mechanism-chain:
+        title: Classes and targets
+        body: |
+          - **Alkylating agents** (cyclophosphamide, cisplatin): cross-link DNA (cell-cycle non-specific).
+          - **Antimetabolites** (methotrexate, 5-FU, cytarabine, 6-MP): block DNA synthesis (**S phase**).
+          - **Microtubule agents**: vinca alkaloids (block assembly), taxanes (stabilise) → **M phase** arrest.
+          - **Topoisomerase inhibitors**: etoposide (topo II), irinotecan (topo I); anthracyclines (doxorubicin).
+          - **Targeted therapy**: imatinib (BCR-ABL tyrosine kinase), trastuzumab (HER2), rituximab (CD20).
+          - **Hormonal**: tamoxifen, letrozole (breast), leuprolide/bicalutamide (prostate).
+          - **Immunotherapy**: checkpoint inhibitors (pembrolizumab).
+      prototype:
+        title: Using drugs in combinations
+        body: |
+          Combination chemotherapy uses drugs with **different mechanisms** and **non-overlapping toxicities** to kill more cells and prevent resistance. Given in **cycles** to let normal tissues recover. Example regimens: CHOP for lymphoma; AC-T for breast cancer.
+
+          India has many generic versions of anticancer drugs (e.g. imatinib), improving access.
+      class-differences:
+        title: Toxicities and protection
+        body: |
+          - **Bone-marrow suppression** (most): infections, bleeding, anaemia; G-CSF support.
+          - **Nausea and vomiting**: cisplatin highly emetogenic → **ondansetron** + dexamethasone + aprepitant.
+          - **Cyclophosphamide**: haemorrhagic cystitis → **mesna**.
+          - **Methotrexate**: mucositis, myelosuppression → **leucovorin** rescue.
+          - **Doxorubicin**: cardiotoxicity (cumulative dose limit) → dexrazoxane.
+          - **Cisplatin**: kidney and ear damage (hydration). **Vincristine**: neuropathy (never intrathecal: fatal).
+          - **Tumour lysis syndrome**: hydration, allopurinol/rasburicase.
+      dose-response:
+        title: Dosing by body surface area
+        body: |
+          Most cytotoxics are dosed by **body surface area** (mg/m²), e.g. cyclophosphamide 600 mg/m². For a patient of 1.6 m²: 960 mg. Carboplatin is dosed by **AUC** using kidney function (Calvert formula). Pharmacists must double-check every chemotherapy calculation, handle cytotoxics in a biological safety cabinet with PPE, and dispose of waste as cytotoxic waste.
+    build:
+      title: Chemotherapy verification exercise
+      brief: Calculate BSA-based doses for a three-drug regimen for a sample patient, list each drug's main toxicity and supportive medicine, and write a safe-handling checklist.
+    misconceptions:
+      - Anticancer drugs only affect cancer cells
+      - Targeted therapies have no side effects
+    evidence:
+      lab: [BP510P-13, BP510P-16, BP510P-17]
+      look_for: [links class to cell cycle phase, matches toxicity to protective drug, calculates BSA dose]
+
+- n: 4
+  title: Pharmacology of drugs acting on the endocrine system
+  hours: 10
+  topics:
+  - title: Basic endocrinology, thyroid and antithyroid drugs
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Hormones and feedback loops
+        body: |
+          Hormones are chemical messengers released into blood. Many are controlled by the **hypothalamus–pituitary–gland axis** with **negative feedback**: e.g. **TRH** (hypothalamus) → **TSH** (pituitary) → thyroid makes **T4** and **T3** → high T4/T3 suppress TRH and TSH. Peptide hormones act on membrane receptors; steroid and thyroid hormones act on **intracellular (nuclear) receptors** to change gene expression.
+
+          Thyroid hormone synthesis: iodide trapping → oxidation and organification by **thyroid peroxidase** → coupling → storage on thyroglobulin → release; peripheral **T4 → T3** conversion.
+      mechanism-chain:
+        title: Drug actions along the pathway
+        body: |
+          - **Levothyroxine (T4)**: replacement in hypothyroidism.
+          - **Thioamides** (carbimazole → methimazole, propylthiouracil): block thyroid peroxidase; PTU also blocks T4→T3 conversion.
+          - **Iodides** (Lugol's iodine): high doses briefly block hormone release (Wolff–Chaikoff), used before surgery and in thyroid storm.
+          - **Radioactive iodine (¹³¹I)**: destroys thyroid tissue.
+          - **β-blockers** (propranolol): control tremor and palpitations in hyperthyroidism.
+      prototype:
+        title: Hypothyroid and hyperthyroid patients
+        body: |
+          - Hypothyroidism: **levothyroxine** on an empty stomach, 30–60 min before breakfast; typical start about 1.6 µg/kg/day (lower, e.g. 25 µg, in elderly or heart disease). Check **TSH** after 6–8 weeks.
+          - Graves' disease: **carbimazole** with propranolol; long-term options include radioiodine or surgery.
+          - Thyroid storm: PTU, iodide (after thioamide), propranolol, hydrocortisone, supportive care.
+      class-differences:
+        title: Comparing antithyroid drugs
+        body: |
+          - **Carbimazole/methimazole**: once daily, preferred in most patients; avoid in first trimester (embryopathy).
+          - **PTU**: preferred in **first trimester** and thyroid storm; risk of severe **liver toxicity**.
+          - Both: **agranulocytosis** (rare, serious) → patients must report **sore throat or fever** immediately for a blood count.
+          - Radioiodine: contraindicated in pregnancy and breastfeeding.
+      dose-response:
+        title: Fine-tuning levothyroxine
+        body: |
+          Levothyroxine has a long half-life (about 7 days): dose changes take 6 weeks to show in TSH. **Absorption** falls with calcium, iron, antacids, PPIs and soy: separate by 4 hours. Too much → symptoms of hyperthyroidism, atrial fibrillation and bone loss in elderly. In pregnancy, dose usually needs increasing by 25–30%.
+    build:
+      title: Thyroid counselling cards
+      brief: Prepare counselling cards for a patient on levothyroxine and one on carbimazole, including timing, interactions, warning symptoms and monitoring tests.
+    misconceptions:
+      - Levothyroxine can be taken with breakfast and calcium tablets
+      - A sore throat on carbimazole is never important
+    evidence:
+      look_for: [explains feedback axis, matches drug to condition, includes agranulocytosis warning]
+
+  - title: Parathormone, calcitonin and vitamin D - calcium and bone
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Keeping calcium in range
+        body: |
+          Blood calcium (about 8.5–10.5 mg/dL) is controlled by:
+          - **Parathyroid hormone (PTH)**: raises calcium (bone resorption, kidney reabsorption, activates vitamin D).
+          - **Active vitamin D (calcitriol)**: raises calcium and phosphate absorption from the gut.
+          - **Calcitonin** (thyroid C cells): lowers calcium by inhibiting osteoclasts (minor role in humans).
+
+          Bone is constantly remodelled: **osteoclasts** resorb, **osteoblasts** build. Imbalance causes **osteoporosis**.
+      mechanism-chain:
+        title: Drugs acting on bone and calcium
+        body: |
+          - **Vitamin D** (cholecalciferol, ergocalciferol) and **calcitriol** (active, for kidney failure): raise calcium absorption.
+          - **Calcium** salts (carbonate with food, citrate without).
+          - **Bisphosphonates** (alendronate, zoledronic acid): bind bone, induce osteoclast apoptosis.
+          - **Teriparatide** (PTH 1-34): intermittent dosing builds bone (anabolic).
+          - **Denosumab**: anti-RANKL antibody, blocks osteoclast formation.
+          - **Calcitonin**: hypercalcaemia, Paget's disease (limited use).
+          - **Cinacalcet**: calcimimetic, lowers PTH.
+      prototype:
+        title: Osteoporosis in a postmenopausal woman
+        body: |
+          A 65-year-old woman with a wrist fracture and low bone density: **alendronate 70 mg once weekly** + calcium and vitamin D.
+
+          Alendronate counselling: take first thing in the morning with a full glass of plain water, on an empty stomach, stay **upright for 30 minutes**, no food or other drugs for 30 minutes (prevents oesophageal ulcers and poor absorption).
+      class-differences:
+        title: Comparing bone drugs
+        body: |
+          - **Bisphosphonates**: cheap, effective; risks: oesophagitis, rare osteonecrosis of the jaw (dental check), atypical femur fractures with long use; avoid in severe kidney disease.
+          - **Denosumab**: injection every 6 months; rebound bone loss if stopped without follow-on therapy.
+          - **Teriparatide**: for severe osteoporosis; daily injection, limited duration.
+          - **Vitamin D deficiency** is common in India despite sunshine; replace with cholecalciferol (e.g. 60,000 IU weekly for 8 weeks then maintenance, per doctor).
+      dose-response:
+        title: Vitamin D toxicity
+        body: |
+          Very high doses of vitamin D over months (often from repeated high-dose injections or supplements) can cause **hypercalcaemia**: thirst, polyuria, constipation, confusion, kidney stones. Check serum 25-OH vitamin D and calcium before long-term high doses. Treatment of severe hypercalcaemia: IV fluids, bisphosphonate (zoledronic acid), calcitonin for rapid short-term effect.
+    build:
+      title: Bone health plan
+      brief: Design a bone health plan for a postmenopausal woman including drug choice, alendronate administration steps, calcium and vitamin D doses and monitoring.
+    misconceptions:
+      - Taking more vitamin D is always safe
+      - Alendronate can be taken at any time with tea
+    evidence:
+      look_for: [explains calcium regulation, gives bisphosphonate counselling, recognises vitamin D toxicity]
+
+  - title: Insulin and oral hypoglycaemic agents
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Insulin and blood glucose
+        body: |
+          After a meal, glucose rises → pancreatic **β cells** release insulin → glucose enters muscle and fat (GLUT4), liver stores glycogen, glucose output falls. **Type 1 diabetes**: autoimmune β-cell destruction (no insulin). **Type 2 diabetes**: insulin resistance plus declining β-cell function; very common in India.
+
+          Diagnosis: fasting glucose ≥ 126 mg/dL, 2-h glucose ≥ 200 mg/dL, or **HbA1c ≥ 6.5%**.
+      mechanism-chain:
+        title: Drug classes and actions
+        body: |
+          - **Insulin**: replaces missing hormone.
+          - **Metformin**: ↓ hepatic glucose output (AMPK activation), ↑ insulin sensitivity.
+          - **Sulfonylureas** (glimepiride, gliclazide): close K-ATP channels → insulin release.
+          - **DPP-4 inhibitors** (sitagliptin, vildagliptin, teneligliptin): ↑ incretin (GLP-1) levels.
+          - **SGLT2 inhibitors** (dapagliflozin, empagliflozin): glucose lost in urine; heart and kidney protection.
+          - **GLP-1 agonists** (liraglutide, semaglutide): ↑ insulin, ↓ glucagon, slow stomach, weight loss.
+          - **Pioglitazone** (PPAR-γ), **acarbose/voglibose** (slow carbohydrate absorption).
+      prototype:
+        title: A patient on metformin
+        body: |
+          A 50-year-old man with newly diagnosed type 2 diabetes (HbA1c 8.2%): lifestyle changes + **metformin** 500 mg once daily with dinner, increased slowly to 1 g twice daily (reduces GI upset). Target HbA1c usually < 7%.
+
+          If not controlled after 3 months, add a second drug based on patient factors: SGLT2 inhibitor (heart/kidney disease), DPP-4 inhibitor (low hypoglycaemia risk), sulfonylurea (low cost).
+      class-differences:
+        title: Side effects that guide choice
+        body: |
+          - **Metformin**: GI upset, B12 deficiency; lactic acidosis risk in severe kidney failure (avoid if eGFR < 30).
+          - **Sulfonylureas**: **hypoglycaemia**, weight gain.
+          - **SGLT2 inhibitors**: genital fungal infections, dehydration, rare euglycaemic ketoacidosis.
+          - **GLP-1 agonists**: nausea, injectable/oral, costly.
+          - **Pioglitazone**: weight gain, fluid retention (avoid in heart failure), fractures.
+          - **Insulin**: hypoglycaemia, weight gain, lipohypertrophy at injection sites.
+      dose-response:
+        title: Insulin regimens and hypoglycaemia
+        body: |
+          Types: **rapid-acting** (lispro, aspart), **short-acting** (regular), **intermediate** (NPH), **long-acting** (glargine, degludec), premixed (30/70). Basal-bolus regimens mimic normal secretion.
+
+          **Hypoglycaemia** (< 70 mg/dL): sweating, tremor, palpitations, confusion → **rule of 15**: 15 g fast sugar (3 tsp sugar in water or glucose tablets), recheck in 15 minutes, repeat if needed; unconscious: IV dextrose or glucagon. Teach patients to carry sugar and recognise symptoms.
+    build:
+      title: Diabetes medication plan
+      brief: Create a stepwise treatment plan for a type 2 diabetes patient with kidney disease, justify each drug choice, and write a hypoglycaemia and insulin storage counselling sheet.
+    misconceptions:
+      - Type 2 diabetes patients never need insulin
+      - Metformin causes hypoglycaemia on its own
+    evidence:
+      lab: [BP510P-15]
+      look_for: [matches class to patient factors, explains mechanisms, manages hypoglycaemia]
+
+  - title: ACTH and corticosteroids
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: The HPA axis
+        body: |
+          **CRH** (hypothalamus) → **ACTH** (pituitary) → adrenal cortex makes **cortisol** (glucocorticoid) and, under renin-angiotensin control, **aldosterone** (mineralocorticoid). Cortisol peaks in the early morning, raises glucose, suppresses inflammation and immunity, and helps the body cope with stress. Cortisol feeds back to suppress CRH and ACTH.
+      mechanism-chain:
+        title: From receptor to anti-inflammatory effect
+        body: |
+          Glucocorticoid enters cell → binds cytoplasmic **glucocorticoid receptor** → complex moves to nucleus → **switches on** anti-inflammatory genes (lipocortin/annexin-1, which inhibits phospholipase A2) and **switches off** inflammatory genes (cytokines, COX-2, adhesion molecules via NF-κB) → less prostaglandin, leukotriene and cytokine production → reduced inflammation and immune response.
+      prototype:
+        title: Prototypes and uses
+        body: |
+          - **Hydrocortisone**: replacement in adrenal insufficiency, acute severe asthma, anaphylaxis (adjunct).
+          - **Prednisolone**: asthma, COPD exacerbations, autoimmune diseases, nephrotic syndrome.
+          - **Dexamethasone**: cerebral oedema, chemotherapy nausea, preterm labour (fetal lung maturation), severe COVID-19 (with oxygen need).
+          - **Fludrocortisone**: mineralocorticoid replacement.
+          - Inhaled (budesonide), topical (betamethasone), intra-articular forms.
+          - **ACTH (tetracosactide)**: mainly diagnostic (Synacthen test for adrenal function).
+      class-differences:
+        title: Long-term adverse effects
+        body: |
+          **Cushingoid** features: moon face, central obesity, thin skin, bruising; **hyperglycaemia**, hypertension, **osteoporosis**, muscle weakness, cataracts, glaucoma, peptic ulcer (with NSAIDs), infections, mood changes, growth suppression in children. Inhaled and topical forms reduce systemic effects but are not free of them (oral thrush with inhalers: rinse mouth).
+      dose-response:
+        title: Never stop suddenly
+        body: |
+          Doses above about prednisolone 7.5 mg/day for more than 3 weeks suppress the HPA axis. Stopping suddenly → **adrenal crisis** (weakness, hypotension, shock). **Taper** gradually. Patients on long-term steroids need a **steroid card**, **sick-day rules** (increase dose during serious illness or surgery), bone protection (calcium, vitamin D, bisphosphonate) and glucose and BP monitoring. Give once daily in the morning to mimic the natural rhythm.
+    build:
+      title: Steroid safety pack
+      brief: Write a steroid card, a tapering schedule for a 6-week prednisolone course and a monitoring checklist for long-term steroid therapy.
+    misconceptions:
+      - Steroids can be stopped as soon as symptoms improve after long use
+      - Inhaled steroids have no side effects at all
+    evidence:
+      look_for: [explains genomic mechanism, lists long-term effects, plans taper and sick-day rules]
+
+  - title: Oral contraceptives, drugs acting on the uterus and PCOD
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: The menstrual cycle
+        body: |
+          **GnRH** (hypothalamus) → **FSH and LH** (pituitary) → ovarian follicle grows and makes **oestrogen**; LH surge triggers ovulation (about day 14); the corpus luteum makes **progesterone** to prepare the endometrium. Without pregnancy, hormones fall and menstruation follows.
+
+          **PCOD/PCOS**: irregular or absent ovulation, high androgens (acne, hirsutism), polycystic ovaries on ultrasound; often insulin resistance and weight gain.
+      mechanism-chain:
+        title: How contraceptives and uterine drugs work
+        body: |
+          - **Combined oral contraceptives (COCs)**: oestrogen + progestin → suppress FSH/LH → **no ovulation**; progestin also thickens cervical mucus and thins endometrium.
+          - **Progestin-only pills**, **emergency contraception** (levonorgestrel 1.5 mg within 72 h; ulipristal), **centchroman (ormeloxifene)**: India's non-steroidal weekly pill (Chhaya).
+          - **Uterine stimulants (oxytocics)**: **oxytocin** (labour induction, postpartum haemorrhage), **ergometrine** (PPH), **misoprostol/dinoprostone** (prostaglandins: cervical ripening, PPH).
+          - **Tocolytics** (uterine relaxants): **nifedipine**, atosiban, terbutaline.
+      prototype:
+        title: Clinical use
+        body: |
+          - COC: one tablet daily for 21 days + 7 placebo/iron tablets (e.g. Mala-N under the national programme).
+          - **Postpartum haemorrhage**: oxytocin 10 IU IM/IV first-line; **carbetocin** (heat-stable) and tranexamic acid also used.
+          - **PCOS** management: weight reduction, COCs (regular cycles, less acne/hirsutism), **metformin** (insulin resistance), **letrozole** or clomiphene for ovulation induction, spironolactone for hirsutism (with contraception).
+      class-differences:
+        title: Risks and contraindications
+        body: |
+          - COCs: **venous thromboembolism**, raised BP; contraindicated in smokers > 35 years, migraine with aura, history of clots, breast cancer, severe liver disease.
+          - Progestin-only: irregular bleeding but no oestrogen risks (suitable during breastfeeding).
+          - **Enzyme inducers** (rifampicin, carbamazepine, phenytoin) reduce COC effect: use additional or alternative contraception.
+          - **Ergometrine**: avoid in hypertension and pre-eclampsia.
+          - Oxytocin: water intoxication with large doses, uterine hyperstimulation.
+      dose-response:
+        title: Missed pills and oxytocin titration
+        body: |
+          **Missed COC** (one pill < 24 h late): take it now, continue as usual. Two or more missed: take the latest, use condoms for 7 days, and consider emergency contraception if unprotected sex occurred in the first week.
+
+          Oxytocin for labour induction is given by **IV infusion** starting at a low rate and increased gradually while monitoring contractions and fetal heart (BP510P-10 shows the dose-dependent uterine response).
+    build:
+      title: Contraception and PCOS counselling
+      brief: Prepare a missed-pill flowchart, a contraindication checklist for COCs, and a PCOS management summary for a young woman.
+    misconceptions:
+      - Emergency contraception works like an abortion pill
+      - Antibiotics and anticonvulsants never affect the pill
+    evidence:
+      lab: [BP510P-10, BP510P-11]
+      look_for: [explains ovulation suppression, lists contraindications, manages missed pills]
+
+- n: 5
+  title: Drugs acting on the gastrointestinal tract
+  hours: 4
+  topics:
+  - title: Drugs used in peptic ulcer and acid disorders
+    type: [T3, T2]
+    learn:
+      physiology-backlink:
+        title: Acid secretion and mucosal defence
+        body: |
+          Gastric **parietal cells** secrete HCl via the **H⁺/K⁺-ATPase (proton pump)**, stimulated by **histamine** (H2), **gastrin** and **acetylcholine** (M3). The mucosa is protected by mucus, bicarbonate, blood flow and **prostaglandins**. **Peptic ulcer** occurs when attack (acid, pepsin, ***H. pylori***, **NSAIDs**) beats defence. **GERD** is reflux of acid into the oesophagus.
+      mechanism-chain:
+        title: Drug targets
+        body: |
+          - **Proton pump inhibitors** (omeprazole, pantoprazole, esomeprazole): prodrugs activated in acid → irreversibly block H⁺/K⁺-ATPase → most potent acid suppression.
+          - **H2 blockers** (famotidine): block histamine-stimulated secretion. (Ranitidine was withdrawn in many countries over NDMA impurity.)
+          - **Antacids** (aluminium/magnesium hydroxide): neutralise acid.
+          - **Mucosal protectants**: sucralfate (coats ulcer), bismuth, **misoprostol** (PGE1 analogue).
+          - **H. pylori eradication**: PPI + two antibiotics (amoxicillin, clarithromycin or metronidazole) ± bismuth.
+      prototype:
+        title: Typical regimens
+        body: |
+          - **H. pylori** triple therapy: PPI twice daily + amoxicillin 1 g twice daily + clarithromycin 500 mg twice daily for 14 days (bismuth quadruple where clarithromycin resistance is high).
+          - **NSAID ulcer**: stop NSAID if possible, PPI for 8 weeks; PPI co-prescription to protect high-risk NSAID users.
+          - **GERD**: lifestyle changes + PPI 4–8 weeks, then lowest effective dose.
+      class-differences:
+        title: Comparing acid reducers
+        body: |
+          - **PPIs**: take 30–60 min before breakfast (need active pumps). Long-term: low magnesium, B12 deficiency, fractures, *C. difficile*, pneumonia risk; **omeprazole inhibits CYP2C19** (reduces clopidogrel activation; pantoprazole preferred).
+          - **H2 blockers**: less potent, tolerance develops, good at night.
+          - **Antacids**: quick but short relief; Mg causes diarrhoea, Al causes constipation; chelate many drugs.
+          - **Misoprostol**: diarrhoea; contraindicated in pregnancy (uterine contractions).
+      dose-response:
+        title: Stopping long-term PPIs
+        body: |
+          Many people stay on PPIs for years without a clear reason. Review: is there still an indication? If not, **step down** (half dose, then on-demand) rather than stopping abruptly, because **rebound acid hypersecretion** can cause temporary symptoms. In the antiulcer study (BP510P-9), compare ulcer index between control, standard (e.g. omeprazole) and test groups.
+    build:
+      title: Peptic ulcer care pathway
+      brief: Draw a care pathway from dyspepsia to H. pylori testing, eradication regimen and NSAID protection, and write PPI counselling and deprescribing advice.
+    misconceptions:
+      - PPIs work best when taken after meals
+      - Long-term PPI use has no risks
+    evidence:
+      lab: [BP510P-9, BP510P-12]
+      look_for: [explains proton pump block, chooses eradication regimen, plans PPI review]
+
+  - title: Laxatives, antidiarrhoeals, emetics and antiemetics, digestants, carminatives, appetisers and anorectics
+    type: [T3, null]
+    learn:
+      physiology-backlink:
+        title: Gut movement, fluid and vomiting
+        body: |
+          The gut moves contents by **peristalsis** (enteric nerves, acetylcholine, serotonin) and balances fluid secretion and absorption. **Constipation**: infrequent hard stools; **diarrhoea**: frequent loose stools (infections like cholera, rotavirus; drugs; IBS).
+
+          **Vomiting** is coordinated by the **vomiting centre** in the medulla, receiving input from the **chemoreceptor trigger zone** (D2, 5-HT3 receptors), vestibular system (H1, M), gut (5-HT3 via vagus) and higher centres; NK1 (substance P) receptors are also involved.
+      mechanism-chain:
+        title: Drug classes
+        body: |
+          - **Laxatives**: bulk-forming (**isabgol/psyllium**), osmotic (**lactulose**, PEG, magnesium salts), stimulant (**bisacodyl**, senna), stool softeners (docusate, liquid paraffin).
+          - **Antidiarrhoeals**: **ORS** and **zinc** (cornerstone), **loperamide** (opioid, slows transit), racecadotril (enkephalinase inhibitor).
+          - **Antiemetics**: **ondansetron** (5-HT3), **domperidone/metoclopramide** (D2; metoclopramide also prokinetic), **promethazine** (H1/M, motion sickness), **aprepitant** (NK1), dexamethasone, doxylamine-pyridoxine (pregnancy).
+          - **Emetics** (ipecac, apomorphine): now rarely used.
+      prototype:
+        title: Choosing in common cases
+        body: |
+          - Child with acute diarrhoea: **low-osmolarity ORS** + **zinc** 20 mg/day for 14 days (10 mg under 6 months); no antimotility drugs.
+          - Elderly constipation: fluids, fibre, **isabgol** or lactulose; avoid long-term stimulant laxatives.
+          - Chemotherapy nausea: ondansetron + dexamethasone (+ aprepitant).
+          - Motion sickness: promethazine or cinnarizine before travel.
+          - **Digestants** (pancreatin for pancreatic insufficiency), **carminatives** (ajwain, peppermint, dill oil relieve gas), **appetisers** (bitters), **anorectics** (appetite suppressants such as GLP-1 agonists for obesity; older amphetamine-type drugs withdrawn).
+      class-differences:
+        title: Safety points
+        body: |
+          - **Loperamide**: avoid in bloody diarrhoea, high fever and children under 2.
+          - **Metoclopramide**: extrapyramidal reactions (young people), limit to 5 days; **domperidone**: QT prolongation at high doses.
+          - **Ondansetron**: constipation, QT prolongation.
+          - **Stimulant laxatives**: cramps; long-term misuse causes electrolyte loss.
+          - Liquid paraffin: lipid pneumonia if aspirated, reduces fat-soluble vitamin absorption.
+      dose-response:
+        title: ORS saves lives
+        body: |
+          WHO low-osmolarity ORS (245 mOsm/L) reduces stool output and vomiting compared with older ORS. Give about 50–100 mL/kg over 4 hours for some dehydration, plus ongoing losses; continue breastfeeding and feeding. Zinc shortens diarrhoea and reduces recurrence for months. Teach families to prepare ORS correctly (one sachet in the stated volume of clean water) and to seek help for danger signs (lethargy, no urine, blood in stool).
+    build:
+      title: GI symptom counselling guide
+      brief: Make a counter counselling guide for constipation, acute diarrhoea in a child and nausea, with first choice, dose, warning signs needing referral, and ORS preparation steps.
+    misconceptions:
+      - Antidiarrhoeal drugs are the main treatment for children's diarrhoea
+      - Laxatives are safe for daily use for years
+    evidence:
+      look_for: [links vomiting pathways to drugs, prioritises ORS and zinc, flags referral signs]

@@ -1,0 +1,742 @@
+# BP602T Biopharmaceutics and Pharmacokinetics (PCI 2026, Sem VI). DRAFT for faculty review.
+# Worked numbers are teaching examples; regulatory BE requirements follow current CDSCO guidance.
+code: BP602T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction, absorption, distribution and elimination
+  hours: 10
+  topics:
+  - title: Pharmacokinetic and pharmacodynamic parameters from the plasma concentration-time curve, and drug delivery index
+    type: [T5, T3]
+    learn:
+      plot-first:
+        title: Draw the curve first
+        body: |
+          After an oral dose, plot plasma concentration (y) against time (x). The curve rises (absorption > elimination), peaks, then falls (elimination > absorption).
+
+          Read off:
+          - **Cmax**: peak concentration (relates to intensity and toxicity).
+          - **tmax**: time to peak (relates to absorption rate).
+          - **AUC**: area under the curve (extent of exposure).
+
+          Draw horizontal lines for the **MEC** (minimum effective concentration) and **MSC** (minimum safe/toxic concentration). The band between them is the **therapeutic window**.
+      estimate:
+        title: Estimate before calculating
+        body: |
+          From the curve estimate:
+          - **Onset of action**: time when concentration first crosses MEC.
+          - **Duration of action**: time spent above MEC.
+          - **Intensity**: how far Cmax rises above MEC.
+
+          These are **pharmacodynamic parameters** read from a pharmacokinetic curve. If Cmax is above MSC, expect toxicity; if the curve never reaches MEC, expect no effect.
+      calculate-with-units:
+        title: AUC by the trapezoidal rule
+        body: |
+          Data: t (h) 0, 1, 2, 4, 6; C (mg/L) 0, 4, 6, 4, 2.
+
+          AUC₀–₆ = Σ (C₁ + C₂)/2 × Δt
+          = (0+4)/2×1 + (4+6)/2×1 + (6+4)/2×2 + (4+2)/2×2
+          = 2 + 5 + 10 + 6 = **23 mg·h/L**.
+
+          To extrapolate to infinity, add C_last/k (units: mg/L ÷ h⁻¹ = mg·h/L).
+      plausibility-check:
+        title: Sanity checks and the drug delivery index
+        body: |
+          Checks: AUC must be positive and grow with dose for linear drugs; tmax for an oral tablet is usually 0.5–4 h; a Cmax larger than dose/Vd is impossible for a single oral dose.
+
+          **Drug delivery index (DDI)** compares a targeted delivery system with a conventional one: DDI = (C_target/C_toxic site) with the system ÷ (C_target/C_toxic site) conventionally. DDI > 1 means the system delivers more selectively to the target (e.g. liposomal doxorubicin sparing the heart).
+    build:
+      title: Plasma curve worksheet
+      brief: Plot a given oral plasma dataset, mark Cmax, tmax, MEC, MSC, onset and duration, calculate AUC by the trapezoidal rule, and explain the therapeutic window.
+    misconceptions:
+      - A higher Cmax always means a better drug
+      - AUC and Cmax tell the same thing
+    evidence:
+      lab: [BP608P-6]
+      look_for: [reads PK and PD parameters from curve, calculates AUC with units, checks plausibility]
+
+  - title: Mechanisms of drug absorption through the gastrointestinal tract
+    type: [T5, T3]
+    learn:
+      plot-first:
+        title: Plot rate against concentration
+        body: |
+          Plot **absorption rate** (y) against **drug concentration at the absorption site** (x):
+
+          - A straight line through the origin → **passive diffusion** (first-order; rate ∝ concentration).
+          - A curve that levels off (plateau) → **carrier-mediated** transport (saturable, Michaelis–Menten).
+
+          The shape tells you the mechanism before any equation.
+      estimate:
+        title: Which mechanism?
+        body: |
+          - **Passive diffusion** (most drugs): Fick's law, down a gradient, no energy, favours un-ionised lipophilic drugs.
+          - **Facilitated diffusion**: carrier, no energy (e.g. vitamin B12 with intrinsic factor partly).
+          - **Active transport**: carrier, energy, against gradient (levodopa via amino acid transporters, 5-FU).
+          - **Paracellular** (between cells): small hydrophilic molecules.
+          - **Endocytosis/pinocytosis**: large molecules, vaccines.
+          - **Efflux** by **P-glycoprotein** pumps drug back into the lumen (digoxin, cyclosporine).
+      calculate-with-units:
+        title: pH-partition and Fick's law
+        body: |
+          **Henderson–Hasselbalch** for a weak acid: log(ionised/un-ionised) = pH − pKa.
+
+          Aspirin (pKa 3.5) in stomach (pH 1.5): log ratio = −2 → ionised/un-ionised = 0.01 → about 99% un-ionised.
+          In intestine (pH 6.5): log ratio = 3 → ionised/un-ionised = 1000.
+
+          **Fick's law**: dQ/dt = D·A·K·(C_gut − C_blood)/h. Units: (cm²/s)(cm²)(dimensionless)(mg/cm³)/cm = mg/s.
+      plausibility-check:
+        title: The pH-partition paradox
+        body: |
+          By pH-partition, aspirin should be absorbed mainly in the stomach. In reality, **most is absorbed in the small intestine**. Why? The intestine has a huge surface area (villi, microvilli: about 200 m²) and longer residence time, which outweigh the lower un-ionised fraction. Always check theory against physiology.
+    build:
+      title: Absorption mechanism map
+      brief: For six drugs identify the absorption mechanism, calculate ionised fractions at stomach and intestinal pH, and explain why intestine absorption still dominates.
+    misconceptions:
+      - Weak acids are absorbed mainly in the stomach
+      - All drugs cross the gut by passive diffusion
+    evidence:
+      look_for: [interprets rate-concentration plot, applies Henderson-Hasselbalch, explains surface area effect]
+
+  - title: Factors influencing drug absorption and methods of assessing GIT absorption
+    type: [T5, T4]
+    learn:
+      plot-first:
+        title: Map the factors on the pathway
+        body: |
+          Sketch the path from tablet to blood: **disintegration → dissolution → permeation → first-pass metabolism → systemic circulation**. Place each factor at its step:
+
+          - **Physicochemical**: particle size, polymorphism, salt form, solubility, pKa, log P, stability in GI fluids.
+          - **Biological**: GI pH, gastric emptying, intestinal transit, blood flow, food, disease, gut microflora, P-gp, first-pass metabolism, age.
+          - **Dosage form**: type (solution > suspension > capsule > tablet > coated tablet), excipients, manufacturing (compression force, granulation), coating.
+      estimate:
+        title: Predict the effect
+        body: |
+          Predict the effect on absorption:
+          1. Micronising griseofulvin.
+          2. Taking a tetracycline with milk.
+          3. A patient with fast intestinal transit (diarrhoea) taking a sustained-release tablet.
+          4. Changing chloramphenicol palmitate from polymorph B to polymorph A.
+
+          Answers: (1) ↑ dissolution and absorption; (2) ↓ (calcium chelation); (3) ↓ (less time to release); (4) ↓ (polymorph A is stable, less soluble, poorly bioavailable).
+      calculate-with-units:
+        title: Noyes–Whitney equation
+        body: |
+          Dissolution rate: dC/dt = D·A·(Cs − C)/h.
+
+          If micronisation increases surface area A from 0.5 m² to 5 m² (10×), the dissolution rate rises about **10×** (other factors equal). This is why poorly soluble drugs are micronised or nanosised.
+
+          **Methods to assess GIT absorption**: in-vitro (Caco-2 cell permeability, PAMPA, everted gut sac), in-situ (single-pass intestinal perfusion in rats), in-vivo (plasma and urine data in animals or humans).
+      plausibility-check:
+        title: Is the change meaningful?
+        body: |
+          Higher dissolution helps only if dissolution is the **rate-limiting step**. For a highly soluble, poorly permeable drug (BCS Class III), micronisation changes little; permeation is the limit. Check which step limits before choosing a fix. Caco-2 permeability (Papp) above about 1 × 10⁻⁶ cm/s generally suggests good human absorption, but transporter effects can mislead.
+    build:
+      title: Absorption troubleshooting cases
+      brief: Solve five cases of poor absorption by identifying the rate-limiting step and factor responsible, applying Noyes-Whitney where relevant, and proposing a fix and an assessment method.
+    misconceptions:
+      - Reducing particle size always improves absorption
+      - Food always reduces drug absorption
+    evidence:
+      look_for: [places factors on pathway, applies Noyes-Whitney, identifies rate-limiting step]
+
+  - title: Distribution - tissue permeability and apparent volume of distribution
+    type: [T5, T3]
+    learn:
+      plot-first:
+        title: Plot where the drug goes
+        body: |
+          Picture body water: plasma (about 3 L), extracellular fluid (about 15 L), total body water (about 42 L) in a 70 kg adult. Plot bars for the **Vd** of several drugs against these volumes:
+
+          - Heparin (about 5 L): stays in plasma.
+          - Gentamicin (about 15–20 L): extracellular.
+          - Ethanol (about 40 L): total body water.
+          - Digoxin (about 500 L), chloroquine (thousands of litres): bound in tissues.
+      estimate:
+        title: What Vd really means
+        body: |
+          **Apparent volume of distribution**: Vd = amount of drug in body / plasma concentration. It is **apparent**: it describes how much the drug "seems" to need to dilute into. A Vd much larger than 42 L means the drug is concentrated in tissues (fat, muscle, bound to tissue proteins), not that the person contains 500 L of fluid.
+
+          Tissue permeability depends on lipophilicity, ionisation, molecular size, blood flow, and barriers (blood–brain barrier, placenta).
+      calculate-with-units:
+        title: Calculating Vd and dose
+        body: |
+          IV bolus of 500 mg; extrapolated C₀ = 20 mg/L.
+          Vd = 500 mg / 20 mg/L = **25 L**.
+
+          To reach a target concentration of 15 mg/L in a patient with Vd 25 L: Loading dose = Vd × C = 25 L × 15 mg/L = **375 mg** (IV).
+
+          Per kg: 25 L / 70 kg ≈ 0.36 L/kg.
+      plausibility-check:
+        title: Does it make sense?
+        body: |
+          - A Vd smaller than 3 L is impossible for a drug that is in plasma (minimum is plasma volume).
+          - Lipophilic drugs in obese patients: Vd rises; dosing by total body weight may be needed for loading doses.
+          - Hydrophilic drugs (aminoglycosides) in oedema: Vd rises (more extracellular water).
+          - In elderly: more fat, less water → lipophilic drug Vd ↑, hydrophilic drug Vd ↓.
+    build:
+      title: Vd comparison and dosing sheet
+      brief: Calculate Vd for four drugs from given IV data, compare with body water compartments, and calculate loading doses for an obese and an elderly patient with reasons.
+    misconceptions:
+      - Volume of distribution is a real physical volume in the body
+      - Vd cannot exceed total body water
+    evidence:
+      look_for: [calculates Vd with units, interprets large Vd, adjusts for patient factors]
+
+  - title: Plasma and tissue protein binding - kinetics, factors and clinical significance
+    type: [T5, T3]
+    learn:
+      plot-first:
+        title: Plot bound against free
+        body: |
+          Plot **bound drug concentration** (y) against **free drug concentration** (x). The curve rises and plateaus as binding sites saturate (like Michaelis–Menten). A **Scatchard plot** (r/Df against r, where r = moles bound per mole protein) gives a straight line: slope = −Ka (association constant), x-intercept = n (number of binding sites).
+      estimate:
+        title: Which proteins bind which drugs?
+        body: |
+          - **Albumin**: acidic drugs (warfarin, phenytoin, NSAIDs, sulfonamides, valproate).
+          - **α1-acid glycoprotein**: basic drugs (lidocaine, propranolol, imipramine); rises in inflammation.
+          - **Lipoproteins**: lipophilic drugs (cyclosporine).
+          - **Tissue binding**: digoxin (muscle Na⁺/K⁺-ATPase), chloroquine (melanin, DNA), tetracyclines (bone).
+
+          Only **unbound (free)** drug crosses membranes, acts on receptors, is metabolised and filtered.
+      calculate-with-units:
+        title: Fraction unbound and displacement
+        body: |
+          Warfarin is 99% bound → fu = 0.01. If another drug displaces it to 98% bound → fu = 0.02: the **free concentration doubles at first**.
+
+          But free drug is also cleared faster, so for most drugs the free level returns to near baseline within a few half-lives. Displacement interactions are clinically important mainly when a drug is highly bound (> 95%), has a **narrow therapeutic index**, small Vd, and when **clearance is also inhibited** (e.g. warfarin + some drugs that also inhibit CYP2C9).
+      plausibility-check:
+        title: Clinical significance check
+        body: |
+          In a patient with **low albumin** (malnutrition, liver disease, nephrotic syndrome), total phenytoin level may look "low" while **free** phenytoin is normal or high. Check: Correct the level (e.g. Sheiner–Tozer equation) or measure free phenytoin before increasing the dose. Otherwise you may cause toxicity while chasing a number. In BP608P-2 you see how protein binding changes free drug in vitro (equilibrium dialysis or ultrafiltration).
+    build:
+      title: Protein binding case analysis
+      brief: Analyse a Scatchard dataset to find Ka and number of sites, then interpret a low-albumin phenytoin case and a warfarin displacement case with calculations.
+    misconceptions:
+      - Bound drug is the active form
+      - Every displacement interaction causes lasting toxicity
+    evidence:
+      lab: [BP608P-2]
+      look_for: [calculates fraction unbound, reads Scatchard plot, judges clinical significance]
+
+  - title: Elimination - metabolism, renal excretion, renal clearance and non-renal routes
+    type: [T5, T3]
+    learn:
+      plot-first:
+        title: Plot log concentration against time
+        body: |
+          After an IV dose, plot **log C** against time. For first-order elimination it is a **straight line** with slope = −k/2.303. The half-life is the time for concentration to fall by half: **t½ = 0.693/k**, the same at any concentration (first-order).
+      estimate:
+        title: How drugs leave the body
+        body: |
+          - **Metabolism** (mainly liver): **Phase I** (oxidation by CYP450, reduction, hydrolysis) and **Phase II** (glucuronidation, sulfation, acetylation, glutathione conjugation). Makes drugs more water-soluble.
+          - **Renal excretion** = glomerular filtration + active tubular secretion − tubular reabsorption.
+          - **Non-renal routes**: bile and faeces (enterohepatic cycling), lungs (anaesthetics), sweat, saliva, breast milk.
+
+          Factors affecting renal excretion: urine pH, urine flow, protein binding, kidney function, age, competition for secretion (probenecid + penicillin).
+      calculate-with-units:
+        title: Clearance calculations
+        body: |
+          **Total clearance**: CL = k × Vd. With k = 0.173 h⁻¹ and Vd = 25 L: CL = **4.33 L/h**.
+
+          **Renal clearance**: CLr = (urine concentration × urine flow) / plasma concentration = rate of excretion / plasma concentration.
+          Example: urine 100 mg/L, flow 1.2 L/day (0.05 L/h), plasma 2 mg/L → CLr = (100 × 0.05)/2 = **2.5 L/h** (≈ 42 mL/min).
+
+          Compare with fu × GFR (GFR about 125 mL/min): if CLr > fu × GFR → **net secretion**; if less → **net reabsorption**.
+      plausibility-check:
+        title: Checking with physiology
+        body: |
+          - Renal clearance cannot exceed renal plasma flow (about 650 mL/min).
+          - **Urine pH**: alkalinising urine (sodium bicarbonate) ionises weak acids (aspirin, phenobarbitone) → less reabsorption → faster excretion in poisoning.
+          - In renal impairment, estimate creatinine clearance (**Cockcroft–Gault**: CrCl = (140 − age) × weight / (72 × serum creatinine), × 0.85 for women) and reduce doses of renally cleared drugs.
+    build:
+      title: Elimination calculation set
+      brief: From given data calculate k, half-life, total and renal clearance, decide whether the drug is secreted or reabsorbed, and adjust the dose for a patient with reduced creatinine clearance.
+    misconceptions:
+      - Half-life changes with dose for all drugs
+      - Renal clearance is the same as GFR
+    evidence:
+      lab: [BP608P-9]
+      look_for: [calculates clearance with units, compares with fu times GFR, adjusts for renal function]
+
+- n: 2
+  title: Bioavailability and bioequivalence
+  hours: 10
+  topics:
+  - title: Bioavailability - definitions, absolute and relative, BCS and BDDCS
+    type: [T5, T9]
+    learn:
+      plot-first:
+        title: Compare curves
+        body: |
+          Plot plasma curves of the same dose given **IV** and **orally** on one graph. The IV curve starts high and falls; the oral curve rises then falls and has a smaller AUC. The ratio of their AUCs (dose-corrected) is **absolute bioavailability (F)**.
+
+          Plot two oral products (test and reference) together: the ratio of their AUCs is **relative bioavailability**.
+      estimate:
+        title: Objectives and definitions
+        body: |
+          **Bioavailability**: the rate and extent to which the active drug reaches the systemic circulation (and site of action).
+
+          Objectives: develop new formulations, compare generics with innovators, find the effect of food or disease, decide doses for different routes.
+
+          **BCS** (Biopharmaceutics Classification System): Class I high solubility/high permeability (metoprolol), II low/high (carbamazepine, ibuprofen), III high/low (atenolol, metformin), IV low/low (furosemide, hydrochlorothiazide).
+
+          **BDDCS** uses **extent of metabolism** instead of permeability, helping predict transporter effects and food interactions.
+      calculate-with-units:
+        title: Calculating F
+        body: |
+          IV 100 mg → AUC 50 mg·h/L. Oral 200 mg → AUC 60 mg·h/L.
+
+          F (absolute) = (AUC_oral / Dose_oral) ÷ (AUC_iv / Dose_iv) = (60/200) ÷ (50/100) = 0.30 / 0.50 = **0.60 (60%)**.
+
+          Relative bioavailability (test vs reference, same dose): F_rel = AUC_test / AUC_ref × 100%. If 46 vs 50 mg·h/L → **92%**.
+      plausibility-check:
+        title: Can F exceed 1?
+        body: |
+          Absolute F should be ≤ 1. A result above 1 usually signals an error (dose mistake, non-linear kinetics, saturation of first-pass metabolism at higher oral dose, or analytical error). Relative bioavailability can exceed 100% (the test product is absorbed better than the reference). High-solubility Class I and III drugs are candidates for **biowaivers** (topic 10).
+    build:
+      title: Bioavailability calculations and BCS sort
+      brief: Calculate absolute and relative bioavailability from given AUC data, sort ten drugs into BCS classes, and explain one case where F above 1 signals an error.
+    misconceptions:
+      - Bioavailability only means how much drug is absorbed, not how fast
+      - BCS and BDDCS classify drugs the same way
+    evidence:
+      lab: [BP608P-4]
+      look_for: [calculates F with dose correction, classifies by BCS, spots implausible F]
+
+  - title: Measuring bioavailability from plasma and urine data, and bioequivalence study protocols
+    type: [T5, T9]
+    learn:
+      plot-first:
+        title: Plot cumulative urinary excretion
+        body: |
+          When plasma sampling is hard, collect urine. Plot **cumulative amount excreted unchanged (Ae)** against time; it rises to a plateau **Ae∞**. For drugs excreted unchanged, Ae∞ is proportional to the amount absorbed. Plot **excretion rate (dAe/dt)** against mid-point time: it looks like a plasma curve.
+      estimate:
+        title: Plasma versus urine methods
+        body: |
+          - **Plasma data**: Cmax, tmax, AUC. Most direct; needs blood sampling.
+          - **Urine data**: Ae∞ (extent), (dAe/dt)max and its time (rate). Non-invasive; requires that a good fraction is excreted unchanged, complete urine collection (about 7 half-lives), and normal kidney function.
+
+          Bioequivalence (BE): two products are bioequivalent if their rate and extent of absorption are similar enough that efficacy and safety are expected to be the same.
+      calculate-with-units:
+        title: Bioequivalence criteria
+        body: |
+          A typical BE study: randomised, **two-period, two-sequence crossover**, healthy volunteers (often 24 or more), single dose, washout of at least 5 half-lives, plasma samples over 3–5 half-lives.
+
+          Calculate the **90% confidence interval** of the geometric mean ratio (test/reference) for **AUC** and **Cmax** after log transformation. Acceptance: **80.00–125.00%**.
+
+          Example: GMR for AUC = 0.97 with 90% CI 0.91–1.04 → passes. Cmax GMR 1.12 with CI 1.01–1.29 → **fails** (upper limit > 1.25).
+      plausibility-check:
+        title: Checking a BE study
+        body: |
+          Check: Was the washout long enough (pre-dose levels in period 2 near zero)? Was sampling dense around tmax? Were subjects excluded fairly? Are the reference and test from released batches with assay within 5% of each other? Ethics approval, CDSCO approval and CTRI registration are required in India. In BP608P-3, BP608P-4 and BP608P-7 you calculate relative bioavailability and BE from given data.
+    build:
+      title: BE study analysis
+      brief: From given crossover plasma and urine data calculate AUC, Cmax, Ae-infinity and the test-to-reference ratios, judge bioequivalence against 80-125% limits, and list protocol checks.
+    misconceptions:
+      - Bioequivalence means the two products have identical blood levels
+      - Urine data can be used for any drug
+    evidence:
+      lab: [BP608P-3, BP608P-4, BP608P-7]
+      look_for: [uses plasma and urine methods correctly, applies 90% CI criteria, checks protocol]
+
+  - title: In-vitro dissolution - apparatus I to VII and biorelevant media
+    type: [T5, T7]
+    learn:
+      plot-first:
+        title: Plot % dissolved against time
+        body: |
+          Plot **cumulative % drug dissolved** (y) against **time** (x) for each product. Immediate-release curves rise quickly to a plateau; modified-release curves rise slowly and steadily. Overlaying test and reference profiles shows similarity at a glance before calculating.
+      estimate:
+        title: Choosing the apparatus
+        body: |
+          USP/IP apparatus:
+          - **I Basket** (capsules, floating products).
+          - **II Paddle** (most tablets).
+          - **III Reciprocating cylinder** (modified release, pH changes).
+          - **IV Flow-through cell** (poorly soluble drugs, implants, sink conditions).
+          - **V Paddle over disc** (transdermal patches).
+          - **VI Rotating cylinder** (transdermal).
+          - **VII Reciprocating holder** (transdermal, small devices, implants).
+
+          **Biorelevant media**: **FaSSIF** (fasted-state simulated intestinal fluid) and **FeSSIF** (fed-state) contain bile salts and lecithin; FaSSGF for stomach. They predict food effects better than simple buffers.
+      calculate-with-units:
+        title: Similarity factor f2
+        body: |
+          f2 = 50 × log{[1 + (1/n) Σ(Rt − Tt)²]^−0.5 × 100}.
+
+          If the mean squared difference between profiles is 10 (% squared): [1 + 10]^−0.5 = 0.3015 → × 100 = 30.15 → log = 1.479 → f2 = 50 × 1.479 = **74**.
+
+          **f2 between 50 and 100** means similar profiles (an average difference of no more than about 10%).
+      plausibility-check:
+        title: Does dissolution predict the body?
+        body: |
+          Dissolution is a quality control test; it predicts in-vivo performance only when dissolution is rate-limiting and the method is **biorelevant**. Check **sink conditions** (medium volume at least 3 times that needed to saturate), degassing, and that the f2 rules are met (at least 3 time points, only one point after 85% dissolved, low variability).
+    build:
+      title: Dissolution comparison report
+      brief: Choose a suitable apparatus and medium for three products, plot given dissolution profiles, calculate f2 and judge similarity with stated conditions.
+    misconceptions:
+      - One dissolution apparatus suits all dosage forms
+      - Passing a dissolution test guarantees bioequivalence
+    evidence:
+      lab: [BP608P-5]
+      look_for: [matches apparatus to product, calculates f2, checks sink and f2 rules]
+
+  - title: In-vitro in-vivo correlation, biowaivers and methods to enhance bioavailability
+    type: [T5, T4]
+    learn:
+      plot-first:
+        title: Plot in vitro against in vivo
+        body: |
+          Plot **fraction dissolved in vitro** (x) against **fraction absorbed in vivo** (y) at matching times. A straight line close to 45° through the origin suggests a strong point-to-point relationship (**Level A IVIVC**).
+      estimate:
+        title: Levels of IVIVC
+        body: |
+          - **Level A**: point-to-point relationship between in-vitro dissolution and in-vivo absorption (most useful; supports biowaivers for changes).
+          - **Level B**: compares mean dissolution time with mean residence or absorption time (statistical moments).
+          - **Level C**: single point (e.g. % dissolved at 4 h vs Cmax or AUC); **multiple Level C** uses several points.
+
+          Applications: set dissolution specifications, support scale-up and post-approval changes without new human studies, reduce development time.
+      calculate-with-units:
+        title: Biowaivers
+        body: |
+          A **biowaiver** allows approval without an in-vivo BE study. **BCS-based biowaivers** (ICH M9) are possible for:
+          - **Class I**: rapidly dissolving (≥ 85% in 30 min) in pH 1.2, 4.5 and 6.8.
+          - **Class III**: **very rapidly** dissolving (≥ 85% in 15 min) and qualitatively the same, quantitatively very similar excipients.
+
+          High solubility: highest dose dissolves in ≤ 250 mL across pH 1.2–6.8. Example: highest dose 500 mg, solubility 3 mg/mL at worst pH → dose volume = 500/3 = 167 mL ≤ 250 mL → **highly soluble**.
+      plausibility-check:
+        title: Enhancing bioavailability, realistically
+        body: |
+          Methods: particle size reduction, salts, solid dispersions, cyclodextrins (BP504T), lipid systems (SMEDDS), nanoparticles, prodrugs, permeation enhancers, P-gp or CYP inhibitors (piperine, ritonavir), alternative routes avoiding first pass.
+
+          Check the cause first: a permeability-limited Class III drug will not benefit from solubility enhancement; a high first-pass drug may need a different route rather than better dissolution.
+    build:
+      title: IVIVC and biowaiver dossier
+      brief: Build a Level A IVIVC plot from given data, assess two drugs for BCS biowaiver eligibility with dose-volume calculations, and choose a bioavailability enhancement method by cause.
+    misconceptions:
+      - Every dissolution test correlates with in-vivo results
+      - Biowaivers are allowed for any generic product
+    evidence:
+      lab: [BP608P-5]
+      look_for: [interprets IVIVC levels, calculates dose volume, matches enhancement to cause]
+
+- n: 3
+  title: Pharmacokinetic models
+  hours: 10
+  topics:
+  - title: Compartment models and the one-compartment open model after IV bolus
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Semi-log plot of IV data
+        body: |
+          A **compartment** is a group of tissues where drug distributes so quickly that it behaves as one well-mixed pool. In a **one-compartment open model**, drug distributes instantly and is eliminated by first-order kinetics.
+
+          Plot IV bolus data on **semi-log paper** (log C vs t): a single straight line. Extrapolate back to t = 0 to get **C₀**.
+
+          Advantages of models: predict concentrations, design doses. Disadvantages: simplifications; compartments are not real organs.
+      estimate:
+        title: Equations of the model
+        body: |
+          C = C₀ · e^(−kt) or log C = log C₀ − kt/2.303.
+
+          Parameters: k (elimination rate constant), t½ = 0.693/k, Vd = Dose/C₀, CL = k·Vd, AUC = C₀/k = Dose/CL.
+
+          Estimate: after 1 half-life 50% remains; after 3.3 half-lives about 10%; after 5 half-lives about 3%.
+      calculate-with-units:
+        title: Worked example
+        body: |
+          IV bolus 500 mg. Data: at 2 h, C = 14.1 mg/L; at 6 h, C = 7.07 mg/L.
+
+          k = ln(14.1/7.07)/(6 − 2) = ln(2)/4 = **0.173 h⁻¹** → t½ = **4 h**.
+          C₀ = 14.1 × e^(0.173 × 2) = 14.1 × 1.414 = **20 mg/L**.
+          Vd = 500/20 = **25 L**. CL = 0.173 × 25 = **4.33 L/h**. AUC = 20/0.173 = **115.6 mg·h/L**.
+      plausibility-check:
+        title: Check your answers
+        body: |
+          Check: Dose/CL = 500/4.33 = 115.5 mg·h/L, matching AUC = C₀/k. Half-life of 4 h means concentrations at 2 h and 6 h should differ by a factor of 2 (14.1 vs 7.07 ✓). If points do not fall on a straight semi-log line, the drug may follow a two-compartment model (topic 15) or non-linear kinetics (topic 17). In BP608P-9 you analyse IV bolus data this way.
+    build:
+      title: IV bolus analysis
+      brief: Plot given IV bolus data on a semi-log scale, calculate k, half-life, C0, Vd, CL and AUC with units, and cross-check AUC two ways.
+    misconceptions:
+      - A compartment is a specific organ
+      - Half-life depends on the starting concentration in first-order kinetics
+    evidence:
+      lab: [BP608P-9]
+      look_for: [uses semi-log plot, calculates all parameters with units, cross-checks AUC]
+
+  - title: One-compartment model after intravenous infusion
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: The rising curve
+        body: |
+          During a constant-rate **IV infusion**, plot C vs t: concentration rises quickly at first, then more slowly, approaching a plateau, the **steady-state concentration (Css)**, where infusion rate = elimination rate. When the infusion stops, concentration falls with the usual first-order decline.
+      estimate:
+        title: Time to steady state
+        body: |
+          C = (R₀/CL)(1 − e^(−kt)), and Css = R₀/CL = R₀/(k·Vd).
+
+          The time to reach steady state depends **only on half-life**, not on infusion rate: 50% at 1 t½, 90% at 3.3 t½, about 97% at 5 t½. A drug with t½ 4 h reaches 90% of Css in about 13 h, whatever the rate.
+      calculate-with-units:
+        title: Infusion rate and loading dose
+        body: |
+          Target Css = 10 mg/L; CL = 4.33 L/h; Vd = 25 L.
+
+          Infusion rate R₀ = Css × CL = 10 × 4.33 = **43.3 mg/h**.
+
+          To reach target immediately, give an **IV loading dose** = Css × Vd = 10 × 25 = **250 mg**, then start the infusion.
+
+          If the infusion is run at 20 mg/h instead: Css = 20/4.33 = 4.6 mg/L.
+      plausibility-check:
+        title: Does it fit the clinic?
+        body: |
+          Doubling the infusion rate **doubles Css** but does not shorten the time to reach it. For drugs with long half-lives (amiodarone, lidocaine in some settings), waiting 5 half-lives is impractical, so a loading dose is used. Check: units of R₀ (mg/h) ÷ CL (L/h) = mg/L ✓.
+    build:
+      title: Infusion design exercise
+      brief: For a given drug, calculate infusion rate and loading dose to reach a target level, predict time to 90% steady state without a loading dose, and plot both scenarios.
+    misconceptions:
+      - Increasing infusion rate makes steady state come sooner
+      - A loading dose changes the final steady-state level
+    evidence:
+      look_for: [calculates R0 and loading dose, explains half-life dependence, checks units]
+
+  - title: One-compartment model after extravascular administration - curve fitting, Wagner-Nelson and Loo-Riegelman
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Plot oral data on semi-log scale
+        body: |
+          After an oral dose, plot log C vs t. The terminal part becomes a straight line (elimination phase, slope −k/2.303). The early rising part reflects absorption. Separating the two gives **ka** (absorption rate constant).
+      estimate:
+        title: The equation and its parts
+        body: |
+          C = [F·Dose·ka / Vd(ka − k)] · (e^(−kt) − e^(−ka·t)).
+
+          tmax = ln(ka/k)/(ka − k). Usually ka > k (absorption faster than elimination). If ka < k ("**flip-flop**" kinetics, e.g. some sustained-release forms), the terminal slope reflects absorption, not elimination.
+      calculate-with-units:
+        title: Method of residuals (feathering)
+        body: |
+          1. Fit the terminal line → k and intercept.
+          2. Back-extrapolate the line to early times.
+          3. **Residual** = extrapolated value − observed value at each early time.
+          4. Plot log residuals vs t → straight line with slope −ka/2.303.
+
+          Example: terminal slope gives k = 0.2 h⁻¹; residual line gives ka = 1.5 h⁻¹ → tmax = ln(7.5)/1.3 = 2.015/1.3 ≈ **1.55 h**.
+
+          **Wagner–Nelson** (one-compartment): fraction absorbed at time t = (Ct + k·AUC₀–t)/(k·AUC₀–∞). **Loo–Riegelman** does the same for two-compartment drugs (needs IV data).
+      plausibility-check:
+        title: Checks
+        body: |
+          The calculated tmax should match the observed peak time. Wagner–Nelson fraction absorbed must rise from 0 to 1 and never exceed 1; a plateau shows when absorption is complete. If residuals are scattered or negative, too few early samples were taken. In BP608P-10 you calculate ka by curve fitting, and in BP608P-8 by the sigma-minus method from urinary data.
+    build:
+      title: Oral data curve-fitting report
+      brief: Analyse given oral plasma data by the method of residuals to find k and ka, apply the Wagner-Nelson method to plot fraction absorbed over time, and check tmax.
+    misconceptions:
+      - The terminal slope always gives the elimination rate
+      - Wagner-Nelson can be used for any drug model
+    evidence:
+      lab: [BP608P-8, BP608P-10]
+      look_for: [performs residual method, applies Wagner-Nelson, recognises flip-flop]
+
+  - title: Non-compartmental analysis - statistical moments, AUC, AUMC, MRT and MAT
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: Two curves from one dataset
+        body: |
+          From plasma data plot two curves: **C vs t** (area = **AUC**, zero moment) and **C·t vs t** (area = **AUMC**, area under the first-moment curve). Non-compartmental analysis (NCA) uses these areas without assuming any compartment model.
+      estimate:
+        title: Key parameters
+        body: |
+          - **MRT** (mean residence time) = AUMC / AUC: the average time a molecule stays in the body.
+          - For IV bolus (one-compartment): MRT = 1/k, so t½ = 0.693 × MRT.
+          - **MAT** (mean absorption time) = MRT_oral − MRT_iv.
+          - For first-order absorption: MAT = 1/ka.
+          - CL = Dose/AUC (IV), Vss = CL × MRT.
+      calculate-with-units:
+        title: Worked MRT
+        body: |
+          IV data: AUC = 115.6 mg·h/L; AUMC = 668 mg·h²/L.
+
+          MRT = 668/115.6 = **5.78 h** → k = 1/5.78 = 0.173 h⁻¹, consistent with t½ 4 h (0.693 × 5.78 = 4.0 h ✓).
+
+          Oral data for the same drug give MRT = 7.0 h → MAT = 7.0 − 5.78 = **1.22 h** → ka ≈ 1/1.22 = 0.82 h⁻¹.
+      plausibility-check:
+        title: Pitfalls
+        body: |
+          AUMC depends heavily on late time points: extrapolation to infinity (C_last·t_last/k + C_last/k²) can be a large fraction. If more than about 20% of AUC is extrapolated, results are unreliable; sample longer. MAT cannot be negative; if it is, check data and models. In BP608P-1 you calculate MRT from given data.
+    build:
+      title: NCA worksheet
+      brief: Calculate AUC, AUMC with extrapolation, MRT, MAT, CL and Vss from given IV and oral data, and judge whether the extrapolated portion is acceptable.
+    misconceptions:
+      - Non-compartmental analysis needs a model to be chosen first
+      - MRT is the same as half-life
+    evidence:
+      lab: [BP608P-1, BP608P-6]
+      look_for: [calculates AUMC and MRT, derives MAT, checks extrapolated percentage]
+
+- n: 4
+  title: Multicompartment models and multiple dosing
+  hours: 9
+  topics:
+  - title: Two-compartment open model after IV bolus and oral administration
+    type: [T5, null]
+    learn:
+      plot-first:
+        title: A bent semi-log line
+        body: |
+          For many drugs, the semi-log IV plot is **not one straight line**: a steep early fall (**α phase**, distribution from central to peripheral compartment) followed by a slower fall (**β phase**, elimination). This is a **two-compartment** model: central (blood, highly perfused organs) and peripheral (muscle, fat).
+      estimate:
+        title: The bi-exponential equation
+        body: |
+          C = A·e^(−αt) + B·e^(−βt), with α > β.
+
+          - **β** gives the terminal half-life (t½β = 0.693/β).
+          - Micro-constants: k12 (central → peripheral), k21 (peripheral → central), k10 (elimination from central).
+          - Example drugs: digoxin, lidocaine, vancomycin, aminoglycosides.
+
+          After oral dosing, there are three exponentials (absorption, distribution, elimination); Loo–Riegelman handles absorption analysis.
+      calculate-with-units:
+        title: Resolving A, α, B and β
+        body: |
+          1. Fit the terminal line → B (intercept) and β (slope × −2.303).
+          2. Subtract the extrapolated β line from early observed values → residuals.
+          3. Fit residuals → A and α.
+
+          Example: B = 5 mg/L, β = 0.1 h⁻¹; residuals give A = 15 mg/L, α = 1.5 h⁻¹. Then C₀ = A + B = 20 mg/L; k10 = (A + B)/(A/α + B/β) = 20/(10 + 50) = **0.333 h⁻¹**; AUC = A/α + B/β = 10 + 50 = **60 mg·h/L**.
+      plausibility-check:
+        title: Clinical meaning
+        body: |
+          Digoxin levels measured too early (during distribution, within 6 hours of a dose) are falsely high relative to the heart's exposure, because the heart is in the slower peripheral compartment. **Sample timing** matters: take digoxin levels at least 6 hours after the dose. Check that α > β and that AUC from the equation matches the trapezoidal AUC.
+    build:
+      title: Two-compartment analysis
+      brief: Resolve given IV data into A, alpha, B and beta by residuals, calculate k10 and AUC, and explain why digoxin level timing matters.
+    misconceptions:
+      - Every drug fits a one-compartment model
+      - The distribution half-life is the drug's elimination half-life
+    evidence:
+      look_for: [recognises biphasic decline, resolves exponentials, links to sampling time]
+
+  - title: Multiple dosing - accumulation, steady state, loading and maintenance doses, and modified-release products
+    type: [T5, T3]
+    learn:
+      plot-first:
+        title: The sawtooth
+        body: |
+          Plot concentrations after repeated oral doses at a fixed interval τ: each dose adds to what remains from the previous dose, so peaks and troughs rise (**accumulation**) until a **steady state** where each dose replaces exactly what is eliminated during τ. The plot looks like a rising sawtooth that levels off after about 5 half-lives.
+      estimate:
+        title: Key relationships
+        body: |
+          - **Accumulation factor**: R = 1/(1 − e^(−kτ)). If τ = t½, R = 2.
+          - **Average steady-state concentration**: Css,avg = F·Dose / (CL·τ).
+          - **Loading dose**: DL = Css × Vd / F.
+          - **Maintenance dose**: DM = Css,avg × CL × τ / F.
+          - Fluctuation falls with shorter τ or modified-release products.
+      calculate-with-units:
+        title: Designing a regimen
+        body: |
+          Target Css,avg = 10 mg/L; CL = 4.33 L/h; Vd = 25 L; F = 0.8; τ = 8 h.
+
+          DM = 10 × 4.33 × 8 / 0.8 = **433 mg every 8 h** (round to a practical strength, e.g. 400 mg).
+          DL = 10 × 25 / 0.8 = **312.5 mg** (e.g. 300 mg).
+          k = 0.173 h⁻¹; R = 1/(1 − e^(−1.386)) = 1/(1 − 0.25) = **1.33**.
+
+          **Modified-release** products: slow, controlled release lowers fluctuation and allows once- or twice-daily dosing; PK goal is a near-constant input rate (zero-order).
+      plausibility-check:
+        title: Real-world checks
+        body: |
+          Check that peak (Cmax,ss) stays below the toxic level and trough (Cmin,ss) above MEC. Missed doses lower levels for several intervals. In renal failure, CL falls: either lower the dose or lengthen τ. A loading dose is useful when half-life is long (digoxin, amiodarone, phenytoin). For a modified-release product, dose dumping (sudden release, e.g. with alcohol) is a safety risk.
+    build:
+      title: Dosage regimen design
+      brief: Design loading and maintenance doses for a given drug and patient, calculate accumulation factor and steady-state peak and trough, plot the multiple-dose profile and adjust for renal impairment.
+    misconceptions:
+      - Taking a double dose speeds up reaching steady state without risk
+      - Modified-release tablets can be crushed safely
+    evidence:
+      lab: [BP608P-11]
+      look_for: [calculates DL DM and R, checks peak and trough, adjusts for clearance change]
+
+- n: 5
+  title: Nonlinear pharmacokinetics and PK software
+  hours: 6
+  topics:
+  - title: Nonlinear pharmacokinetics - causes and Michaelis-Menten parameters
+    type: [T5, T3]
+    learn:
+      plot-first:
+        title: Plot dose against AUC
+        body: |
+          Plot **AUC** or **Css** against **dose**. For linear drugs, it is a straight line through the origin. For nonlinear drugs, the line bends upward (saturable elimination: phenytoin, ethanol, high-dose aspirin) or downward (saturable absorption or protein binding: riboflavin, high-dose amoxicillin, valproate).
+      estimate:
+        title: Causes of nonlinearity
+        body: |
+          - **Absorption**: saturable carriers, solubility limits.
+          - **Distribution**: saturable protein or tissue binding.
+          - **Metabolism**: enzyme saturation (phenytoin, ethanol, theophylline at high levels), enzyme induction (carbamazepine autoinduction).
+          - **Excretion**: saturable tubular secretion or reabsorption.
+
+          **Michaelis–Menten**: rate of elimination = Vmax·C/(Km + C). When C << Km → first-order; when C >> Km → zero-order (constant amount per hour).
+      calculate-with-units:
+        title: Phenytoin dosing
+        body: |
+          At steady state, dosing rate R = Vmax·Css/(Km + Css) → **Css = Km·R/(Vmax − R)**.
+
+          Patient: Vmax = 500 mg/day, Km = 4 mg/L.
+          - R = 300 mg/day → Css = 4 × 300/200 = **6 mg/L** (below range).
+          - R = 400 mg/day → Css = 4 × 400/100 = **16 mg/L** (in range 10–20).
+          - R = 450 mg/day → Css = 4 × 450/50 = **36 mg/L** (toxic).
+
+          A 12.5% dose increase from 400 to 450 more than doubles the level.
+      plausibility-check:
+        title: Estimating Vmax and Km
+        body: |
+          From two steady-state dose/level pairs, use the **direct linear plot** or rearranged equation R = Vmax − Km·(R/Css): plot R against R/Css → slope = −Km, intercept = Vmax.
+
+          Check: Vmax must be larger than any dose that gave a steady level; Km is typically 1–15 mg/L for phenytoin. If Css does not stabilise, the dose may exceed Vmax. Increase phenytoin doses in small steps (e.g. 25–50 mg/day) with level monitoring.
+    build:
+      title: Phenytoin dose adjustment case
+      brief: From two dose-level pairs estimate Vmax and Km graphically, predict Css for three new doses, and recommend a safe dose increase with monitoring.
+    misconceptions:
+      - Doubling any drug's dose doubles its blood level
+      - Michaelis-Menten drugs are always zero-order
+    evidence:
+      look_for: [recognises nonlinear plot, applies Michaelis-Menten, recommends small increments]
+
+  - title: Pharmacokinetic software and in-silico methods
+    type: [T10, T5]
+    learn:
+      run:
+        title: Software does the curve fitting
+        body: |
+          PK software fits models to data and calculates parameters quickly and consistently. Options include **Phoenix WinNonlin** (industry standard), **PKSolver** (free Excel add-in), **R packages** (PKNCA, nlmixr2), **Monolix**, **NONMEM** (population PK), **Simcyp** and **GastroPlus** (physiologically based PK, PBPK), and PCI-recommended simulation software.
+
+          Run an NCA on a given dataset in PKSolver: enter time and concentration, dose, route; get AUC, Cmax, tmax, t½, CL, Vd, MRT.
+      modify:
+        title: Change one thing
+        body: |
+          Re-run the same data while changing one setting at a time:
+          - Linear versus log-linear trapezoidal AUC.
+          - Number of terminal points used for λz (elimination constant).
+          - One- versus two-compartment model.
+
+          Compare results with your hand calculations from earlier topics. Note which parameters are sensitive to each choice.
+      own-data:
+        title: Your own simulation
+        body: |
+          Use the fitted parameters to **simulate** a multiple-dose regimen: e.g. 400 mg every 8 h vs 600 mg every 12 h. Plot steady-state profiles, read Cmax,ss and Cmin,ss, and decide which regimen keeps levels inside the therapeutic window. In BP608P-11 you calculate PK parameters with in-silico methods.
+      interpret:
+        title: Garbage in, garbage out
+        body: |
+          Software will fit any model to any data. Check **goodness of fit**: residual plots (random scatter), R², AIC (lower is better for model comparison), coefficient of variation of parameters. Ask if parameters make physiological sense (Vd > plasma volume, F ≤ 1). PBPK and population models need validated input data; predictions outside tested ranges are uncertain.
+    build:
+      title: Software versus hand calculation report
+      brief: Analyse one dataset by hand and with PK software, compare parameters, test sensitivity to AUC method and terminal points, and simulate two dosing regimens.
+    misconceptions:
+      - Software output is always correct
+      - The model with the most parameters is always best
+    evidence:
+      lab: [BP608P-11]
+      look_for: [compares software with hand results, tests sensitivity, checks goodness of fit]

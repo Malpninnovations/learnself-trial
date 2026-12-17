@@ -1,0 +1,793 @@
+# BP308T Pharmaceutical Microbiology (PCI 2026, Sem III). DRAFT for faculty review.
+# Pharmacopoeial and GMP limits change between editions; use the current IP, Schedule M and the laboratory's SOPs.
+code: BP308T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Microorganisms and their role in the pharmaceutical industry
+  hours: 9
+  topics:
+  - title: Fundamentals of microbiology - microorganisms and medicines
+    type: [T6, null]
+    learn:
+      observe-describe:
+        title: The microbial world
+        body: |
+          | Group | Size (typical) | Features | Pharmacy relevance |
+          |---|---|---|---|
+          | **Bacteria** | 0.5–5 µm | Prokaryotes; cell wall; some form **spores** | Infections, contaminants, antibiotic producers (*Streptomyces*), vaccines |
+          | **Fungi** (yeasts, moulds) | 3–10 µm (yeasts) | Eukaryotes; chitin walls | Spoilage, antibiotic producers (*Penicillium*), fermentation (yeast) |
+          | **Viruses** | 20–300 nm | Need host cells; DNA or RNA | Infections, vaccines, gene therapy vectors |
+          | **Protozoa** | 10–100 µm | Single-celled eukaryotes | Malaria, amoebiasis |
+
+          Microorganisms are both **sources of medicines** (antibiotics, enzymes, insulin by recombinant bacteria, vaccines) and **threats** to medicines (contamination and spoilage).
+      compare-lookalikes:
+        title: Shapes and arrangements
+        body: |
+          Bacterial shapes: **cocci** (spheres), **bacilli** (rods), **spirilla** and **spirochaetes** (spirals), **vibrios** (comma-shaped).
+
+          Arrangements of cocci help identification: chains (**streptococci**), clusters (**staphylococci**), pairs (**diplococci**, such as *Neisseria* and pneumococci).
+
+          Spores (in *Bacillus* and *Clostridium*) are the most resistant life forms: they survive boiling, drying and many disinfectants, which is why sterilisation methods are designed to kill them.
+      identify-by-key:
+        title: A simple identification route
+        body: |
+          Identification usually proceeds: **colony appearance** on media → **microscopy** (shape, arrangement) → **staining** (Gram, acid-fast) → **biochemical tests** (catalase, oxidase, sugar fermentation, IMViC) → confirmation (automated systems, MALDI-TOF mass spectrometry, PCR).
+
+          Each step narrows the possibilities, like a dichotomous key in pharmacognosy.
+      confirm-test:
+        title: Why pharmacists need microbiology
+        body: |
+          Pharmacists make sterile and non-sterile medicines, choose preservatives, store vaccines in the cold chain, advise on antibiotics, and fight antimicrobial resistance through stewardship.
+
+          List three microorganisms that are harmful contaminants in pharmaceutical products (for example *Pseudomonas aeruginosa* in eye drops, *Burkholderia cepacia* in liquids, *Aspergillus* moulds in damp raw materials) and the kind of product each threatens.
+    build:
+      title: Microbes in medicine chart
+      brief: Make a chart of bacteria, fungi, viruses and protozoa with size, structure, one medicine each produces or is used against, and one contamination risk each poses.
+    misconceptions:
+      - All microorganisms are harmful
+      - Boiling kills every microorganism
+    evidence:
+      look_for: [compares microbial groups, names spore resistance, links microbes to products]
+
+  - title: Microbial cultivation, isolation and enumeration
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Growing microbes to study them
+        body: |
+          To identify or count microorganisms, they must be **grown** on suitable **culture media** under suitable conditions (temperature, oxygen, time).
+
+          **Media types**: **general** (nutrient agar, soybean-casein digest agar), **enriched** (blood agar), **selective** (MacConkey agar suppresses Gram-positives), **differential** (MacConkey shows lactose fermenters as pink colonies), **Sabouraud dextrose agar** for fungi. Liquid media are **broths**.
+
+          Limit: only microbes that grow in your chosen conditions are seen; many environmental organisms do not grow on standard media.
+      choose-method:
+        title: Isolation techniques
+        body: |
+          - **Streak plate**: spread a loopful across the plate in sections to obtain single colonies (a **pure culture** comes from one colony).
+          - **Pour plate**: mix diluted sample with molten, cooled agar; colonies grow throughout.
+          - **Spread plate**: spread a measured volume on the surface with a sterile spreader.
+
+          The **bacterial growth curve** in broth: **lag** (adaptation), **log (exponential)** growth, **stationary** phase, **death** phase.
+      replicate:
+        title: Counting viable microbes
+        body: |
+          A **viable count** counts colony-forming units (CFU). Make **serial tenfold dilutions**, plate known volumes, incubate, and count plates with about 30–300 colonies (or the range in your SOP).
+
+          Example: 120 colonies on a plate from the 10⁻⁴ dilution, 0.1 mL plated:
+          CFU/mL = 120 ÷ (0.1 × 10⁻⁴) = **1.2 × 10⁷ CFU/mL**.
+
+          Plate in duplicate and work aseptically near a flame or in a laminar airflow cabinet.
+      interpret:
+        title: What counts mean
+        body: |
+          A viable count reflects only living, culturable cells that form separate colonies; clumps count as one CFU. **Total counts** (haemocytometer, turbidity) include dead cells.
+
+          Report the result with units, dilution, volume plated and incubation conditions. Results within about 0.3 log of each other in duplicate plates are usually acceptable.
+      judge-and-investigate:
+        title: Surprising results
+        body: |
+          - Colonies on the negative control (sterile diluent) → contamination in media, diluent or technique: results invalid.
+          - Duplicate plates differ tenfold → pipetting or mixing error.
+          - Spreading colonies cover the plate → use drier plates or a different medium.
+
+          Record the deviation, find the cause, and repeat.
+    build:
+      title: Viable count record
+      brief: Perform a serial dilution and plate count on a dummy sample, calculate CFU per mL with all steps, include controls, and comment on the reliability of the count.
+    misconceptions:
+      - Each colony always comes from exactly one cell
+      - All microorganisms grow on nutrient agar
+    evidence:
+      look_for: [calculates CFU with dilution factor, uses controls, interprets limits]
+
+  - title: Microscopes - compound and electron microscopy
+    type: [T6, null]
+    learn:
+      observe-describe:
+        title: Seeing the very small
+        body: |
+          **Compound light microscope**: objective and eyepiece lenses magnify (total = objective × eyepiece; 100× oil immersion × 10× eyepiece = **1000×**). **Resolution** (the smallest distance at which two points can be seen as separate) is limited by light's wavelength to about **0.2 µm**. **Oil immersion** with the 100× objective increases the numerical aperture and resolution.
+
+          Variants: **dark-field** (spirochaetes), **phase-contrast** (living, unstained cells), **fluorescence** (labelled antibodies, TB auramine stain).
+      compare-lookalikes:
+        title: Light versus electron microscopes
+        body: |
+          | | Light microscope | Electron microscope |
+          |---|---|---|
+          | Illumination | Visible light | Electron beam |
+          | Resolution | about 0.2 µm | far better (down to nanometres or less) |
+          | Specimens | Living or stained | Fixed, in vacuum |
+          | Use | Bacteria, fungi, cells | Viruses, internal cell structures |
+
+          **Transmission EM (TEM)**: electrons pass through thin sections: internal structure. **Scanning EM (SEM)**: electrons scan the surface: 3D surface images (also used to examine microcapsules and tablet surfaces).
+      identify-by-key:
+        title: Using the oil immersion objective
+        body: |
+          1. Focus with low power (10×), then high dry (40×).
+          2. Rotate the objective aside, place a drop of immersion oil on the stained smear.
+          3. Swing in the 100× objective so it touches the oil; focus with the **fine** adjustment only.
+          4. After use, wipe oil from the lens with lens paper.
+
+          Practise identifying cocci in chains and clusters and bacilli on prepared slides.
+      confirm-test:
+        title: Care of the microscope
+        body: |
+          Carry with both hands, keep covered, clean lenses only with lens paper and appropriate cleaner, never use the coarse focus with the 100× objective (it can crack the slide and lens).
+
+          Check: if you see nothing at 1000×, confirm that oil is present, the condenser is raised and the diaphragm opened enough.
+    build:
+      title: Microscopy practical guide
+      brief: Write an illustrated step-by-step guide to oil immersion microscopy, including magnification calculation, common mistakes, and a comparison table of light, TEM and SEM.
+    misconceptions:
+      - Higher magnification always means better resolution
+      - Viruses can be seen with a light microscope
+    evidence:
+      look_for: [calculates magnification, explains resolution limit, uses oil immersion correctly]
+
+  - title: Identification of bacteria - staining techniques and IMViC tests
+    type: [T6, T7]
+    learn:
+      observe-describe:
+        title: Staining shows what plain cells hide
+        body: |
+          - **Simple stain** (methylene blue): shows shape and arrangement.
+          - **Gram stain**: crystal violet (primary stain) → **iodine** (mordant) → **alcohol or acetone** (decolouriser) → **safranin** (counterstain).
+            - **Gram-positive**: thick peptidoglycan retains crystal violet → **purple** (*Staphylococcus*, *Streptococcus*, *Bacillus*).
+            - **Gram-negative**: thin peptidoglycan and outer membrane; decolourised, takes safranin → **pink/red** (*E. coli*, *Pseudomonas*, *Salmonella*).
+          - **Acid-fast (Ziehl-Neelsen)**: carbol fuchsin with heat → acid-alcohol decolouriser → methylene blue. **Mycobacteria** (waxy **mycolic acid** walls) stay **red**; others blue.
+      compare-lookalikes:
+        title: Why Gram status matters
+        body: |
+          Gram-negative bacteria's outer membrane blocks many antibiotics (penicillin G, vancomycin) and contains **endotoxin** (lipopolysaccharide), which causes fever if present in injections, even after the bacteria are killed.
+
+          The first Gram stain report from a blood culture often guides the doctor's first choice of antibiotic, before culture results arrive.
+      identify-by-key:
+        title: IMViC tests for enteric bacteria
+        body: |
+          | Test | Detects | Positive result |
+          |---|---|---|
+          | **I**ndole | Tryptophan broken to indole | Red ring with Kovac's reagent |
+          | **M**ethyl red | Mixed acid fermentation (pH below about 4.4) | Red |
+          | **V**oges-Proskauer | Acetoin production | Red with α-naphthol and KOH |
+          | **C**itrate | Uses citrate as sole carbon source | Simmons citrate agar turns blue |
+
+          ***E. coli***: **+ + − −**. ***Enterobacter / Klebsiella***: **− − + +**. This separates faecal *E. coli* (a key pharmacopoeial objectionable organism) from environmental relatives.
+      confirm-test:
+        title: Common staining errors
+        body: |
+          - **Over-decolourising** makes Gram-positives look negative; under-decolourising does the reverse.
+          - Old cultures (stationary phase) can stain Gram-variable.
+          - Thick smears trap stain.
+
+          Always stain a **known Gram-positive and Gram-negative control** alongside your sample. If controls fail, the sample result is invalid.
+    build:
+      title: Identification flowchart
+      brief: Create a flowchart from Gram stain and shape to IMViC and other simple tests that separates five common pharmacopoeial organisms, and record your own Gram stain results with controls.
+    misconceptions:
+      - Gram-negative bacteria have no cell wall
+      - IMViC tests identify all bacteria
+    evidence:
+      look_for: [orders Gram stain steps, interprets IMViC pattern, uses staining controls]
+
+  - title: Antibiotics produced by microorganisms - streptomycin and cephalosporins
+    type: [T4, T1]
+    learn:
+      patient-need:
+        title: Medicines grown by microbes
+        body: |
+          Many antibiotics are made by **fermentation**: microorganisms produce them as secondary metabolites. Two classics:
+
+          - **Streptomycin**: from *Streptomyces griseus* (discovered 1943); the first effective drug against **tuberculosis**; an aminoglycoside.
+          - **Cephalosporin C**: from the mould *Acremonium chrysogenum* (formerly *Cephalosporium acremonium*), discovered in Sardinia in 1945; the starting point for most cephalosporins.
+      design-with-reasons:
+        title: Production of streptomycin
+        body: |
+          1. **Inoculum development**: spores → shake flasks → seed fermenter.
+          2. **Production**: submerged **aerobic** fermentation in a medium with soybean meal, glucose and salts, at about 28 °C with strong aeration, for several days.
+          3. **Recovery**: remove mycelium by filtration; streptomycin (a basic, water-soluble molecule) is adsorbed on **activated charcoal** or a **cation-exchange resin**, eluted with acid, concentrated and precipitated.
+          4. **Purification** and sterile processing for injection.
+      make:
+        title: Production of cephalosporins
+        body: |
+          *A. chrysogenum* is grown by fed-batch fermentation to produce **cephalosporin C**, which itself is weak. It is chemically or enzymatically converted to **7-aminocephalosporanic acid (7-ACA)**, the core nucleus.
+
+          New side chains are attached to 7-ACA to make **semi-synthetic cephalosporins** with improved spectrum and stability: cefalexin, cefuroxime, ceftriaxone, cefepime (the "generations").
+      test:
+        title: Quality and uses
+        body: |
+          Fermentation products are tested for **potency** (microbial assay or HPLC), related substances, **bacterial endotoxins** (for injections), sterility, and residual solvents.
+
+          **Uses**: streptomycin is now mostly a second-line TB drug (risk of **ototoxicity** and nephrotoxicity); cephalosporins are among the most widely used antibiotics for respiratory, urinary, skin and surgical infections.
+      fix:
+        title: Improving yield and supply
+        body: |
+          - Strain improvement (mutation, selection, genetic engineering) has raised antibiotic yields many-fold since discovery.
+          - Contamination of a fermenter ruins a batch: sterile media, sterile air, steam-sterilisable equipment.
+          - India is a major producer of antibiotic intermediates; supply depends on fermentation capacity, an issue the government has addressed through production-linked incentive schemes.
+    build:
+      title: Antibiotic production flowsheet
+      brief: Draw production flowsheets for streptomycin and a semi-synthetic cephalosporin from inoculum to final product, marking the key control points and quality tests.
+    misconceptions:
+      - All cephalosporins are produced directly by fermentation
+      - Fermentation products need no endotoxin testing
+    evidence:
+      look_for: [orders fermentation and recovery steps, explains 7-ACA route]
+
+- n: 2
+  title: Evaluation and control of microbiological contamination
+  hours: 9
+  topics:
+  - title: Sources of contamination and their control in manufacture
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: Where do contaminants come from?
+        body: |
+          | Source | Examples |
+          |---|---|
+          | **Personnel** | Skin scales, hair, breath: the largest source in clean areas |
+          | **Air** | Dust, droplets, mould spores |
+          | **Water** | *Pseudomonas*, other Gram-negatives, biofilms in pipes |
+          | **Raw materials** | Natural products (starches, gums, herbal powders, gelatin) carry spores and moulds |
+          | **Equipment** | Residues, dead legs, poorly cleaned parts |
+          | **Packaging** | Dusty cartons, contaminated closures |
+          | **Facility** | Damp walls, drains, poor surfaces |
+      choose-method:
+        title: Controls for non-sterile and sterile products
+        body: |
+          **Non-sterile products** (tablets, syrups, creams) must meet **microbial limits** and be free of specified objectionable organisms: control raw materials, water, hygiene, cleaning, and preservatives in liquids.
+
+          **Sterile products** need much tighter control: **HEPA-filtered** air with pressure cascades, **classified clean areas**, gowning, validated cleaning and disinfection, Water for Injections, sterilised components, and **aseptic technique** or **terminal sterilisation**. India's **revised Schedule M** (GMP) sets these requirements.
+      replicate:
+        title: Environmental monitoring
+        body: |
+          Routine monitoring tells you whether controls work:
+
+          - **Settle plates** (passive air), **active air samplers** (volumetric).
+          - **Contact (RODAC) plates** and swabs for surfaces.
+          - **Glove and gown prints** for operators.
+          - **Particle counts** and pressure differentials.
+          - Water sampling at points of use.
+
+          Sample the same locations at a defined frequency, and trend the results.
+      interpret:
+        title: Alert and action levels
+        body: |
+          Monitoring uses **alert levels** (early warning: investigate trends) and **action levels** (exceeded: investigate and take corrective action). A single count in a Grade A zone is significant; a gradual rise in a Grade D corridor suggests cleaning or traffic problems.
+
+          Identify recovered organisms: skin flora point to people, spore-formers to dust or materials, Gram-negatives to water.
+      judge-and-investigate:
+        title: Investigating an excursion
+        body: |
+          A Grade B settle plate shows 12 CFU (above its action level). Investigate: which operators were present, what interventions occurred, door openings, HVAC performance, recent cleaning records, organism identity.
+
+          Assess impact on batches filled during that period, fix the cause (retraining, cleaning, maintenance), and document a CAPA (corrective and preventive action).
+    build:
+      title: Contamination control map
+      brief: For a syrup line and an injection filling line, map the contamination sources, the control for each, and the monitoring method with an alert or action response.
+    misconceptions:
+      - Air is the main source of contamination in clean rooms
+      - Non-sterile products need no microbial control
+    evidence:
+      look_for: [ranks sources, matches controls, interprets monitoring excursions]
+
+  - title: Microbial spoilage of pharmaceuticals and factors affecting it
+    type: [T6, T4]
+    learn:
+      observe-describe:
+        title: Signs of spoilage
+        body: |
+          Microbial growth in a product may show as:
+
+          - **Turbidity**, sediment or **films** in clear liquids.
+          - **Gas** (swollen containers, bubbles), off-odours.
+          - **Colour change** or fading; **pH** change.
+          - **Cracking of emulsions**, loss of viscosity in gels (microbes digest gums and cellulose derivatives).
+          - Visible **mould** growth on creams, syrups and tablets stored in damp conditions.
+
+          Some contamination shows **no visible sign** but can still infect patients (contaminated eye drops causing serious eye infections).
+      compare-lookalikes:
+        title: Spoilage or chemical change?
+        body: |
+          A syrup turning cloudy may be microbial growth or crystallisation of sugar; a cream separating may be microbial attack or a physical instability (BP206T). To tell them apart: microscopy (cells, hyphae), culture of a sample, smell (fermentation) and gas formation.
+
+          Treat any suspect product as contaminated until proven otherwise.
+      identify-by-key:
+        title: Factors that favour spoilage
+        body: |
+          - **Water activity (aw)**: most bacteria need aw above about 0.9, many moulds grow down to about 0.7–0.8. High sugar (simple syrup) lowers aw and resists bacteria.
+          - **pH**: bacteria prefer near neutral; fungi tolerate acid.
+          - **Temperature** of storage.
+          - **Nutrients**: natural gums, sugars, proteins feed microbes.
+          - **Oxygen** (redox potential).
+          - **Inoculum size** and type, **preservative** level and availability, **packaging** (multi-dose containers opened repeatedly).
+      confirm-test:
+        title: Design against spoilage
+        body: |
+          - Add an effective **preservative** at the right pH (benzoic acid works only at acidic pH).
+          - Reduce aw (sugar, glycerin, sorbitol), choose single-dose packs where possible.
+          - Avoid natural raw materials with high bioburden, or treat them.
+          - Store as labelled (cool, dry), and give patients clear in-use shelf-life instructions ("discard 28 days after opening" for eye drops).
+          - Confirm with a **preservative efficacy (challenge) test** (Unit III).
+    build:
+      title: Spoilage risk assessment
+      brief: Assess spoilage risk for four products (oral suspension, cream, eye drops, herbal powder) using water activity, pH, nutrients and packaging, and propose controls and in-use instructions.
+    misconceptions:
+      - A product that looks normal cannot be contaminated
+      - High sugar syrups resist all microorganisms
+    evidence:
+      look_for: [lists spoilage signs, applies aw and pH, proposes controls]
+
+  - title: Introduction to fermentation and fermenters
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Microbes as factories
+        body: |
+          **Industrial fermentation** uses microorganisms or cells to make products: antibiotics, vitamins (B12, riboflavin), amino acids, enzymes, organic acids (citric acid), **recombinant proteins** (insulin, vaccines, monoclonal antibodies), ethanol.
+      design-with-reasons:
+        title: Types of fermentation
+        body: |
+          - **Batch**: all nutrients added at the start; run to completion.
+          - **Fed-batch**: nutrients added gradually; avoids overflow metabolism; common for antibiotics and recombinant proteins.
+          - **Continuous**: medium added and broth removed at the same rate; steady state.
+          - **Aerobic** (most antibiotics) or **anaerobic** (some solvents, ethanol by yeast).
+          - **Submerged** (in liquid) or **solid-state** (on moist solids, used for some enzymes).
+      make:
+        title: Parts of a stirred-tank fermenter
+        body: |
+          - Stainless steel **vessel** with a cooling/heating **jacket**.
+          - **Impeller** (agitator) and **baffles** for mixing.
+          - **Sparger** delivering **sterile air** (through filters).
+          - Probes for **temperature**, **pH**, **dissolved oxygen (DO)**, **foam**.
+          - Ports for sterile addition of nutrients, acid/base, **antifoam**, and sampling.
+          - **Steam-in-place (SIP)** sterilisation and **clean-in-place (CIP)**.
+      test:
+        title: Monitoring a run
+        body: |
+          Track: biomass, substrate, product concentration, pH, DO, temperature, foam and sterility (check samples for contaminants).
+
+          Example: dissolved oxygen falling to near zero during the log phase means oxygen demand exceeds supply: increase agitation or airflow, or enrich air with oxygen.
+      fix:
+        title: Common problems
+        body: |
+          - **Contamination** (a fast-growing invader) → check sterilisation records, seals, air filter integrity.
+          - **Foaming** → antifoam, mechanical foam breaker.
+          - Low yield → nutrient limitation, wrong pH or temperature, strain degeneration.
+          - Heat build-up → better cooling.
+
+          After fermentation, **downstream processing** (separation, purification) often costs more than the fermentation itself.
+    build:
+      title: Fermenter diagram and run log
+      brief: Draw a labelled stirred-tank fermenter with all control loops, and fill in a dummy run log showing how you would respond to falling dissolved oxygen and foaming.
+    misconceptions:
+      - Fermentation means only alcohol production
+      - Any contamination in a fermenter can be corrected without losing the batch
+    evidence:
+      look_for: [names fermenter parts and controls, separates batch and fed-batch]
+
+- n: 3
+  title: Microbial control and evaluation
+  hours: 9
+  topics:
+  - title: Aseptic area design, laminar flow equipment, clean area classification and biosafety levels
+    type: [T9, T4]
+    learn:
+      rule-and-reason:
+        title: Clean area grades
+        body: |
+          Sterile products made by aseptic processing are filled in **classified clean areas**. Indian GMP (revised **Schedule M**) and EU GMP use **grades A–D**, linked to **ISO 14644** classes:
+
+          | Grade | Use | ISO class (at rest / in operation) |
+          |---|---|---|
+          | **A** | Critical zone: open sterile product, filling | ISO 5 / ISO 5 |
+          | **B** | Background to Grade A | ISO 5 / ISO 7 |
+          | **C** | Less critical steps (solution preparation) | ISO 7 / ISO 8 |
+          | **D** | Handling components after washing | ISO 8 / not defined |
+
+          ISO 5 allows at most **3520 particles ≥ 0.5 µm per m³**. Reason: fewer particles mean fewer microbe-carrying particles reaching the product.
+      scenario-judgement:
+        title: Design decisions
+        body: |
+          Decide and justify:
+
+          1. Where should vials be filled and stoppered? (Grade A, with Grade B background, or an isolator.)
+          2. Which way should air flow between Grade B and Grade C rooms? (From B to C: the cleaner room at higher pressure, typically 10–15 Pa difference.)
+          3. Can operators wear normal lab coats in Grade B? (No: sterile one-piece suits, hoods, masks, goggles, sterile gloves and boots.)
+          4. Where are sinks and drains allowed? (Not in Grade A or B areas.)
+      mock-audit:
+        title: Laminar flow and biosafety cabinets
+        body: |
+          - **Laminar (unidirectional) airflow units** blow HEPA-filtered air in parallel streams (vertical or horizontal) at roughly 0.45 m/s over the work zone. They protect the **product**, not the operator.
+          - **Biological safety cabinets**: **Class I** (protects operator and environment), **Class II** (protects product, operator and environment: standard for cell culture and handling pathogens), **Class III** (sealed glove box).
+          - **HEPA filters** retain at least 99.95–99.995% of the most penetrating particle size (classes H13–H14).
+          - **Biosafety levels** BSL-1 to BSL-4 match laboratory controls to organism risk (BSL-3 for airborne pathogens such as *M. tuberculosis*; BSL-4 for viruses such as Ebola).
+
+          Audit your microbiology lab's LAF unit: filter certification date, airflow check, cleaning record, and correct user technique.
+    build:
+      title: Aseptic suite layout
+      brief: Draw a layout for a small injection filling suite with grades, airlocks, pressure cascade, personnel and material flow, and the type of airflow equipment in each zone.
+    misconceptions:
+      - A laminar flow bench protects the operator from pathogens
+      - Any clean room is suitable for open sterile filling
+    evidence:
+      look_for: [matches grade to activity, sets pressure cascade, distinguishes LAF from BSC]
+
+  - title: Disinfectants, antiseptics and preservatives - action and evaluation
+    type: [T7, T4]
+    learn:
+      question-and-limit:
+        title: Three related but different uses
+        body: |
+          - **Disinfectant**: kills or removes microbes on **non-living** surfaces and objects.
+          - **Antiseptic**: used on **living tissue** (skin, wounds); must be safe for tissue.
+          - **Preservative**: added to a **product** to prevent growth of microbes introduced during use or manufacture.
+
+          | Class | Examples |
+          |---|---|
+          | Alcohols | 70% ethanol or isopropanol |
+          | Aldehydes | Glutaraldehyde 2% |
+          | Halogens | Sodium hypochlorite, povidone-iodine |
+          | Phenolics | Chloroxylenol, cresol |
+          | Quaternary ammonium | Benzalkonium chloride, cetrimide |
+          | Biguanides | Chlorhexidine |
+          | Peroxygens | Hydrogen peroxide, peracetic acid |
+          | Preservatives | Parabens, benzalkonium chloride, phenoxyethanol, benzyl alcohol, sorbic and benzoic acids |
+      choose-method:
+        title: Factors affecting activity
+        body: |
+          - **Concentration**: each agent has a **concentration exponent**; for phenol it is about 6, so halving the concentration reduces activity about 64-fold. 70% alcohol works better than 95% (water helps protein denaturation).
+          - **Contact time** and **temperature**.
+          - **pH** (benzoic acid and sorbic acid work only in acid, as the un-ionised form).
+          - **Organic matter** (blood, pus) inactivates many agents, especially hypochlorite and quaternary ammonium compounds.
+          - **Organism type**: resistance roughly **spores > mycobacteria > non-enveloped viruses > fungi > vegetative bacteria > enveloped viruses**.
+          - **Biofilms** greatly increase resistance.
+          - **Incompatibilities**: quaternary ammonium compounds with soaps and anionic agents; preservatives binding to rubber, plastics or surfactant micelles.
+      replicate:
+        title: Evaluating antimicrobial activity
+        body: |
+          - **Phenol coefficient** (Rideal-Walker, Chick-Martin): compares a disinfectant with phenol; Chick-Martin includes organic matter.
+          - **Kelsey-Sykes capacity test**: repeated additions of bacteria, showing whether the disinfectant keeps working under load.
+          - **Suspension tests** (log reduction in a set contact time) and surface tests.
+          - **Preservative efficacy (challenge) test** (IP): inoculate the product with *S. aureus*, *P. aeruginosa*, *E. coli*, *C. albicans* and *A. brasiliensis*; count survivors at set times (for example 7, 14 and 28 days) and compare log reductions with the criteria for that product type.
+      interpret:
+        title: Reading a challenge test
+        body: |
+          A preserved oral syrup inoculated at 10⁶ CFU/mL shows *P. aeruginosa* at 10³ CFU/mL at 14 days and 10² at 28 days: a 3-log reduction at 14 days and no increase afterwards. Compare with the IP criteria for oral products to decide pass or fail.
+
+          A **log reduction** of 3 means 99.9% killed: always express results as log reductions, not percentages alone.
+      judge-and-investigate:
+        title: When a preservative fails
+        body: |
+          Possible causes: pH drifted out of the effective range, preservative bound to a surfactant or packaging, concentration too low, resistant organism, or high bioburden from raw materials.
+
+          Fix and re-test: adjust pH, increase or change preservative, use a combination (parabens with phenoxyethanol), or move to single-dose packaging.
+    build:
+      title: Disinfectant and preservative selection
+      brief: Choose a disinfectant for three surfaces and a preservative for three products, justify each using spectrum, pH, organic load and compatibility, and describe how you would prove effectiveness.
+    misconceptions:
+      - Stronger alcohol (95%) disinfects better than 70%
+      - A preservative works the same at any pH
+    evidence:
+      look_for: [separates antiseptic, disinfectant and preservative, applies factors, reads log reductions]
+
+- n: 4
+  title: Sterilisation procedures, assurance and evaluation
+  hours: 9
+  topics:
+  - title: Methods of sterilisation and advanced technologies
+    type: [T4, T9]
+    learn:
+      patient-need:
+        title: Sterile means no viable microbes
+        body: |
+          **Sterility** is the absence of all viable microorganisms, including spores. Injections, eye preparations, implants and surgical dressings must be sterile, because contamination can cause serious infection.
+
+          **Terminal sterilisation** (in the final container) is preferred because it gives the highest assurance; **aseptic processing** (sterile-filtered product filled aseptically) is used only when the product cannot survive terminal methods.
+      design-with-reasons:
+        title: Choosing the method
+        body: |
+          | Method | Typical conditions | Used for |
+          |---|---|---|
+          | **Moist heat (autoclave)** | **121 °C for 15 min** (or 134 °C for 3 min) | Aqueous injections, media, instruments, gowns |
+          | **Dry heat** | **160 °C for 2 h** (170 °C 1 h; 180 °C 30 min); **depyrogenation** at about 250 °C | Glassware, metal, oils, powders |
+          | **Filtration** | **0.22 µm** sterilising-grade membranes | Heat-sensitive solutions |
+          | **Ethylene oxide gas** | Controlled humidity and temperature, then aeration | Heat-sensitive devices, plastics (toxic, carcinogenic residues) |
+          | **Radiation** | Gamma (cobalt-60), typically **25 kGy**; electron beam | Disposable syringes, sutures, some packaging |
+          | **Vaporised hydrogen peroxide** | Low-temperature gas | Isolators, surfaces, some devices |
+          | **UV light** | Surface only, poor penetration | Air and surfaces (supplementary) |
+      make:
+        title: Running an autoclave cycle
+        body: |
+          1. Load items so steam can reach every surface (no tight packing; containers loosely closed where appropriate).
+          2. Remove air (pre-vacuum pulses or gravity displacement): trapped air stops steam reaching surfaces.
+          3. Hold at temperature for the validated time.
+          4. Exhaust and dry; cool liquids slowly to avoid boiling over.
+
+          Include a **chemical indicator** in each load and a **biological indicator** as scheduled. Record time, temperature and pressure.
+      test:
+        title: Advances
+        body: |
+          Newer technologies: **electron-beam** and **X-ray** sterilisation (fast, no radioactive source), **low-temperature plasma** and **VHP** for sensitive devices, **nitrogen dioxide** gas, and **isolator** technology that combines barrier systems with automated decontamination, reducing reliance on human aseptic technique.
+
+          Each must still be validated for the specific product and load.
+      fix:
+        title: Choosing when the first choice fails
+        body: |
+          - Drug degrades at 121 °C → try lower-temperature, longer cycles with validated F₀, or sterile filtration with aseptic filling.
+          - Oily injection (steam cannot penetrate oil) → dry heat.
+          - Plastic device melts → ethylene oxide, radiation or VHP.
+          - Radiation discolours or degrades a polymer → choose another material or method.
+    build:
+      title: Sterilisation method decision tree
+      brief: Build a decision tree that selects a sterilisation method for ten items (from aqueous injection to plastic catheter and oily injection), with conditions and the indicator used for each.
+    misconceptions:
+      - Boiling water is enough to sterilise injections
+      - Filtration and terminal sterilisation give the same assurance
+    evidence:
+      look_for: [matches method to material, states standard conditions, explains air removal]
+
+  - title: Sterility assurance - D-value, Z-value, F0, indicators, bioburden, growth modelling and static versus cidal tests
+    type: [T5, T7]
+    learn:
+      estimate:
+        title: How sure is "sterile"?
+        body: |
+          Microbial death under sterilisation is **logarithmic**: in each equal time interval, the same **fraction** dies. So sterility is expressed as a probability: the **sterility assurance level (SAL)** for sterile products is usually **10⁻⁶** (no more than one non-sterile unit in a million).
+
+          Estimate: if 100 spores are present and each minute at 121 °C kills 90%, how many minutes until the expected survivors fall to one in a million?
+      calculate-with-units:
+        title: D, Z and F₀
+        body: |
+          - **D-value**: time at a stated temperature to reduce the population by **90% (one log)**.
+          - **Z-value**: temperature change needed to change the D-value tenfold (often about **10 °C** for spores in steam).
+          - **F₀**: equivalent minutes at **121.1 °C** (z = 10 °C) delivered by a cycle.
+
+          Example: bioburden 10² spores, D₁₂₁ = 1.5 min, target SAL 10⁻⁶ → log reduction needed = 2 − (−6) = **8**; time = 8 × 1.5 = **12 min**. An **overkill** approach (12-log reduction) needs 18 min.
+
+          10 minutes at 115 °C gives F₀ = 10 × 10^((115 − 121.1) ÷ 10) ≈ **2.5 min**: much less lethal.
+      plausibility-check:
+        title: Indicators and bioburden
+        body: |
+          - **Biological indicators (BIs)**: standardised spores with known resistance: ***Geobacillus stearothermophilus*** for steam and VHP; ***Bacillus atrophaeus*** for dry heat and ethylene oxide. No growth after incubation shows the cycle achieved its lethality.
+          - **Chemical indicators**: change colour with exposure (Bowie-Dick test checks air removal in vacuum autoclaves).
+          - **Physical** monitoring: thermocouples for heat distribution and penetration studies during validation (IQ, OQ, PQ).
+          - **Bioburden**: count of viable microbes on the product before sterilisation; low, consistent bioburden is essential for the calculation to hold.
+      plot-first:
+        title: Growth, death and static versus cidal
+        body: |
+          Plot log survivors against time for a sterilisation cycle (a falling straight line, slope −1/D). Then plot bacterial growth: *E. coli* doubling every 20 minutes turns 100 cells into **6400** in 2 hours (6 generations), which is why products must be sterilised soon after preparation.
+
+          **Bacteriostatic** agents stop growth; **bactericidal** agents kill. Tests: **MIC** (lowest concentration preventing visible growth, by broth dilution) and **MBC** (lowest concentration killing at least 99.9%); time-kill curves; disc diffusion. MBC close to MIC (ratio ≤ 4) suggests a bactericidal agent.
+    build:
+      title: Sterility assurance calculation set
+      brief: Calculate sterilisation times for three bioburden and D-value combinations to reach SAL 10-6, compute F0 for two cycles, choose biological indicators, and interpret a set of MIC and MBC results.
+    misconceptions:
+      - A sterile product is guaranteed to contain zero microbes
+      - Bacteriostatic and bactericidal mean the same thing
+    evidence:
+      look_for: [calculates time from D and log reduction, computes F0, chooses correct BI, interprets MIC/MBC]
+
+- n: 5
+  title: Microbiological quality control
+  hours: 9
+  topics:
+  - title: Microbial limit tests and microbial assays
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: How many microbes are allowed?
+        body: |
+          **Non-sterile products** may contain some microorganisms, within limits that depend on route of administration, and must be free of specified **objectionable organisms**.
+
+          **Microbial limit tests** (IP, harmonised with other pharmacopoeias):
+          - **TAMC** (total aerobic microbial count): soybean-casein digest agar, 30–35 °C, 3–5 days.
+          - **TYMC** (total combined yeasts and moulds count): Sabouraud dextrose agar, 20–25 °C, 5–7 days.
+          - **Tests for specified organisms**: *E. coli*, *Salmonella*, *P. aeruginosa*, *S. aureus*, *C. albicans*, bile-tolerant Gram-negative bacteria.
+
+          Example limits: non-aqueous oral preparations TAMC 10³ CFU/g, TYMC 10² CFU/g, absence of *E. coli* in 1 g.
+      choose-method:
+        title: Microbial assays of potency
+        body: |
+          Some substances are measured by their **biological activity** on microorganisms:
+
+          - **Antibiotics**: **cylinder-plate (cup-plate) diffusion** method (zone diameters of test versus standard) or **turbidimetric (tube)** method (growth inhibition measured by turbidity). Potency is reported in µg or International Units.
+          - **Vitamins** (such as B12) and **amino acids**: organisms that **need** the substance to grow; growth (turbidity or acid production) is proportional to the amount present.
+
+          Microbial assays detect **biological potency**, which chemical assays may miss (for example, inactive degradation products).
+      replicate:
+        title: Method suitability and controls
+        body: |
+          Before routine testing, show that the product does not hide microbes (**method suitability**): add a small known number of test organisms and confirm recovery. Antimicrobial products may need dilution, neutralisers or membrane filtration with rinsing.
+
+          Run negative controls (sterile diluent) and positive controls each time, in duplicate where required.
+      interpret:
+        title: Reading results
+        body: |
+          For limits expressed as 10ⁿ, the harmonised rule allows a maximum acceptable count of about **2 × 10ⁿ** (10³ → up to 2000 CFU/g) to account for method variability.
+
+          For an antibiotic cup-plate assay, plot zone diameter against log concentration of the standard (a straight line) and read the test potency; assay designs (such as 2+2 dose) improve accuracy.
+      judge-and-investigate:
+        title: A failing count
+        body: |
+          A herbal syrup shows TYMC above its limit. Investigate: raw material bioburden (herbal extracts are common sources), water quality, preservative efficacy, hold times, equipment cleaning, laboratory error (plates, technique).
+
+          Identify the mould, check other batches made from the same raw material lot, and act on the root cause.
+    build:
+      title: MLT worksheet
+      brief: Complete a microbial limit test worksheet for a dummy oral suspension with TAMC, TYMC and E. coli test, including method suitability, controls, calculations and pass or fail decision.
+    misconceptions:
+      - Non-sterile products must contain no microorganisms at all
+      - Chemical and microbial assays always give the same potency
+    evidence:
+      look_for: [names media and incubation, applies limits, uses method suitability]
+
+  - title: Sterility testing of products according to IP, BP and USP
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: What a sterility test can and cannot show
+        body: |
+          The **sterility test** (harmonised in IP, BP/Ph. Eur. and USP) checks samples from a batch for viable microorganisms.
+
+          Its limit is statistical: testing 20 units from a large batch can only detect fairly **gross contamination**. A batch with 1 in 1000 contaminated units would pass most of the time. So **sterility is assured by validated processes**, and the test is a final check, not the main proof.
+      choose-method:
+        title: Two methods
+        body: |
+          - **Membrane filtration** (preferred, and required for antimicrobial products where possible): filter the product through a 0.45 µm membrane, rinse to remove antimicrobial activity, cut the membrane and place in media.
+          - **Direct inoculation**: add product directly to media (for products that cannot be filtered).
+
+          Media and incubation:
+          - **Fluid thioglycollate medium (FTM)**: anaerobes and aerobes, **30–35 °C**.
+          - **Soybean-casein digest medium (SCDM)**: fungi and aerobes, **20–25 °C**.
+          - Incubate **not less than 14 days**, inspecting regularly.
+      replicate:
+        title: Doing it properly
+        body: |
+          - Work in a **Grade A** zone with Grade B background, or preferably an **isolator**.
+          - Use the pharmacopoeial number of units for the batch size and the required quantity per container.
+          - Include **negative controls** (media alone, rinsing fluid).
+          - **Method suitability** (growth promotion and bacteriostasis/fungistasis test): show that low numbers (not more than 100 CFU) of test organisms such as *S. aureus*, *B. subtilis*, *P. aeruginosa*, *Clostridium sporogenes*, *C. albicans* and *A. brasiliensis* grow in the presence of the product.
+      interpret:
+        title: Reading the result
+        body: |
+          No growth in any tube after 14 days → the product **complies** with the test. Growth → the product does not comply, **unless** the test is shown to be **invalid** (for example, a failure in the test environment, contaminated media, or growth matching an organism from the lab's own monitoring).
+
+          Invalidation needs clear, documented evidence; it is never assumed.
+      judge-and-investigate:
+        title: Investigating a positive
+        body: |
+          Growth appears in one FTM tube on day 9. Steps: identify the organism; review environmental and personnel monitoring for that session; check negative controls; review the batch's manufacturing and sterilisation records (BI results, filter integrity, media fills).
+
+          If the lab cannot prove a test error, the **batch is rejected**, and the investigation extends to related batches.
+    build:
+      title: Sterility test protocol
+      brief: Write a sterility test protocol for an antibiotic injection using membrane filtration, including sample numbers, rinsing, media, incubation, controls, method suitability and the steps to investigate a positive result.
+    misconceptions:
+      - Passing a sterility test proves every unit is sterile
+      - A positive sterility test can be repeated until it passes
+    evidence:
+      look_for: [chooses membrane filtration for antimicrobials, states media and temperatures, explains statistical limit]
+
+  - title: Monitoring water and air quality
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: Water and air touch every product
+        body: |
+          Pharmaceutical water and clean-room air are continuous sources of potential contamination, so they are monitored routinely, with results trended over time.
+
+          **Water**:
+          - **Purified water**: microbial action level typically **100 CFU/mL**; conductivity and TOC.
+          - **Water for Injections**: typically **10 CFU/100 mL**; **bacterial endotoxins below 0.25 EU/mL**; conductivity and TOC.
+      choose-method:
+        title: Sampling methods
+        body: |
+          **Water**: sample from points of use as used in production (same hoses, flushing), test promptly; membrane filtration onto low-nutrient **R2A agar** (incubated longer at lower temperature to recover stressed water bacteria), or plate count agar per SOP; endotoxin by **LAL** test (or recombinant factor C).
+
+          **Air and surfaces**:
+          - **Active air sampling** (known volume, CFU/m³).
+          - **Settle plates** (90 mm, exposed up to 4 hours, CFU/4 h).
+          - **Contact plates** (RODAC, 55 mm, CFU/plate) and swabs for surfaces.
+          - **Glove prints** after critical interventions.
+          - **Non-viable particle counters**.
+      replicate:
+        title: Typical limits for viable air monitoring
+        body: |
+          | Grade | Active air (CFU/m³) | Settle plate (CFU/4 h) |
+          |---|---|---|
+          | **A** | no growth expected | no growth expected |
+          | **B** | 10 | 5 |
+          | **C** | 100 | 50 |
+          | **D** | 200 | 100 |
+
+          (Based on current EU GMP Annex 1 and revised Schedule M; check the exact values in your site's SOP.)
+      interpret:
+        title: Trends matter
+        body: |
+          A single result within limits does not prove control; a rising trend in purified water counts, or repeated *Pseudomonas* in one sampling point, suggests **biofilm** in a section of the loop.
+
+          Identify organisms: Gram-negative rods in water systems, skin flora (staphylococci, micrococci) from people, spore-formers and moulds from outside air or materials.
+      judge-and-investigate:
+        title: A water system excursion
+        body: |
+          Purified water at one point of use shows 250 CFU/mL. Investigate: sampling technique (was the valve flushed and sanitised?), the specific outlet (dead leg?), loop temperature and flow velocity, UV lamp hours, recent maintenance and sanitisation records.
+
+          Sanitise the system (hot water or ozone), resample, assess the impact on products made with that water, and record a CAPA.
+    build:
+      title: Monitoring plan
+      brief: Write a monitoring plan for a purified water loop and a Grade B/C filling suite listing sampling points, methods, frequencies, limits and the response to excursions.
+    misconceptions:
+      - A single passing result proves a water system is in control
+      - Settle plates measure the number of microbes per cubic metre
+    evidence:
+      look_for: [matches method to monitoring purpose, applies limits by grade, investigates excursion]
+
+  - title: In vitro cell culture - procedure and applications
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Human and animal cells outside the body
+        body: |
+          **Cell culture** grows cells from animals or humans in a controlled artificial environment. It is used to make **vaccines** (polio and rabies vaccines in **Vero** cells), **monoclonal antibodies** and therapeutic proteins (in **CHO** cells), to test drug **toxicity** (reducing animal use, BP304T), to grow viruses for diagnosis, and in gene and cell therapy.
+      design-with-reasons:
+        title: Types and requirements
+        body: |
+          - **Primary cultures**: taken directly from tissue; finite lifespan.
+          - **Cell lines**: **finite** (limited divisions) or **continuous** (immortal: HeLa, HEK293, CHO, Vero).
+          - **Adherent** cells grow attached to plastic; **suspension** cells float.
+
+          Requirements: **culture medium** (DMEM, RPMI-1640) with **fetal bovine serum** or serum-free supplements, buffer, often antibiotics; **37 °C**, **5% CO₂**, humidity; strict **aseptic technique** in a **Class II biosafety cabinet**.
+      make:
+        title: General procedure
+        body: |
+          1. Thaw cells from liquid nitrogen quickly and dilute the cryoprotectant (DMSO).
+          2. Seed into flasks with warm medium; incubate.
+          3. Examine daily under an inverted microscope (shape, confluence, contamination).
+          4. **Subculture (passage)** adherent cells at about 70–90% confluence: remove medium, wash, detach with **trypsin**, resuspend, count.
+          5. **Count** with a haemocytometer and **trypan blue** (dead cells stain blue): viability = unstained ÷ total × 100.
+          6. **Cryopreserve** stocks in medium with DMSO, cooling slowly, then store in liquid nitrogen.
+      test:
+        title: Quality of cell cultures
+        body: |
+          - **Viability** and growth rate.
+          - **Identity** (STR profiling for human lines) to detect cross-contamination: many published studies used misidentified cells.
+          - **Sterility** and **mycoplasma** testing (mycoplasma is invisible under ordinary microscopes but changes cell behaviour).
+          - For production cell banks: extensive testing for adventitious viruses.
+      fix:
+        title: Common problems
+        body: |
+          - Cloudy medium, sudden pH change → bacterial or fungal contamination: discard, decontaminate the cabinet and incubator.
+          - Cells growing slowly or changing shape → mycoplasma, wrong passage number, poor serum lot.
+          - Cell line identity doubts → authenticate before experiments.
+
+          Treat all human-derived materials as potentially infectious (BSL-2 practices).
+    build:
+      title: Cell culture SOP
+      brief: Write a simple SOP for passaging an adherent cell line, including aseptic setup, trypsinisation, counting with trypan blue, a viability calculation, and contamination checks.
+    misconceptions:
+      - Cell lines can be grown on an open bench like bacteria
+      - Antibiotics in medium replace aseptic technique
+    evidence:
+      look_for: [orders passage steps, calculates viability, names identity and mycoplasma checks]

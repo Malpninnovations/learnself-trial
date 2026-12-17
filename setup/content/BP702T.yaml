@@ -1,0 +1,523 @@
+# BP702T Cosmetics and Cosmeceuticals (PCI 2026, Sem VII). DRAFT for faculty review.
+# Formulas are teaching examples; BIS standards and Cosmetics Rules are revised, so check the current versions.
+code: BP702T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Cosmetics, cosmeceuticals, classification, dosage forms and excipients
+  hours: 6
+  topics:
+  - title: Classification of cosmetics and cosmeceuticals, cosmetic dosage forms and common excipients
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: What people use every day
+        body: |
+          A typical person in Chennai may use soap, shampoo, toothpaste, deodorant, sunscreen, face cream and hair oil daily. **Cosmetics** (Drugs and Cosmetics Act) are meant to cleanse, beautify, promote attractiveness or alter appearance. **Cosmeceuticals** are cosmetics with active ingredients claimed to have a biological effect (e.g. retinol, niacinamide, vitamin C serums); in India they are regulated as cosmetics, so they **cannot claim to treat disease**.
+      design-with-reasons:
+        title: Classification by use and site
+        body: |
+          - **Skin care**: creams, lotions, sunscreens, anti-acne, depigmenting.
+          - **Hair care**: shampoos, conditioners, oils, serums, colours.
+          - **Oral care**: toothpastes, mouthwashes.
+          - **Foot care**: foot creams, anti-fungal powders (if drug claim, it becomes a drug).
+          - **Body cavities**: intimate washes, ear and nasal hygiene products.
+          - **Decorative (colour) cosmetics**: lipsticks, foundations, kajal, nail polish.
+          - **Cleansing**: soaps, face washes, makeup removers.
+          - **Perfumes and fragrances**: perfumes, deodorants, colognes.
+      make:
+        title: Dosage forms and excipients
+        body: |
+          Forms: solutions (toners), emulsions (creams, lotions), gels, sticks (lipstick, deodorant), powders (talc, compact), pastes (toothpaste), aerosols (deodorant sprays, mousses), suspensions, foams, sheet masks.
+
+          Common excipients:
+          - **Emollients/oils**: mineral oil, coconut oil, isopropyl myristate.
+          - **Humectants**: glycerin, propylene glycol, sorbitol.
+          - **Emulsifiers/surfactants**: cetearyl alcohol, polysorbates, SLS, cocamidopropyl betaine.
+          - **Thickeners**: carbomer, xanthan gum.
+          - **Preservatives**: parabens, phenoxyethanol.
+          - **Antioxidants**: tocopherol, BHT.
+          - **Chelating agents**: EDTA.
+          - Colours (permitted lists), fragrances, pH adjusters.
+      test:
+        title: Testing basics
+        body: |
+          Every cosmetic is tested for appearance, pH, viscosity, stability (heat, cold, light), microbial limits, preservative efficacy, and safety (patch testing on human volunteers; animal testing of cosmetics is banned in India). Specific tests follow **BIS** standards for each product type (Unit V).
+      fix:
+        title: Common problems
+        body: |
+          - Separation of creams → adjust emulsifier/HLB, homogenise.
+          - Rancidity of natural oils → antioxidants, opaque packs.
+          - Microbial growth in water-based products → preservative system, hygienic manufacture.
+          - Irritation → lower surfactant strength, remove fragrance allergens.
+          - Misleading "drug-like" claims → reword to cosmetic claims.
+    build:
+      title: Cosmetic classification chart
+      brief: Classify twenty products from your home by category, dosage form and key excipients, and mark any whose claims cross into drug territory.
+    misconceptions:
+      - Cosmeceuticals are a separate legal category of drugs in India
+      - Natural cosmetics need no preservatives
+    evidence:
+      look_for: [classifies products, names excipient roles, identifies drug-like claims]
+
+- n: 2
+  title: Skin care cosmetics, soaps and perfumes
+  hours: 6
+  topics:
+  - title: Common skin problems and skin care cosmetics - dry skin, oily skin, acne, pigmentation, prickly heat and sunburn
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Skin problems in a hot, humid climate
+        body: |
+          - **Dry skin**: less sebum and moisture; rough, flaky, itchy (air-conditioning, ageing, soaps).
+          - **Oily skin**: excess sebum; shiny, prone to acne.
+          - **Pimples and acne**: blocked follicles, *Cutibacterium acnes*, inflammation.
+          - **Pigmentation**: melasma, tanning, post-acne marks (more melanin).
+          - **Prickly heat (miliaria)**: blocked sweat ducts in hot humid weather; itchy red bumps.
+          - **Sunburn**: UVB damage; UVA causes tanning and ageing.
+      design-with-reasons:
+        title: Matching products to problems
+        body: |
+          - Dry skin → **moisturisers**: occlusives (petrolatum), humectants (glycerin, hyaluronic acid), emollients, ceramides.
+          - Oily skin → light gels, oil-free lotions, clays, salicylic acid cleansers (cosmetic level).
+          - Acne (cosmetic support) → non-comedogenic bases, niacinamide, tea tree oil; drug-level actives (benzoyl peroxide, adapalene) are regulated as drugs.
+          - Pigmentation → sunscreen first, niacinamide, liquorice extract, vitamin C, kojic acid.
+          - Prickly heat → **prickly heat powders** (talc, starch, zinc oxide, menthol, camphor) to absorb sweat and cool.
+          - Sunburn prevention → **sunscreens** with UVB (SPF) and UVA protection (zinc oxide, titanium dioxide, avobenzone, octocrylene).
+      make:
+        title: Preparing a vanishing cream and a sunscreen lotion
+        body: |
+          **Vanishing cream** (o/w, stearic acid based): stearic acid partly saponified with potassium hydroxide or triethanolamine (forms soap emulsifier in situ), glycerin, water, preservative, perfume. Heat oil and water phases to about 75 °C, mix, stir until cool, add perfume below 40 °C.
+
+          **Sunscreen lotion**: disperse zinc oxide and/or dissolve organic filters in the oil phase, emulsify, add film-formers for water resistance. **Herbal** additions: aloe vera, turmeric, cucumber, sandalwood, neem extracts. Pack in tubes or airless pumps.
+      test:
+        title: Evaluation
+        body: |
+          - pH (about 4.5–6.5 for leave-on), viscosity, spreadability, greasiness, washability.
+          - Emulsion type and stability (centrifuge, heating–cooling cycles).
+          - **SPF** in vitro (UV transmission through a film) and by approved in vivo methods; **UVA protection** (critical wavelength, PA rating).
+          - **Patch test** (irritation, sensitisation) on volunteers with consent.
+          - Microbial limits and preservative efficacy.
+      fix:
+        title: Problems and fixes
+        body: |
+          - Cream feels greasy → increase water, reduce oils, add silicone.
+          - White cast from zinc oxide → nano or coated grades, tinted base.
+          - Sunscreen washes off → water-resistant film formers.
+          - Comedones → avoid heavy occlusive oils (coconut oil can be comedogenic for some).
+          - Itching from fragrance → fragrance-free version.
+    build:
+      title: Skin care product file
+      brief: Formulate a vanishing cream or a herbal sunscreen, give reasons for each ingredient, prepare a lab batch and evaluate pH, spreadability, stability and a patch test plan.
+    misconceptions:
+      - Higher SPF number means protection from all UV damage
+      - Oily skin does not need moisturiser
+    evidence:
+      look_for: [links problem to active, prepares and evaluates product, plans safety testing]
+
+  - title: Soaps and syndet bars - types, composition, preparation, packing and evaluation
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Cleaning without stripping skin
+        body: |
+          Skin's surface is mildly acidic (about pH 5.5). Ordinary **soaps** (alkali salts of fatty acids) are alkaline (pH 9–10) and can dry or irritate sensitive skin. **Syndet bars** (synthetic detergent bars) clean at pH closer to skin, suiting dry, sensitive and acne-prone skin. Types of soaps: toilet, transparent (glycerin), medicated, baby, herbal, shaving, liquid soaps, combo bars.
+      design-with-reasons:
+        title: Composition
+        body: |
+          **Soap**: fats and oils (tallow, palm oil for hardness; coconut oil for lather), alkali (sodium hydroxide for bars, potassium hydroxide for soft/liquid soaps), glycerin (by-product, humectant), fragrance, colour, antioxidants, chelating agents, superfatting agents (extra oil for mildness).
+
+          **Syndet**: surfactants such as **sodium cocoyl isethionate**, SLES, betaines, with fatty acids, binders (starch, paraffin wax), emollients.
+
+          **Saponification value**: mg of KOH needed to saponify 1 g of fat; used to calculate alkali amount.
+      make:
+        title: Making soap
+        body: |
+          - **Cold process**: mix lye (NaOH solution) with melted oils at about 40–50 °C, stir to "trace", pour into moulds, cure for weeks.
+          - **Hot process / full boiled**: saponify with heat, salt out soap, wash, and finish (industrial kettles).
+          - **Industrial**: continuous saponification → drying → milling with additives → plodding (extrusion) → stamping → wrapping.
+
+          Example calculation: coconut oil SAP value about 257 mg KOH/g → NaOH needed for 100 g = 25.7 g KOH × (40/56.1) ≈ **18.3 g NaOH** (reduce by about 5% for superfatting).
+      test:
+        title: Evaluation (BIS-type tests)
+        body: |
+          - **Total fatty matter (TFM)**: quality grade (higher TFM = milder, Grade 1 ≥ 76%).
+          - **Free caustic alkali** (must be low), **pH** of 1% solution.
+          - Moisture and volatile matter, matter insoluble in alcohol.
+          - **Foam height** and stability (Ross–Miles), cleansing ability.
+          - Hardness, cracking, mushiness (water absorption), weight loss on storage.
+          - Patch/irritation testing for sensitive-skin claims.
+      fix:
+        title: Troubleshooting
+        body: |
+          - Soap too harsh → excess free alkali; correct lye calculation, add superfat.
+          - Soap soft and mushy → too much soft oil or water; adjust oil blend, cure longer.
+          - Rancid spots ("dreaded orange spots") → antioxidants, chelators, avoid high unsaturated oils.
+          - Cracking → reduce fillers, control drying.
+          - Packing: moisture-resistant wrappers and cartons.
+    build:
+      title: Soap or syndet comparison
+      brief: Calculate the alkali needed for a soap batch from saponification values, prepare a small batch, and compare it with a market syndet bar for pH, TFM, foam and mushiness.
+    misconceptions:
+      - All bars sold as soap are true soaps
+      - Higher foam always means better cleansing
+    evidence:
+      look_for: [calculates alkali from SAP value, evaluates by standard tests, compares soap and syndet]
+
+  - title: Introduction to perfumes and toiletries
+    type: [T6, T4]
+    learn:
+      observe-describe:
+        title: How a perfume is built
+        body: |
+          A perfume has three layers of evaporation:
+          - **Top notes**: smelled first, evaporate in minutes (citrus, bergamot, mint).
+          - **Middle (heart) notes**: after 15–60 min (rose, jasmine, lavender).
+          - **Base notes**: last for hours (sandalwood, vanilla, musk, amber).
+
+          **Fixatives** slow evaporation (benzyl benzoate, musks, resins). Raw materials: natural essential oils (Indian jasmine, sandalwood from Mysore, vetiver), absolutes, synthetic aroma chemicals (linalool, vanillin, synthetic musks).
+      compare-lookalikes:
+        title: Concentration types
+        body: |
+          - **Parfum/extrait**: about 20–30% fragrance oil.
+          - **Eau de parfum**: about 15–20%.
+          - **Eau de toilette**: about 5–15%.
+          - **Eau de cologne**: about 2–5%.
+          - **Attar (ittar)**: traditional Indian oil-based perfumes (Kannauj), distilled into sandalwood oil, alcohol-free.
+
+          **Toiletries**: deodorants (mask or reduce odour), antiperspirants (aluminium salts reduce sweating), talcum powders, bath salts, body sprays.
+      identify-by-key:
+        title: Identifying fragrance allergens and quality
+        body: |
+          Common fragrance allergens (must be labelled in some markets above set levels): limonene, linalool, citral, eugenol, isoeugenol, geraniol, cinnamal, oakmoss extracts. Quality checks: odour evaluation on blotter strips over time, GC-MS profile of fragrance oil, alcohol content, refractive index, colour, clarity.
+      confirm-test:
+        title: Testing a perfume
+        body: |
+          - Stability: heat, cold, light exposure; check colour change, haze, odour change.
+          - **Odour longevity** on blotter at 0, 1, 4 and 8 hours.
+          - Compatibility with packaging (spray pump, glass).
+          - Skin compatibility: patch test the finished product; check IFRA (International Fragrance Association) limits for restricted materials.
+          - For aerosols: pressure, spray rate, leak test.
+    build:
+      title: Perfume note pyramid
+      brief: Smell and describe five essential oils, design a simple eau de toilette with top, middle and base notes and fixative, and plan stability and allergen checks.
+    misconceptions:
+      - Natural perfume ingredients never cause allergies
+      - Deodorants and antiperspirants work the same way
+    evidence:
+      look_for: [describes note layers, distinguishes concentrations, plans allergen and stability checks]
+
+- n: 3
+  title: Hair cosmetics and cosmeceuticals
+  hours: 6
+  topics:
+  - title: Hair problems and shampoos - types, composition, preparation, packing and evaluation
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Common hair problems
+        body: |
+          **Dandruff** (scalp flaking, *Malassezia* yeast), **hair fall** (seasonal, stress, nutrition, androgenetic alopecia), **dryness and frizz** (humidity, heat styling), **split ends**, **oily scalp**, **lice**, **premature greying**. A shampoo must clean sebum and dirt without stripping hair, and some deliver actives (anti-dandruff).
+      design-with-reasons:
+        title: Shampoo composition
+        body: |
+          - **Primary surfactants**: sodium laureth sulfate (SLES), sodium lauryl sulfate (SLS) for cleansing and foam; milder sulfate-free options (sodium cocoyl isethionate, glucosides).
+          - **Secondary surfactants**: cocamidopropyl betaine (mildness, foam).
+          - **Conditioning agents**: polyquaternium-10, guar hydroxypropyltrimonium chloride, silicones (dimethicone).
+          - **Thickeners**: sodium chloride (with SLES), cellulose derivatives.
+          - **Anti-dandruff**: zinc pyrithione, ketoconazole (drug at 2%), piroctone olamine, selenium sulfide.
+          - pH adjuster (citric acid to about 5.5–6.5), preservative, pearlising agent (glycol distearate), fragrance, colour.
+
+          Types: clear, cream/pearl, anti-dandruff, baby (very mild, low eye sting), herbal (shikakai, reetha, amla), dry shampoos, 2-in-1.
+      make:
+        title: Preparing a shampoo
+        body: |
+          1. Disperse thickening polymer in water.
+          2. Add primary surfactant slowly with gentle stirring (avoid foam).
+          3. Add secondary surfactant and conditioning agents.
+          4. Add actives, preservative, fragrance (pre-mixed with solubiliser).
+          5. Adjust pH, then viscosity with salt (salt curve: viscosity rises then falls).
+          6. Fill into HDPE bottles or sachets (very common in India).
+      test:
+        title: Evaluation
+        body: |
+          - pH, viscosity, **% solids**, clarity.
+          - **Foam height and stability**, **wetting time** (canvas disc method), **dirt dispersion**, **cleaning action** (sebum removal from hair tresses).
+          - Surface tension, eye irritation potential (in vitro alternatives), conditioning (wet and dry combing force).
+          - Stability (temperature cycling), microbial limits, preservative challenge.
+          - Testing as per **BIS** standard for shampoos.
+      fix:
+        title: Troubleshooting
+        body: |
+          - Too thin → adjust salt (watch the salt curve peak).
+          - Hair feels rough → add conditioning polymers.
+          - Irritation or dryness → lower SLS, use milder blends.
+          - Pearl effect lost on storage → crystallisation control.
+          - Anti-dandruff active settling → suspending polymers.
+    build:
+      title: Shampoo formulation and testing
+      brief: Formulate a herbal anti-dandruff shampoo, prepare it, plot a salt-viscosity curve, and evaluate foam, wetting time, pH and cleaning against a market product.
+    misconceptions:
+      - More foam means a shampoo cleans better and is better for hair
+      - Herbal shampoos do not contain any surfactant
+    evidence:
+      look_for: [explains surfactant roles, controls viscosity with salt, evaluates by standard tests]
+
+  - title: Hair oils, serums, conditioners, hair colours and herbal hair care
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: More than cleaning
+        body: |
+          After washing, people want hair that is soft, manageable, shiny, coloured or protected. India has a strong tradition of **hair oiling** (coconut, sesame, amla, bhringraj oils). Conditioners and serums reduce frizz and tangles; hair colours cover grey or change shade.
+      design-with-reasons:
+        title: Types and reasons
+        body: |
+          - **Hair oils**: coconut oil penetrates the hair shaft (reduces protein loss), light mineral-oil blends, herbal oils (amla, bhringraj, hibiscus, brahmi) prepared by **taila paka** (oil cooking with herbs).
+          - **Conditioners**: cationic surfactants (cetrimonium chloride, behentrimonium chloride) bind to negatively charged damaged hair; fatty alcohols; silicones.
+          - **Serums**: silicone-based (cyclomethicone, dimethiconol) for shine and frizz control.
+          - **Hair colours**: **temporary** (rinse out), **semi-permanent** (direct dyes, 6–8 washes), **permanent** (oxidative: p-phenylenediamine (PPD) + hydrogen peroxide + ammonia), **natural** (henna: lawsone; indigo).
+      make:
+        title: Making a herbal hair oil and a conditioner
+        body: |
+          **Herbal hair oil**: prepare a herbal decoction or paste (amla, bhringraj), boil with coconut or sesame oil until water evaporates (classical test: no crackling sound), filter, add antioxidant and fragrance.
+
+          **Conditioner**: melt cetyl/cetostearyl alcohol with cationic surfactant, add hot water with stirring to form a creamy emulsion, cool, add silicone, preservative, fragrance; adjust pH to about 4–5.
+      test:
+        title: Evaluation
+        body: |
+          - Oils: acid value, peroxide value (rancidity), viscosity, clarity, colour, microbial (if water traces remain).
+          - Conditioners: viscosity, pH, combing force reduction, gloss.
+          - Hair colours: colour uptake on standard hair swatches, wash fastness, light fastness, **patch test 48 hours before use** (especially PPD), PPD and peroxide limits as per regulations.
+      fix:
+        title: Problems and safety
+        body: |
+          - Rancid hair oil → antioxidants, smaller packs, avoid moisture.
+          - Conditioner build-up → lighter actives, clarifying wash.
+          - **PPD allergy** (severe dermatitis) → mandatory patch test, label warnings, PPD-free alternatives; "black henna" adulterated with PPD is a known hazard.
+          - Uneven colour → pre-treatment, correct developer strength.
+    build:
+      title: Hair care product set
+      brief: Prepare a herbal hair oil by taila paka and a cream conditioner, evaluate acid value, peroxide value and combing ease, and write hair colour safety labels with patch-test instructions.
+    misconceptions:
+      - Henna products never contain harmful chemicals
+      - Conditioners clean hair like shampoos
+    evidence:
+      look_for: [explains cationic conditioning, prepares herbal oil, includes PPD safety]
+
+  - title: Depilatory and shaving products
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Removing unwanted hair
+        body: |
+          People remove hair by shaving (cuts at skin level), **chemical depilatories** (dissolve hair at the surface), waxing and epilation (pull from root), threading (common in India), and lasers. Products must work quickly and not irritate skin.
+      design-with-reasons:
+        title: How they work
+        body: |
+          - **Depilatory creams**: **calcium or potassium thioglycolate** at high pH (about 12) breaks **disulfide bonds** of keratin; calcium hydroxide maintains pH; emollients reduce irritation. Action in 3–10 minutes.
+          - **Shaving creams/foams/gels**: soften the beard with water and soap/surfactant (lather), lubricate the razor (glycerin, polymers), reduce irritation (aloe, allantoin).
+          - **Brushless shaving creams**: o/w creams with stearic acid.
+          - **Aftershaves**: alcohol (antiseptic, cooling), menthol, soothing agents; alcohol-free balms for sensitive skin.
+      make:
+        title: Preparing a depilatory cream
+        body: |
+          Prepare an emulsion base (cetostearyl alcohol, emulsifier, water), cool, add calcium hydroxide and calcium thioglycolate under controlled conditions, adjust to high pH, add fragrance to mask sulfur odour. Pack in tubes with aluminium laminate to protect from air (thioglycolate oxidises). Include a spatula and instructions.
+      test:
+        title: Evaluation
+        body: |
+          - **Depilatory**: pH, thioglycolate content (iodometric assay), depilation time on hair samples, skin irritation (patch test), stability of thioglycolate over shelf life, odour.
+          - **Shaving cream**: lather volume and stability, lubricity, pH, beard-softening ability.
+          - **Aftershave**: alcohol content, pH, sting/irritation.
+      fix:
+        title: Safety and problems
+        body: |
+          - Burns or irritation from depilatory → patch test, do not exceed time, not for face (unless formulated), not on broken skin.
+          - Loss of potency → oxidation of thioglycolate; better packaging, antioxidant.
+          - Razor burn and ingrown hairs → better lubrication, shaving technique, exfoliation.
+          - Strong odour → masking fragrances, lower thio levels within efficacy.
+    build:
+      title: Depilatory product evaluation
+      brief: Evaluate a market depilatory cream for pH, thioglycolate assay, depilation time and label warnings, and suggest one formulation or packaging improvement.
+    misconceptions:
+      - Depilatory creams remove hair from the root
+      - Leaving a depilatory longer always works better
+    evidence:
+      look_for: [explains disulfide breakage, tests thioglycolate content, writes safety warnings]
+
+- n: 4
+  title: Oral care and other cosmetics
+  hours: 6
+  topics:
+  - title: Oral cavity problems, toothpastes and mouthwashes, and herbal oral care
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Common oral problems
+        body: |
+          **Dental caries** (acid from bacteria on sugars dissolves enamel), **plaque** and **gingivitis**, **bad breath (halitosis)**, **tooth sensitivity** (exposed dentine), **staining** (tea, tobacco), **mouth ulcers**. Oral care cosmetics clean teeth, freshen breath and support enamel; therapeutic claims beyond cosmetic scope need drug approval.
+      design-with-reasons:
+        title: Toothpaste and mouthwash composition
+        body: |
+          **Toothpaste**: abrasive (calcium carbonate, dicalcium phosphate, hydrated silica), humectant (sorbitol, glycerin), binder (CMC, xanthan), surfactant (SLS), **fluoride** (sodium fluoride or sodium monofluorophosphate; in India up to 1000 ppm fluoride as per BIS), desensitising agents (potassium nitrate), sweetener (saccharin), flavour (peppermint), preservative, water.
+
+          **Mouthwash**: water/alcohol vehicle, antimicrobial (cetylpyridinium chloride, essential oils like thymol, eucalyptol, menthol; chlorhexidine is a drug), fluoride, flavour, humectant, colour.
+
+          **Herbal oral care**: neem, clove (eugenol), babool, meswak, triphala, salt and charcoal-based products.
+      make:
+        title: Preparing toothpaste
+        body: |
+          1. Disperse binder in humectant.
+          2. Add water with sweetener, fluoride and preservative; mix to a gel.
+          3. Add abrasive gradually under vacuum mixing (avoids air bubbles).
+          4. Add surfactant and flavour last with gentle mixing.
+          5. Fill into laminated tubes; seal and code.
+
+          Mouthwash: dissolve actives in alcohol/water, add flavour with solubiliser, filter, fill.
+      test:
+        title: Evaluation (as per BIS)
+        body: |
+          - Toothpaste: **abrasiveness** (RDA, relative dentin abrasion), pH, consistency, extrudability, foaming, **fluoride content** (ion-selective electrode), heavy metals, grittiness, stability (separation), microbial limits.
+          - Mouthwash: pH, alcohol content, active content, clarity, antimicrobial efficacy (in vitro), taste and sensory panel.
+      fix:
+        title: Problems and safety
+        body: |
+          - Paste separates or hardens → adjust binder and humectant.
+          - Too abrasive → enamel wear; choose milder abrasive.
+          - Fluoride for children: pea-sized amount, supervise to avoid swallowing (fluorosis).
+          - Alcohol mouthwash stings → alcohol-free formula.
+          - Charcoal powders can be abrasive; avoid unproven claims.
+    build:
+      title: Herbal toothpaste project
+      brief: Formulate and prepare a herbal toothpaste with justified ingredients, test pH, foam, extrudability and fluoride content (if added), and compare with a market product.
+    misconceptions:
+      - Harder brushing with more abrasive paste cleans teeth better
+      - All mouthwashes kill the same germs
+    evidence:
+      look_for: [justifies ingredients, tests by BIS parameters, gives safe use advice]
+
+  - title: Cosmetics for nails, eyes, body odour, lips and cleansing, and intimate hygiene products
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Many small categories
+        body: |
+          - **Nails**: nail polish (colour, shine), removers, cuticle softeners, strengtheners.
+          - **Eyes**: kajal/kohl, eyeliner, mascara, eye shadow (sterility and safety critical near eyes).
+          - **Body odour**: deodorants (antibacterial, fragrance) and antiperspirants (aluminium chlorohydrate).
+          - **Lips**: lipsticks, lip balms (protect from drying, UV).
+          - **Cleansing**: face washes, micellar water, makeup removers, cleansing creams.
+          - **Intimate hygiene**: mild pH-balanced washes for women and men; avoid harsh soaps and douching.
+      design-with-reasons:
+        title: Key composition points
+        body: |
+          - **Nail polish**: film former (nitrocellulose), resin, plasticiser (camphor, citrates; avoid DBP), solvents (ethyl/butyl acetate), pigments. Removers: acetone or ethyl acetate with oils.
+          - **Kajal**: carbon black or lamp black in wax and oil base; **lead (surma) based products are dangerous** and banned for cosmetic use.
+          - **Lipstick**: waxes (beeswax, carnauba, candelilla), oils (castor oil), pigments, antioxidants, flavour.
+          - **Antiperspirant**: aluminium salts form plugs in sweat ducts.
+          - **Intimate wash**: mild surfactants, lactic acid to pH about 4.5 (women), soothing agents.
+      make:
+        title: Making a lipstick
+        body: |
+          1. Melt waxes and oils at about 75–85 °C.
+          2. Grind pigments in castor oil (triple roller mill) for colour uniformity.
+          3. Mix pigment paste into melted base, add antioxidant and flavour.
+          4. Pour into split metal moulds (pre-warmed), chill, remove, flame briefly for gloss.
+          5. Insert into cases.
+      test:
+        title: Evaluation
+        body: |
+          - Lipstick: **melting point** (about 55–75 °C), **breaking strength** (force to break the stick), surface anomalies (sweating, blooming), colour uniformity, spreadability, stability at 40 °C.
+          - Nail polish: drying time, gloss, chip resistance, viscosity.
+          - Eye products: microbial limits (strict), heavy metals (lead), ophthalmologist-tested claims.
+          - Intimate wash: pH, mildness, microbial limits.
+      fix:
+        title: Problems and fixes
+        body: |
+          - Lipstick "sweating" (oil droplets) → adjust wax-to-oil ratio.
+          - Lipstick breaks → more high-melting wax.
+          - Mascara contamination → good preservative, discard after 3 months, do not share.
+          - Lead in traditional surma → choose licensed products, educate customers.
+          - Antiperspirant irritation → lower salt concentration, add soothing agents.
+    build:
+      title: Lipstick or lip balm batch
+      brief: Prepare a lipstick or lip balm, measure melting point and breaking strength, observe sweating at 40 degrees, and write a consumer safety note on eye and lip product hygiene.
+    misconceptions:
+      - Traditional surma and kajal are always safe because they are traditional
+      - Antiperspirants and deodorants are the same product
+    evidence:
+      look_for: [explains component roles, evaluates physical properties, flags safety hazards]
+
+- n: 5
+  title: Regulation, labelling, packaging and testing of cosmetics
+  hours: 6
+  topics:
+  - title: Regulatory authorities, Cosmetics Rules 2020, BIS, ECOCERT and COSMOS certification, labelling and packaging
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Who regulates cosmetics
+        body: |
+          - **India**: **CDSCO** (central: import registration, standards) and **State Licensing Authorities** (manufacturing licences) under the D&C Act and **Cosmetics Rules, 2020**. **BIS** (Bureau of Indian Standards) sets product standards (e.g. for soaps, shampoos, toothpastes, creams) which are made mandatory through the rules. Animal testing of cosmetics is banned.
+          - **USA**: **FDA** regulates cosmetics under the FD&C Act and the **Modernization of Cosmetics Regulation Act (MoCRA) 2022** (facility registration, product listing, adverse event reporting, safety substantiation).
+          - **Herbal/organic certification**: private bodies such as **ECOCERT** and the **COSMOS** standard certify natural and organic cosmetics (ingredient origin, processing, packaging, environmental criteria). Certification is voluntary, not a government licence.
+
+          **Labelling** (Cosmetics Rules 2020): name of product, manufacturer name and address, licence number, ingredient list (for larger packs), net quantity, batch number, manufacturing date and use-before date (for products with shorter life), warnings and directions, importer details for imports.
+      scenario-judgement:
+        title: Is it compliant?
+        body: |
+          1. A face cream label says "cures eczema". (Drug claim; not allowed for a cosmetic.)
+          2. An imported shampoo without Indian importer details or registration. (Non-compliant.)
+          3. A herbal soap says "100% organic" without certification. (Misleading; organic claims should be substantiated.)
+          4. A sunscreen without SPF test data claims SPF 50. (Claim must be substantiated by proper testing.)
+
+          **Packaging**: compatible materials (no leaching), tamper evidence, child safety for some products, sustainable options, adequate labelling space.
+      mock-audit:
+        title: Label and pack audit
+        body: |
+          Audit five cosmetic products (one imported): check every mandatory label element, claims (cosmetic vs drug), BIS mark where applicable, certification logos (verify), packaging integrity and suitability (airless pump for light/air-sensitive actives, opaque for vitamin C), recyclability marking. Record compliance and recommend corrections.
+    build:
+      title: Cosmetic label compliance review
+      brief: Audit five cosmetic labels against Cosmetics Rules 2020 and claim rules, and redesign one non-compliant label correctly.
+    misconceptions:
+      - ECOCERT or COSMOS certification is the same as a government licence
+      - Cosmetics in India can make treatment claims if they are herbal
+    evidence:
+      look_for: [names regulators and roles, checks mandatory label elements, distinguishes cosmetic and drug claims]
+
+  - title: Testing cosmetics as per BIS specifications - analytical, sensory and sensitivity tests
+    type: [T7, T4]
+    learn:
+      question-and-limit:
+        title: Why test a cosmetic?
+        body: |
+          Tests answer: Is it safe? Does it meet the standard? Will it stay stable on the shelf? Do consumers like it? BIS standards specify product-specific requirements (e.g. TFM in soap, fluoride in toothpaste, pH and non-volatile matter in shampoo, heavy metals). Limits: lab tests may not predict every consumer reaction; human testing needs ethics and consent.
+      choose-method:
+        title: Types of tests
+        body: |
+          - **Physicochemical/analytical**: pH, viscosity, density, moisture, active content (HPLC, titration), heavy metals (AAS/ICP: lead, arsenic, mercury), preservative content, SPF.
+          - **Microbiological**: total viable count, absence of pathogens (*S. aureus*, *P. aeruginosa*, *E. coli*, *C. albicans*), **preservative efficacy (challenge) test**.
+          - **Stability**: accelerated (40–45 °C), freeze–thaw, light exposure, packaging compatibility.
+          - **Sensory**: trained panel scores appearance, odour, feel, spreadability, after-feel (descriptive analysis), consumer acceptance tests.
+          - **Sensitivity/safety**: **patch test** (single application for irritation), **repeated insult patch test (HRIPT)** for sensitisation, eye irritation alternatives (HET-CAM, in vitro), phototoxicity tests.
+      replicate:
+        title: A fair sensory test
+        body: |
+          Use coded samples (random 3-digit codes), randomised order, a trained panel of 8–12 people, standard lighting and conditions, a 9-point hedonic scale or descriptive scales, palate/skin cleansing between samples. Repeat sessions to check panel consistency. Get informed consent and screen out people with skin conditions for skin tests.
+      interpret:
+        title: Reading results
+        body: |
+          A face cream: pH 5.8 (acceptable), viscosity stable over 3 months at 40 °C, lead not detected, challenge test passes, HRIPT shows no sensitisation in 50 volunteers, sensory panel scores spreadability 7.8/9 but stickiness 4/9 (undesirable). Interpretation: safe and stable; improve feel by adjusting humectant or adding silicone.
+      judge-and-investigate:
+        title: When a test fails
+        body: |
+          A herbal kajal sample shows lead above the limit. Investigate raw materials (pigments, herbal ash), supplier certificates, contamination in processing equipment. Quarantine the batch, report as required, and recall if already distributed. Do not rely on "herbal" or "natural" labels as proof of safety.
+    build:
+      title: Cosmetic test protocol
+      brief: Write a test protocol for one cosmetic covering BIS physicochemical tests, microbiology, stability, a sensory panel design and a patch test plan with ethics.
+    misconceptions:
+      - A cosmetic that passes lab tests can never cause a skin reaction
+      - Sensory testing is just asking friends for opinions
+    evidence:
+      look_for: [selects tests by purpose, designs fair sensory test, investigates failures]

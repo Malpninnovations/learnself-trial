@@ -1,0 +1,857 @@
+# BP501T Biomedicinal Chemistry (PCI 2026, Sem V). DRAFT for faculty review.
+# Syntheses are outline routes for teaching; laboratory work follows the BP507P manual and safety rules.
+code: BP501T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Drugs acting on the central nervous system
+  hours: 10
+  topics:
+  - title: General anaesthetics - inhaled, intravenous and newer agents
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Lipid solubility predicts anaesthetic potency
+        body: |
+          **Inhaled anaesthetics** are small, halogenated molecules: **halothane** (alkane), and the ethers **methoxyflurane, enflurane, isoflurane, sevoflurane, desflurane**. The **Meyer–Overton rule**: potency rises with lipid solubility (oil:gas partition coefficient); potency is expressed as **MAC** (minimum alveolar concentration), so a lower MAC means a more potent agent.
+
+          Speed of induction and recovery depends on **blood:gas solubility**: the less soluble the agent, the faster it equilibrates (desflurane, sevoflurane fastest).
+
+          **Intravenous** agents: ultrashort barbiturates (**thiopental, thiamylal, methohexital**), **ketamine*** (arylcyclohexylamine, NMDA antagonist), and newer agents **fospropofol** (prodrug of propofol), **remimazolam** (ester benzodiazepine), **dexmedetomidine** (α2 agonist).
+      predict:
+        title: Which wakes the patient faster?
+        body: |
+          Predict which agent of each pair gives faster recovery and explain using structure:
+
+          1. Methoxyflurane (CH₃–O–CF₂–CHCl₂) or sevoflurane ((CF₃)₂CH–O–CH₂F)?
+          2. Midazolam or remimazolam (same benzodiazepine core plus a methyl propanoate side chain)?
+          3. Thiopental or pentobarbital (C2 sulfur versus oxygen)?
+      reveal-compare:
+        title: Answers
+        body: |
+          1. **Sevoflurane**: heavy fluorination lowers blood solubility, so it washes in and out fast. Methoxyflurane is very blood- and fat-soluble and slow; it was also metabolised to fluoride (kidney toxicity) and is no longer used for anaesthesia.
+          2. **Remimazolam**: the **ester** is hydrolysed by tissue esterases to an inactive acid, so its action ends quickly regardless of liver function (the same idea as remifentanil).
+          3. **Thiopental** enters the brain faster (S makes it more lipophilic), so onset is seconds; its short action comes from **redistribution** to muscle and fat, not fast metabolism.
+      vary-one-group:
+        title: Halogens and stability
+        body: |
+          - Replacing Cl and Br with **F** lowers blood solubility, lowers metabolism (C–F bond is strong) and reduces organ toxicity: halothane (about 20% metabolised, hepatitis risk) → isoflurane (about 0.2%) → desflurane (about 0.02%).
+          - Desflurane differs from isoflurane by one atom (**F for Cl**): lower potency (higher MAC) but fastest recovery; it is pungent, so not used for induction.
+          - Adding a **phosphate** to propofol makes **fospropofol**: water-soluble, no lipid emulsion needed, but slower onset as it must be cleaved.
+      real-drug-anchor:
+        title: Ketamine*
+        body: |
+          **Ketamine** (2-(2-chlorophenyl)-2-(methylamino)cyclohexanone) gives **dissociative anaesthesia** with preserved airway reflexes and raised blood pressure, useful in trauma and low-resource settings. Outline synthesis: 2-chlorophenyl cyclopentyl ketone → α-bromination → reaction with methylamine (imine) → heat-induced ring expansion to the cyclohexanone. Its S-enantiomer (**esketamine**) is used as a nasal spray for treatment-resistant depression, showing how one molecule can serve two clinical roles.
+    build:
+      title: Anaesthetic property map
+      brief: Tabulate eight anaesthetics with structure, halogen pattern, blood:gas coefficient, MAC and metabolism, and explain two cases where one atom change altered clinical use.
+    misconceptions:
+      - Thiopental's short action is due to rapid metabolism
+      - More potent inhaled anaesthetics always act faster
+    evidence:
+      lab: [BP507P-13]
+      look_for: [links fluorination to recovery speed, explains redistribution, relates esters to short action]
+
+  - title: Sedatives and hypnotics - barbiturates and SAR
+    type: [T1, T3]
+    learn:
+      rule:
+        title: The barbiturate ring
+        body: |
+          **Barbiturates** are 5,5-disubstituted derivatives of **barbituric acid** (pyrimidine-2,4,6-trione), made by condensing a **disubstituted malonic ester with urea**. Examples: **barbital, phenobarbital*, mephobarbital, amobarbital, butabarbital, pentobarbital, secobarbital**.
+
+          They enhance GABA-A chloride currents (prolong channel opening) and at high doses open the channel directly, which is why overdose is dangerous. Other older hypnotics: **glutethimide, meprobamate, ethchlorvynol, triclofos, paraldehyde**.
+      predict:
+        title: Predict the duration
+        body: |
+          Using what you know about lipophilicity and metabolism, rank by duration of action: **phenobarbital** (5-ethyl-5-phenyl), **pentobarbital** (5-ethyl-5-(1-methylbutyl)), **thiopental** (pentobarbital with S at C2). Then predict what happens to activity if both hydrogens at C5 are left unsubstituted.
+      reveal-compare:
+        title: SAR of barbiturates
+        body: |
+          Rank: **phenobarbital (long) > pentobarbital (short-intermediate) > thiopental (ultrashort)**.
+
+          - **Both C5 positions must be substituted**; barbituric acid itself (acidic C5-H, pKa about 4) is ionised and inactive.
+          - Total carbons at C5 of about **6–10** give the best hypnotic activity; branching, unsaturation and higher lipophilicity shorten action (faster metabolism, faster brain entry).
+          - A **phenyl** at C5 adds anticonvulsant activity (phenobarbital).
+          - **S at C2** (thiobarbiturates) or **N-methylation** (methohexital, mephobarbital) raises lipophilicity: faster onset, shorter action.
+      vary-one-group:
+        title: One substituent at a time
+        body: |
+          - Barbital (5,5-diethyl): long-acting, little metabolism, excreted unchanged.
+          - Replace one ethyl with **phenyl** → phenobarbital: anticonvulsant, still long-acting.
+          - Replace with a **branched pentyl** → pentobarbital: more lipophilic, oxidised in the liver, shorter.
+          - Add an **allyl** (secobarbital) → faster metabolism.
+          - Add **N-methyl** to phenobarbital → mephobarbital, demethylated back to phenobarbital in the liver.
+      real-drug-anchor:
+        title: Phenobarbital* today
+        body: |
+          Synthesis outline: diethyl phenylmalonate → ethylation (sodium ethoxide, ethyl bromide) → condensation with **urea** (sodium ethoxide) → phenobarbital. In BP507P-2 you make the related **thiobarbituric acid** from diethyl malonate and **thiourea**, and in BP507P-10 you assay phenobarbitone.
+
+          Phenobarbital is still on India's essential medicines list for epilepsy and neonatal seizures because it is cheap and long-acting, but it induces CYP enzymes (oral contraceptives, warfarin fail) and is dangerous in overdose.
+    build:
+      title: Barbiturate SAR ladder
+      brief: Draw six barbiturates in order of duration, mark each C5, C2 and N substituent, and annotate how it changes lipophilicity, metabolism and clinical use.
+    misconceptions:
+      - Barbituric acid itself is a sedative
+      - Longer side chains always mean longer action
+    evidence:
+      lab: [BP507P-1, BP507P-2, BP507P-6, BP507P-10]
+      look_for: [applies C5 disubstitution rule, links lipophilicity to duration, explains CYP induction risk]
+
+  - title: Benzodiazepines, Z-drugs and SAR
+    type: [T1, T3]
+    learn:
+      rule:
+        title: The 1,4-benzodiazepine scaffold
+        body: |
+          Benzodiazepines (**chlordiazepoxide, diazepam*, oxazepam, clorazepate, lorazepam, alprazolam**) are positive allosteric modulators of GABA-A: they bind between α and γ subunits and increase the **frequency** of chloride channel opening. They cannot open the channel on their own, so they are far safer in overdose than barbiturates.
+
+          The core: a benzene ring (ring A) fused to a seven-membered diazepine (ring B) with a 5-phenyl (ring C). **Zolpidem** (imidazopyridine) is a non-benzodiazepine "Z-drug" binding the same site, selective for α1-containing receptors (sedation more than anxiolysis).
+      predict:
+        title: Predict the change
+        body: |
+          Predict the effect on activity or duration of:
+
+          1. Removing the 7-Cl from diazepam.
+          2. Adding a 3-OH to diazepam (as in oxazepam/temazepam).
+          3. Fusing a triazole ring across N1–C2 (as in alprazolam).
+          4. Putting an ortho-Cl on the 5-phenyl ring (as in lorazepam).
+      reveal-compare:
+        title: SAR of benzodiazepines
+        body: |
+          1. **Loses potency**: an electron-withdrawing group at **C7** (Cl, NO₂, Br) is essential.
+          2. **3-OH** allows direct **glucuronidation**: shorter action, no active metabolites, safer in the elderly and liver disease (oxazepam, lorazepam).
+          3. A **triazolo** ring (alprazolam, triazolam) increases potency and makes the drug resistant to N-dealkylation; it is mainly CYP3A4 metabolised (ketoconazole interaction).
+          4. An **ortho (2′) halogen** on ring C raises potency (lorazepam, clonazepam, midazolam).
+
+          Diazepam has a long half-life partly because its metabolite **desmethyldiazepam** is active for days.
+      vary-one-group:
+        title: Same core, different use
+        body: |
+          - **Chlordiazepoxide**: N-oxide and 2-methylamino; long-acting, used in alcohol withdrawal.
+          - **Clorazepate**: 3-carboxylic acid prodrug, decarboxylated in the stomach to desmethyldiazepam.
+          - **Midazolam**: imidazo-fused, water-soluble at acid pH (injection), lipophilic at body pH (fast brain entry).
+          - **Remimazolam**: midazolam-like plus an ester, short-acting (topic 1).
+          - **Flumazenil**: imidazobenzodiazepine antagonist used to reverse sedation.
+      real-drug-anchor:
+        title: Diazepam*
+        body: |
+          Synthesis outline: **2-amino-5-chlorobenzophenone** → chloroacetylation (chloroacetyl chloride) → cyclisation with ammonia (hexamine) to nordazepam → **N-methylation** → diazepam.
+
+          Clinically diazepam is used for status epilepticus (rectal gel or IV), muscle spasm and alcohol withdrawal. Its long half-life and active metabolites mean it accumulates in older patients: falls and confusion. Choosing lorazepam or oxazepam in such patients is SAR applied at the bedside.
+    build:
+      title: Benzodiazepine selector
+      brief: Make a table of eight benzodiazepines and zolpidem with ring substituents, metabolic route and half-life, and recommend one for an elderly patient with liver disease, justifying it by structure.
+    misconceptions:
+      - Benzodiazepines and barbiturates act on GABA-A in the same way
+      - Zolpidem is not habit-forming because it is not a benzodiazepine
+    evidence:
+      lab: [BP507P-13]
+      look_for: [identifies C7 and 3-OH roles, links glucuronidation to elderly use, compares frequency versus duration of opening]
+
+  - title: Antipsychotics - phenothiazines, thioxanthenes, butyrophenones and atypicals
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Three atoms between the nitrogens
+        body: |
+          Typical antipsychotics block **dopamine D2** receptors. **Phenothiazines** (**promazine, chlorpromazine*, triflupromazine, thioridazine, prochlorperazine, trifluoperazine, piperacetazine**) have a tricyclic core with a side chain at N10. **Thioxanthenes** (**chlorprothixene, thiothixene**) replace N10 with a carbon double-bonded to the side chain. **Butyrophenones** (**haloperidol, droperidol**) are a different class with a 4-fluorobutyrophenone.
+
+          **Atypicals** add serotonin 5-HT2A blockade and weaker D2 binding: **clozapine, loxapine, risperidone, molindone, sulpiride**, and newer **brexpiprazole** (D2 partial agonist), **lumateperone**, **pimavanserin** (5-HT2A inverse agonist without D2 action, for Parkinson's psychosis). **Samidorphan** is an opioid antagonist combined with olanzapine to limit weight gain.
+      predict:
+        title: Predict activity
+        body: |
+          For chlorpromazine (2-Cl, three-carbon chain to a dimethylamino N), predict what happens if:
+
+          1. The chain is shortened to two carbons (as in promethazine).
+          2. The 2-Cl is replaced by CF₃.
+          3. The dimethylamino is replaced by a piperazine ring.
+      reveal-compare:
+        title: SAR of phenothiazines
+        body: |
+          1. **Two carbons** loses antipsychotic activity and gives an antihistamine (promethazine). **Three carbons between ring N and side-chain N** is essential, so the drug can mimic dopamine's shape.
+          2. **2-CF₃** is more electron-withdrawing than Cl, so potency rises (triflupromazine, trifluoperazine). Substitution at C2 is essential; C1, C3 or C4 lose activity.
+          3. **Piperazine side chain** (prochlorperazine, trifluoperazine, fluphenazine) gives the highest potency but more **extrapyramidal** effects; aliphatic chains (chlorpromazine) give more sedation and hypotension; piperidine chains (thioridazine) give fewer EPS but more anticholinergic and cardiac (QT) effects.
+      vary-one-group:
+        title: From phenothiazine to atypical
+        body: |
+          - **N10 → C=** gives thioxanthenes, with cis (Z) isomers more active.
+          - Opening the system into a **dibenzodiazepine** with a piperazine gives **clozapine**: little EPS, but agranulocytosis needs blood count monitoring.
+          - Adding a **fluorophenyl ketone and a piperidinol** gives haloperidol: very potent D2 blocker.
+          - Fusing benzisoxazole with a piperidine gives **risperidone**: balanced 5-HT2A/D2 block, prolactin rise.
+          - Long-chain **esters** (fluphenazine decanoate, haloperidol decanoate) give depot injections.
+      real-drug-anchor:
+        title: Chlorpromazine*
+        body: |
+          Synthesis outline: 2-chlorophenothiazine (from 3-chlorodiphenylamine and sulfur with iodine catalyst) → N-alkylation with **3-chloro-N,N-dimethylpropylamine** (sodium amide) → chlorpromazine.
+
+          Chlorpromazine (1952) began modern psychopharmacology. Its many receptor blocks explain its many side effects: D2 (EPS, prolactin), α1 (postural hypotension), H1 (sedation), M (dry mouth), plus photosensitivity and cholestatic jaundice. BP506T covers the patient side.
+    build:
+      title: Side-chain consequence chart
+      brief: Draw chlorpromazine, thioridazine, trifluoperazine, haloperidol and risperidone, mark the features that set D2 potency, and predict each drug's main adverse effect from its side chain.
+    misconceptions:
+      - Any tricyclic with a basic side chain is an antipsychotic
+      - Atypicals have no metabolic or movement side effects
+    evidence:
+      lab: [BP507P-14]
+      look_for: [states three-carbon rule, links side chain to EPS or sedation, explains atypical receptor profile]
+
+  - title: Anticonvulsants - hydantoins, succinimides, carbamazepine and newer agents
+    type: [T1, T3]
+    learn:
+      rule:
+        title: A shared ureide pattern
+        body: |
+          Many older anticonvulsants share a **cyclic ureide** (–CO–NH–CO– or –NH–CO–N–) pharmacophore with a hydrophobic group: barbiturates (**phenobarbitone, metharbital, primidone**), hydantoins (**phenytoin*, mephenytoin, ethotoin**), oxazolidinediones (**trimethadione, paramethadione**), succinimides (**phensuximide, methsuximide, ethosuximide**), and open-chain **phenacemide**.
+
+          Others are structurally different: **carbamazepine*** (dibenzazepine carboxamide), **clonazepam**, **valproic acid** (branched fatty acid), **gabapentin** (GABA analogue binding α2δ), **felbamate**, **perampanel** (AMPA antagonist), **lacosamide** (slow Na⁺ inactivation), **retigabine** (K⁺ channel opener, withdrawn).
+      predict:
+        title: Predict the seizure type
+        body: |
+          Phenytoin has **two phenyl rings** at C5 of hydantoin; ethosuximide has a **small ethyl and methyl** at C3 of succinimide. Predict which works for tonic-clonic seizures and which for absence seizures, given that aromatic rings favour Na⁺ channel block and small alkyl groups favour T-type Ca²⁺ block.
+      reveal-compare:
+        title: SAR of anticonvulsants
+        body: |
+          **Phenytoin** → tonic-clonic and focal seizures (Na⁺ channel block); **ethosuximide** → absence seizures (T-type Ca²⁺ in thalamus).
+
+          General SAR: an **aryl group** on the ring carbon gives activity against generalised tonic-clonic seizures (MES test, BP510P-2); **alkyl groups** give activity against absence (PTZ test, BP510P-3). N-methylation (mephenytoin, methsuximide) increases lipophilicity but is removed in the liver. Oxazolidinediones work in absence but are teratogenic and now obsolete.
+      vary-one-group:
+        title: Small changes, big clinical differences
+        body: |
+          - Phenytoin has **zero-order kinetics** at therapeutic doses: a small dose increase can cause toxicity (nystagmus, ataxia). Fosphenytoin (phosphate prodrug) allows IV use without the tissue damage of phenytoin's alkaline solution.
+          - **Carbamazepine → oxcarbazepine** (10-keto): less CYP induction, fewer drug interactions, but more hyponatraemia.
+          - **Primidone** is a deoxy-barbiturate metabolised to phenobarbital and PEMA.
+          - **Valproate** is a simple branched acid but broad-spectrum; highly teratogenic (neural tube defects).
+      real-drug-anchor:
+        title: Phenytoin* and carbamazepine*
+        body: |
+          **Phenytoin** synthesis: **benzil + urea** with base → benzilic acid-type rearrangement → 5,5-diphenylhydantoin.
+
+          **Carbamazepine** synthesis: iminostilbene (5H-dibenz[b,f]azepine) + **phosgene** → carbamoyl chloride → **ammonia** → carbamazepine.
+
+          Clinical anchor: carbamazepine and phenytoin can cause serious skin reactions (SJS/TEN) linked to **HLA-B*1502**, more common in some Asian populations, which is why genetic testing is advised before starting carbamazepine in at-risk groups.
+    build:
+      title: Anticonvulsant pharmacophore poster
+      brief: Draw eight anticonvulsants grouped by ring type, highlight the ureide and hydrophobic parts, and predict seizure type, then check against BP506T clinical uses.
+    misconceptions:
+      - All anticonvulsants act on the same target
+      - Doubling a phenytoin dose doubles its blood level
+    evidence:
+      lab: [BP507P-10, BP510P-2, BP510P-3]
+      look_for: [relates aryl versus alkyl to seizure type, explains prodrug designs, notes teratogen and HLA risks]
+
+- n: 2
+  title: Anti-infective chemotherapeutic agents
+  hours: 12
+  topics:
+  - title: Antitubercular agents
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Hitting a waxy, slow-growing target
+        body: |
+          *Mycobacterium tuberculosis* has a thick, **mycolic acid**-rich cell wall and grows slowly, so treatment needs several drugs for months. First-line: **isoniazid*** (INH), **rifampicin**, **pyrazinamide**, **ethambutol**. Second-line and newer: **ethionamide, para-aminosalicylic acid***, **cycloserine, streptomycin, capreomycin, rifabutin, levofloxacin, linezolid, clofazimine, bedaquiline** (ATP synthase inhibitor), **delamanid** and **pretomanid** (nitroimidazoles).
+      predict:
+        title: Prodrug or not?
+        body: |
+          Isoniazid, pyrazinamide and ethionamide are all small pyridine or pyrazine amides/hydrazides. Predict why each is inactive until changed inside the bacterium, and what bacterial mutation would cause resistance.
+      reveal-compare:
+        title: Three prodrugs
+        body: |
+          - **Isoniazid** is activated by bacterial **catalase-peroxidase KatG** to a radical that blocks **InhA** (mycolic acid synthesis). Mutations in *katG* or *inhA* cause resistance.
+          - **Pyrazinamide** is converted by **pyrazinamidase** (*pncA*) to pyrazinoic acid, which works best in the acidic environment of macrophages.
+          - **Ethionamide** (2-ethylthioisonicotinamide) is activated by **EthA**, then also blocks InhA, so *inhA* mutations cause cross-resistance with isoniazid.
+
+          Changing the pyridine **N position** or the hydrazide destroys INH activity; INH needs the **4-pyridyl hydrazide**.
+      vary-one-group:
+        title: Variations on the rifamycin and diamine themes
+        body: |
+          - **Rifampicin** (rifamycin SV with a 3-(4-methylpiperazinyl)iminomethyl side chain) is orally active and inhibits bacterial RNA polymerase; it is a strong CYP inducer. **Rifabutin** has a spiro-piperidyl group: less CYP induction, preferred with HIV protease inhibitors.
+          - **Ethambutol** is the (S,S) isomer of a diamine diol; the (R,R) isomer is much less active, and the meso form is in between. Eye toxicity (optic neuritis) needs vision checks.
+          - **PAS** is a PABA analogue blocking folate synthesis, like sulphonamides.
+      real-drug-anchor:
+        title: Isoniazid* and PAS*
+        body: |
+          **Isoniazid**: 4-cyanopyridine (or ethyl isonicotinate) → reaction with **hydrazine hydrate** → isonicotinic acid hydrazide. In BP507P-9 you assay INH by **bromatometry** (hydrazide oxidised by bromine).
+
+          **PAS**: m-aminophenol + CO₂ under pressure (**Kolbe–Schmitt** carboxylation).
+
+          INH causes peripheral neuropathy by depleting **pyridoxine**; India's National TB Elimination Programme gives pyridoxine with INH-containing regimens. Slow acetylators (genetic NAT2 variants) have higher INH levels and more toxicity.
+    build:
+      title: TB drug target map
+      brief: Draw a mycobacterium cell and place each first- and second-line drug at its target, mark which are prodrugs and the gene whose mutation causes resistance.
+    misconceptions:
+      - Isoniazid acts directly without activation
+      - All stereoisomers of a drug are equally active
+    evidence:
+      lab: [BP507P-9]
+      look_for: [explains prodrug activation, links genes to resistance, states pyridoxine reason]
+
+  - title: Antimalarials - quinolines, antifolates and artemisinins
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Targets across the parasite life cycle
+        body: |
+          - **Quinolines**: **quinine** (cinchona alkaloid), **chloroquine***, **amodiaquine** (4-aminoquinolines), **mefloquine** (quinolinemethanol), and 8-aminoquinolines **primaquine, pamaquine**. 4-Aminoquinolines block **haem polymerisation** in the parasite's food vacuole; free haem then kills the parasite.
+          - **Acridine**: **quinacrine** (mepacrine).
+          - **Antifolates**: **proguanil** (metabolised to **cycloguanil**), **pyrimethamine** (DHFR inhibitors).
+          - **Artemisinins**: **artesunate, artemether** (endoperoxide), the backbone of ACTs.
+          - **Atovaquone**: naphthoquinone blocking mitochondrial electron transport.
+      predict:
+        title: Predict the role
+        body: |
+          4-Aminoquinolines act on blood stages; 8-aminoquinolines act on liver stages. A patient has *P. vivax* malaria. Predict which two drugs are needed for **radical cure** and what test should be done before giving the second one.
+      reveal-compare:
+        title: SAR of quinolines and radical cure
+        body: |
+          **Chloroquine** (blood schizonticide) plus **primaquine** (kills **hypnozoites** in the liver to prevent relapse). Test **G6PD** first: primaquine causes haemolysis in G6PD deficiency.
+
+          SAR of 4-aminoquinolines: **7-Cl** is essential (better haem binding); a basic **diethylaminoalkylamino** side chain of 2–5 carbons at C4 helps the drug accumulate in the acidic food vacuole (ion trapping); a C3 methyl lowers activity. In 8-aminoquinolines the **6-methoxy** group raises activity.
+      vary-one-group:
+        title: One change at a time
+        body: |
+          - Chloroquine → **hydroxychloroquine** (OH on the side chain): less toxic, used in lupus and rheumatoid arthritis.
+          - Chloroquine → **amodiaquine** (phenol side chain): active against some chloroquine-resistant strains but can cause agranulocytosis.
+          - Artemisinin → **artesunate** (hemisuccinate, water-soluble, IV for severe malaria) or **artemether** (methyl ether, lipid-soluble, oral with lumefantrine).
+          - Removing the **endoperoxide** bridge (deoxyartemisinin) abolishes activity: the peroxide reacts with iron to make toxic radicals.
+      real-drug-anchor:
+        title: Chloroquine* and India's ACT policy
+        body: |
+          **Chloroquine synthesis**: 4,7-dichloroquinoline + **4-diethylamino-1-methylbutylamine** (novaldiamine) → chloroquine. In BP507P-12 you assay chloroquine phosphate by non-aqueous titration.
+
+          Because *P. falciparum* became resistant to chloroquine, India's national treatment guidelines use **artemisinin-based combination therapy** (artesunate + sulfadoxine-pyrimethamine in most regions, artemether-lumefantrine in the north-east). Chloroquine is still used for *P. vivax* in most areas. Check the current national programme guidance before counselling.
+    build:
+      title: Malaria life-cycle drug map
+      brief: Draw the Plasmodium life cycle and place each antimalarial at the stage it acts on, with the structural feature responsible, and write the G6PD counselling point for primaquine.
+    misconceptions:
+      - Chloroquine cures vivax malaria completely without primaquine
+      - Artemisinin works without its peroxide bridge
+    evidence:
+      lab: [BP507P-12]
+      look_for: [explains 7-Cl and side-chain roles, links endoperoxide to activity, states G6PD test]
+
+  - title: Antiprotozoal and anthelmintic agents
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Nitroimidazoles, benzimidazoles and others
+        body: |
+          **Antiprotozoals**: **metronidazole***, **tinidazole, ornidazole** (5-nitroimidazoles), **diloxanide** (luminal amoebicide, furoate ester), **iodoquinol** (halogenated hydroxyquinoline), **pentamidine isethionate** (aromatic diamidine), **atovaquone**, **eflornithine** (ornithine decarboxylase inhibitor for sleeping sickness), **paromomycin** (aminoglycoside), **nitazoxanide** (nitrothiazole).
+
+          **Anthelmintics**: **diethylcarbamazine** (piperazine, filariasis), **thiabendazole, mebendazole, albendazole*** (benzimidazole carbamates bind β-tubulin), **niclosamide**, **oxamniquine**, **praziquantel**, **ivermectin** (glutamate-gated Cl⁻ channels).
+      predict:
+        title: Why only anaerobes?
+        body: |
+          Metronidazole kills *Entamoeba*, *Giardia*, *Trichomonas* and anaerobic bacteria but not aerobic bacteria. Predict which structural group explains this and what must happen to it inside the organism.
+      reveal-compare:
+        title: Reductive activation
+        body: |
+          The **5-nitro group** is reduced by low-redox-potential proteins (ferredoxin) that exist only in anaerobes, forming reactive nitroso radicals that damage DNA. Aerobic cells re-oxidise the drug, so it stays inactive. The **imidazole** with a nitro at C5 is essential; side chains at N1 change half-life (tinidazole and ornidazole last longer, allowing single-dose therapy).
+
+          Metronidazole with alcohol can cause a disulfiram-like reaction; counsel patients to avoid alcohol during and 48 hours after the course.
+      vary-one-group:
+        title: Benzimidazole variations
+        body: |
+          - **Thiabendazole**: 2-thiazolyl benzimidazole, broad but more side effects, now rarely used.
+          - **Mebendazole**: 5-benzoyl and 2-methyl carbamate; poorly absorbed, acts in the gut.
+          - **Albendazole**: 5-propylthio; better absorbed, oxidised to **albendazole sulfoxide** (active), so it also treats tissue infections such as neurocysticercosis and hydatid cyst.
+          - Benzimidazoles are teratogenic in animals; avoid in the first trimester.
+      real-drug-anchor:
+        title: Metronidazole* and albendazole*
+        body: |
+          **Metronidazole**: 2-methylimidazole → nitration → 2-methyl-5-nitroimidazole → alkylation with **ethylene oxide** (or 2-chloroethanol) → metronidazole. Assay: BP507P-8, non-aqueous titration with perchloric acid.
+
+          **Albendazole**: 4-propylthio-o-phenylenediamine + **methyl cyanocarbamate** → cyclisation.
+
+          India's **National Deworming Day** gives a single albendazole 400 mg tablet (200 mg for ages 1–2) to children twice a year, an example of a cheap, safe benzimidazole used at population scale.
+    build:
+      title: Parasite-drug matching cards
+      brief: Make cards for ten parasites with the drug of choice, its key structural group and the reason for its selectivity, and add one counselling point each.
+    misconceptions:
+      - Metronidazole works against all bacteria
+      - Albendazole acts only inside the gut
+    evidence:
+      lab: [BP507P-8]
+      look_for: [explains nitro reduction selectivity, links sulfoxide metabolite to tissue action, gives counselling points]
+
+  - title: Antiviral agents
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Copy the building blocks, block the enzymes
+        body: |
+          Viruses use host machinery, so selective targets are viral enzymes and proteins.
+
+          - **Nucleoside analogues**: **idoxuridine, acyclovir*, ganciclovir, valganciclovir** (herpes), **zidovudine, didanosine, zalcitabine, lamivudine** (NRTIs for HIV), **ribavirin** (guanosine analogue).
+          - **NNRTIs**: **delavirdine, loviride**.
+          - **Protease inhibitors**: **saquinavir, indinavir, ritonavir** (peptidomimetics).
+          - **M2 channel blockers**: **amantadine, rimantadine** (influenza A).
+          - **Neuraminidase inhibitor**: **peramivir**.
+          - **Capsid inhibitor**: **lenacapavir** (long-acting HIV, given twice yearly).
+      predict:
+        title: Why is acyclovir selective?
+        body: |
+          Acyclovir is guanine attached to an **open chain** (–CH₂–O–CH₂–CH₂–OH) instead of a ribose sugar. Predict why it is harmless to uninfected human cells but kills herpes-infected ones, and why it stops DNA chain growth.
+      reveal-compare:
+        title: Selective activation and chain termination
+        body: |
+          Only **viral thymidine kinase** efficiently adds the first phosphate to acyclovir; host kinases then make the triphosphate, which inhibits viral DNA polymerase. Because there is **no 3′-OH**, no further nucleotide can be added: **chain termination**.
+
+          Resistance arises from TK-deficient virus. NRTIs (zidovudine has a 3′-azido group, lamivudine has an oxathiolane ring) terminate HIV reverse transcriptase chains the same way.
+      vary-one-group:
+        title: Prodrugs and side chains
+        body: |
+          - Acyclovir → **valacyclovir** (L-valine ester): taken up by intestinal peptide transporters, 3–5 times higher bioavailability.
+          - Acyclovir → **ganciclovir** (extra CH₂OH): active against cytomegalovirus but more bone-marrow toxic; **valganciclovir** is its oral valine ester.
+          - **Ritonavir** is a weak protease inhibitor but a strong **CYP3A4 inhibitor**, now used in low dose to "boost" other drugs (lopinavir, nirmatrelvir).
+          - Amantadine's **adamantane** cage blocks the M2 pore; a single mutation (S31N) has made most influenza A resistant.
+      real-drug-anchor:
+        title: Acyclovir*
+        body: |
+          Synthesis outline: **guanine** (or diacetylguanine) + **2-(acetoxymethoxy)ethyl acetate** (or 2-benzoyloxyethoxymethyl chloride) → N9 alkylation → deprotection → acyclovir.
+
+          Clinically, acyclovir is used for herpes simplex, genital herpes and chickenpox/shingles. It is cleared by the kidney and can crystallise in renal tubules at high IV doses: keep the patient well hydrated and adjust for renal function.
+    build:
+      title: Antiviral mechanism timeline
+      brief: Draw the HIV and herpes replication cycles, place each antiviral at its step, and mark the structural feature (missing 3′-OH, ester, peptidomimetic) that makes it work.
+    misconceptions:
+      - Antivirals kill viruses the way antibiotics kill bacteria
+      - Ritonavir is mainly used for its own antiviral effect
+    evidence:
+      lab: [BP507P-13]
+      look_for: [explains chain termination, links valine esters to absorption, identifies boosting role]
+
+  - title: Antifungal agents - polyenes, azoles and allylamines
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Ergosterol is the weak point
+        body: |
+          Fungal membranes use **ergosterol** instead of cholesterol.
+
+          - **Polyenes** (**amphotericin B, nystatin, natamycin**) bind ergosterol and form pores.
+          - **Azoles** block **lanosterol 14α-demethylase** (CYP51): imidazoles (**clotrimazole, econazole, butoconazole, oxiconazole, tioconazole, miconazole, ketoconazole***), triazoles (**terconazole, itraconazole, fluconazole, posaconazole, isavuconazole**).
+          - **Allylamines** and thiocarbamates (**naftifine, tolnaftate**) block squalene epoxidase.
+          - **Griseofulvin** binds fungal microtubules and concentrates in keratin.
+      predict:
+        title: Imidazole or triazole?
+        body: |
+          Ketoconazole (imidazole) inhibits many human CYP enzymes and was withdrawn for oral fungal use in many countries due to liver toxicity. Fluconazole (triazole) is used orally and IV. Predict which structural feature explains the triazoles' better selectivity, and why fluconazole reaches the CSF.
+      reveal-compare:
+        title: SAR of azoles
+        body: |
+          The azole **N3 (imidazole) or N4 (triazole)** binds the haem iron of CYP51. **Triazoles** bind fungal CYP51 more selectively than human CYPs, so they are safer for systemic use.
+
+          Fluconazole is small, **polar (two triazoles plus OH)** and has low protein binding: water-soluble, well absorbed, renally excreted and reaches **CSF** (cryptococcal meningitis). Itraconazole and posaconazole are large and lipophilic: broader spectrum (Aspergillus) but variable absorption. A **2,4-dihalophenyl** group is common to most azoles.
+      vary-one-group:
+        title: Local versus systemic
+        body: |
+          - Clotrimazole, miconazole, econazole: lipophilic imidazoles, mainly **topical** (skin, vaginal).
+          - Ketoconazole: now mainly topical (shampoo); oral use is restricted.
+          - Fluconazole → **voriconazole** (methyl and fluoropyrimidine): adds mould activity but causes visual disturbance.
+          - **Amphotericin B** is toxic to kidneys; **liposomal** formulations reduce toxicity, a formulation fix for a structure problem (BP504T).
+      real-drug-anchor:
+        title: Ketoconazole* and mucormycosis
+        body: |
+          Ketoconazole synthesis outline: 2,4-dichloroacetophenone → ketal with glycerol → bromination → imidazole substitution → coupling with **4-(4-acetylpiperazinyl)phenol**. The cis-2S,4R isomer is the marketed drug.
+
+          During India's 2021 COVID-associated **mucormycosis** outbreak, demand for **liposomal amphotericin B** and **posaconazole/isavuconazole** surged. Ordinary azoles like fluconazole do not work against Mucorales, showing how spectrum follows structure.
+    build:
+      title: Azole comparison chart
+      brief: Compare clotrimazole, ketoconazole, fluconazole, itraconazole and posaconazole by ring type, lipophilicity, route, spectrum and CYP interaction risk, and choose one for three patient cases.
+    misconceptions:
+      - All azole antifungals can be given orally for systemic infection
+      - Fluconazole treats every fungal infection including mucormycosis
+    evidence:
+      lab: [BP507P-5, BP507P-13]
+      look_for: [links triazole to selectivity, explains fluconazole CSF entry, matches spectrum to structure]
+
+  - title: Quinolones and urinary tract anti-infectives
+    type: [T1, T3]
+    learn:
+      rule:
+        title: The 4-quinolone-3-carboxylic acid
+        body: |
+          Quinolones inhibit bacterial **DNA gyrase** (topoisomerase II) and **topoisomerase IV**. First generation: **nalidixic acid** (naphthyridine, urinary use only). Fluoroquinolones add **6-F**: **norfloxacin, enoxacin, ciprofloxacin*, ofloxacin, lomefloxacin, sparfloxacin, gatifloxacin, moxifloxacin**.
+
+          Other urinary antiseptics: **nitrofurantoin** and **furazolidone** (nitrofurans), **methenamine** (releases formaldehyde in acidic urine).
+      predict:
+        title: Predict each position's job
+        body: |
+          The fluoroquinolone scaffold has positions N1, C3, C4, C5, C6, C7 and C8. Predict which positions must not be changed, which raise potency and which control spectrum, before checking the answer.
+      reveal-compare:
+        title: SAR of quinolones
+        body: |
+          - **3-COOH and 4-oxo**: essential; they bind gyrase through a Mg²⁺ bridge (and chelate antacid metals, BP402T).
+          - **6-F**: raises gyrase binding and cell entry 5–100-fold.
+          - **7-piperazinyl** (ciprofloxacin, norfloxacin): Gram-negative and Pseudomonas activity; bulky 7-substituents (moxifloxacin's bicyclic amine) improve Gram-positive and anaerobic cover.
+          - **N1**: ethyl (norfloxacin) < **cyclopropyl** (ciprofloxacin, more potent).
+          - **8-OMe** (moxifloxacin, gatifloxacin): less resistance selection; **8-halogen** (lomefloxacin, sparfloxacin) increases **phototoxicity**.
+          - Fused N1–C8 ring: ofloxacin; its **S-isomer** is levofloxacin.
+      vary-one-group:
+        title: Spectrum shifts
+        body: |
+          - Nalidixic acid → add 6-F and 7-piperazine → **norfloxacin** (urinary use).
+          - Change N1-ethyl to cyclopropyl → **ciprofloxacin** (systemic, Pseudomonas).
+          - Racemic ofloxacin → **levofloxacin** (twice as potent, respiratory use; TB second-line).
+          - Add 8-OMe and bicyclic C7 → **moxifloxacin** (respiratory, anaerobes; QT prolongation).
+
+          Class warnings: tendon rupture, QT prolongation, CNS effects and dysglycaemia; avoid in children and pregnancy unless necessary.
+      real-drug-anchor:
+        title: Ciprofloxacin*
+        body: |
+          Synthesis outline: 2,4-dichloro-5-fluorobenzoyl chloride → condensation with ethyl 3-dimethylaminoacrylate → exchange with **cyclopropylamine** → ring closure (base) to the 7-chloro quinolone ester → **piperazine** substitution at C7 → hydrolysis.
+
+          Ciprofloxacin is heavily used in India for UTIs and enteric fever, and *Salmonella* Typhi resistance is now high. India's national treatment guidelines restrict fluoroquinolones for some indications; check the current ICMR antimicrobial guidelines.
+    build:
+      title: Fluoroquinolone position map
+      brief: Draw the quinolone core, annotate each position with the substituent found in six marketed drugs and its effect on spectrum, toxicity or kinetics.
+    misconceptions:
+      - The 6-fluoro group is the part that binds DNA gyrase
+      - Fluoroquinolones are safe first choices for every infection
+    evidence:
+      lab: [BP507P-3, BP507P-13]
+      look_for: [names essential 3-COOH and 4-oxo, links C7 to spectrum, explains phototoxicity link]
+
+- n: 3
+  title: Antibiotics and sulfa drugs
+  hours: 8
+  topics:
+  - title: β-Lactam antibiotics - penicillins, cephalosporins, β-lactamase inhibitors and monobactams
+    type: [T1, T3]
+    learn:
+      rule:
+        title: A strained ring that acylates
+        body: |
+          β-Lactams acylate **penicillin-binding proteins** (transpeptidases), stopping peptidoglycan cross-linking. The four-membered **β-lactam** is strained and reactive.
+
+          - **Penicillins**: β-lactam fused to a **thiazolidine** (6-APA core).
+          - **Cephalosporins**: β-lactam fused to a **dihydrothiazine** (7-ACA core), with substituents at C7 and C3.
+          - **β-Lactamase inhibitors**: **clavulanic acid**, sulbactam, tazobactam.
+          - **Monobactams**: aztreonam (β-lactam alone with N-sulfonic acid).
+      predict:
+        title: Predict the effect of the side chain
+        body: |
+          Benzylpenicillin (penicillin G) is destroyed by stomach acid and by staphylococcal β-lactamase. Predict what side chain change would make it (1) acid-stable, (2) β-lactamase resistant, (3) active against Gram-negatives.
+      reveal-compare:
+        title: SAR of penicillins
+        body: |
+          1. **Electron-withdrawing group** on the side chain α-carbon (phenoxymethyl, penicillin V) reduces participation of the side-chain carbonyl in ring opening: **acid-stable**.
+          2. **Bulky ortho-substituents** (methicillin, cloxacillin) shield the β-lactam from β-lactamase.
+          3. A **polar α-amino** (ampicillin, amoxicillin) or **α-carboxy** (carbenicillin) group helps penetrate Gram-negative porins.
+
+          Essential: intact β-lactam, **cis** fused rings, C3 **COOH**, 6-acylamino side chain. Ring strain plus non-planar amide makes the lactam reactive.
+      vary-one-group:
+        title: Cephalosporin generations
+        body: |
+          - **C7 side chain** sets spectrum and β-lactamase stability (e.g. **oxime** in cefuroxime, ceftriaxone, cefotaxime).
+          - **C3 substituent** sets kinetics and leaving-group ability: acetoxy (cefotaxime, metabolised), **N-methyltetrazolethiol** (cefoperazone; bleeding and disulfiram-like reaction), **pyridinium** (ceftazidime, cefepime; zwitterion, Pseudomonas).
+          - **Clavulanic acid** (oxapenam) acylates β-lactamase irreversibly; amoxicillin-clavulanate restores amoxicillin's use against β-lactamase producers.
+          - **Aztreonam** binds Gram-negative PBP3 only, with little cross-allergy to penicillins.
+      real-drug-anchor:
+        title: Benzylpenicillin assay and allergy
+        body: |
+          Semi-synthetic penicillins are made from **6-APA** (from penicillin G by penicillin acylase) acylated with the desired side-chain acid chloride. In BP507P-11 you assay benzylpenicillin (iodometric assay after alkaline hydrolysis).
+
+          Penicillin allergy: the β-lactam opens to form a **penicilloyl** hapten bound to proteins. A history of true anaphylaxis means avoiding penicillins; cross-reactivity with cephalosporins depends mainly on similar **side chains**, not the ring.
+    build:
+      title: β-Lactam design board
+      brief: Draw 6-APA and 7-ACA, attach side chains for six marketed drugs, and explain how each fixes a problem of the parent (acid, β-lactamase, spectrum, kinetics).
+    misconceptions:
+      - Penicillin-allergic patients can never receive any cephalosporin
+      - Clavulanic acid is a strong antibiotic on its own
+    evidence:
+      lab: [BP507P-11]
+      look_for: [explains lactam strain, links side chain to acid and β-lactamase stability, describes C3 roles]
+
+  - title: Aminoglycosides, tetracyclines, macrolides and chloramphenicol
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Ribosome inhibitors with different shapes
+        body: |
+          - **Aminoglycosides** (**streptomycin, neomycin, kanamycin**): amino sugars on an aminocyclitol; highly polar polycations; bind 30S, cause misreading; given by injection; ototoxic and nephrotoxic.
+          - **Tetracyclines** (**tetracycline, oxytetracycline, minocycline, doxycycline**): four fused rings (naphthacene); bind 30S, block tRNA entry.
+          - **Macrolides** (**erythromycin, clarithromycin, azithromycin**): large lactone ring with sugars; bind 50S, block exit tunnel.
+          - **Chloramphenicol***: a nitrobenzene with a dichloroacetamide; binds 50S peptidyl transferase.
+          - **Clindamycin**: lincosamide, binds 50S.
+      predict:
+        title: Predict the stability
+        body: |
+          Erythromycin is unstable in stomach acid: the C6-OH and C9 ketone form an inactive hemiketal and spiroketal. Predict two structural changes that would stop this, and which marketed drugs use them.
+      reveal-compare:
+        title: Macrolide and tetracycline SAR
+        body: |
+          - **Methylate C6-OH** → **clarithromycin** (acid-stable, better absorbed).
+          - **Insert N into the ring** (ring expansion to 15 atoms) → **azithromycin** (azalide): acid-stable, long tissue half-life, once-daily dosing, fewer CYP interactions.
+
+          Tetracyclines: the **A-ring** (C1–C3 with amide) and **C10–C12 keto-enol** system must stay intact (metal chelation and ribosome binding). Changes at **C5–C7** tune kinetics: doxycycline (5-OH, 6-deoxy) and minocycline (7-dimethylamino) are more lipophilic and longer-acting.
+      vary-one-group:
+        title: Toxicity linked to structure
+        body: |
+          - Tetracyclines **chelate calcium**: they stain growing teeth and bones (avoid under 8 years and in pregnancy) and are absorbed poorly with milk and antacids.
+          - Old tetracycline breaks down to **epianhydrotetracycline**, which damages kidneys (Fanconi syndrome): do not use expired products.
+          - Chloramphenicol's **nitro group** is linked to rare aplastic anaemia; newborns cannot glucuronidate it well (**grey baby syndrome**).
+          - Aminoglycoside **amino groups** are targets of bacterial modifying enzymes (resistance); amikacin's side chain protects them.
+      real-drug-anchor:
+        title: Chloramphenicol*
+        body: |
+          Synthesis outline: p-nitroacetophenone → bromination → hexamine (Delépine) → amine → acetylation → hydroxymethylation (formaldehyde) → reduction (aluminium isopropoxide) → resolution of the **D-threo** isomer → deacetylation → dichloroacetylation (methyl dichloroacetate). Only the D-(−)-threo isomer is active.
+
+          Chloramphenicol eye drops remain common in India; systemic use is reserved for serious infections when safer drugs cannot be used.
+    build:
+      title: Ribosome target sketch
+      brief: Draw the 30S and 50S subunits and place each class, then list one structure-based toxicity or interaction for each with the patient advice it leads to.
+    misconceptions:
+      - Expired tetracycline just becomes weaker, not harmful
+      - Azithromycin is erythromycin with a new name
+    evidence:
+      lab: [BP507P-13]
+      look_for: [explains acid instability fix, links chelation to counselling, names active stereoisomer]
+
+  - title: Sulfonamides, trimethoprim and dapsone - SAR
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Mimicking PABA
+        body: |
+          **Sulfonamides** resemble **p-aminobenzoic acid (PABA)** and competitively inhibit **dihydropteroate synthase**, blocking folate synthesis in bacteria (humans take in folate from food). Examples: **sulphamethizole, sulfisoxazole, sulphapyridine, sulphathiazole, sulfacetamide, sulphamethoxazole, sulphadiazine, mafenide, sulfasalazine**. **Trimethoprim** blocks the next enzyme, **dihydrofolate reductase**: with sulphamethoxazole it forms **cotrimoxazole** (sequential block). **Dapsone*** is a sulfone used in leprosy.
+      predict:
+        title: Predict what keeps activity
+        body: |
+          Starting from sulphanilamide (H₂N–C₆H₄–SO₂NH₂), predict the effect of:
+
+          1. Moving the amino group to the meta position.
+          2. Putting a heterocycle on the sulfonamide N1.
+          3. Acylating the N4 amino group.
+      reveal-compare:
+        title: SAR of sulfonamides
+        body: |
+          1. **Inactive**: the amino and sulfonyl groups must be **para** on the benzene ring.
+          2. **More potent**: N1 heteroaryl groups (thiazole, pyrimidine, isoxazole) lower the pKa to about 6–7.4 (close to body pH), increasing activity and urine solubility (less crystalluria).
+          3. **Inactive in vitro**, but a **prodrug** if the acyl group is removed in the body. Sulfasalazine is an azo prodrug: colon bacteria split it into 5-aminosalicylic acid (anti-inflammatory) and sulphapyridine.
+
+          Mafenide (CH₂ between ring and NH₂) does not follow the PABA rule and works in burns.
+      vary-one-group:
+        title: Variations on the theme
+        body: |
+          - **Sulfacetamide** (N1-acetyl): weakly acidic, sodium salt near-neutral, used as eye drops.
+          - **Sulphadiazine** (N1-pyrimidine): crosses into CSF; with pyrimethamine for toxoplasmosis.
+          - **Sulphamethoxazole** (N1-methylisoxazole): half-life matched to trimethoprim.
+          - Sulfonamide scaffold also gave **non-antibacterial** drugs: thiazide diuretics, sulfonylureas (topic 17) and carbonic anhydrase inhibitors.
+      real-drug-anchor:
+        title: Sulphanilamide and dapsone*
+        body: |
+          **Sulphanilamide** (BP507P-4): acetanilide → **chlorosulfonation** (chlorosulfonic acid) → p-acetamidobenzenesulfonyl chloride → **ammonia** → p-acetamidobenzenesulfonamide → acid hydrolysis → sulphanilamide. Assay of sulpha drugs by **diazotisation titration** (BP507P-7).
+
+          **Dapsone**: 4,4′-diaminodiphenyl sulfone, made from 4-chloronitrobenzene and sodium sulfide, oxidation and reduction. It is part of WHO multidrug therapy for leprosy (with rifampicin and clofazimine), which India uses in its National Leprosy Eradication Programme. Check for G6PD deficiency (haemolysis).
+    build:
+      title: Sulfonamide family tree
+      brief: Draw sulphanilamide and branch to eight descendants (antibacterial, diuretic, antidiabetic), marking which group changed and the effect on pKa, solubility or target.
+    misconceptions:
+      - Sulfonamides kill bacteria directly like penicillins
+      - All sulfonamide drugs are antibacterials
+    evidence:
+      lab: [BP507P-4, BP507P-7]
+      look_for: [states para-amino rule, links N1 heterocycle to pKa, explains sequential block]
+
+- n: 4
+  title: Antineoplastic agents
+  hours: 6
+  topics:
+  - title: Antineoplastic agents - alkylating agents, antimetabolites, natural products and platinum complexes
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Exploiting fast-dividing cells
+        body: |
+          - **Alkylating agents** form covalent bonds with DNA (N7 of guanine): nitrogen mustards (**mechlorethamine, cyclophosphamide, melphalan, chlorambucil**), **busulfan** (alkyl sulfonate), **thiotepa** (aziridine).
+          - **Antimetabolites**: purine analogues (**mercaptopurine*, thioguanine, azathioprine**), pyrimidine analogues (**fluorouracil, floxuridine, cytarabine**), antifolate **methotrexate***.
+          - **Natural products**: antibiotics (**dactinomycin, daunorubicin, doxorubicin, bleomycin**), plant products (**vinblastine, vincristine, paclitaxel, etoposide, camptothecin**).
+          - **Platinum** complexes: **cisplatin, carboplatin**. **Mitotane** targets the adrenal cortex.
+      predict:
+        title: Predict the reactivity
+        body: |
+          Mechlorethamine (aliphatic N with two 2-chloroethyl arms) is very reactive and must be given IV immediately after mixing. Chlorambucil has the same arms on an **aromatic** amine and is taken orally. Predict why, using what you know about nitrogen's lone pair.
+      reveal-compare:
+        title: SAR of nitrogen mustards
+        body: |
+          The mustard N lone pair attacks its own β-carbon to form a reactive **aziridinium ion**, which alkylates DNA. Two arms allow **cross-linking**.
+
+          On an **aryl** amine, the lone pair is delocalised into the ring, so aziridinium forms slowly: **chlorambucil, melphalan** are more stable and orally usable. **Cyclophosphamide** puts N into a phosphoramide (electron-withdrawing), so it is inactive until **liver CYP** oxidation releases phosphoramide mustard (and **acrolein**, which causes haemorrhagic cystitis; **mesna** protects the bladder).
+      vary-one-group:
+        title: Antimetabolite design
+        body: |
+          - Replace O with **S** at C6 of hypoxanthine → **6-mercaptopurine**; xanthine oxidase metabolises it, so **allopurinol** requires a large dose reduction.
+          - Add an imidazole to the S of 6-MP → **azathioprine** (immunosuppressant prodrug).
+          - Replace H with **F** at C5 of uracil → **5-FU**; the C–F bond blocks thymidylate synthase.
+          - Change ribose to **arabinose** → **cytarabine** (leukaemia).
+          - **Methotrexate** differs from folic acid by a 4-NH₂ (for 4-OH) and an N10-methyl: 1000-fold tighter DHFR binding. **Leucovorin** rescue bypasses the block.
+      real-drug-anchor:
+        title: Mercaptopurine* and methotrexate*
+        body: |
+          **6-MP**: hypoxanthine + **phosphorus pentasulfide** in pyridine → 6-mercaptopurine.
+
+          **Methotrexate**: 2,4,5,6-tetraaminopyrimidine + 2,3-dibromopropionaldehyde + **N-(4-methylaminobenzoyl)-L-glutamic acid** → condensation in one pot.
+
+          **Cisplatin** is the cis isomer of [PtCl₂(NH₃)₂]; the trans isomer is inactive. Carboplatin replaces chlorides with a cyclobutane dicarboxylate leaving group: slower activation, less kidney and nerve toxicity, more bone-marrow suppression. Low-dose weekly methotrexate for rheumatoid arthritis has caused deaths when patients took it daily by mistake: always counsel clearly.
+    build:
+      title: Anticancer mechanism wheel
+      brief: Draw the cell cycle and place twelve anticancer drugs at their phase and target, adding for each one structural feature behind its mechanism or toxicity and the protective drug used (mesna, leucovorin, dexrazoxane).
+    misconceptions:
+      - Cyclophosphamide is active as given
+      - Methotrexate dosing is the same for cancer and arthritis
+    evidence:
+      lab: [BP507P-14]
+      look_for: [explains aziridinium formation, links prodrug activation to toxicity, explains antimetabolite mimicry]
+
+- n: 5
+  title: Endocrine drugs, antidiabetic agents and narcotic analgesics
+  hours: 9
+  topics:
+  - title: Steroid hormones, corticosteroids, PDE5 inhibitors and thyroid drugs
+    type: [T1, T3]
+    learn:
+      rule:
+        title: The steroid nucleus and its tuning points
+        body: |
+          Steroids share the **cyclopentanoperhydrophenanthrene** nucleus (rings A–D).
+
+          - **Androgens**: testosterone, **nandrolone** (19-nor, more anabolic).
+          - **Oestrogens**: **oestradiol, oestrone, oestriol** (aromatic ring A, 3-OH); non-steroidal **diethylstilbestrol**.
+          - **Progestins**: **progesterone, norgestrel, levonorgestrel**; antiprogestin **mifepristone**.
+          - **Corticosteroids**: **cortisone, hydrocortisone, prednisolone, betamethasone, dexamethasone**.
+          - **Thyroid**: L-thyroxine (T4), L-triiodothyronine (T3); antithyroid **propylthiouracil, methimazole** (thioureylenes).
+          - **PDE5 inhibitors**: **sildenafil, tadalafil**.
+      predict:
+        title: Predict the change in a corticosteroid
+        body: |
+          Starting from hydrocortisone, predict the effect of:
+
+          1. Adding a C1=C2 double bond.
+          2. Adding a 9α-fluorine.
+          3. Adding a 16α- or 16β-methyl.
+      reveal-compare:
+        title: SAR of corticosteroids
+        body: |
+          1. **Δ1 double bond** → **prednisolone**: about 4 times more glucocorticoid, less mineralocorticoid; slower metabolism.
+          2. **9α-F** → raises both glucocorticoid and mineralocorticoid activity (fludrocortisone is mainly mineralocorticoid).
+          3. **16-methyl** (dexamethasone 16α, betamethasone 16β) cancels the mineralocorticoid effect of 9α-F: about 25–30 times hydrocortisone's anti-inflammatory potency, no salt retention, long-acting.
+
+          **C11 must be OH** (cortisone and prednisone are 11-keto prodrugs activated in the liver), and the 3-keto-Δ4 ring A is needed.
+      vary-one-group:
+        title: Sex hormones made orally active
+        body: |
+          - Oestradiol is destroyed on first pass; **17α-ethinyl** (ethinylestradiol) blocks 17-oxidation: orally active.
+          - Testosterone + **17α-methyl** → oral but liver-toxic; **esters** (enanthate) give depot injections.
+          - Remove C19 methyl → **19-nortestosterone** derivatives (nandrolone; norethisterone and **levonorgestrel** as progestins).
+          - **Mifepristone** adds an 11β-dimethylaminophenyl group: progesterone receptor antagonist used with misoprostol for medical termination of pregnancy (under India's MTP Act rules).
+      real-drug-anchor:
+        title: Sildenafil and thioureylenes
+        body: |
+          **Sildenafil** mimics **cGMP** (pyrazolopyrimidinone like guanine) and blocks PDE5, keeping cGMP high in penile and pulmonary vessels. Taken with **nitrates** it causes dangerous hypotension. Tadalafil (β-carboline) lasts about 36 hours.
+
+          **Methimazole** and **propylthiouracil** have a **thioamide (N–C=S)** that blocks thyroid peroxidase. PTU also blocks peripheral T4→T3 conversion and is preferred in the first trimester of pregnancy; methimazole is preferred otherwise (PTU carries liver toxicity risk).
+    build:
+      title: Steroid modification map
+      brief: Draw the steroid nucleus and mark each position modified in ten marketed hormones and corticosteroids, with the property it changes (potency, salt retention, oral activity, receptor type).
+    misconceptions:
+      - Cortisone and prednisone are active without liver conversion
+      - Dexamethasone causes more salt retention than hydrocortisone
+    evidence:
+      lab: [BP507P-13]
+      look_for: [explains Δ1, 9α-F and 16-methyl effects, links 17α-ethinyl to oral activity, gives nitrate warning]
+
+  - title: Antidiabetic agents - insulin, sulfonylureas, biguanides, glitazones and others
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Several ways to lower glucose
+        body: |
+          - **Insulin** and its preparations (regular, NPH, analogues).
+          - **Sulfonylureas**: **tolbutamide*, chlorpropamide** (first generation), **glipizide, glimepiride** (second generation); close β-cell K-ATP channels.
+          - **Biguanide**: **metformin** (lowers hepatic glucose output).
+          - **Thiazolidinediones**: **pioglitazone, rosiglitazone** (PPAR-γ agonists).
+          - **Meglitinides**: **repaglinide, nateglinide** (short-acting secretagogues).
+          - **α-Glucosidase inhibitors**: **acarbose, voglibose**.
+      predict:
+        title: Predict the duration
+        body: |
+          Tolbutamide has a **p-methyl** on its benzene ring; chlorpropamide has a **p-chloro**. Predict which lasts longer and why, and what danger this creates in an elderly patient with weak kidneys.
+      reveal-compare:
+        title: SAR of sulfonylureas
+        body: |
+          **Chlorpropamide** lasts longer (half-life about 36 hours): the **p-methyl** of tolbutamide is rapidly **oxidised** to the inactive carboxylic acid, while **p-Cl** cannot be oxidised. Long action means prolonged **hypoglycaemia**, especially in elderly and kidney patients, so chlorpropamide is now rarely used.
+
+          SAR: **aryl-SO₂-NH-CO-NH-R**; the para substituent on the aryl ring sets metabolism; the R group on the terminal N needs about 3–6 carbons or a ring. Second-generation drugs add a large **acylaminoethyl** group to the aryl ring: roughly 100 times more potent.
+      vary-one-group:
+        title: Insulin analogues by amino acid swaps
+        body: |
+          - **Lispro** (swap B28 Pro and B29 Lys) and **aspart** (B28 Asp): less hexamer formation → rapid onset (mealtime).
+          - **Glargine** (A21 Gly, two extra Arg on B chain): precipitates at body pH → slow release over 24 hours.
+          - **Detemir/degludec**: fatty acid chain binds albumin → long action.
+          - **Metformin** (dimethylbiguanide) is highly polar, not metabolised, excreted unchanged: stop in severe kidney failure (lactic acidosis risk).
+      real-drug-anchor:
+        title: Tolbutamide*
+        body: |
+          Synthesis: **p-toluenesulfonamide** + **n-butyl isocyanate** (or ethyl N-butylcarbamate) → tolbutamide.
+
+          In India, metformin plus a sulfonylurea (often glimepiride) remains a common low-cost combination, and many fixed-dose combinations exist. Pharmacists should check doses with meals, hypoglycaemia awareness, and sick-day rules (stop metformin during dehydration or contrast scans as advised by the doctor).
+    build:
+      title: Antidiabetic structure-to-counselling sheet
+      brief: For each class draw a prototype, mark the key group, state mechanism and main risk, and write one counselling sentence a patient in Chennai would understand.
+    misconceptions:
+      - All sulfonylureas have similar durations
+      - Insulin analogues have a different action from human insulin
+    evidence:
+      lab: [BP507P-13]
+      look_for: [links para substituent to metabolism, explains analogue amino acid swaps, gives safety counselling]
+
+  - title: Narcotic analgesics and antagonists - SAR of morphine analogues
+    type: [T1, T3]
+    learn:
+      rule:
+        title: The opioid pharmacophore
+        body: |
+          **Morphine** is a pentacyclic alkaloid with a phenolic 3-OH, a 6-OH, a 4,5-ether bridge, a 7,8-double bond and a tertiary N-methyl. The minimum pharmacophore for μ-receptor action: an **aromatic ring**, a **quaternary carbon** attached to it, and a **basic tertiary nitrogen** two carbons away (the "morphine rule").
+
+          Classes: morphine and **codeine**; phenylpiperidines (**meperidine (pethidine), anileridine, diphenoxylate, loperamide, fentanyl***); diphenylheptanes (**methadone, propoxyphene**); benzomorphans (**pentazocine**); morphinans (**levorphanol**); antagonists (**nalorphine, levallorphan, naloxone**).
+      predict:
+        title: Predict each change
+        body: |
+          Predict the effect on morphine of:
+
+          1. Methylating the 3-OH.
+          2. Acetylating both OH groups.
+          3. Replacing N-methyl with N-allyl.
+      reveal-compare:
+        title: SAR of morphine analogues
+        body: |
+          1. **Codeine**: about 1/10 the analgesic potency; works mainly after CYP2D6 removes the methyl (ultra-rapid metabolisers can get toxic morphine levels; banned for children in many countries).
+          2. **Heroin** (diacetylmorphine): more lipophilic, faster brain entry, then hydrolysed to morphine; high abuse potential.
+          3. **Nalorphine** (N-allyl): turns the agonist into a partial agonist/antagonist. **Naloxone** (N-allyl plus 14-OH plus 6-keto) is a pure antagonist used to reverse overdose.
+
+          Also: **6-keto and 7,8-saturation** increase potency (hydromorphone); removing the 4,5-ether gives morphinans (levorphanol).
+      vary-one-group:
+        title: Simplifying the skeleton
+        body: |
+          - Open to a **phenylpiperidine** → **pethidine** (one-tenth of morphine, toxic metabolite norpethidine causes seizures).
+          - Add an anilide → **fentanyl** (about 100 times morphine, very lipophilic, short-acting; patches and IV).
+          - Make it poorly absorbed and P-gp-pumped → **loperamide** (acts only in the gut: antidiarrhoeal) and **diphenoxylate** (with atropine to discourage abuse).
+          - **Methadone**: open chain, long half-life, oral; used for opioid substitution therapy.
+      real-drug-anchor:
+        title: Fentanyl*
+        body: |
+          Synthesis outline: **N-phenethyl-4-piperidone** + aniline → imine → reduction (sodium borohydride) → 4-anilino-N-phenethylpiperidine → acylation with **propionyl chloride** → fentanyl.
+
+          Fentanyl and its analogues are strictly controlled under India's NDPS Act. Medical fentanyl is valuable in cancer pain and anaesthesia, but illicit fentanyl drives overdose deaths elsewhere. Naloxone may need repeated doses because some opioids outlast it.
+    build:
+      title: Opioid SAR family tree
+      brief: Draw morphine and branch to eight analogues and two antagonists, mark the change at each step, and note the clinical consequence (potency, abuse, gut-only action, reversal).
+    misconceptions:
+      - Codeine works the same in every patient
+      - Loperamide relieves pain because it is an opioid
+    evidence:
+      lab: [BP507P-14]
+      look_for: [states pharmacophore, links N-substituent to antagonism, explains CYP2D6 risk]

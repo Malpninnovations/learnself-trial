@@ -1,0 +1,739 @@
+# BP404T Social Pharmacy and Public Health (PCI 2026, Sem IV). DRAFT for faculty review.
+# Health statistics change every survey round; figures are labelled with their source and year and must be updated from SRS, NFHS and programme dashboards.
+code: BP404T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to social pharmacy and public health
+  hours: 6
+  topics:
+  - title: Social pharmacy, public health and the pharmacist's evolving role
+    type: [T8, T9]
+    learn:
+      case:
+        title: One pharmacy, one community
+        body: |
+          A community pharmacy in a Madurai neighbourhood sees 200 people a day: Selvam collecting heart medicines, a mother asking about her child's fever, a teenager buying cough syrup, an elderly woman who cannot afford her inhalers.
+
+          **Social pharmacy** studies medicines in their **social context**: how people get, understand, use and pay for medicines, and how society, culture, economics and policy shape this. It draws on sociology, psychology, economics, law and epidemiology. It grew as an academic field in Scandinavia from the 1970s.
+
+          **Public health** (Winslow's classic definition) is the science and art of preventing disease, prolonging life and promoting health through the organised efforts of society. Its core functions: **assessment** (measuring health problems), **policy development**, and **assurance** (making sure services reach people).
+      roleplay:
+        title: The pharmacist's many roles
+        body: |
+          In groups, play a day in that pharmacy. Each student takes one role the pharmacist plays:
+
+          - **Medicine expert**: dispensing and counselling.
+          - **Health educator**: lifestyle advice, vaccination awareness.
+          - **Screener**: BP and blood sugar checks, referral.
+          - **Gatekeeper**: refusing antibiotics or sedatives without prescription.
+          - **Surveillance partner**: reporting ADRs, noticing a rise in dengue fever cases.
+      apply-tool:
+        title: Ethics in public health
+        body: |
+          Public health work balances individual rights with community benefit. Apply four principles to a dilemma:
+
+          - **Autonomy**: respect choices.
+          - **Beneficence**: do good.
+          - **Non-maleficence**: do no harm.
+          - **Justice**: fair distribution.
+
+          Dilemma: a patient with TB asks the pharmacist not to tell anyone. In India TB is a **notifiable disease**; the pharmacist must follow notification rules while keeping the information confidential beyond what is required.
+      reflect:
+        title: From dispenser to public health professional
+        body: |
+          Pharmacists are often the most accessible health professionals: no appointment, open late, in every town. Reflect on two public health problems in your hometown and one realistic action a pharmacist could take for each.
+    build:
+      title: Pharmacist role map
+      brief: Create a map of eight public health roles a community pharmacist can play, with one example activity, the public health function it serves, and one barrier for each.
+    misconceptions:
+      - Public health is only the government's job
+      - A pharmacist's role ends at dispensing
+    evidence:
+      look_for: [defines social pharmacy and public health, applies ethical principles]
+
+  - title: Concept of health and disease, dimensions and determinants of health
+    type: [T8, T2]
+    learn:
+      case:
+        title: More than not being sick
+        body: |
+          The **WHO definition (1948)**: health is a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.
+
+          **Dimensions of health**: **physical**, **mental**, **social**, **spiritual** (purpose, values; BP303T), and **environmental** (clean air, water, safe housing). Some add emotional and vocational dimensions.
+
+          Selvam has no symptoms today, but he has hypertension and diabetes, works 12-hour shifts breathing traffic fumes, and feels stressed about money. Is he healthy?
+      roleplay:
+        title: Many causes behind one illness
+        body: |
+          Lakshmi's anaemia (BP202T) has many layers. Act out a discussion between a doctor, a pharmacist, a hostel warden and Lakshmi exploring each **determinant**:
+
+          - **Biological**: heavy periods.
+          - **Lifestyle**: skipping breakfast, tea with meals.
+          - **Social**: hostel food, peer habits.
+          - **Economic**: limited pocket money for fruit and eggs.
+          - **Health services**: no screening at college.
+          - **Environmental**: possible worm infection from poor sanitation in her village.
+      apply-tool:
+        title: The determinants framework
+        body: |
+          | Determinant | Examples in India |
+          |---|---|
+          | **Social** | Education, caste and gender discrimination, social support |
+          | **Economic** | Income, employment, out-of-pocket health costs |
+          | **Environmental** | Water, sanitation, air pollution, housing |
+          | **Lifestyle** | Tobacco, alcohol, diet, physical activity, sleep |
+          | **Health services** | Access, quality, cost, health insurance |
+          | **Biological** | Age, sex, genes |
+
+          Map one disease (diabetes, TB or anaemia) to every determinant.
+      reflect:
+        title: Disease as a spectrum
+        body: |
+          The **iceberg of disease**: diagnosed cases are only the visible tip; below lie undiagnosed, subclinical and at-risk people. Screening and health promotion target the hidden part.
+
+          Reflect: why do medicines alone rarely solve a public health problem?
+    build:
+      title: Determinants map for one disease
+      brief: Draw a determinants map for one common disease in Tamil Nadu, with at least two factors under each determinant and one intervention a pharmacist could support.
+    misconceptions:
+      - Health means only the absence of disease
+      - Diseases have a single cause
+    evidence:
+      look_for: [uses WHO definition and dimensions, maps multiple determinants]
+
+  - title: Health indicators
+    type: [T5, T8]
+    learn:
+      estimate:
+        title: Measuring a population's health
+        body: |
+          **Health indicators** turn health into numbers that can be compared across places and time. Estimate which state you think has a lower infant mortality rate: Tamil Nadu or the all-India average. Then check the latest **Sample Registration System (SRS)** report.
+      calculate-with-units:
+        title: Common indicators
+        body: |
+          | Indicator | Formula |
+          |---|---|
+          | **Crude death rate** | Deaths in a year ÷ mid-year population × 1000 |
+          | **Infant mortality rate (IMR)** | Deaths under 1 year ÷ live births × 1000 |
+          | **Under-5 mortality rate** | Deaths under 5 years ÷ live births × 1000 |
+          | **Maternal mortality ratio (MMR)** | Maternal deaths ÷ live births × 100 000 |
+          | **Life expectancy** | Average years a newborn is expected to live |
+
+          Example: a district records 56 infant deaths among 4000 live births → IMR = 56 ÷ 4000 × 1000 = **14 per 1000 live births**.
+
+          Other indicators: morbidity (incidence, prevalence), **disability-adjusted life years (DALYs)**, nutrition (stunting, anaemia), service coverage (full immunisation, institutional deliveries).
+      plausibility-check:
+        title: Use the right denominator
+        body: |
+          IMR and MMR use **live births**, not total population. A common mistake is dividing by the population, which gives a tiny, meaningless number.
+
+          Check also: rates per 1000 or per 100 000; year of data; source (SRS, NFHS, HMIS). Indicators from different sources and years should not be mixed without saying so.
+      plot-first:
+        title: Plot trends, not single numbers
+        body: |
+          Plot India's IMR from SRS reports over two decades: a steady fall. Add Tamil Nadu and Kerala lines: both much lower than the national average, reflecting stronger primary care, education and nutrition programmes.
+
+          Write one sentence on what the gap between states suggests about determinants of health.
+    build:
+      title: District health card
+      brief: Calculate IMR, MMR and crude death rate from a dummy district dataset, compare them with the latest state and national SRS figures with years cited, and explain two likely reasons for differences.
+    misconceptions:
+      - Infant mortality rate is calculated per 1000 population
+      - One year's figure shows a trend
+    evidence:
+      lab: [BP409P-4]
+      look_for: [uses correct denominators, cites source and year, interprets trends]
+
+- n: 2
+  title: Health systems, policy and pharmacoepidemiology
+  hours: 6
+  topics:
+  - title: Healthcare delivery systems - global and Indian
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: How countries organise and pay for care
+        body: |
+          | Model | Financing | Example |
+          |---|---|---|
+          | **Beveridge** | General taxes; government provides care | UK National Health Service |
+          | **Bismarck** | Compulsory social insurance via employers | Germany, Japan |
+          | **National health insurance** | Single public insurer, private providers | Canada |
+          | **Out-of-pocket** | Patients pay directly | Large share in many low- and middle-income countries |
+
+          India uses a **mixed system**: public services funded by taxes, a large private sector, government insurance schemes, and high out-of-pocket spending that pushes many families into poverty.
+      scenario-judgement:
+        title: Where should this patient go?
+        body: |
+          India's public system has three levels:
+
+          | Level | Facilities |
+          |---|---|
+          | **Primary** | Sub-centres and Ayushman Arogya Mandirs (health and wellness centres), Primary Health Centres (PHCs) |
+          | **Secondary** | Community Health Centres (CHCs), sub-district and district hospitals |
+          | **Tertiary** | Medical college hospitals, AIIMS and specialty institutes |
+
+          Decide the right first level for: a child with mild diarrhoea; a pregnant woman for her antenatal check; a man with chest pain; a patient needing cancer surgery. Discuss what happens when people bypass primary care (overcrowded tertiary hospitals).
+      mock-audit:
+        title: Insurance and digital health
+        body: |
+          - **Ayushman Bharat**: Ayushman Arogya Mandirs (comprehensive primary care) and **PM-JAY** (hospital insurance cover for eligible families, up to ₹5 lakh per family per year).
+          - State schemes: Tamil Nadu's **Chief Minister's Comprehensive Health Insurance Scheme**.
+          - **Ayushman Bharat Digital Mission (ABDM)**: ABHA health IDs and linked records.
+
+          Audit a nearby PHC or a pharmacy's understanding: which free medicines and diagnostics are available, how a patient uses PM-JAY, and where pharmacists fit.
+    build:
+      title: Patient pathway map
+      brief: Map the journey of a patient with suspected TB and one with heart disease through India's primary, secondary and tertiary levels, showing costs, schemes and the pharmacist's role at each step.
+    misconceptions:
+      - India's health system is entirely government-run
+      - Tertiary hospitals should be the first stop for any illness
+    evidence:
+      look_for: [compares financing models, matches care to level, names Indian schemes]
+
+  - title: Health policy, National Health Policy and the National Health Mission
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: From problem to policy
+        body: |
+          **Health policy** sets goals, priorities and the means to reach them. Policy formulation usually goes: identify the problem → gather evidence → consult stakeholders → choose options → implement → monitor and evaluate. **Policy analysis** asks: who benefits, what does it cost, is it working, and is it fair?
+
+          **National Health Policy 2017** objectives include: the highest possible level of health and well-being for all at all ages; universal access to good-quality services without financial hardship; strengthened primary care; free essential drugs and diagnostics in public facilities; and increasing government health spending (target 2.5% of GDP).
+      scenario-judgement:
+        title: The National Health Mission
+        body: |
+          The **National Health Mission (NHM)** combines:
+
+          - **NRHM** (2005): rural health: **ASHA** workers (one per village of about 1000 people), Janani Suraksha Yojana (cash support for institutional deliveries), Rogi Kalyan Samitis, mobile medical units, infrastructure.
+          - **NUHM** (2013): urban poor: urban PHCs, outreach in slums.
+
+          Judge the evidence: institutional deliveries rose sharply and IMR and MMR fell after NRHM. What else might have contributed (education, roads, economic growth)? Why must a policy's impact be judged carefully?
+      mock-audit:
+        title: Policy and medicines
+        body: |
+          Policies directly shaping pharmacy: NLEM and price control (BP304T), the Free Drugs Service Initiative, Jan Aushadhi, the National Action Plan on AMR, Schedule H1 (records for certain antibiotics and anti-TB drugs), and restrictions on irrational fixed-dose combinations.
+
+          Pick one policy and assess: its goal, how it works in a pharmacy, one measurable indicator of success, and one gap you observe.
+    build:
+      title: Policy brief
+      brief: Write a one-page policy brief on one NHM component or medicine policy, covering the problem, what the policy does, evidence of impact with sources, and one recommendation.
+    misconceptions:
+      - A policy's existence guarantees its success
+      - Health outcomes improve only because of health programmes
+    evidence:
+      look_for: [states NHP objectives, describes NRHM and NUHM components, evaluates impact critically]
+
+  - title: Pharmacoepidemiology and measures of disease frequency
+    type: [T5, T8]
+    learn:
+      estimate:
+        title: How common is it?
+        body: |
+          **Pharmacoepidemiology** studies the use and effects of medicines in large populations: drug utilisation, effectiveness in real life, and adverse effects (pharmacovigilance).
+
+          Estimate: in a town of 50 000 people, if 60 new TB cases are found this year, what is the incidence per 100 000 per year?
+      calculate-with-units:
+        title: Incidence, prevalence and risk
+        body: |
+          - **Incidence** = new cases in a period ÷ population at risk: 60 ÷ 50 000 × 100 000 = **120 per 100 000 per year**.
+          - **Prevalence** = all existing cases at a point ÷ population. For chronic diseases, prevalence ≈ incidence × average duration.
+          - **Morbidity rate** and **mortality rate** follow the same logic.
+          - **Relative risk (RR)** (cohort study) = risk in exposed ÷ risk in unexposed. Smokers 30/1000 vs non-smokers 5/1000 develop a lung disease → **RR = 6**.
+          - **Odds ratio (OR)** (case-control study, BP201T).
+
+          **Patterns**: **sporadic** (scattered cases), **endemic** (constantly present: malaria in some districts), **epidemic** (more cases than expected: dengue outbreak after rains), **pandemic** (worldwide: COVID-19).
+      plausibility-check:
+        title: Common errors
+        body: |
+          - Prevalence is a proportion at one time; incidence needs a time period. Always state "per year".
+          - Use the population **at risk** (cervical cancer incidence uses women, not the whole population).
+          - RR above 1 means increased risk; below 1 means protection; 1 means no association.
+          - An association is not proof of cause (BP201T).
+      plot-first:
+        title: An epidemic curve
+        body: |
+          Plot daily dengue fever cases reported by local pharmacies and clinics over two months after the monsoon: a rising and falling **epidemic curve**. A sudden spike in sales of paracetamol and ORS can be an early warning.
+
+          In BP409P-4 you calculate prevalence, incidence, odds ratio and relative risk from a case study.
+    build:
+      title: Epidemiology calculation set
+      brief: From a dummy town dataset, calculate incidence, prevalence, relative risk and odds ratio, draw an epidemic curve, and classify the pattern as sporadic, endemic, epidemic or pandemic.
+    misconceptions:
+      - Incidence and prevalence are the same
+      - A relative risk of 6 proves smoking causes the disease in every smoker
+    evidence:
+      lab: [BP409P-4]
+      look_for: [calculates measures with correct denominators, interprets RR and OR]
+
+  - title: Biostatistics in public health - types of data and data presentation
+    type: [T10, T5]
+    learn:
+      run:
+        title: Data for decisions
+        body: |
+          Public health decisions depend on data: how many children are vaccinated, where malaria cases cluster, whether a programme works. You met data types in BP201T: **nominal** (blood group), **ordinal** (pain score), **interval**, **ratio** (weight, BP).
+
+          Sources in India: **Census**, **SRS**, **NFHS**, **HMIS** (Health Management Information System), disease surveillance (**IDSP**), Ni-kshay (TB).
+      modify:
+        title: Choose the right chart
+        body: |
+          | Data | Best presentation |
+          |---|---|
+          | Categories (vaccination status) | Bar chart; pie chart only for few categories |
+          | Continuous distribution (BMI) | Histogram, frequency polygon |
+          | Change over time (IMR) | Line graph |
+          | Location (dengue cases) | Spot map, shaded district map |
+          | Exact numbers | Table with clear title, units and source |
+
+          ```python
+          import pandas as pd
+          df = pd.DataFrame({"status": ["full", "partial", "none"], "children": [820, 140, 40]})
+          df.plot.bar(x="status", y="children")
+          ```
+      own-data:
+        title: Present your screening data
+        body: |
+          After BP409P-1 health screening sessions (BP, BMI, glucose, SpO₂, Hb), enter anonymised results and present: a table of means and ranges, a histogram of BMI with Asian cut-offs marked, and a bar chart of the proportion with high BP.
+
+          Remove names and any identifying details before analysis.
+      interpret:
+        title: Honest presentation
+        body: |
+          Charts can mislead: truncated axes exaggerate differences, 3D pies distort size, and missing denominators hide meaning. Always show the source, year, sample size and units.
+
+          Write one sentence summarising your screening chart for a college health committee.
+    build:
+      title: Screening data report
+      brief: Present anonymised class screening results in a table and two appropriate charts with sources and sample size, and write a short summary for the college health committee.
+    misconceptions:
+      - Pie charts suit any data
+      - A chart without a source and sample size is still reliable
+    evidence:
+      lab: [BP409P-1]
+      look_for: [chooses chart by data type, anonymises data, labels source and n]
+
+- n: 3
+  title: Preventive healthcare, health promotion and communicable diseases
+  hours: 6
+  topics:
+  - title: Levels of prevention and the pharmacist's role in disease prevention and health promotion
+    type: [T8, T9]
+    learn:
+      case:
+        title: Four chances to prevent harm
+        body: |
+          | Level | Goal | Examples |
+          |---|---|---|
+          | **Primordial** | Prevent risk factors from arising | School healthy eating, tobacco laws, safe urban planning |
+          | **Primary** | Prevent disease in healthy people | Vaccination, iodised salt, bed nets, health education |
+          | **Secondary** | Detect and treat early | BP and blood sugar screening, Pap tests, TB case finding |
+          | **Tertiary** | Limit disability, rehabilitate | Cardiac rehabilitation, diabetic foot care, stroke physiotherapy |
+
+          Place Selvam's story on this ladder: missed primordial and primary chances (diet, tobacco, activity), late secondary detection, now tertiary care after his MI.
+      roleplay:
+        title: Screening at the counter
+        body: |
+          Run a mock screening stall (BP409P-1): measure BP, BMI, pulse, SpO₂, temperature and, with appropriate supervision, capillary glucose and haemoglobin.
+
+          Role-play explaining results: normal (encourage healthy habits), borderline (lifestyle advice, recheck), high (refer to a doctor without frightening the person). Never diagnose; always refer.
+      apply-tool:
+        title: Health promotion services
+        body: |
+          Pharmacist-led services:
+
+          - **Immunisation** support (counselling, catch-up reminders; in some countries, pharmacists vaccinate).
+          - **Screening** and referral.
+          - **Lifestyle counselling**: diet, activity, weight, sleep.
+          - **Tobacco cessation**: brief advice ("ask, advise, refer"), nicotine replacement, quitline.
+          - **Medicine safety** campaigns: disposal, adherence, antibiotic awareness.
+
+          Choose one and design a 5-minute counselling script.
+      reflect:
+        title: Prevention pays
+        body: |
+          Preventing a stroke costs far less than treating one, and avoids suffering. Yet prevention is often underfunded because its successes are invisible ("nothing happened"). Reflect on how a pharmacist could show the value of a prevention service (counting referrals, follow-up outcomes).
+    build:
+      title: Prevention ladder plan
+      brief: For one disease, plan pharmacist actions at all four levels of prevention, with the target group, method and a measure of success for each.
+    misconceptions:
+      - Prevention only means vaccination
+      - Screening alone prevents disease
+    evidence:
+      lab: [BP409P-1, BP409P-10]
+      look_for: [classifies interventions by level, explains results and refers appropriately]
+
+  - title: Health education - principles, methods and materials
+    type: [T8, null]
+    learn:
+      case:
+        title: A leaflet nobody read
+        body: |
+          A college prints English-language leaflets on dengue prevention full of technical terms and leaves them on a pharmacy counter. Weeks later, nobody remembers anything from them.
+
+          **Health education** is a process that informs, motivates and helps people adopt and maintain healthy practices. It works only when designed around the audience.
+      roleplay:
+        title: Principles in action
+        body: |
+          Principles: **interest**, **participation**, **comprehension** (local language, simple words), **motivation**, **reinforcement**, **learning by doing**, **known to unknown**, **credibility**, **good human relations**, **feedback**.
+
+          Role-play two versions of a talk to village women on ORS: one lecture-style in technical English, one in Tamil with a live demonstration where each woman prepares ORS herself. Discuss the difference.
+      apply-tool:
+        title: Methods and materials
+        body: |
+          | Approach | Methods |
+          |---|---|
+          | **Individual** | Counselling at the counter, home visits |
+          | **Group** | Talks, demonstrations, group discussions, role plays |
+          | **Mass** | Posters, radio, TV, social media, street plays |
+
+          **Developing materials**: define the audience and one key message → use pictures and local language → **pre-test** with a few people from the audience → revise → distribute → evaluate.
+
+          In BP409P-2 and BP409P-10 you design materials on communicable diseases and lifestyle changes.
+      reflect:
+        title: Measuring success
+        body: |
+          Success is a change in **knowledge**, **attitude** and **practice**, not the number of leaflets printed. Plan how you would measure it: short quizzes before and after, observation (do people now use bed nets?), or follow-up calls.
+    build:
+      title: Pre-tested health leaflet
+      brief: Design a bilingual leaflet on one health topic for a defined audience, pre-test it with five people from that audience, revise it based on their feedback, and report the changes you made.
+    misconceptions:
+      - Giving information automatically changes behaviour
+      - Technical language makes health messages more credible
+    evidence:
+      lab: [BP409P-2, BP409P-10]
+      look_for: [applies principles, pre-tests material, plans evaluation]
+
+  - title: Mother and child health - antenatal care, postnatal care, breastfeeding and immunisation schedules
+    type: [T8, T9]
+    learn:
+      case:
+        title: A first pregnancy
+        body: |
+          Priya, 23, is 10 weeks pregnant with her first child in a village near Thanjavur. Her **ASHA** worker registers her and arranges her antenatal care.
+
+          **Antenatal care** (key elements): early registration; at least **four** visits (WHO now recommends eight contacts); weight, BP and urine checks; screening for anaemia, gestational diabetes, HIV, syphilis and hepatitis B; **iron-folic acid** and **calcium** supplements; **tetanus-diphtheria (Td)** vaccine; deworming after the first trimester; birth preparedness. The **PMSMA** programme offers free specialist check-ups on the 9th of each month.
+      roleplay:
+        title: Counselling on medicines in pregnancy
+        body: |
+          Priya asks whether she can take her usual headache tablets and a "pregnancy tonic" from a neighbour. Role-play the pharmacist's response: paracetamol is generally preferred for occasional pain; avoid NSAIDs especially later in pregnancy; avoid unprescribed tonics and herbal products; continue IFA daily (take with water or lemon juice, not tea); report bleeding, severe headache, swelling or reduced fetal movements immediately.
+      apply-tool:
+        title: Postnatal care, breastfeeding and immunisation
+        body: |
+          - **Postnatal checks** for mother and baby, especially in the first 48 hours and first week; danger signs: heavy bleeding, fever, convulsions, poor feeding.
+          - **Breastfeeding**: start within **1 hour** of birth (colostrum), **exclusive for 6 months**, complementary foods from 6 months, continue breastfeeding to 2 years or beyond.
+          - **Universal Immunization Programme** (outline): birth: BCG, OPV-0, hepatitis B; 6, 10, 14 weeks: OPV, pentavalent, rotavirus, PCV (6 and 14 weeks), fractional IPV; 9–12 months: MR-1, PCV booster, (JE in endemic districts), vitamin A; 16–24 months: MR-2, DPT and OPV boosters; 5–6 years: DPT booster; 10 and 16 years: Td. Check the current UIP schedule, as additions occur.
+      reflect:
+        title: The pharmacist and mothers
+        body: |
+          JSSK (free delivery, medicines and transport for mothers and sick newborns) and JSY (cash incentive) have increased institutional deliveries. Reflect on how pharmacists can support mothers: safe medicines in pregnancy and breastfeeding, vaccine reminders, ORS and zinc for children, avoiding formula promotion that undermines breastfeeding.
+    build:
+      title: Immunisation chart and counselling
+      brief: Prepare an immunisation chart for a child born today using the current UIP schedule, and write a counselling script for the mother covering timing, side effects, and what to do if a dose is missed.
+    misconceptions:
+      - Iron tablets should be taken with tea to reduce stomach upset
+      - Breast milk alone is not enough for the first six months
+    evidence:
+      lab: [BP409P-12]
+      look_for: [lists antenatal elements, gives correct breastfeeding advice, builds schedule]
+
+  - title: Communicable diseases - TB, HIV/AIDS, malaria, dengue, typhoid and influenza
+    type: [T8, T2]
+    learn:
+      case:
+        title: Six diseases, six routes
+        body: |
+          | Disease | Transmission | Prevention and control |
+          |---|---|---|
+          | **Tuberculosis** | Airborne droplets | Case finding, free treatment and Ni-kshay support under NTEP, BCG, cough hygiene, ventilation |
+          | **HIV/AIDS** | Sexual, blood, mother to child | Condoms, safe blood, PPTCT, free ART under NACP |
+          | **Malaria** | *Anopheles* mosquito bite (night) | Bed nets, indoor spraying, early diagnosis (RDT), ACT |
+          | **Dengue** | *Aedes* mosquito (day-biting, breeds in clean stored water) | Remove water containers, repellents, full sleeves |
+          | **Typhoid** | Faecal-oral (food, water) | Safe water, sanitation, hand hygiene, typhoid conjugate vaccine |
+          | **Influenza** | Droplets, contact | Annual vaccine for high-risk groups, hand hygiene, staying home when ill |
+      roleplay:
+        title: Dengue season at the pharmacy
+        body: |
+          A man asks for "a strong painkiller" for his daughter's high fever and body ache during a dengue outbreak. Role-play: give **paracetamol** (weight-based dose), advise **plenty of fluids**, **avoid aspirin, ibuprofen and other NSAIDs** (bleeding risk), and **urgently refer** if warning signs appear (abdominal pain, persistent vomiting, bleeding, drowsiness, cold limbs), especially as fever falls.
+      apply-tool:
+        title: Pharmacist actions for each disease
+        body: |
+          - **TB**: support adherence to daily treatment; watch for liver toxicity (BP203T); keep **Schedule H1** records; refer people with cough over two weeks for testing.
+          - **HIV**: confidential, non-judgemental support for ART adherence; interaction checks; PEP awareness.
+          - **Malaria**: do not sell antimalarials without testing; counsel on ACT completion.
+          - **Typhoid**: avoid inappropriate antibiotics; promote vaccine and safe water.
+          - **Influenza**: vaccine reminders for elderly and those with chronic illness.
+          - **All**: hand hygiene (BP409P-13), surveillance (notice and report unusual clusters).
+      reflect:
+        title: Antimicrobial resistance as a communicable threat
+        body: |
+          Drug-resistant TB, typhoid and malaria show how misuse of medicines turns treatable infections into dangerous ones. Reflect on one habit in local pharmacies that drives resistance (selling antibiotics without prescription, short courses) and how you would change it.
+    build:
+      title: Communicable disease prevention plan
+      brief: For one communicable disease common in your district, design a group prevention strategy with target groups, messages, pharmacy actions and measures of success.
+    misconceptions:
+      - Dengue fever should be treated with ibuprofen
+      - TB treatment can stop once symptoms improve
+    evidence:
+      lab: [BP409P-5, BP409P-13]
+      look_for: [matches transmission to prevention, gives safe counselling, names pharmacy actions]
+
+- n: 4
+  title: Non-communicable diseases, nutrition, mental health and national programmes
+  hours: 6
+  topics:
+  - title: Non-communicable diseases - prevention and management
+    type: [T8, T2]
+    learn:
+      case:
+        title: India's biggest killers
+        body: |
+          **Non-communicable diseases (NCDs)**, such as **cardiovascular disease**, **diabetes**, **hypertension**, **chronic respiratory diseases** (COPD, asthma) and **cancers**, cause most deaths in India. They share **modifiable risk factors**: tobacco, unhealthy diet (salt, sugar, trans fats), physical inactivity, harmful alcohol use and air pollution.
+
+          Selvam's story (hypertension → MI → diabetes → heart failure) is typical: years of silent risk, then sudden events.
+      roleplay:
+        title: The NCD clinic visit
+        body: |
+          Under the **National Programme for Prevention and Control of NCDs (NP-NCD)**, adults aged 30 and over are screened for hypertension, diabetes and common cancers (oral, breast, cervical) at Ayushman Arogya Mandirs.
+
+          Role-play Selvam's brother (48, smoker, overweight) attending screening: BP 152/96, fasting glucose 118 mg/dL. The pharmacist explains what the numbers mean, the referral, and three lifestyle changes he can start this week.
+      apply-tool:
+        title: Prevention and management toolkit
+        body: |
+          - **Diet**: less salt (under about 5 g/day), more vegetables, fruit, pulses, whole grains; avoid trans fats and sugary drinks.
+          - **Activity**: at least 150 minutes of moderate activity a week.
+          - **Tobacco and alcohol**: quit support.
+          - **Medicines**: adherence to antihypertensives, statins, antidiabetics; regular review.
+          - **Monitoring**: home BP and glucose checks, HbA1c, lipids, kidney function.
+
+          In BP409P-10 you design a leaflet on lifestyle changes for disease prevention.
+      reflect:
+        title: Pharmacists as NCD partners
+        body: |
+          Because NCD patients collect medicines every month, pharmacists see them more often than doctors. Reflect on a monthly "five-minute check" a pharmacist could run: BP reading, adherence question, side-effect check, one lifestyle goal.
+    build:
+      title: NCD risk reduction leaflet
+      brief: Design a bilingual leaflet for adults over 30 on reducing NCD risk, with screening advice under NP-NCD, five practical lifestyle changes, and when to see a doctor.
+    misconceptions:
+      - NCDs are diseases of the rich only
+      - Medicines alone control hypertension and diabetes
+    evidence:
+      lab: [BP409P-10]
+      look_for: [names shared risk factors, plans screening and lifestyle advice]
+
+  - title: Nutrition and health - balanced diet, malnutrition, deficiencies, food safety and adulteration
+    type: [T8, T7]
+    learn:
+      case:
+        title: The double burden
+        body: |
+          India faces both **undernutrition** and **overnutrition**. **NFHS-5 (2019–21)** reported about 36% of children under five stunted, about 19% wasted and about 32% underweight, while overweight and obesity rose among adults; anaemia affected about 57% of women aged 15–49.
+
+          A **balanced diet** provides energy and all nutrients in the right amounts: cereals and millets, pulses, vegetables and fruits, milk, nuts and oils, with animal foods where eaten. ICMR-NIN dietary guidelines give practical plate-based advice.
+      roleplay:
+        title: Deficiency disorders at the counter
+        body: |
+          Role-play customers presenting with: night blindness in a child (vitamin A), swelling in the neck (iodine), tiredness and pale eyelids (iron), bone pain (vitamin D), tingling feet in a vegetarian (vitamin B12).
+
+          For each, the pharmacist links the sign to the nutrient, advises food sources, and refers for diagnosis instead of selling random multivitamins.
+      apply-tool:
+        title: Programmes and food safety
+        body: |
+          **Programmes**: Poshan Abhiyaan, **Anaemia Mukt Bharat** (IFA supplements, "test, treat, talk"), PM POSHAN (school meals), ICDS (anganwadis), iodised salt.
+
+          **Food safety** is regulated by **FSSAI** under the Food Safety and Standards Act, 2006. Common **adulterants** and simple screening tests (from FSSAI's household testing guidance):
+
+          | Food | Adulterant | Simple check |
+          |---|---|---|
+          | Milk | Water, detergent | Drop on a slanted surface; froth on shaking |
+          | Chilli powder | Brick powder | Grittiness, sediment in water |
+          | Turmeric | Metanil yellow, chalk | Colour change with acid (laboratory confirmation needed) |
+          | Tea leaves | Used, coloured leaves | Colour on wet filter paper |
+      reflect:
+        title: Food, medicines and pharmacists
+        body: |
+          Reflect on why pharmacists should give food-based advice before supplements, and when supplements are truly needed (pregnancy IFA, B12 in strict vegetarians, vitamin D deficiency confirmed by testing). Also consider nutrition-drug interactions you have learned (iron with tea, warfarin with vitamin K, BP401T).
+    build:
+      title: Nutrition counselling kit
+      brief: Prepare a counselling kit with a balanced-diet plate for a South Indian vegetarian family, five deficiency signs with food sources, and three household adulteration checks.
+    misconceptions:
+      - Malnutrition means only underweight
+      - Multivitamin tablets can replace a balanced diet
+    evidence:
+      look_for: [describes double burden with sourced data, links signs to nutrients, gives food safety checks]
+
+  - title: Mental health and national health programmes in India
+    type: [T8, T9]
+    learn:
+      case:
+        title: The hidden burden
+        body: |
+          **Common mental disorders** (depression, anxiety) and **substance use disorders** affect a large share of people, yet most never receive care because of **stigma**, lack of services and lack of awareness (BP203T).
+
+          The **Mental Healthcare Act, 2017** protects the rights of people with mental illness and effectively decriminalised suicide attempts. The **National Mental Health Programme** and **District Mental Health Programme** bring care into general health services; **Tele-MANAS (14416)** offers free counselling by phone.
+      roleplay:
+        title: Using screening scales
+        body: |
+          In BP409P-3, role-play using simple screening tools: **PHQ-9** (depression) and **GAD-7** (anxiety). One student plays a customer who has been sleeping badly and losing interest in things; another, the pharmacist, asks the questions respectfully in a private space, calculates the score, explains it, and refers.
+
+          Rules: privacy, no labels, never diagnose, always offer a referral path. If someone mentions thoughts of self-harm, help them contact immediate support.
+      apply-tool:
+        title: National health programmes at a glance
+        body: |
+          | Area | Programmes |
+          |---|---|
+          | **Mother and child** | RMNCH+A, JSY, JSSK, PMSMA, UIP / Mission Indradhanush, Anaemia Mukt Bharat |
+          | **NCDs** | NP-NCD, national cancer and stroke-related initiatives |
+          | **Communicable diseases** | National TB Elimination Programme, National AIDS Control Programme, National Centre for Vector Borne Diseases Control, National Leprosy Eradication Programme, Pulse Polio |
+          | **Tobacco control** | National Tobacco Control Programme, **COTPA 2003**, national quitline |
+          | **Deafness** | National Programme for Prevention and Control of Deafness |
+          | **Mental health** | NMHP, DMHP, Tele-MANAS |
+      reflect:
+        title: The pharmacist's place
+        body: |
+          For each programme, ask: does it involve medicines, supplies, counselling or surveillance? Pharmacists support almost all of them. Reflect on one programme where you think pharmacists are under-used, and how that could change.
+    build:
+      title: Programme quick-reference
+      brief: Create a quick-reference table of eight national health programmes with their aim, key free services, the medicines or supplies involved, and one pharmacist action for each.
+    misconceptions:
+      - Mental illness is rare and only affects weak people
+      - National programmes do not involve pharmacists
+    evidence:
+      lab: [BP409P-3]
+      look_for: [uses screening scales respectfully, matches programme to services and pharmacist role]
+
+- n: 5
+  title: Pharmacoeconomics, rational use of medicines, professional roles and future trends
+  hours: 6
+  topics:
+  - title: Pharmacoeconomics - cost-benefit, cost-effectiveness and cost-utility analysis
+    type: [T5, T9]
+    learn:
+      estimate:
+        title: Value for money
+        body: |
+          Health budgets are limited. **Pharmacoeconomics** compares the costs and outcomes of treatments to help decide which give the most health for the money.
+
+          Estimate: drug A costs ₹10 000 per patient per year; drug B costs ₹16 000 but prevents more strokes. Is B worth it? What extra information do you need?
+      calculate-with-units:
+        title: Three main methods
+        body: |
+          - **Cost-benefit analysis (CBA)**: costs and benefits both in **money**; report net benefit or benefit-cost ratio.
+          - **Cost-effectiveness analysis (CEA)**: cost per **natural unit** of effect (per stroke prevented, per life-year gained). **ICER** = (cost B − cost A) ÷ (effect B − effect A).
+            Example per 1000 patients: A prevents 20 strokes, B prevents 26. Extra cost = ₹6000 × 1000 = ₹60 lakh; extra strokes prevented = 6 → **ICER = ₹10 lakh per additional stroke prevented**.
+          - **Cost-utility analysis (CUA)**: cost per **QALY** (quality-adjusted life year). QALYs = years × quality weight (0 = death, 1 = perfect health): 10 years at 0.8 = **8 QALYs**.
+          - **Cost-minimisation**: when outcomes are equal, choose the cheaper (a quality generic).
+      plausibility-check:
+        title: Check perspective and costs
+        body: |
+          State the **perspective** (patient, hospital, government, society): it decides which costs count (travel, lost wages, hospital stays). Include **direct medical**, **direct non-medical** and **indirect** costs where relevant. Future costs and benefits are usually **discounted**.
+
+          India's **Health Technology Assessment in India (HTAIn)** uses such analyses to advise on what public programmes should fund.
+      plot-first:
+        title: The cost-effectiveness plane
+        body: |
+          Plot extra effect (x-axis) against extra cost (y-axis) for a new treatment versus the current one. Four quadrants:
+
+          - More effective, cheaper → **adopt** (dominant).
+          - Less effective, more expensive → **reject** (dominated).
+          - More effective, more expensive → judge the ICER against a willingness-to-pay threshold.
+          - Less effective, cheaper → usually reject, unless savings are large and losses small.
+
+          In BP409P-6, 7 and 8 you perform CBA, CEA and CUA on case studies.
+    build:
+      title: Pharmacoeconomic case analysis
+      brief: For a dummy comparison of two antihypertensive strategies, calculate costs per patient, ICER and cost per QALY from a stated perspective, plot the result on the cost-effectiveness plane, and write a recommendation.
+    misconceptions:
+      - The cheapest drug is always the most cost-effective
+      - Cost-effectiveness ignores patient quality of life
+    evidence:
+      lab: [BP409P-6, BP409P-7, BP409P-8]
+      look_for: [calculates ICER and QALYs, states perspective, interprets quadrant]
+
+  - title: Rational use of medicines, medication adherence, and drug misuse and abuse
+    type: [T8, T3]
+    learn:
+      case:
+        title: Three everyday problems
+        body: |
+          - **Irrational use** (BP304T): antibiotics for colds, unnecessary injections, polypharmacy, irrational fixed-dose combinations, self-medication with prescription drugs.
+          - **Non-adherence**: WHO estimates only about half of people with chronic diseases take medicines as prescribed. Selvam stops his statin when his cholesterol "becomes normal" and skips evening doses on long shifts.
+          - **Misuse and abuse**: alcohol, tobacco (including smokeless forms), **codeine cough syrups**, opioids, benzodiazepines, and other prescription drugs.
+      roleplay:
+        title: The adherence conversation
+        body: |
+          Role-play a non-judgemental conversation with Selvam: "Many people find it hard to take medicines every day. How often do you miss a dose?"
+
+          Explore the **five WHO dimensions** of non-adherence: social and economic (cost, work), health system (long queues), condition (no symptoms), therapy (side effects, complex regimen), patient (beliefs, forgetfulness). Agree on two solutions together.
+      apply-tool:
+        title: Strategies
+        body: |
+          **Adherence**: simplify (once-daily, fixed-dose combinations where rational), pill organisers, phone reminders, link doses to daily routines, involve family, address cost (Jan Aushadhi), regular follow-up. Measure by refill records, pill counts and self-report.
+
+          **Misuse**: verify prescriptions, keep **Schedule H, H1 and X** records, refuse suspicious repeated requests politely, watch for "pharmacy shopping", counsel on risks, and refer to **de-addiction services** (Nasha Mukt Bharat Abhiyaan, government de-addiction centres).
+
+          In BP409P-11 you identify and illustrate irrational drug use with a real example.
+      reflect:
+        title: Consequences
+        body: |
+          Non-adherence leads to uncontrolled disease, hospital admissions, wasted money and drug resistance. Misuse causes dependence, overdose and crime. Reflect on a time you or your family did not take a medicine as prescribed and what would have helped.
+    build:
+      title: Adherence and misuse action plan
+      brief: Prepare an action plan for a community pharmacy covering an adherence support service for chronic patients and a protocol for handling suspected prescription drug misuse, with records and referral steps.
+    misconceptions:
+      - Non-adherent patients are simply careless
+      - Codeine cough syrup is harmless in any amount
+    evidence:
+      lab: [BP409P-11]
+      look_for: [applies WHO adherence dimensions, follows schedule records, refers appropriately]
+
+  - title: Professionalism and ethics, disaster management and emerging trends in public health pharmacy
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Ethical dilemmas in public health pharmacy
+        body: |
+          Professional conduct is guided by the **Pharmacy Council of India's** professional and ethical regulations and by the four principles (Unit I).
+
+          Dilemmas:
+          - **Confidentiality versus public health**: notifying TB or reporting a suspected outbreak.
+          - **Shortages**: rationing scarce medicines fairly in an emergency.
+          - **Emergency contraception** requests and personal beliefs: the patient's timely access must be protected.
+          - **Commercial pressure**: incentives to sell particular brands or supplements.
+          - **Substitution**: generic substitution versus patient or prescriber preference.
+
+          For each, identify the principles in conflict and the professional action.
+      scenario-judgement:
+        title: Disaster management
+        body: |
+          During the **2015 Chennai floods**, pharmacies were submerged, cold chains failed, and cases of diarrhoea, skin infections and leptospirosis rose.
+
+          Disaster phases: **mitigation**, **preparedness**, **response**, **recovery** (Disaster Management Act, 2005; NDMA). Pharmacist roles:
+          - emergency stock lists and storage above flood level;
+          - cold chain backup for vaccines and insulin;
+          - managing **donated medicines** (WHO guidelines: only needed, labelled, in-date products);
+          - prophylaxis campaigns (doxycycline for leptospirosis as advised by health authorities), ORS, chlorine tablets;
+          - continuity of chronic medicines and record-keeping.
+
+          Decide what you would do first in your pharmacy when a flood warning is issued.
+      mock-audit:
+        title: Emerging trends
+        body: |
+          - **Telepharmacy** and **e-pharmacies**: remote counselling and supply; concerns about prescription verification and quality.
+          - **Digital health**: ABDM health IDs, e-prescriptions, eSanjeevani teleconsultations.
+          - **Personalised medicine**: pharmacogenomic testing (BP304T, BP403T).
+          - **Expanding roles**: screening, vaccination, antimicrobial stewardship, medication reviews.
+
+          Audit your nearest pharmacy against a short checklist: digital records, counselling area, screening services, emergency preparedness, and ethical display of products. Suggest three improvements.
+
+          In BP409P-9 and BP409P-14 to BP409P-17 you practise first aid, wound dressing, routes of administration and basic life support: core skills for emergencies.
+    build:
+      title: Pharmacy preparedness and ethics plan
+      brief: Write a one-page plan for a community pharmacy covering a disaster preparedness checklist, an approach to two ethical dilemmas, and one new digital or clinical service with safeguards.
+    misconceptions:
+      - Ethics in pharmacy is only about not selling fake medicines
+      - All donated medicines help during disasters
+    evidence:
+      lab: [BP409P-9, BP409P-14, BP409P-17]
+      look_for: [applies ethical principles to dilemmas, plans disaster roles, evaluates new services]

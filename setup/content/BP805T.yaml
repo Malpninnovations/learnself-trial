@@ -1,0 +1,738 @@
+# BP805T Sterile Dosage Forms and Novel Drug Delivery Systems (PCI 2026, Sem VIII). DRAFT for faculty review.
+# Limits and regulatory pathways follow current IP, ICH and USP/EU references at writing; check latest versions before teaching specifics.
+code: BP805T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Fundamentals, polymers and materials for NDDS
+  hours: 12
+  topics:
+  - title: Limitations of conventional dosage forms and classification of novel drug delivery systems
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Why conventional forms are not enough
+        body: |
+          Conventional tablets and injections often give **peaks and troughs** (side effects at peaks, loss of effect at troughs), need **frequent dosing** (poor adherence), cannot overcome **poor solubility or permeability**, suffer **first-pass metabolism**, distribute drug everywhere (**toxicity** to healthy tissues), and cannot protect fragile molecules (proteins, nucleic acids).
+
+          **Novel drug delivery systems (NDDS)** aim to deliver the right amount, at the right rate, to the right site, for the right duration.
+      design-with-reasons:
+        title: Classification of NDDS
+        body: |
+          - **Controlled/sustained release** (matrix, reservoir, osmotic pumps): constant levels, less frequent dosing.
+          - **Targeted**: passive (EPR effect in tumours) or active (ligands, antibodies).
+          - **Stimuli-responsive (smart)**: pH, temperature, enzymes, light, magnetic fields.
+          - **Chronotherapeutic**: release timed to body rhythms (e.g. early-morning BP surge).
+          - **Transdermal and mucosal** (buccal, nasal, vaginal, rectal).
+          - **Implantable and injectable depots** (microspheres, in-situ gels, implants).
+          - **Vesicular** (liposomes, niosomes, transfersomes), **polymeric** (nanoparticles, micelles, dendrimers).
+          - **Ocular**, **pulmonary**, **nasal** systems.
+      make:
+        title: Matching problem to system
+        body: |
+          - Short half-life, frequent dosing → **sustained-release matrix** or **osmotic tablet** (BP808P-4).
+          - Fast onset needed without water → **orodispersible/fast-dissolving tablets** (BP808P-1, -2).
+          - Two incompatible drugs or two release rates → **bilayer tablet** (BP808P-3).
+          - Poor solubility → nanosuspension, SMEDDS, solid dispersion (BP504T).
+          - Toxicity to normal tissue → liposomes, targeted nanoparticles.
+          - Protein or mRNA delivery → lipid nanoparticles, depots.
+      test:
+        title: Evaluating a release system
+        body: |
+          In-vitro release profiles (dissolution over 8–24 h), release kinetics (zero-order, first-order, Higuchi, Korsmeyer–Peppas; BP604T), dose dumping tests (alcohol), and in-vivo PK (smoother profile, AUC similar, Cmax lower). For ODTs: disintegration time (< 30 s by IP/USP methods), wetting time, hardness.
+      fix:
+        title: Limits of NDDS
+        body: |
+          NDDS are more complex and costly; risks include **dose dumping**, variable absorption, difficult scale-up, regulatory complexity, and limited benefit for drugs with long half-lives. Choose an NDDS only when it solves a real clinical problem.
+    build:
+      title: NDDS selection map
+      brief: For eight drug delivery problems choose a suitable NDDS class with reasons, and prepare and evaluate one oral NDDS (ODT, bilayer or osmotic tablet) in the lab.
+    misconceptions:
+      - Novel drug delivery systems are always better than conventional forms
+      - Sustained release means the drug works faster
+    evidence:
+      lab: [BP808P-1, BP808P-2, BP808P-3, BP808P-4]
+      look_for: [links limitation to NDDS class, evaluates release profile, recognises dose dumping risk]
+
+  - title: Biodegradable and biocompatible polymers - PLA, PLGA, PCL, chitosan and gelatin
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Materials that disappear safely
+        body: |
+          Depot injections and implants that release drug for weeks or months must be made of materials that the body tolerates (**biocompatible**) and that break down into harmless products (**biodegradable**), so surgery to remove them is not needed.
+      design-with-reasons:
+        title: Key polymers
+        body: |
+          - **PLA** (polylactic acid): hydrolyses to lactic acid; slower degradation (months to years).
+          - **PLGA** (poly(lactic-co-glycolic acid)): degradation rate tuned by **lactide:glycolide ratio** (50:50 fastest, about 1–2 months), molecular weight and end groups; FDA-approved in many depots (leuprolide, risperidone microspheres).
+          - **PCL** (polycaprolactone): very slow degradation (years); long-term implants.
+          - **Chitosan**: natural cationic polysaccharide from chitin; mucoadhesive, permeation enhancing; nasal and oral systems.
+          - **Gelatin**: natural protein; capsules, microspheres, hydrogels; crosslinked to slow dissolution.
+
+          Others: alginate, hyaluronic acid, PEG (stealth coating).
+      make:
+        title: Making PLGA microspheres
+        body: |
+          **Solvent evaporation (o/w)**: dissolve PLGA and drug in dichloromethane → emulsify in aqueous PVA solution → stir to evaporate solvent → collect, wash, freeze-dry.
+
+          **Coacervation phase separation**: induce polymer to separate around drug particles by adding a non-solvent, salt or changing temperature/pH (BP808P-5); gelatin–acacia complex coacervation makes **microcapsules** (BP808P-6).
+
+          Spray drying is common in industry.
+      test:
+        title: Evaluating microspheres
+        body: |
+          - **Particle size** and morphology (microscopy, SEM; BP704T).
+          - **Drug loading** and **encapsulation efficiency** = (actual drug in microspheres / theoretical drug) × 100.
+          - **In-vitro release** (often triphasic for PLGA: burst, lag, erosion-controlled).
+          - Residual solvent (ICH Q3C), sterility for injectables.
+
+          Example: 100 mg microspheres theoretically contain 20 mg drug; assay finds 16 mg → encapsulation efficiency **80%**.
+      fix:
+        title: Problems and fixes
+        body: |
+          - High **initial burst** → reduce surface drug, higher polymer MW, double emulsion for hydrophilic drugs.
+          - Low encapsulation of water-soluble drugs → w/o/w double emulsion.
+          - Acidic degradation products damaging proteins inside PLGA → add basic salts (e.g. MgCO₃).
+          - Aggregation → adjust stirring and surfactant.
+    build:
+      title: Microsphere preparation report
+      brief: Prepare microspheres or microcapsules by coacervation, measure size, encapsulation efficiency and release over time, and explain how polymer choice affects release.
+    misconceptions:
+      - All biodegradable polymers degrade at the same rate
+      - Biocompatible means the material has no effect in the body
+    evidence:
+      lab: [BP808P-5, BP808P-6]
+      look_for: [links polymer properties to release, calculates encapsulation efficiency, troubleshoots burst]
+
+  - title: Lipids, surfactants, inorganic carriers and excipients in NDDS - GRAS, IIG database and regulatory constraints
+    type: [T4, T9]
+    learn:
+      patient-need:
+        title: Carriers built from fats and minerals
+        body: |
+          Many modern medicines (mRNA vaccines, liposomal antifungals, anticancer nanomedicines) depend on **lipids** and sometimes **inorganic** materials to carry and protect the drug. The carrier must be safe at the dose used and acceptable to regulators.
+      design-with-reasons:
+        title: Lipids, surfactants and inorganic systems
+        body: |
+          - **Lecithin/phospholipids** (phosphatidylcholine, DSPC): form bilayers in liposomes; **cholesterol** stabilises membranes; **PEGylated lipids** prolong circulation; **ionisable lipids** in mRNA-LNPs.
+          - **Surfactants**: Spans (lipophilic) and Tweens (hydrophilic) for niosomes, emulsions; poloxamers.
+          - **Solid lipid nanoparticles (SLNs)** and nanostructured lipid carriers (NLCs): solid lipid matrix (glyceryl behenate, stearic acid).
+          - **Inorganic**: mesoporous **silica** (high loading), **gold nanoparticles** (imaging, photothermal), **iron oxide** (MRI contrast, magnetic targeting), **metal-organic frameworks (MOFs)** (porous crystalline carriers; mostly research stage).
+      make:
+        title: Choosing excipients wisely
+        body: |
+          **GRAS** (Generally Recognised As Safe; FDA concept for food substances) does not automatically mean safe by injection. The FDA **Inactive Ingredient Database (IID, formerly IIG)** lists excipients and maximum amounts already used in approved products by route; using an excipient within these limits reduces safety data needs. **Novel excipients** need full safety data (no separate approval pathway in many regions; assessed with the drug product).
+
+          Check: route-specific precedence, maximum daily exposure, pharmacopoeial grade, supplier quality (IPEC guidelines), endotoxin limits for parenterals.
+      test:
+        title: Testing lipid and inorganic carriers
+        body: |
+          Lipid purity and oxidation (peroxide value), phase transition temperature (DSC), particle size and zeta potential, drug loading, residual solvents, metal content and biodistribution for inorganic particles, long-term toxicity (accumulation of non-degradable particles), sterility and endotoxins.
+      fix:
+        title: Regulatory constraints
+        body: |
+          - Excipient amount exceeds IID limits → justify with toxicity data or reformulate.
+          - Inorganic nanoparticles accumulating in liver/spleen → limited clinical approval; strong safety case needed.
+          - Lipid oxidation → antioxidants, inert gas, cold storage.
+          - Supplier change for a critical lipid → change control and comparability.
+    build:
+      title: Excipient justification table
+      brief: For a liposomal or SLN formulation list each lipid and surfactant, its function, IID route and maximum amount, and justify any amounts beyond precedent.
+    misconceptions:
+      - Anything GRAS is safe for injection
+      - Inorganic nanoparticles are widely approved for routine drug delivery
+    evidence:
+      look_for: [explains lipid and inorganic carrier roles, uses IID database, addresses regulatory constraints]
+
+- n: 2
+  title: Oral and mucosal delivery systems
+  hours: 6
+  topics:
+  - title: Gastro-retentive systems - floating, bioadhesive and expandable systems
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Keeping the drug in the stomach
+        body: |
+          Some drugs are absorbed mainly in the stomach or upper small intestine (narrow **absorption window**: riboflavin, levodopa, furosemide), act locally in the stomach (antibiotics for *H. pylori*, antacids), or are unstable in the colon. Normal gastric emptying (about 2–4 h, variable with food) limits absorption time. **Gastro-retentive drug delivery systems (GRDDS)** prolong stomach residence.
+      design-with-reasons:
+        title: Approaches
+        body: |
+          - **Floating systems**: density lower than gastric fluid (< 1.004 g/cm³); **effervescent** (sodium bicarbonate + citric acid releasing CO₂ trapped in a swelling polymer like HPMC) or non-effervescent (low-density polymers).
+          - **Bioadhesive/mucoadhesive**: polymers (carbopol, chitosan, sodium alginate) stick to gastric mucosa.
+          - **Expandable/swelling**: tablets swell or unfold to a size larger than the pyloric opening.
+          - **High-density** systems sink to the stomach bottom.
+          - **Raft-forming** systems (alginates; BP504T).
+      make:
+        title: Making a floating tablet
+        body: |
+          Formula idea: drug, **HPMC K4M/K15M** (swelling matrix), **sodium bicarbonate** (gas generator), citric acid (optional), microcrystalline cellulose, magnesium stearate. Direct compression or wet granulation. In 0.1 M HCl, CO₂ forms, the tablet swells and floats while releasing drug slowly (BP808P-11, BP808P-12).
+      test:
+        title: Evaluation
+        body: |
+          - **Floating lag time** (time to rise to the surface; ideally < 1–2 min) and **total floating time** (> 8–12 h).
+          - **Swelling index** = (wet weight − dry weight)/dry weight × 100.
+          - In-vitro release in 0.1 M HCl over 12 h; kinetics.
+          - Hardness, friability, weight variation.
+          - In-vivo: gamma scintigraphy or X-ray studies (barium-labelled) to confirm retention.
+      fix:
+        title: Problems
+        body: |
+          - Tablet sinks or floats late → more bicarbonate, lower compression force, more porous matrix.
+          - Too-fast release → higher viscosity HPMC grade, more polymer.
+          - Variable retention between fed and fasted states → advise taking with food.
+          - Not suitable for drugs that irritate the stomach or are unstable in acid.
+    build:
+      title: Floating tablet study
+      brief: Formulate and prepare a floating tablet, measure floating lag time, total floating time, swelling index and 12-hour release, and explain one formulation change and its effect.
+    misconceptions:
+      - Any tablet can be made to stay in the stomach for a day
+      - Floating systems work equally well when taken on an empty stomach
+    evidence:
+      lab: [BP808P-11, BP808P-12]
+      look_for: [explains absorption window rationale, measures floating parameters, links polymer to release]
+
+  - title: Colon-targeted delivery - pH-triggered, microbially triggered and time-dependent systems
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Treating the colon directly
+        body: |
+          Diseases such as **ulcerative colitis**, **Crohn's disease**, colorectal cancer and some infections need drug delivered to the **colon**, avoiding absorption and side effects higher in the gut. The colon also offers a route for some peptides (lower enzyme activity) and chronotherapy (long transit time).
+      design-with-reasons:
+        title: Three triggers
+        body: |
+          - **pH-triggered**: coatings that dissolve above **pH 6–7** (Eudragit S100 at pH > 7, L100 at pH > 6); e.g. mesalamine delayed-release tablets. Limitation: pH varies between patients and in disease.
+          - **Microbially triggered**: colonic bacteria break down prodrugs (**azo bonds** in sulfasalazine, balsalazide) or polysaccharide coatings (pectin, guar gum, chitosan, inulin).
+          - **Time-dependent**: release after a lag time (about 3–5 h) corresponding to stomach + small intestine transit; affected by variable gastric emptying.
+
+          Combined systems (pH + enzyme) improve reliability.
+      make:
+        title: Making a colon-targeted tablet
+        body: |
+          Compress a core tablet of the drug (e.g. mesalamine or a model drug), then coat with an enteric/colonic polymer (Eudragit S100 with plasticiser) to a target weight gain (e.g. 8–12%) in a coating pan. Alternatively, compression-coat with guar gum.
+      test:
+        title: Sequential pH dissolution
+        body: |
+          Test release in sequence: **0.1 M HCl for 2 h** (stomach; little release), **pH 6.8 for 3 h** (small intestine; minimal release), then **pH 7.4** with or without **rat caecal content or enzymes** (colon; release). Plot cumulative release. In vivo: scintigraphy, PK showing delayed tmax.
+      fix:
+        title: Troubleshooting
+        body: |
+          - Premature release in small intestine → thicker coat or polymer with higher pH threshold.
+          - No release in colon (coat too thick or pH never reached) → combine with enzyme-sensitive polymer.
+          - Variable patient transit → combined triggers; advise consistent timing with meals.
+    build:
+      title: Colon-targeted coating study
+      brief: Coat a tablet for colonic release, run sequential pH dissolution with and without enzymes, and interpret whether release is colon-specific.
+    misconceptions:
+      - Enteric coating alone always delivers drug to the colon
+      - Colon pH is the same in every patient
+    evidence:
+      look_for: [explains three triggers, designs sequential dissolution, interprets premature release]
+
+  - title: Buccal, sublingual, nasal and pulmonary carriers, and IVIVC with biorelevant dissolution
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Bypassing the gut and liver
+        body: |
+          The mouth lining, nose and lungs absorb some drugs directly into the blood, avoiding **first-pass metabolism** and giving fast onset: sublingual GTN for angina, buccal fentanyl for breakthrough pain, nasal naloxone for overdose, nasal sumatriptan for migraine, inhaled insulin (approved in some countries), nasal vaccines.
+      design-with-reasons:
+        title: Forms and their features
+        body: |
+          - **Sublingual tablets**: rapid dissolution under the tongue; thin, permeable mucosa (BP808P-8).
+          - **Buccal tablets and patches/films**: mucoadhesive polymers (HPMC, carbopol, chitosan) keep the dosage form on the cheek; backing layer for one-way release (BP808P-7, BP808P-9).
+          - **Nasal sprays**: solutions or suspensions with viscosity agents and mucoadhesives; droplet size about 50–120 μm for nasal deposition; absorption enhancers (BP808P-15).
+          - **Pulmonary**: DPIs and MDIs (BP504T), nebulised liposomes (amikacin liposome inhalation).
+          - **Liposomes** in nasal and pulmonary delivery for sustained or targeted effect.
+      make:
+        title: Preparing a buccal patch
+        body: |
+          **Solvent casting**: dissolve HPMC/PVA and plasticiser (propylene glycol, glycerin) in water or hydroalcoholic solvent, add drug, cast in a Petri dish or on a release liner, dry, laminate a backing layer (ethyl cellulose), cut to size.
+
+          Nasal spray: dissolve drug with buffer, preservative, tonicity agent and mucoadhesive polymer; fill into metered-dose spray pumps.
+      test:
+        title: Evaluation and IVIVC
+        body: |
+          - Patches: thickness, weight and drug uniformity, **folding endurance**, surface pH, **swelling index**, **mucoadhesive strength** (force to detach from mucosa), **residence time**, in-vitro release and **ex-vivo permeation** (Franz cell with porcine buccal mucosa).
+          - Nasal spray: spray pattern, droplet size, dose uniformity per actuation, pH, viscosity.
+          - **IVIVC** (BP602T) and **biorelevant dissolution** (simulated saliva, simulated nasal fluid, FaSSIF/FeSSIF) help predict in-vivo performance.
+      fix:
+        title: Problems
+        body: |
+          - Patch too brittle → more plasticiser.
+          - Patch detaches early → stronger mucoadhesive, smaller size.
+          - Bitter taste → taste masking, backing layer.
+          - Nasal irritation → lower enhancer concentration, isotonic formulation.
+          - Large molecules poorly absorbed → enhancers or nanocarriers; check safety of enhancers on cilia.
+    build:
+      title: Mucosal dosage form evaluation
+      brief: Prepare a buccal patch or sublingual tablet and a nasal spray, evaluate mucoadhesion, residence time, release and spray parameters, and explain how biorelevant media support IVIVC.
+    misconceptions:
+      - Swallowing a sublingual tablet gives the same effect
+      - Any drug can be delivered through the nose effectively
+    evidence:
+      lab: [BP808P-7, BP808P-8, BP808P-9, BP808P-15]
+      look_for: [explains first-pass avoidance, evaluates mucoadhesive properties, uses biorelevant testing]
+
+- n: 3
+  title: Transdermal and long-acting delivery systems
+  hours: 6
+  topics:
+  - title: Transdermal drug delivery - need, structure, components and formulation with permeation enhancers
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: A patch instead of pills
+        body: |
+          **Transdermal drug delivery systems (TDDS)** deliver drugs through the skin into the blood for days: nicotine (smoking cessation), fentanyl (chronic pain), rivastigmine (dementia), oestradiol (HRT), scopolamine (motion sickness), GTN (angina). Advantages: steady levels, avoids first pass, good adherence, easy to stop by removing the patch. Disadvantages: only potent, small (< 500 Da), moderately lipophilic drugs; skin irritation; slow onset; adhesion problems in heat and sweat.
+      design-with-reasons:
+        title: Structure and components
+        body: |
+          - **Backing layer**: impermeable, protects (polyester film).
+          - **Drug reservoir or matrix**: drug in polymer (**drug-in-adhesive**, matrix, reservoir with **rate-controlling membrane** such as EVA).
+          - **Adhesive**: acrylates, silicones, polyisobutylene.
+          - **Release liner**: removed before use.
+          - **Permeation enhancers**: oleic acid, propylene glycol, terpenes, ethanol, isopropyl myristate (BP504T).
+
+          Design types: **reservoir** (membrane-controlled, zero-order) and **matrix/drug-in-adhesive** (simpler, thinner).
+      make:
+        title: Preparing a matrix patch
+        body: |
+          Dissolve polymer (HPMC, Eudragit, PVP) and plasticiser in solvent, add drug and enhancer, cast on a backing film, dry under controlled conditions, laminate with release liner, cut to defined area (BP808P-10). Dose depends on **patch area** and flux: e.g. flux 25 μg/cm²/h × 20 cm² × 24 h = **12 mg/day**.
+      test:
+        title: Evaluation
+        body: |
+          Thickness, weight and content uniformity, moisture content and uptake, **folding endurance**, flatness, **tensile strength**, **peel adhesion** and **tack**, in-vitro release (paddle over disc, USP apparatus 5), **ex-vivo skin permeation** (Franz cell; flux and lag time), skin irritation (patch test), stability. Residual drug after use is a safety concern (fentanyl).
+      fix:
+        title: Problems and counselling
+        body: |
+          - Poor adhesion → change adhesive, counsel to apply to clean, dry, hairless skin; rotate sites.
+          - Skin irritation → rotate sites, review enhancer.
+          - Heat (fever, heating pads, sun) increases absorption → fentanyl toxicity risk.
+          - Disposal: fold sticky sides together; keep away from children (fentanyl patches have caused child deaths).
+    build:
+      title: Transdermal patch design and evaluation
+      brief: Prepare a matrix transdermal patch, evaluate its physical properties and ex-vivo permeation, calculate the daily dose from flux and area, and write patient counselling points.
+    misconceptions:
+      - Any drug can be given by transdermal patch
+      - A larger patch gives a faster onset
+    evidence:
+      lab: [BP808P-10]
+      look_for: [explains patch components, calculates dose from flux and area, evaluates adhesion and permeation]
+
+  - title: Long-acting systems - in-situ gels, microspheres, implants and ocular inserts
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: One dose for weeks or months
+        body: |
+          Patients with schizophrenia, opioid dependence, prostate cancer, contraception needs or glaucoma benefit from **long-acting** systems that remove daily adherence: risperidone and paliperidone depots, buprenorphine implants, leuprolide depots, etonogestrel contraceptive implants, ganciclovir intraocular implants, timolol ocular inserts.
+      design-with-reasons:
+        title: Types
+        body: |
+          - **In-situ gels**: liquid at administration, gel in the body via temperature (poloxamer 407), pH (carbopol) or ions (gellan gum, alginate) triggers; ophthalmic, nasal, injectable depots.
+          - **Microspheres**: PLGA microspheres (1–250 μm) injected IM/SC, release over weeks (topic 2).
+          - **Implants**: solid rods or devices (non-biodegradable: silicone, EVA; biodegradable: PLGA) placed subcutaneously or intraocularly; release for months to years.
+          - **Ocular inserts**: thin films placed in the conjunctival sac (Ocusert-type for pilocarpine), dissolve or are removed; increase residence time compared with drops.
+      make:
+        title: Making an in-situ gel
+        body: |
+          Cold method: disperse **poloxamer 407** (about 18–22%) in cold water (4 °C) overnight; add drug and other polymers (HPMC for viscosity); adjust pH and tonicity for ophthalmic use; sterilise (filtration or autoclaving as suitable). It stays liquid at room temperature and gels at eye/body temperature.
+      test:
+        title: Evaluation
+        body: |
+          - In-situ gels: **gelation temperature**, gelling capacity, viscosity before and after gelation, clarity, pH, release over hours.
+          - Microspheres and implants: size, drug loading, in-vitro release over weeks (accelerated tests at higher temperature), sterility, residual solvents, syringeability and injectability.
+          - Ocular inserts: thickness, weight and drug uniformity, swelling, release, sterility, eye irritation.
+      fix:
+        title: Challenges
+        body: |
+          - Dose dumping or burst → formulation control; patient monitoring after injection (olanzapine pamoate post-injection syndrome).
+          - Hard to stop treatment if adverse effects occur → test oral tolerance first.
+          - Implant migration or removal difficulty → training for insertion and removal.
+          - Ocular inserts expelled or uncomfortable → size and material optimisation.
+    build:
+      title: Long-acting system comparison
+      brief: Compare in-situ gels, microspheres, implants and ocular inserts on mechanism, duration, examples, evaluation tests and risks, and prepare and characterise a thermosensitive in-situ gel.
+    misconceptions:
+      - Long-acting injections can be easily removed if side effects occur
+      - In-situ gels are always gels in the bottle
+    evidence:
+      lab: [BP808P-5]
+      look_for: [explains trigger mechanisms, plans evaluation tests, identifies risks of long-acting forms]
+
+  - title: Microneedles, iontophoresis and sonophoresis, aseptic manufacturing, scale-up and process analytical technology
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Getting large molecules through skin, and making advanced products reliably
+        body: |
+          Passive patches cannot deliver large or charged molecules (insulin, vaccines, peptides). Physical methods open the skin barrier temporarily. Advanced products must also be manufactured **sterile**, at scale, with consistent quality.
+      design-with-reasons:
+        title: Physical enhancement technologies
+        body: |
+          - **Microneedles**: arrays of tiny needles (25–2000 μm) piercing the stratum corneum painlessly. Types: **solid** (poke and patch), **coated** (drug on surface), **dissolving** (polymer needles containing drug), **hollow** (inject liquid), **hydrogel-forming**. Applications: vaccines, insulin, cosmetics.
+          - **Iontophoresis**: small electric current drives charged drugs through skin (lidocaine, fentanyl iontophoretic systems).
+          - **Sonophoresis**: low-frequency ultrasound disrupts lipids, increasing permeability.
+          - Electroporation, thermal ablation, laser microporation.
+      make:
+        title: Aseptic manufacturing, scale-up and PAT
+        body: |
+          Many NDDS (liposomes, microspheres, nanoparticles, injectable gels) cannot be terminally sterilised (heat-sensitive), so they need **aseptic manufacturing** in Grade A/B (BP803T) or **sterile filtration** (0.22 μm) of components.
+
+          **Scale-up challenges**: reproducing particle size and encapsulation at larger scale (mixing energy, solvent removal rate), batch-to-batch consistency, raw material variability, cost.
+
+          **PAT** (process analytical technology, FDA guidance): in-line or at-line measurements (particle size by laser diffraction or DLS, NIR/Raman for content, temperature/pressure sensors) to monitor and control processes in real time; supports QbD and continuous manufacturing (e.g. microfluidic mixing for LNPs).
+      test:
+        title: Evaluating microneedles and processes
+        body: |
+          Microneedles: needle geometry (microscopy), mechanical strength (compression force before failure), skin insertion (staining, OCT imaging), dissolution time in skin, drug content per patch, delivery efficiency, sterility/bioburden. Process: in-line particle size trend within limits, encapsulation efficiency per batch, sterility tests, media fills for aseptic steps.
+      fix:
+        title: Challenges and fixes
+        body: |
+          - Microneedles break or fail to penetrate → stronger polymer, sharper design, applicator.
+          - Skin irritation after current or ultrasound → lower intensity, shorter time.
+          - Particle size drifts during scale-up → control mixing energy with PAT feedback.
+          - Aseptic failures → isolators, better training, environmental monitoring.
+    build:
+      title: Advanced delivery and manufacturing plan
+      brief: Design a dissolving microneedle patch for a vaccine with evaluation tests, and outline an aseptic, PAT-monitored manufacturing process for a nanocarrier product.
+    misconceptions:
+      - Microneedles are just small hypodermic injections that hurt the same
+      - Nanocarrier products can always be heat sterilised after filling
+    evidence:
+      look_for: [explains physical enhancement methods, plans aseptic manufacture, uses PAT for control]
+
+- n: 4
+  title: Evaluation, quality and translation
+  hours: 6
+  topics:
+  - title: Preformulation and QbD for NDDS, and characterisation - particle size, zeta potential, SEM/TEM, release and permeability assays
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: What must we know about a nanocarrier?
+        body: |
+          NDDS quality depends on physical properties invisible to the eye. Using **QbD** (BP803T): define the **QTPP** (e.g. liposome for IV use, size 80–120 nm, encapsulation > 90%, stable 2 years at 2–8 °C), identify **CQAs** (size, PDI, zeta potential, encapsulation efficiency, drug release, lipid degradation, sterility) and **CPPs** (hydration temperature, extrusion pressure and cycles, lipid ratio).
+
+          Preformulation: drug solubility, log P, pKa, stability, drug–excipient compatibility (DSC, FTIR).
+      choose-method:
+        title: Characterisation tools
+        body: |
+          - **Particle size**: **dynamic light scattering (DLS)** (hydrodynamic diameter and polydispersity index, PDI; < 0.2 indicates narrow distribution), laser diffraction for microparticles, nanoparticle tracking analysis.
+          - **Zeta potential**: surface charge; |ζ| > about 30 mV suggests good electrostatic stability.
+          - **Morphology**: SEM, TEM, cryo-TEM (BP704T).
+          - **Encapsulation efficiency**: separate free drug (ultracentrifugation, dialysis, size exclusion), assay.
+          - **In-vitro release**: dialysis bag, sample-and-separate, USP apparatus 4.
+          - **Permeability**: **PAMPA** (artificial membrane, passive permeability) and **Caco-2** cell monolayers (passive plus transporters) (BP602T).
+      replicate:
+        title: Preparing and characterising liposomes
+        body: |
+          **Thin-film hydration**: dissolve phospholipid and cholesterol (e.g. 7:3 molar) in chloroform–methanol, evaporate to a thin film (rotary evaporator), hydrate with drug solution above the lipid transition temperature, size-reduce by sonication or **extrusion** through 100 nm membranes (BP808P-13). **Niosomes**: same principle using non-ionic surfactants (Span 60) with cholesterol (BP808P-14). Measure size, PDI, zeta potential and encapsulation in triplicate.
+      interpret:
+        title: Reading results
+        body: |
+          Batch A: 110 nm, PDI 0.12, ζ −35 mV, EE 85%. Batch B: 240 nm, PDI 0.45, ζ −8 mV, EE 60%. Interpretation: batch A meets a typical QTPP; batch B is large, polydisperse and likely to aggregate (low charge), with poor loading. Check extrusion cycles, lipid ratio and hydration temperature.
+      judge-and-investigate:
+        title: Pitfalls in characterisation
+        body: |
+          DLS is intensity-weighted: a few large aggregates dominate the result; confirm with microscopy. Dialysis-based release can be limited by the membrane, not the carrier. Zeta potential depends on medium (ionic strength, pH); report conditions. Investigate unexpected results before concluding the formulation failed.
+    build:
+      title: Liposome or niosome characterisation report
+      brief: Prepare liposomes or niosomes, measure size, PDI, zeta potential and encapsulation efficiency, run an in-vitro release study, and judge results against a defined QTPP.
+    misconceptions:
+      - A single DLS number describes all particles in a sample
+      - High encapsulation alone means a nanocarrier is good
+    evidence:
+      lab: [BP808P-13, BP808P-14]
+      look_for: [defines QTPP and CQAs, uses suitable characterisation tools, interprets with awareness of artefacts]
+
+  - title: Non-clinical evaluation and regulatory pathways for NDDS - PK/PD modelling, biodistribution, toxicology, 505(b)(2), complex generics and ICH Q8-Q10
+    type: [T9, T7]
+    learn:
+      rule-and-reason:
+        title: Proving a new delivery system works and is safe
+        body: |
+          **Non-clinical evaluation** of NDDS includes:
+          - **PK/PD modelling**: does the system change exposure (AUC, Cmax, half-life) and effect duration? Model release rate → plasma levels → response.
+          - **Biodistribution**: where does the carrier go (radiolabelled or fluorescent tracking; liver, spleen, tumour accumulation)?
+          - **Toxicology**: carrier toxicity (lipids, polymers, nanoparticle accumulation), immunogenicity (complement activation, anti-PEG antibodies), local tolerance at injection sites.
+
+          **Regulatory pathways**:
+          - **USA 505(b)(2)**: new formulations of approved drugs relying partly on existing data (e.g. a new liposomal or long-acting form).
+          - **Complex generics**: generic versions of complex products (liposomes, microspheres, inhalers, transdermals) need more than standard BE (product-specific guidances; in-vitro characterisation plus PK).
+          - **EMA**: hybrid applications, nanomedicine reflection papers.
+          - **ICH Q8 (development), Q9 (risk), Q10 (quality system)** underpin all.
+          - **India**: new dosage forms are "new drugs" under NDCT Rules (CDSCO approval).
+      scenario-judgement:
+        title: Which pathway?
+        body: |
+          1. A company develops a once-monthly injectable form of an approved oral antipsychotic. (505(b)(2) in the USA; new drug in India; bridging PK and safety data.)
+          2. A generic company wants to copy a branded liposomal doxorubicin. (Complex generic: equivalent composition, liposome characteristics, PK of free and encapsulated drug.)
+          3. A new chemical entity in nanoparticles. (Full NDA with nanocarrier-specific data.)
+      mock-audit:
+        title: Dossier check for an NDDS
+        body: |
+          Audit a dummy development summary: QbD elements, characterisation methods validated, stability (physical and chemical), PK comparison with reference, biodistribution, toxicology of carrier, immunogenicity, manufacturing control strategy (PAT), sterility assurance, proposed specifications (size, PDI, EE, release). Identify gaps a regulator would question.
+    build:
+      title: NDDS regulatory strategy
+      brief: For two NDDS products choose the regulatory pathway in the USA and India, list required non-clinical and characterisation data, and audit a dummy development summary.
+    misconceptions:
+      - A new formulation of an old drug needs no new safety data
+      - Complex generics can be approved with a simple dissolution test
+    evidence:
+      look_for: [selects regulatory pathway, lists NDDS-specific data needs, audits dossier gaps]
+
+  - title: Nanosystems and precision medicine - liposomes, niosomes, transfersomes, polymeric nanoparticles, SLNs and dendrimers
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Tiny carriers for targeted therapy
+        body: |
+          Nanosystems (about 1–1000 nm; most useful 50–200 nm for IV) can protect drugs, change their distribution, cross barriers and target diseased tissue, reducing toxicity. **Precision medicine** moves from "one-size-fits-all" to therapy tailored by genetics, biomarkers and disease characteristics (BP703T, BP705T), and nanocarriers can carry targeted drugs, genes or mRNA.
+      design-with-reasons:
+        title: Types of nanosystems
+        body: |
+          - **Liposomes**: phospholipid bilayer vesicles; hydrophilic drugs in core, lipophilic in bilayer; PEGylated "stealth" liposomes circulate longer.
+          - **Niosomes**: non-ionic surfactant vesicles; cheaper, more stable lipids.
+          - **Transfersomes**: ultradeformable vesicles with edge activators (sodium cholate, Tween 80) that squeeze through skin.
+          - **Polymeric nanoparticles**: PLGA, chitosan nanospheres/nanocapsules; controlled release.
+          - **Solid lipid nanoparticles (SLNs)/NLCs**: solid lipid core; good stability, oral and topical use.
+          - **Dendrimers**: highly branched, monodisperse polymers (PAMAM) with many surface groups for drug or targeting ligand attachment.
+          - **Polymeric micelles**, **lipid nanoparticles (LNPs)** for nucleic acids.
+      make:
+        title: Targeting strategies
+        body: |
+          - **Passive targeting**: **EPR effect** (enhanced permeability and retention) in leaky tumour blood vessels; size about 50–200 nm.
+          - **Active targeting**: attach ligands (folate, transferrin, antibodies, peptides) that bind receptors overexpressed on target cells.
+          - **Stimuli-responsive**: release in acidic tumour pH, high glutathione, enzymes, heat, light.
+          - Precision: carriers combined with biomarkers (e.g. HER2-targeted antibody–drug conjugates).
+      test:
+        title: Identifying the right system
+        body: |
+          Compare features: composition, size, drug type carried, release behaviour, stability, manufacturing complexity, approved examples (Doxil/Lipodox liposomes, Abraxane albumin nanoparticles, Onpattro siRNA LNP, mRNA vaccines). Match a nanosystem to a clinical need using these features.
+      fix:
+        title: Limits of nanomedicine
+        body: |
+          EPR effect is variable in human tumours; much of the dose still goes to liver and spleen. Immune reactions (infusion reactions, anti-PEG), batch variability, high cost and complex regulation limit use. Many promising nanosystems fail in clinical trials. Precision medicine also raises cost and access issues.
+    build:
+      title: Nanosystem selection chart
+      brief: Build a comparison chart of six nanosystems with structure, drug type, targeting approach and approved examples, and select one for a stated precision medicine need with justification.
+    misconceptions:
+      - Nanoparticles always reach tumours selectively
+      - Liposomes and niosomes are made of the same materials
+    evidence:
+      lab: [BP808P-13, BP808P-14]
+      look_for: [distinguishes nanosystem types, explains passive and active targeting, recognises limitations]
+
+  - title: Case studies in drug delivery - liposomal amphotericin B, mRNA-LNP vaccines, depot antipsychotics, HRT patches, ocular inserts, colon targeting, inhaled insulin, dendrimers and chronotherapy
+    type: [T8, T4]
+    learn:
+      case:
+        title: Nine real-world solutions
+        body: |
+          - **Liposomal amphotericin B**: reduces nephrotoxicity of conventional amphotericin; vital in India's 2021 mucormycosis outbreak (BP501T).
+          - **mRNA-LNP COVID-19 vaccines**: ionisable lipid nanoparticles protect mRNA and deliver it into cells; required ultra-cold chain (later formulations improved).
+          - **Risperidone microspheres** (PLGA depot, every 2 weeks) and paliperidone palmitate (nanocrystal suspension, monthly or longer): adherence in schizophrenia.
+          - **Oestradiol transdermal patches** for HRT: avoid first-pass effects on liver proteins, steady levels.
+          - **Ocular inserts** for glaucoma (pilocarpine, now newer implants): sustained pressure control.
+          - **Colon-targeted mesalamine/budesonide** for IBD.
+          - **Inhaled insulin** (Exubera withdrawn commercially; Afrezza approved in the USA): needle-free prandial insulin; lung function monitoring.
+          - **Dendrimers** for targeted cancer therapy (mostly clinical research stage).
+          - **Chronotherapeutic** antihypertensives (delayed-release verapamil taken at bedtime to cover the morning BP surge).
+      roleplay:
+        title: Present to a hospital committee
+        body: |
+          In groups, each takes one case and presents to a mock Pharmacy and Therapeutics Committee (BP706T): clinical problem, how the delivery system solves it, evidence, cost compared with conventional form, practical issues (storage, administration, monitoring). Committee decides whether to add it to the formulary.
+      apply-tool:
+        title: Analyse with a framework
+        body: |
+          For each case, use: **Problem** (what limitation of the conventional form?) → **Design** (which carrier/mechanism?) → **Evidence** (PK and clinical benefit) → **Manufacturing and quality challenges** → **Regulatory route** → **Access and cost** → **Lessons**. Fill a table for all nine cases.
+      reflect:
+        title: What makes delivery innovation succeed?
+        body: |
+          Reflect: why did inhaled insulin struggle commercially while mRNA-LNP vaccines changed the world? Consider clinical need, convenience, safety, cost, manufacturing scale, regulatory support and patient acceptance. Which NDDS would most help patients in India, and what barriers must be overcome (cost, cold chain, local manufacturing)?
+    build:
+      title: Case study analysis table
+      brief: Analyse nine drug delivery case studies using the problem-design-evidence-manufacturing-regulation-access framework, and present one case to a mock formulary committee.
+    misconceptions:
+      - Every novel delivery system that is approved becomes commercially successful
+      - mRNA vaccines could work without a delivery system
+    evidence:
+      look_for: [links problem to delivery solution, evaluates evidence and access, draws lessons]
+
+- n: 5
+  title: Sterile dosage forms - parenteral and ophthalmic
+  hours: 14
+  topics:
+  - title: Parenterals - classification, routes, Water for Injection and formulation components
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: When medicines must be injected
+        body: |
+          Parenterals are needed for unconscious or vomiting patients, emergencies (fast action), drugs destroyed in the gut (insulin, heparin), drugs with poor oral absorption, local action (anaesthetics), and controlled dosing (IV infusions). Disadvantages: pain, need for trained staff, sterility and pyrogen risks, cost, difficult to reverse.
+
+          **SVP** (small volume parenterals, ≤ 100 mL: ampoules, vials, prefilled syringes) and **LVP** (large volume parenterals, > 100 mL: IV fluids, parenteral nutrition). Routes: IV, IM, SC, intradermal, intrathecal, intra-articular, intravitreal.
+      design-with-reasons:
+        title: Formulation components and their reasons
+        body: |
+          - **Vehicle**: **Water for Injection (WFI)** (aqueous); non-aqueous oils (sesame, ethyl oleate) for depot IM; co-solvents (ethanol, propylene glycol, PEG 400) for poorly soluble drugs.
+          - **Buffers** (phosphate, citrate, acetate): stability and comfort (ideally near pH 7.4; range about 3–9 tolerated depending on route and volume).
+          - **Surfactants** (polysorbate 80): solubilise, prevent protein aggregation.
+          - **Antioxidants** (sodium metabisulfite, ascorbic acid) and **chelators** (EDTA).
+          - **Preservatives** (benzyl alcohol, phenol, parabens) in multidose vials; not in intrathecal or large-volume doses.
+          - **Tonicity agents** (NaCl, dextrose) to make solutions **isotonic** (about 290 mOsm/kg).
+
+          **WFI**: produced by distillation or validated membrane methods; endotoxins < 0.25 EU/mL; stored hot (> 70–80 °C) circulating (BP504T, BP803T).
+      make:
+        title: Isotonicity calculation
+        body: |
+          **Sodium chloride equivalent method**: a 1% drug solution with E value 0.18 (i.e. 1 g drug ≈ 0.18 g NaCl osmotically). For 100 mL of 1% solution: drug contributes 1 × 0.18 = 0.18 g NaCl equivalent; isotonic NaCl needs 0.9 g; add **0.72 g NaCl**.
+
+          **Freezing point depression method**: blood serum freezes at −0.52 °C; adjust the solution's ΔTf to 0.52 °C.
+      test:
+        title: Checks for a formulation
+        body: |
+          Check solubility and stability at the chosen pH, osmolality (osmometer), compatibility with container and closure, preservative efficacy (multidose), and compatibility with common IV fluids if diluted (precipitation, adsorption to PVC). In BP808P-16 you prepare and evaluate a parenteral preparation.
+      fix:
+        title: Problems
+        body: |
+          - Pain or phlebitis → adjust pH and tonicity, reduce co-solvent concentration, slower infusion.
+          - Precipitation on dilution → lower drug concentration, different co-solvent/surfactant.
+          - Oxidation (colour change) → antioxidant, nitrogen headspace, amber vials.
+          - Haemolysis from hypotonic solutions → make isotonic.
+    build:
+      title: Parenteral formulation design
+      brief: Design a small volume parenteral for a model drug with justified components, calculate the NaCl needed for isotonicity, prepare it in the lab and evaluate pH, clarity and osmolality.
+    misconceptions:
+      - Preservatives can be added to every injection safely
+      - Any clean water can be used for injections
+    evidence:
+      lab: [BP808P-16, BP808P-17]
+      look_for: [justifies components, calculates isotonicity, links WFI requirements]
+
+  - title: Parenteral manufacturing - aseptic processing versus terminal sterilisation, filtration, lyophilisation, containers and closures, and FFS/BFS technology
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Sterile every time
+        body: |
+          Every unit must be sterile and pyrogen-free. Two main approaches:
+          - **Terminal sterilisation**: fill and seal, then sterilise in the final container (moist heat 121 °C for 15 min or equivalent). Preferred whenever the product tolerates it (higher **sterility assurance level**, SAL 10⁻⁶).
+          - **Aseptic processing**: sterilise components separately (filtration of solution, heat/irradiation of containers), then fill and seal in **Grade A** conditions. Used for heat-sensitive products (biologics, many NDDS).
+      design-with-reasons:
+        title: Key processes
+        body: |
+          - **Sterile filtration**: 0.22 μm membrane (validated by bacterial challenge with *Brevundimonas diminuta*); **filter integrity tests** (bubble point, diffusion) before and after use.
+          - **Depyrogenation** of glass vials (dry heat, about 250 °C).
+          - **Lyophilisation (freeze-drying)**: for unstable drugs; stages: **freezing** (below collapse temperature), **primary drying** (sublimation under vacuum), **secondary drying** (desorption of bound water); excipients: bulking agents (mannitol), lyoprotectants (sucrose, trehalose).
+          - **Environmental controls**: cleanroom grades, environmental monitoring, media fills (BP803T).
+      make:
+        title: Containers, closures, FFS and BFS
+        body: |
+          - **Glass**: Type I borosilicate (most parenterals), Type II (treated soda-lime), Type III (some powders/non-aqueous); risk of **delamination**.
+          - **Plastics**: PP, PE, cyclic olefin polymers; flexible bags for LVPs (non-PVC to avoid DEHP leaching).
+          - **Elastomeric closures**: bromobutyl/chlorobutyl rubber, coated stoppers; tests for coring, self-sealing, extractables and leachables.
+          - **Container–closure integrity (CCI)**: dye ingress, vacuum decay, helium leak, high-voltage leak detection.
+          - **Form-Fill-Seal (FFS)** and **Blow-Fill-Seal (BFS)**: plastic containers formed, filled and sealed in one automated closed operation; very low contamination; widely used for IV fluids, eye drops, respiratory solutions; preservative-free unit doses.
+      test:
+        title: Process validation
+        body: |
+          - Sterilisation validation: heat distribution and penetration studies, biological indicators (*Geobacillus stearothermophilus* for moist heat), F₀ value.
+          - Aseptic process simulation (**media fill**): fill growth medium instead of product under worst-case conditions; target zero contaminated units.
+          - Lyophilisation cycle validation: product temperature below collapse, residual moisture (Karl Fischer), cake appearance, reconstitution time.
+      fix:
+        title: Common failures
+        body: |
+          - Collapsed lyophilised cake → primary drying temperature too high; adjust shelf temperature or formulation.
+          - Filter integrity failure → reject filtration, investigate.
+          - Media fill contamination → stop production, investigate interventions, gowning, environment.
+          - Glass particles or delamination → change glass supplier/type, reduce harsh pH or terminal sterilisation stress.
+    build:
+      title: Sterile manufacturing process flow
+      brief: Draw process flows for a terminally sterilised LVP and an aseptically filled lyophilised injection, mark critical controls and validation studies, and compare FFS/BFS with conventional filling.
+    misconceptions:
+      - Aseptic processing is as reliable as terminal sterilisation
+      - Lyophilisation removes the need for sterility
+    evidence:
+      lab: [BP808P-16]
+      look_for: [distinguishes sterilisation approaches, explains lyophilisation stages, selects containers and CCI tests]
+
+  - title: Ophthalmic preparations - solutions, suspensions, ointments, gels and inserts, residence time and preservative-free systems
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Treating the eye
+        body: |
+          Eye drops treat glaucoma, infections, inflammation, allergies and dry eye. Problems: the eye holds only about **7–10 μL**, a drop is about **30–50 μL**, so most spills or drains through the nasolacrimal duct within minutes; less than 5% of the dose often reaches the eye tissues. Drops must also be **sterile**, comfortable and non-irritating.
+      design-with-reasons:
+        title: Physiological factors and formulation
+        body: |
+          - **pH**: tears about 7.4; acceptable range roughly 6.5–8.5 for comfort, though some drugs need other pH for stability (with low buffer capacity).
+          - **Tonicity**: about 0.9% NaCl equivalent; range 0.6–2.0% tolerated.
+          - **Viscosity**: HPMC, PVA, carbomer increase residence time.
+          - **Preservatives**: benzalkonium chloride (BAK; can damage cornea with long use), polyquaternium, sodium perborate.
+          - **Forms**: solutions, suspensions (particle size < 10 μm), ointments (sterile, metal particle tested), gels, in-situ gels, **ocular inserts**, emulsions (cyclosporine).
+          - **Residence-time enhancers**: viscosity agents, mucoadhesives, in-situ gelling, nanocarriers.
+          - **Preservative-free systems**: **BFS unit-dose** vials, multidose bottles with one-way valves or filters.
+      make:
+        title: Preparing an eye drop
+        body: |
+          Dissolve drug, buffer, tonicity agent and viscosity agent in WFI; check pH and osmolality; sterilise by filtration (0.22 μm) into sterile containers under aseptic conditions (or autoclave if stable); fill into dropper bottles or BFS units; label with discard instructions (usually 28 days after opening for multidose, or per label).
+      test:
+        title: Evaluation
+        body: |
+          Sterility, clarity and particulate matter, pH, osmolality, viscosity, drop volume uniformity, preservative content and efficacy, assay, for suspensions particle size and resuspendability, for ointments metal particles and homogeneity. Eye irritation tests (in vitro alternatives).
+      fix:
+        title: Counselling and troubleshooting
+        body: |
+          Counsel: wash hands, tilt head, pull lower lid, one drop, close eyes and press the inner corner (**nasolacrimal occlusion**) for 1–2 minutes to reduce systemic absorption (important for timolol in asthma patients), wait 5 minutes between different drops, do not touch the tip, remove contact lenses if BAK is present, discard after the stated period. Formulation problems: stinging (adjust pH/tonicity), blurred vision (gels at night), preservative toxicity (switch to preservative-free).
+    build:
+      title: Ophthalmic product design and counselling
+      brief: Design an eye drop with justified pH, tonicity, viscosity and preservative choices, outline aseptic preparation and evaluation, and write patient counselling including nasolacrimal occlusion.
+    misconceptions:
+      - Using two drops at once doubles the effect
+      - Eye drops are safe to use for months after opening
+    evidence:
+      look_for: [explains ocular physiology limits, justifies formulation, gives correct counselling]
+
+  - title: Quality control and compliance for sterile products - sterility, endotoxins, particulate matter, clarity, extractable volume, labelling and environmental monitoring
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: What QC can and cannot prove
+        body: |
+          Finished sterile products are tested for: **sterility**, **bacterial endotoxins** (pyrogens), **particulate matter** (sub-visible and visible), **clarity**, **extractable volume**, pH, assay and impurities, container–closure integrity, and labelling. Limits: the sterility test samples only a few units and cannot prove all units are sterile; **sterility assurance** comes from validated processes and environmental control (BP505T, BP803T).
+      choose-method:
+        title: Key test methods
+        body: |
+          - **Sterility (IP/USP/Ph. Eur.)**: membrane filtration (preferred) or direct inoculation; fluid thioglycollate medium and soybean–casein digest medium; 14 days.
+          - **Bacterial endotoxins**: **LAL test** (Limulus amoebocyte lysate): gel-clot, turbidimetric or chromogenic; recombinant factor C as alternative; **endotoxin limit = K/M** (K = 5 EU/kg for most IV routes; M = maximum dose per kg per hour).
+          - **Particulate matter**: light obscuration (e.g. SVP ≤ 6000 particles ≥ 10 μm and ≤ 600 ≥ 25 μm per container) or microscopic method.
+          - **Visible particles**: 100% inspection against black and white backgrounds (manual or automated).
+          - **Extractable volume**: ensure labelled volume can be withdrawn.
+          - **Leak test**/CCI.
+      replicate:
+        title: Endotoxin limit calculation
+        body: |
+          A drug given IV at a maximum dose of 10 mg/kg per hour: endotoxin limit = 5 EU/kg ÷ 10 mg/kg = **0.5 EU/mg**. If the product contains 50 mg/mL, the limit is 25 EU/mL. Validate the LAL test for the product (inhibition/enhancement), with positive product controls.
+      interpret:
+        title: Labelling and documentation
+        body: |
+          Parenteral labels must show: name and strength, route (e.g. "For IV use only"), volume, composition including preservatives, storage, batch, manufacturing and expiry dates, licence number, special warnings (e.g. "Dilute before use", vincristine: "For intravenous use only. Fatal if given by other routes"). Batch records include sterilisation and filtration records, environmental monitoring data, media fill status and 100% inspection results.
+      judge-and-investigate:
+        title: Environmental monitoring and failures
+        body: |
+          Review environmental monitoring (viable air, surfaces, personnel gloves and gowns; non-viable particles) for each batch. A sterility test positive: investigate laboratory (isolator, media, technique) and manufacturing (EM data, media fills, sterilisation records); identify the organism; only a proven lab error invalidates the result. Endotoxin out-of-specification → check WFI, components, depyrogenation. Release decisions belong to QA under cGMP (Revised Schedule M, Annex 1).
+    build:
+      title: Sterile product release checklist
+      brief: Prepare a batch release checklist for an injection covering all QC tests with limits, an endotoxin limit calculation, labelling review and environmental monitoring review, and outline a sterility failure investigation.
+    misconceptions:
+      - A passing sterility test proves every unit is sterile
+      - Endotoxins are removed by filtration through a 0.22 micron filter
+    evidence:
+      lab: [BP808P-16, BP808P-17]
+      look_for: [lists sterile QC tests with limits, calculates endotoxin limit, investigates failures systematically]

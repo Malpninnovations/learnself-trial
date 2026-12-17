@@ -1,0 +1,532 @@
+# BP503T Innovation and Startup Ecosystem (PCI 2026, Sem V). DRAFT for faculty review.
+# Schemes, funds and rules change often; check the current Startup India, DPIIT, AIM and BIRAC websites before teaching details.
+code: BP503T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to innovation and entrepreneurship
+  hours: 6
+  topics:
+  - title: Innovation, invention and entrepreneurship - types, traits and disruptive technologies
+    type: [T11, T8]
+    learn:
+      discover-problem:
+        title: An idea is not yet an innovation
+        body: |
+          **Invention** is creating something new (a new molecule, device or process). **Innovation** is putting a new or improved idea into use so that it creates value for people. Many patented inventions never become innovations because nobody adopts them.
+
+          **Types of innovation**: **product** (a new dosage form such as an orally dissolving film), **process** (continuous manufacturing instead of batch), **business model** (online pharmacy with doorstep delivery, subscription refills), **social** (low-cost diagnostics for rural clinics).
+
+          **Entrepreneurship** is starting and growing a venture to deliver that value, taking risk.
+      validate:
+        title: Is it really new and useful?
+        body: |
+          Test any idea with three questions:
+
+          1. **Novelty**: has it been done? Search patents (Google Patents, Indian Patent Office) and products in the market.
+          2. **Usefulness**: who has the problem, how often, and how badly?
+          3. **Adoption**: will people change their habits or pay for it?
+
+          **Disruptive innovations** start by serving overlooked users with a simpler, cheaper product and later replace incumbents (generic medicines and Indian low-cost vaccines changed global access). **Sustaining** innovations improve existing products for current customers.
+      prototype:
+        title: Traits you can practise
+        body: |
+          Entrepreneurs are not born with a fixed personality; common habits can be learnt: **curiosity**, **customer focus**, **tolerance of uncertainty**, **resourcefulness** (doing more with less), **resilience** after failure, **communication**, and **teamwork**.
+
+          Small practice: during the next week, write down three problems you face in college or at a pharmacy. For one, sketch two possible solutions on paper. This is the smallest prototype of entrepreneurial thinking.
+      pitch:
+        title: Case studies in one minute
+        body: |
+          Pick one innovative company (for example Apple's simple products, Google's search model, Tesla's electric vehicles, or an Indian health venture). In one minute explain: what problem did they solve, what type of innovation was it, and what made people adopt it?
+
+          Then ask: which pharmacy problem in India could be solved with a similar approach?
+    build:
+      title: Innovation spotting log
+      brief: Record five health or pharmacy innovations you see in daily life, classify each by type, state whether it is disruptive or sustaining, and explain what made it succeed.
+    misconceptions:
+      - A patent is the same as a successful innovation
+      - Only people born with a special personality can be entrepreneurs
+    evidence:
+      look_for: [distinguishes invention and innovation, classifies innovation type, explains adoption]
+
+  - title: The startup ecosystem - entrepreneurs, incubators, mentors, investors, government and academia
+    type: [T11, T8]
+    learn:
+      discover-problem:
+        title: Startups don't grow alone
+        body: |
+          A **startup ecosystem** is the network that helps new ventures grow:
+
+          - **Entrepreneurs**: founders and teams.
+          - **Incubators**: early support, space, labs, mentoring (often in colleges).
+          - **Accelerators**: short, intense programmes for growing startups, often with investment.
+          - **Mentors**: experienced people who guide decisions.
+          - **Investors**: angels, venture capital, government funds.
+          - **Government**: policy, recognition, grants (Startup India, DPIIT recognition, Atal Innovation Mission, BIRAC for biotech).
+          - **Academia**: ideas, research, students, IP.
+          - **Support services**: legal, accounting, IP attorneys, labs.
+      validate:
+        title: Who helps at which stage?
+        body: |
+          Map support to stage:
+
+          - **Idea**: college Institution's Innovation Council (IIC), mentors, hackathons.
+          - **Prototype/proof of concept**: incubator, grants such as BIRAC BIG (for biotech/medtech), college labs.
+          - **Early revenue**: angel investors, seed funds (Startup India Seed Fund Scheme).
+          - **Growth**: venture capital, accelerators.
+
+          Check the current eligibility on each scheme's website, because amounts and rules change.
+      prototype:
+        title: Build your local ecosystem map
+        body: |
+          List the incubators near your college (university, state incubators, technology business incubators), one government scheme for health startups, two mentors (alumni pharmacists or founders), and one investor network. Draw them as a map with the startup at the centre and arrows for what each gives (space, money, advice, customers).
+      pitch:
+        title: National Innovation Day and Startup Day
+        body: |
+          India marks **National Startup Day** on **16 January**, and many colleges run innovation events through their IIC. Prepare a two-minute talk for such an event explaining how one ecosystem player (for example an incubator) helped a pharmacy or health startup grow from idea to product.
+    build:
+      title: Ecosystem map
+      brief: Draw your regional startup ecosystem for a health or pharmacy venture, naming real institutions and schemes and what each provides at each stage.
+    misconceptions:
+      - Incubators and accelerators do the same job
+      - Government support is only available after a company earns revenue
+    evidence:
+      look_for: [names ecosystem components, matches support to stage, uses local examples]
+
+- n: 2
+  title: Ideation and opportunity identification
+  hours: 6
+  topics:
+  - title: Identifying problems and market gaps - observation, empathy mapping, user interviews and market research
+    type: [T11, T8]
+    learn:
+      discover-problem:
+        title: Start with the person, not the product
+        body: |
+          Good ventures start with a **real, painful, frequent problem**. Three ways to find one:
+
+          - **Observation**: watch what people actually do. Spend an hour in a community pharmacy and note every delay, confusion or workaround.
+          - **Empathy mapping**: for one user (e.g. an elderly diabetic patient), fill four boxes: what they **say**, **think**, **do** and **feel**.
+          - **User interviews**: ask open questions about past behaviour, not opinions about your idea.
+      validate:
+        title: Good and bad interview questions
+        body: |
+          Bad: "Would you use an app that reminds you to take medicines?" (people say yes to be polite).
+
+          Better: "Tell me about the last time you missed a dose. What happened? What did you try? What did it cost you?"
+
+          **Market research basics**: understand who the customer is, the **pain points**, how they solve it today, and whether they already spend money or time on it. Collect at least 10–15 interviews before deciding the problem is real.
+      prototype:
+        title: Turning notes into a problem statement
+        body: |
+          Write: "**[User]** needs a way to **[need]** because **[insight]**."
+
+          Example: "Elderly patients in small towns need a way to know which tablet to take when, because strips look alike and printed labels are too small to read."
+
+          This statement is your first prototype; it guides what you will build.
+      pitch:
+        title: Present the problem, not the solution
+        body: |
+          In two minutes present: who the user is, the evidence (quotes, numbers from interviews and observation), how big the pain is, and what people do today. Do not present your solution yet. Classmates judge: is this problem real and worth solving?
+    build:
+      title: Problem discovery file
+      brief: Observe a health setting, interview ten users, complete an empathy map and write a problem statement supported by quotes and counts.
+    misconceptions:
+      - Asking people whether they like your idea is good validation
+      - A big problem for one person is enough to start a business
+    evidence:
+      look_for: [uses open interview questions, builds empathy map, writes evidence-based problem statement]
+
+  - title: Generating ideas - brainstorming, SCAMPER, mind mapping, design thinking and lateral thinking
+    type: [T11, null]
+    learn:
+      discover-problem:
+        title: From one problem, many ideas
+        body: |
+          Once the problem is clear, generate **many** possible solutions before choosing. **Divergent thinking** opens up options; **convergent thinking** picks the best ones.
+
+          Tools:
+          - **Brainstorming**: quantity first, no criticism, build on others' ideas.
+          - **Mind mapping**: problem in the centre, branches for causes, users and solutions.
+          - **Lateral thinking**: look at the problem from an unusual angle (what if the patient never had to remember?).
+      validate:
+        title: SCAMPER on a real product
+        body: |
+          Apply **SCAMPER** to a medicine strip:
+
+          - **S**ubstitute: picture labels instead of text.
+          - **C**ombine: strip plus calendar.
+          - **A**dapt: use a blister design from vitamin packs with day names.
+          - **M**odify: bigger font, colour-coded morning/night.
+          - **P**ut to another use: strip back as a refill reminder card.
+          - **E**liminate: fewer pills through a fixed-dose combination.
+          - **R**everse: pharmacy packs medicines by time of day (multi-dose packs).
+      prototype:
+        title: Design thinking in five steps
+        body: |
+          **Empathise** (topic 3) → **Define** the problem → **Ideate** → **Prototype** (cheap mock-ups: paper, cardboard, slides, a WhatsApp-based service) → **Test** with users.
+
+          The loop repeats: each test teaches you something to change. Keep prototypes cheap so you are not afraid to throw them away.
+      pitch:
+        title: Choosing the best idea
+        body: |
+          Score your top five ideas on: **impact** on the user's problem, **feasibility** (can you build it with your skills and money?), **viability** (will someone pay?), and **regulatory ease** (e.g. a reminder service is easier than a new drug). Present your chosen idea and why it beat the others.
+    build:
+      title: Idea generation workshop record
+      brief: Run a brainstorming and SCAMPER session for your problem, record at least twenty ideas, score the top five and prototype the winner on paper.
+    misconceptions:
+      - The first idea is usually the best one
+      - Design thinking is only for designers
+    evidence:
+      look_for: [generates many ideas, applies SCAMPER, justifies choice with criteria]
+
+  - title: Opportunity analysis and feasibility - market sizing, competition and SWOT
+    type: [T11, T5]
+    learn:
+      discover-problem:
+        title: Is the opportunity big enough?
+        body: |
+          A real problem may still not support a business if too few people have it or will pay. **Opportunity analysis** checks size, competition and fit with your team.
+
+          **Market sizing**:
+          - **TAM** (total addressable market): everyone who could use it.
+          - **SAM** (serviceable available market): the part you can reach with your channel and region.
+          - **SOM** (serviceable obtainable market): the share you can realistically win in a few years.
+      validate:
+        title: Estimate it step by step
+        body: |
+          A medicine reminder service for diabetic patients in Tamil Nadu:
+
+          - Population about 8 crore; adult diabetes prevalence roughly 10–14% → about 70–90 lakh adults (use current surveys for real figures).
+          - SAM: those with smartphones and on daily medicines in your target cities.
+          - SOM: maybe 1% of SAM in three years.
+
+          Write each assumption clearly so others can challenge it. This is estimation with clear units and assumptions.
+      prototype:
+        title: Competitor and SWOT analysis
+        body: |
+          List direct competitors (similar apps or services), indirect competitors (pharmacist reminders, family members, pill boxes) and what each does well.
+
+          **SWOT** for your venture:
+          - **Strengths**: pharmacy knowledge, local language.
+          - **Weaknesses**: no funding, small team.
+          - **Opportunities**: growing smartphone use, government digital health mission.
+          - **Threats**: big online pharmacies adding the same feature, data privacy rules (DPDP Act).
+      pitch:
+        title: The opportunity slide
+        body: |
+          Prepare one slide: problem, market size (TAM/SAM/SOM with assumptions), main competitors and your edge. Practise presenting it in 60 seconds. Ask a classmate to attack one assumption, and revise.
+    build:
+      title: Opportunity assessment
+      brief: Size the market for your idea using stated assumptions, build a competitor table and SWOT, and conclude whether the opportunity is worth pursuing.
+    misconceptions:
+      - A huge total market means the startup will be huge
+      - Having no competitors is always a good sign
+    evidence:
+      look_for: [states sizing assumptions, separates TAM SAM SOM, completes realistic SWOT]
+
+- n: 3
+  title: Building a minimum viable product and validation
+  hours: 6
+  topics:
+  - title: Lean startup, Build-Measure-Learn and designing a minimum viable product
+    type: [T11, T4]
+    learn:
+      discover-problem:
+        title: Learn before you build big
+        body: |
+          The **lean startup** approach (Eric Ries) says most startups fail because they build something nobody wants. Instead, test your riskiest assumption quickly and cheaply.
+
+          **Build–Measure–Learn**: build the smallest thing that tests an assumption → measure what users actually do → learn whether to continue, change or stop.
+
+          A **minimum viable product (MVP)** is the simplest version that delivers the core value and lets you learn. Its purpose is learning, not perfection.
+      validate:
+        title: Which assumption is riskiest?
+        body: |
+          For a medicine reminder service, list assumptions: patients forget doses; they will accept reminders by phone; they will pay ₹50 a month; pharmacists will refer patients.
+
+          The riskiest is usually **willingness to pay or change behaviour**. Design an MVP to test that first.
+      prototype:
+        title: Types of MVP
+        body: |
+          - **Concierge MVP**: do the service by hand (you send WhatsApp reminders yourself).
+          - **Wizard of Oz**: looks automated, but people run it behind the scenes.
+          - **Landing page**: describe the product and count sign-ups.
+          - **Explainer video**: show how it would work and measure interest.
+          - **Single-feature product**: one function done well.
+          - **Physical mock-up** for devices or packs (3D print, cardboard).
+
+          Tools: Canva, Figma, Google Forms, no-code app builders, 3D printing at a maker lab. Keep **user experience** simple: few steps, clear language, local languages.
+      pitch:
+        title: Show what you learnt
+        body: |
+          Present your MVP and the **metric** you chose (e.g. % of patients who reply "taken" to reminders over two weeks), the result, and what you learnt. A failed assumption is still a success if it saves months of building the wrong product.
+    build:
+      title: MVP experiment plan
+      brief: List your assumptions, pick the riskiest, design an MVP and metric to test it in two weeks, run it with at least ten users and report what you learnt.
+    misconceptions:
+      - An MVP is a cheap, low-quality final product
+      - You should build all features before showing users
+    evidence:
+      look_for: [identifies riskiest assumption, chooses suitable MVP type, defines measurable metric]
+
+  - title: Validation - customer feedback, A/B testing, and pivot or persevere
+    type: [T11, T7]
+    learn:
+      discover-problem:
+        title: Feedback that tells the truth
+        body: |
+          Users often say kind things but act differently. Prefer **behaviour** over opinions: did they sign up, return, pay, refer a friend?
+
+          Collect feedback through short interviews after use, simple surveys (one or two questions), usage data and support messages. Separate **what users want** (more features) from **what they need** (the core problem solved).
+      validate:
+        title: A/B testing
+        body: |
+          **A/B (split) testing** shows two versions to similar groups at random and compares one outcome.
+
+          Example: Version A reminder in English text; version B in Tamil voice message. Outcome: % doses confirmed. Keep everything else the same and run long enough for a meaningful sample. Change **one thing at a time**, just like a controlled experiment in the lab.
+      prototype:
+        title: Pivot or persevere?
+        body: |
+          After each cycle decide:
+
+          - **Persevere**: metrics are improving toward your goal; keep going.
+          - **Pivot**: change one major part of the plan while keeping what you learnt. Types: customer pivot (from patients to clinics), problem pivot, channel pivot (from app to pharmacy counter), revenue pivot (from patient fee to pharma-company-sponsored adherence programme, with ethical safeguards).
+          - **Stop**: the problem is not worth solving.
+      pitch:
+        title: Learning report
+        body: |
+          Present a short learning report: the hypothesis, the test, the numbers, the conclusion, and your decision (pivot or persevere) with reasons. Investors and incubators value this evidence more than confident claims.
+    build:
+      title: Validation report
+      brief: Run one A/B test or structured feedback round on your MVP, analyse the results, and write a pivot-or-persevere decision with evidence.
+    misconceptions:
+      - Positive comments from friends prove product-market fit
+      - Pivoting means the startup has failed
+    evidence:
+      look_for: [designs fair A/B test, prefers behaviour data, justifies pivot decision]
+
+- n: 4
+  title: Business models and startup operations
+  hours: 6
+  topics:
+  - title: Business Model Canvas and value proposition design
+    type: [T11, null]
+    learn:
+      discover-problem:
+        title: How will the venture create and capture value?
+        body: |
+          A **business model** describes how a venture creates, delivers and captures value. The **Business Model Canvas (BMC)** has nine blocks:
+
+          1. **Customer segments**
+          2. **Value propositions**
+          3. **Channels**
+          4. **Customer relationships**
+          5. **Revenue streams**
+          6. **Key resources**
+          7. **Key activities**
+          8. **Key partners**
+          9. **Cost structure**
+      validate:
+        title: Value proposition fit
+        body: |
+          The **Value Proposition Canvas** has two sides:
+
+          - **Customer profile**: jobs (what they try to do), pains (what annoys or blocks them), gains (what they hope for).
+          - **Value map**: products/services, **pain relievers**, **gain creators**.
+
+          Fit means your pain relievers match the customer's top pains. Check each claimed pain against your interview evidence (topic 3).
+      prototype:
+        title: Fill a canvas for a pharmacy venture
+        body: |
+          Example: a home delivery service for chronic medicines in a Tier-2 town.
+
+          - Segments: elderly patients on long-term medicines; their adult children living away.
+          - Value: on-time refills, pharmacist check of interactions, monthly pack.
+          - Channels: WhatsApp, partner clinics.
+          - Revenue: margin on medicines, delivery fee.
+          - Key resources: licensed pharmacy, registered pharmacist, delivery staff.
+          - Partners: wholesalers, clinics, diagnostic labs.
+          - Costs: stock, staff, delivery, software.
+
+          Note: pharmacy ventures must follow drug licensing and e-pharmacy rules as currently notified.
+      pitch:
+        title: Canvas pitch
+        body: |
+          Present your canvas in three minutes, highlighting the **two riskiest blocks** (often revenue and channels) and how you will test them. Classmates suggest one alternative revenue model and one partner you missed.
+    build:
+      title: Business model canvas
+      brief: Complete a business model canvas and value proposition canvas for your venture, mark the riskiest assumptions and plan one test for each.
+    misconceptions:
+      - A business model is just the price of the product
+      - The canvas is filled once and never changes
+    evidence:
+      look_for: [completes all nine blocks, links value to customer pains, identifies risky blocks]
+
+  - title: Legal structures, intellectual property and startup funding
+    type: [T11, T9]
+    learn:
+      discover-problem:
+        title: Choosing a legal form
+        body: |
+          - **Sole proprietorship**: one owner, simple, but unlimited personal liability; hard to raise investment.
+          - **Partnership** (or **LLP**, limited liability partnership): two or more owners, shared control; LLP limits liability.
+          - **Private limited company** (Companies Act 2013): separate legal entity, limited liability, can issue shares to investors; needed for most venture capital and for DPIIT startup recognition benefits.
+
+          The right form depends on liability risk, funding plans and compliance cost.
+      validate:
+        title: Protecting what you create
+        body: |
+          **Intellectual property rights (IPR)**:
+          - **Patent**: new, inventive, industrially applicable invention; 20 years. In India, Section 3(d) of the Patents Act limits patents on new forms of known substances unless efficacy is enhanced.
+          - **Trademark**: brand name or logo; renewable every 10 years.
+          - **Copyright**: original works such as software code, content, designs.
+          - **Design registration** and **trade secrets** (formula, process) also matter.
+
+          Check novelty before spending money: search patent databases first.
+      prototype:
+        title: Funding options by stage
+        body: |
+          - **Bootstrapping**: your own savings and early revenue; full control, slow growth.
+          - **Grants and competitions**: non-dilutive money (government schemes, hackathon prizes).
+          - **Angel investors**: individuals investing early in exchange for equity.
+          - **Venture capital**: larger funds for fast-growing startups, with board seats and growth expectations.
+          - **Debt** and crowdfunding are other options.
+
+          Every equity round **dilutes** founders' ownership; raise only what you need for the next milestone.
+      pitch:
+        title: The funding ask
+        body: |
+          Prepare a funding slide: how much you need, what milestones it buys (e.g. 6 months, 500 paying users, regulatory licence), which type of funder fits, and how you protected your IP. Practise answering "Why should we invest now?"
+    build:
+      title: Startup legal and funding plan
+      brief: Choose and justify a legal structure, list the IP you would protect and how, and draft a staged funding plan with milestones for your venture.
+    misconceptions:
+      - Any idea can be patented in India
+      - Taking investor money has no cost to the founders
+    evidence:
+      look_for: [compares legal forms, matches IP type to asset, links funding to milestones]
+
+  - title: Team building, roles and mentorship
+    type: [T11, T8]
+    learn:
+      discover-problem:
+        title: Teams decide outcomes
+        body: |
+          Many startups fail because of team problems: unclear roles, unequal effort, conflict over ownership, or missing skills. A strong founding team has **complementary skills** (for a health startup: domain/pharmacy, technology, sales/operations), shared values and trust.
+      validate:
+        title: Check your team
+        body: |
+          List the skills your venture needs in the first year. Mark which team member covers each. Gaps can be filled by a co-founder, an advisor, a freelancer or an incubator service.
+
+          Agree early, in writing, on: roles, time commitment, equity split, **vesting** (shares earned over time, e.g. four years), decision-making and what happens if someone leaves.
+      prototype:
+        title: Roles in an early startup
+        body: |
+          Typical roles: **CEO** (vision, fundraising, hiring), **CTO** (product and technology), **COO** (operations, compliance), **domain lead** (e.g. pharmacist ensuring regulatory and clinical safety), **growth/sales**. In small teams one person holds several roles.
+
+          **Mentors** share experience and contacts; **advisors** give specialist help (legal, regulatory, clinical), sometimes for small equity. Choose mentors who will tell you hard truths.
+      pitch:
+        title: Team slide
+        body: |
+          Prepare a team slide showing each founder's role, relevant experience and why this team can solve this problem. Add mentors/advisors and one gap you are actively filling. Practise answering "What happens if your co-founder leaves?"
+    build:
+      title: Founders' agreement draft
+      brief: Draft a simple founders' agreement outline for your team covering roles, equity, vesting, decisions and exit, and list two mentors you will approach with a reason for each.
+    misconceptions:
+      - Equal equity split is always fairest
+      - Mentors should mainly praise the idea
+    evidence:
+      look_for: [identifies skill gaps, defines roles and vesting, chooses suitable mentors]
+
+- n: 5
+  title: Scaling, ecosystem engagement and future trends
+  hours: 6
+  topics:
+  - title: Growth strategies, user acquisition and retention, scaling challenges and exits
+    type: [T11, T5]
+    learn:
+      discover-problem:
+        title: Growing without breaking
+        body: |
+          Growth means reaching more users without losing quality or money. Key ideas:
+
+          - **User acquisition**: getting new users (word of mouth, partnerships, digital ads, field sales).
+          - **Retention**: keeping them (good experience, reminders, support).
+          - **Customer acquisition cost (CAC)** versus **lifetime value (LTV)**: healthy ventures aim for LTV clearly above CAC (often 3:1).
+      validate:
+        title: Calculate unit economics
+        body: |
+          Example: you spend ₹30,000 on marketing and gain 150 paying users → **CAC = ₹200**. Each user pays ₹60 a month with ₹30 margin and stays about 12 months → **LTV = ₹360**. LTV/CAC = 1.8: growth is losing value. Improve retention or lower CAC before scaling.
+
+          Track **churn** (users who leave each month): 10% monthly churn means most users are gone within a year.
+      prototype:
+        title: Scaling challenges and solutions
+        body: |
+          Common challenges: hiring and training fast, keeping quality (especially in health services), cash running out, regulatory approvals in new states or countries, technology that cannot handle more users.
+
+          Solutions: standard operating procedures, automation, staged expansion (one city at a time), partnerships, strong finance tracking.
+
+          **Exit strategies**: **acquisition** (a bigger company buys the startup) or **IPO** (listing shares on a stock exchange). Founders should plan, but build for value, not only for exit.
+      pitch:
+        title: Growth plan pitch
+        body: |
+          Present a one-year growth plan: target users, main acquisition channel and its CAC, retention plan, LTV/CAC target and the biggest scaling risk. Explain which number you will watch every week.
+    build:
+      title: Unit economics sheet
+      brief: Build a simple spreadsheet for your venture calculating CAC, LTV, churn and monthly cash need, and use it to decide when it is safe to scale.
+    misconceptions:
+      - More users always means a healthier startup
+      - Every startup should aim for an IPO
+    evidence:
+      look_for: [calculates CAC and LTV correctly, explains churn impact, plans staged scaling]
+
+  - title: Engaging the ecosystem, future trends, social entrepreneurship and the final pitch
+    type: [T11, T10]
+    learn:
+      discover-problem:
+        title: Where the next opportunities are
+        body: |
+          **Emerging technologies** reshaping health and pharmacy:
+
+          - **Artificial intelligence**: drug discovery, image reading, chatbots for triage, demand forecasting.
+          - **Blockchain**: supply-chain traceability against counterfeit medicines.
+          - **Internet of Things**: smart pill boxes, cold-chain temperature monitoring for vaccines.
+          - **Sustainable technologies**: green chemistry, recyclable packaging, solar cold storage.
+
+          **Social entrepreneurship** solves social problems with business methods; **impact investing** funds ventures for both financial and social returns.
+      validate:
+        title: Engage before you need help
+        body: |
+          Networking works best when it is two-way. Attend incubator demo days, startup competitions and pitch events; join college IIC activities; follow investors and founders in health. After each event, note three useful contacts and one lesson.
+
+          Check global startup trends (health-tech, climate-tech, deep-tech) and ask whether your idea fits a growing area or a fading one.
+      prototype:
+        title: Build your pitch deck
+        body: |
+          A concise pitch (about 10 slides, 5 minutes):
+
+          1. Problem
+          2. Solution
+          3. Market size
+          4. Product demo or MVP
+          5. Business model
+          6. Traction (evidence)
+          7. Competition
+          8. Team
+          9. Financials and ask
+          10. Vision
+
+          Use real numbers from your validation work. Keep slides simple: one idea per slide.
+      pitch:
+        title: Simulated startup pitch event
+        body: |
+          Deliver your pitch to a panel (faculty, alumni, incubator staff) as if at a startup competition. Panel scores: problem clarity, evidence, business model, team, presentation. Take three questions. Afterwards, write what you would change based on the panel's feedback. This completes the semester's journey from problem to pitch.
+    build:
+      title: Final pitch deck and reflection
+      brief: Prepare and deliver a ten-slide pitch for your venture using evidence from the semester, then write a one-page reflection on feedback received and next steps.
+    misconceptions:
+      - Adding AI or blockchain automatically makes an idea strong
+      - Social enterprises cannot make a profit
+    evidence:
+      look_for: [uses validated evidence in pitch, links trend to problem, responds to feedback]

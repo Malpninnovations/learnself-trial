@@ -1,0 +1,384 @@
+# BP707T Regulatory Affairs (PCI 2026, Sem VII). DRAFT for faculty review.
+# Regulatory procedures, forms and timelines change; check current CDSCO, USFDA, EMA and PMDA websites before teaching specifics.
+code: BP707T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Fundamentals of regulatory affairs
+  hours: 6
+  topics:
+  - title: Drug regulatory affairs, regulatory authorities in India and major markets, and the regulatory professional's role
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Why regulatory affairs exists
+        body: |
+          **Regulatory affairs (RA)** is the function that ensures medicines meet legal and scientific requirements for **development, approval, manufacture, marketing and post-approval** in each country. Regulators protect public health; RA professionals are the bridge between the company and regulators.
+
+          Major authorities:
+          - **India**: **CDSCO** headed by the **DCGI** (central), **State Licensing Authorities**; Ministry of Ayush for traditional medicines.
+          - **USA**: **FDA** (CDER for drugs, CBER for biologics, CDRH for devices).
+          - **EU**: **EMA** with national competent authorities; CHMP and PRAC committees.
+          - **Japan**: **PMDA** with MHLW.
+          - Others: MHRA (UK), Health Canada, TGA (Australia), WHO prequalification.
+      scenario-judgement:
+        title: What does the RA professional do?
+        body: |
+          A day for an RA executive in an Indian generic company might include: compiling a dossier for an ANDA, answering an FDA deficiency letter, checking whether a label change needs prior approval in Brazil, reviewing artwork for compliance, planning a CDSCO meeting for a new combination, and tracking new guidance.
+
+          Judge: which tasks are **strategic** (planning the fastest compliant route to market), **operational** (preparing submissions), and **compliance** (lifecycle, variations, labelling)?
+      mock-audit:
+        title: Regulator organisation charts
+        body: |
+          Draw simplified organisation charts for CDSCO (DCGI → divisions for new drugs, clinical trials, biologicals, medical devices, imports, zonal and port offices, central labs) and USFDA (Commissioner → centres CDER, CBER, CDRH, etc.). Mark where a new drug application, a clinical trial application and a medical device would go. Compare similarities and differences.
+    build:
+      title: Regulatory landscape brief
+      brief: Prepare a brief comparing CDSCO, USFDA, EMA and PMDA structures and main responsibilities, and describe a week of tasks for an RA professional.
+    misconceptions:
+      - Regulatory affairs is only paperwork done after development
+      - One approval allows a drug to be sold in every country
+    evidence:
+      look_for: [names major regulators and divisions, explains RA roles, maps submissions to bodies]
+
+  - title: Regulatory terminology and reference resources - laws, acts, regulations, guidelines, Orange Book, Purple Book, Federal Register and CFR
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: The hierarchy of rules
+        body: |
+          - **Act/Law**: passed by the legislature (Drugs and Cosmetics Act 1940; US Federal Food, Drug, and Cosmetic Act). Legally binding.
+          - **Regulations/Rules**: made by the government under an Act (Drugs Rules 1945; NDCT Rules 2019; US **Code of Federal Regulations**, e.g. **21 CFR**). Legally binding.
+          - **Guidelines**: regulator's detailed recommendations on how to meet requirements (CDSCO guidelines, ICH guidelines once adopted).
+          - **Guidance documents** (FDA): current thinking; not legally binding but expected to be followed or alternatives justified.
+      scenario-judgement:
+        title: Using reference resources
+        body: |
+          - **Orange Book** (FDA "Approved Drug Products with Therapeutic Equivalence Evaluations"): lists approved small-molecule drugs, **patents and exclusivities**, therapeutic equivalence codes (AB etc.). Generic companies use it to plan ANDA filings and Paragraph IV challenges.
+          - **Purple Book**: FDA database of licensed **biological products**, including biosimilar and interchangeable status and exclusivity.
+          - **Federal Register**: daily US government publication of proposed and final rules and notices.
+          - **CFR Title 21**: food and drugs regulations (Part 11 electronic records, Part 210/211 cGMP, Part 312 IND, Part 314 NDA/ANDA, Part 320 bioavailability).
+
+          Judge: where would you look to find when a brand drug's US patent expires? (Orange Book.)
+      mock-audit:
+        title: Reference lookup exercise
+        body: |
+          For one drug (e.g. sitagliptin): find its Orange Book listing (patents, exclusivity, therapeutic equivalents), the relevant 21 CFR parts for its approval type, any recent Federal Register notice, and the CDSCO approval status in India. Record sources and dates; note what changed recently.
+    build:
+      title: Regulatory reference worksheet
+      brief: Explain the difference between acts, regulations, guidelines and guidance, and complete a reference lookup for one small-molecule drug and one biologic.
+    misconceptions:
+      - FDA guidance documents are laws that must be followed word for word
+      - The Orange Book lists biological products
+    evidence:
+      look_for: [distinguishes regulatory hierarchy, uses Orange and Purple Books correctly, cites CFR parts]
+
+- n: 2
+  title: Regulatory requirements in drug development
+  hours: 6
+  topics:
+  - title: Drug discovery and development process, development teams and non-clinical development
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: The long road
+        body: |
+          Stages: **target identification and validation** → **lead discovery** (screening, design) → **lead optimisation** → **preclinical (non-clinical) development** → **IND/CTA** → **clinical trials (Phases I–III)** → **NDA/marketing authorisation** → **post-approval (Phase IV)**. It typically takes 10–15 years; most candidates fail.
+
+          **Development teams**: discovery chemistry and biology, pharmacology, DMPK, toxicology, formulation (CMC), analytical, clinical, biostatistics, regulatory affairs, quality assurance, project management, medical affairs, commercial.
+      scenario-judgement:
+        title: Non-clinical requirements
+        body: |
+          Non-clinical studies needed before first-in-human trials (ICH M3(R2), S guidelines):
+          - **Pharmacology**: primary pharmacodynamics, **safety pharmacology** (ICH S7A/S7B: CNS, cardiovascular including hERG/QT, respiratory).
+          - **Drug metabolism and PK**: ADME in animals, in vitro metabolism, protein binding, drug interaction potential.
+          - **Toxicology**: single and repeated-dose toxicity (rodent and non-rodent; duration supports trial length), **genotoxicity** (S2), later reproductive (S5) and carcinogenicity (S1) studies, local tolerance. Conducted under **GLP**.
+
+          Judge: a 2-week Phase I trial needs at least 2-week repeated-dose toxicity studies in two species; a 6-month trial needs longer studies.
+      mock-audit:
+        title: Non-clinical package review
+        body: |
+          Review a dummy non-clinical package for an IND: list studies done, species, durations, GLP status, findings (NOAEL), safety margins calculated for the proposed human starting dose (FDA guidance: convert NOAEL to human equivalent dose by body surface area, apply safety factor of 10). Identify any missing study.
+    build:
+      title: Development plan timeline
+      brief: Draw a drug development timeline with team roles at each stage, and list the non-clinical studies with ICH references needed before a Phase I trial.
+    misconceptions:
+      - Most drug candidates that enter development reach the market
+      - Non-clinical testing ends once human trials begin
+    evidence:
+      look_for: [sequences development stages, lists required non-clinical studies, links to ICH guidelines]
+
+  - title: Regulatory documentation - IND, investigator's brochure, protocols, biostatistics, BE studies and data presentation
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Documents that start trials
+        body: |
+          - **Investigational New Drug (IND) application** (US, 21 CFR 312) / **Clinical Trial Application** (India, NDCT Rules): includes Form, introductory statement, general investigational plan, **investigator's brochure**, protocol(s), **CMC** information, pharmacology and toxicology data, previous human experience. In the US, the trial may start 30 days after submission unless FDA places a clinical hold.
+          - **Investigator's Brochure (IB)**: compilation of clinical and non-clinical data relevant to studying the drug in humans; updated at least annually.
+          - **Clinical protocol**: objectives, design, population, interventions, endpoints, assessments, statistics, safety reporting, ethics.
+      scenario-judgement:
+        title: Biostatistics and BE in submissions
+        body: |
+          **Biostatistics** (BP701T) is built into every submission: sample size justification, randomisation, primary endpoint analysis, handling of missing data, interim analyses, statistical analysis plan (SAP), ICH E9.
+
+          **Bioequivalence (BE) studies** (BP602T) support generics: 90% CI of test/reference ratios for AUC and Cmax within 80–125%, with special approaches for highly variable or narrow therapeutic index drugs.
+
+          Judge: a protocol with no sample size justification and an endpoint chosen after unblinding → reject; this is a serious statistical and ethical flaw.
+      mock-audit:
+        title: Data presentation check
+        body: |
+          Regulatory data must be presented clearly and consistently: CTD format, standard tables (demographics, efficacy, AE incidence), **CDISC** standards (SDTM, ADaM) for electronic datasets in US/Japan submissions, cross-referenced documents, version control. Audit a dummy clinical study report summary table for: denominators, units, decimal consistency, footnotes, and match with the text.
+    build:
+      title: IND content checklist
+      brief: Prepare an IND or Indian clinical trial application content checklist, outline an investigator's brochure, and review a dummy BE study table for correct presentation.
+    misconceptions:
+      - The investigator's brochure is written once and never updated
+      - Statistical analysis can be decided after seeing trial results
+    evidence:
+      look_for: [lists IND components, explains IB and protocol roles, checks data presentation]
+
+- n: 3
+  title: Indian regulatory framework and approval process
+  hours: 6
+  topics:
+  - title: CDSCO and state licensing authorities - import, manufacture and sale requirements, and the Certificate of Pharmaceutical Product
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Central and state division of work
+        body: |
+          **CDSCO** (central): approval of **new drugs** and **clinical trials**, **import** registration and licences, standards, licensing of certain categories (vaccines, blood products, LVPs, some medical devices) with the state (joint inspections), banning drugs, coordination of state authorities, PvPI support, port control, central drug labs.
+
+          **State Licensing Authorities**: licences to **manufacture** (most products) and **sell** (wholesale, retail), inspections, sampling, prosecutions within the state.
+
+          **Certificate of Pharmaceutical Product (CoPP)**: WHO-format certificate issued by the exporting country's authority (in India, CDSCO/state with GMP inspection) stating the product's licence status and GMP compliance of the manufacturer; needed for registration in many importing countries.
+      scenario-judgement:
+        title: Which authority?
+        body: |
+          1. A company wants to import a new biologic for sale in India. (CDSCO: new drug approval + import registration and licence.)
+          2. A new tablet plant in Tamil Nadu for an already approved generic. (State Licensing Authority manufacturing licence; GMP inspection.)
+          3. An exporter needs registration documents for Kenya. (CoPP + WHO-GMP certificate from Indian authorities.)
+          4. A pharmacy chain opens 10 new stores. (State retail licences.)
+      mock-audit:
+        title: Export dossier readiness
+        body: |
+          Audit a dummy export file for a tablet to an African country: CoPP valid and product-specific, WHO-GMP certificate, manufacturing licence copy, free sale certificate, CTD/ACTD dossier modules, stability data for Zone IVb, labels in required language, batch CoAs. List missing items and estimated delay.
+    build:
+      title: Indian regulatory route map
+      brief: Draw who approves what in India for imports, manufacture, sale, new drugs and exports, and audit a dummy export dossier for CoPP and GMP documents.
+    misconceptions:
+      - State authorities approve new drugs in India
+      - A CoPP is only a sales invoice
+    evidence:
+      look_for: [divides central and state roles, explains CoPP, audits export documents]
+
+  - title: New drug approval and clinical trial regulation in India - NDCT Rules, GCP and Schedule Y
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: The Indian pathway
+        body: |
+          Under the **New Drugs and Clinical Trials (NDCT) Rules, 2019** (which replaced most of **Schedule Y**):
+          1. **Clinical trial permission**: application to CDSCO with protocol, IB, data; review with **Subject Expert Committee (SEC)**; decision timelines (30 working days for drugs discovered and developed in India; 90 for others).
+          2. **Ethics committee** approval (EC registered with CDSCO) and **CTRI** registration.
+          3. Conduct per **Good Clinical Practice** (Indian GCP guidelines, ICH E6).
+          4. **Marketing authorisation** application with trial data (local trial may be waived in specified cases for drugs approved in notified countries).
+          5. Post-marketing: PSURs, Phase IV commitments, PV.
+
+          Compensation for trial-related injury or death is mandatory; free medical management.
+      scenario-judgement:
+        title: Applying the rules
+        body: |
+          1. A drug approved in the USA and EU for a rare disease with no Indian treatment. (Possible local trial waiver with conditions; check current rules.)
+          2. An academic trial using an approved drug for a new indication only for research. (Academic clinical trial provisions; EC approval; may not need CDSCO permission if no commercial intent, as specified.)
+          3. A trial participant suffers a serious injury. (Report within set timelines; assess and pay compensation per formula; free treatment.)
+      mock-audit:
+        title: Trial application audit
+        body: |
+          Audit a dummy CT application: correct forms, fees, protocol with Indian sites, IB, non-clinical and clinical data summaries, informed consent documents in local languages, EC approvals, investigator undertakings, insurance/compensation arrangements, CTRI registration plan. Note missing elements and their impact on timelines.
+    build:
+      title: Indian approval pathway flowchart
+      brief: Draw the Indian pathway from clinical trial application to marketing approval and PSURs under NDCT Rules 2019, with timelines and ethics steps, and audit a dummy application.
+    misconceptions:
+      - Schedule Y still contains all current clinical trial rules in India
+      - Trial participants must prove negligence to get compensation
+    evidence:
+      look_for: [sequences NDCT steps with timelines, explains waivers and compensation, audits application]
+
+  - title: Innovator and generic drugs, generic product development, and phytopharmaceutical regulation
+    type: [T9, T4]
+    learn:
+      rule-and-reason:
+        title: Innovators, generics and phytopharmaceuticals
+        body: |
+          - **Innovator (reference) drug**: first approved product with full safety and efficacy data, usually patented.
+          - **Generic drug**: same active ingredient, strength, dosage form, route and quality as the innovator, shown to be **bioequivalent**; relies on the innovator's safety and efficacy data. In India, generics are approved by State/CDSCO depending on whether the drug is still "new" (within 4 years of approval treated as new drug).
+          - **Generic development**: reverse engineering of the reference product (Q1/Q2 sameness where required), API sourcing (DMF), formulation and process development, stability, BE study, dossier, patent strategy.
+
+          **Phytopharmaceutical drugs** (Drugs Rules amendment 2015): purified and standardised fractions of plant material with defined minimum of four bioactive or phytochemical markers, intended for internal or external use; require data on safety, efficacy and quality similar to new drugs (with reduced requirements where traditional use is documented). Regulated by **CDSCO**; traditional Ayurvedic/Siddha/Unani formulations are regulated through **Ministry of Ayush** routes.
+      scenario-judgement:
+        title: Which pathway?
+        body: |
+          1. A company develops a purified *Andrographis* fraction with four quantified markers for upper respiratory infection. (Phytopharmaceutical route via CDSCO.)
+          2. A classical Ayurvedic formulation per an authoritative text. (Ayush licensing; GMP Schedule T.)
+          3. A generic metformin SR tablet. (Generic; BE study; state licence if not a new drug.)
+          4. A metformin + new molecule combination. (New drug; CDSCO.)
+      mock-audit:
+        title: Generic development checklist
+        body: |
+          Audit a dummy generic development plan: reference product characterisation, patent landscape (BP603T), API DMF availability, pre-formulation and excipient compatibility (BP704T thermal methods), process design, dissolution comparison (f2), stability (ICH Q1A, Zone IVb), BE protocol, dossier format, regulatory route per target market. Mark missing steps.
+    build:
+      title: Product pathway decision guide
+      brief: Create a decision guide that routes innovator, generic, phytopharmaceutical and Ayush products to the correct Indian pathway, and audit a generic development plan.
+    misconceptions:
+      - Generic drugs are lower quality than innovator brands
+      - Phytopharmaceuticals and classical Ayurvedic formulations follow the same approval route
+    evidence:
+      look_for: [distinguishes product categories, routes to correct authority, lists generic development steps]
+
+- n: 4
+  title: International regulatory systems and global drug registration
+  hours: 6
+  topics:
+  - title: Types of regulatory applications - IND, NDA, ANDA and Drug Master Files, and post-approval changes
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: US application types
+        body: |
+          - **IND**: to start clinical trials (21 CFR 312).
+          - **NDA** (new drug application, 505(b)(1)): full safety and efficacy data for a new drug.
+          - **505(b)(2)**: relies partly on published data or FDA findings (e.g. new formulation of an approved drug).
+          - **ANDA** (abbreviated NDA, 505(j)): generics; must show pharmaceutical equivalence and bioequivalence. Patent certifications (Paragraph I–IV); a successful **Paragraph IV** first filer may get 180-day exclusivity.
+          - **BLA** (biologics license application) for biologics; 351(k) for biosimilars.
+
+          **Drug Master File (DMF)**: confidential submission by a supplier (Type II for API, Type III packaging, etc.) about manufacturing; the applicant references it with a letter of authorisation, so the supplier's secrets stay protected.
+      scenario-judgement:
+        title: Post-approval changes
+        body: |
+          After approval, changes are classified by risk (21 CFR 314.70; SUPAC guidance):
+          - **Major**: **Prior Approval Supplement (PAS)** (e.g. new manufacturing site for a sterile product, significant formulation change).
+          - **Moderate**: **CBE-30** (changes being effected in 30 days) or CBE-0.
+          - **Minor**: reported in the **Annual Report**.
+
+          Judge: changing the tablet coating supplier with identical composition → likely minor/moderate; changing the API synthetic route → may be major depending on impact. India and the EU have their own variation categories.
+      mock-audit:
+        title: Change control audit
+        body: |
+          Review a dummy change control record: description of change, risk assessment, data required (comparative dissolution, stability, validation), regulatory classification in each market where the product is registered, filing plan and dates, implementation only after approval where required. Flag any change implemented before required approval.
+    build:
+      title: Application and variation guide
+      brief: Compare IND, NDA, 505(b)(2), ANDA and DMF purposes and contents, and classify five post-approval changes with the required US filing.
+    misconceptions:
+      - A generic company can see the API maker's confidential DMF details
+      - All post-approval changes can be made first and reported later
+    evidence:
+      look_for: [distinguishes application types, explains DMF confidentiality, classifies changes]
+
+  - title: Common Technical Document, eCTD and ACTD, and registering Indian products in overseas markets
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: One dossier format for many regions
+        body: |
+          The **Common Technical Document (CTD)** (ICH M4) organises a marketing application into **five modules**:
+          - **Module 1**: regional administrative information (forms, labels, local requirements; not part of ICH CTD proper).
+          - **Module 2**: summaries (quality overall summary, non-clinical and clinical overviews and summaries).
+          - **Module 3**: **Quality** (CMC: drug substance and product).
+          - **Module 4**: **Non-clinical** study reports.
+          - **Module 5**: **Clinical** study reports.
+
+          **eCTD**: electronic version with XML backbone, lifecycle management; mandatory in the USA, EU, Japan and increasingly elsewhere. **ACTD**: ASEAN CTD format (four parts, different organisation) used in ASEAN countries.
+      scenario-judgement:
+        title: Planning global registration
+        body: |
+          An Indian company wants to register its generic amlodipine in the USA, the EU, South Africa, Brazil and Vietnam. Considerations:
+          - **USA**: ANDA in eCTD, FDA GMP inspection, US reference product BE.
+          - **EU**: decentralised or national procedures, EU reference product BE, EU GMP.
+          - **South Africa (SAHPRA)**, **Brazil (ANVISA)**: CTD with local requirements; ANVISA may need local BE.
+          - **Vietnam**: ACTD format.
+          - Stability for climatic zones (Zone IVb for hot humid countries), labelling languages, CoPP needs.
+      mock-audit:
+        title: Dossier gap analysis
+        body: |
+          Audit a dummy CTD Module 3 table of contents for a tablet: 3.2.S (substance: general information, manufacture, characterisation, control, reference standards, container, stability) and 3.2.P (product: description, development, manufacture, excipients, control, reference standards, container closure, stability). Mark sections missing or incomplete and the questions a regulator would likely raise.
+    build:
+      title: Global registration plan
+      brief: Prepare a registration plan for one Indian generic in three markets covering dossier format, BE reference product, stability zone, GMP inspection and labelling, and complete a Module 3 gap analysis.
+    misconceptions:
+      - The CTD Module 1 is the same in every country
+      - One BE study against any reference product satisfies all countries
+    evidence:
+      look_for: [describes CTD modules, adapts to regional needs, performs gap analysis]
+
+- n: 5
+  title: Clinical trials, ethics and post-marketing surveillance
+  hours: 6
+  topics:
+  - title: Clinical research phases, trial documents, ethics committees and informed consent
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Phases and protections
+        body: |
+          - **Phase I**: first in humans; safety, tolerability, PK; usually 20–100 healthy volunteers (patients for cytotoxic drugs).
+          - **Phase II**: dose finding and early efficacy in patients (100–300+).
+          - **Phase III**: confirmatory efficacy and safety in larger populations (hundreds to thousands), often randomised controlled.
+          - **Phase IV**: post-marketing studies.
+
+          **Essential documents** (ICH E6): protocol and amendments, IB, informed consent form, EC approvals, investigator CVs, regulatory approvals, monitoring reports, CRFs, SAE reports, drug accountability records, final study report.
+
+          **IRB/IEC** (Institutional Review Board / Independent Ethics Committee): multidisciplinary (medical, non-medical, legal, lay person, both sexes), independent; reviews protocol, consent and safety; approves, monitors and can suspend trials. In India, ECs must be registered under NDCT Rules.
+      scenario-judgement:
+        title: Is consent valid?
+        body: |
+          1. A consent form in English for a participant who reads only Tamil. (Invalid; use language understood, with impartial witness if illiterate.)
+          2. Participant told she cannot leave the trial once enrolled. (Invalid; withdrawal is a right at any time without penalty.)
+          3. A vulnerable participant (prisoner, student of the investigator) recruited without extra safeguards. (Ethics concern.)
+          4. India requires **audio-video recording** of informed consent for certain trials (e.g. vulnerable participants, new chemical entities) as per current rules.
+
+          Elements of consent: purpose, procedures, duration, risks, benefits, alternatives, confidentiality, compensation, voluntary participation, contacts.
+      mock-audit:
+        title: Ethics committee review
+        body: |
+          Act as an EC reviewing a dummy protocol: scientific validity, risk–benefit, participant selection fairness, consent process and documents, privacy, compensation and insurance, investigator qualifications, site facilities, data safety monitoring. Record decision (approve, approve with modifications, reject) with reasons.
+    build:
+      title: Informed consent document review
+      brief: Review a dummy informed consent form against GCP and Indian requirements, rewrite unclear sections in simple language, and record an ethics committee decision.
+    misconceptions:
+      - Once a participant signs consent they must complete the trial
+      - Ethics committees only check paperwork
+    evidence:
+      look_for: [describes trial phases, checks consent elements, applies EC review criteria]
+
+  - title: GCP obligations of investigators, sponsors and monitors, trial management and pharmacovigilance during trials and after marketing
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Who is responsible for what
+        body: |
+          **ICH E6 GCP** obligations:
+          - **Investigator**: qualified, follows protocol, obtains consent, ensures participant safety and medical care, records data accurately, reports SAEs promptly, manages investigational product accountability, maintains essential documents.
+          - **Sponsor**: designs trial, selects qualified investigators, provides IB and product, **monitors** the trial, manages data and quality (risk-based quality management in E6(R2)/(R3)), reports safety to regulators, ensures compensation arrangements.
+          - **Monitor (CRA)**: visits sites, verifies source data, checks consent and protocol compliance, reports to sponsor.
+          - **Ethics committee**: continuing review.
+
+          **Safety in trials**: SAE reporting by investigator to sponsor and EC (in India within 24 hours of knowledge), sponsor evaluation, SUSAR expedited reporting, DSURs, data safety monitoring boards for large trials. **Post-marketing**: PSURs, PvPI reporting, risk management plans (BP705T).
+      scenario-judgement:
+        title: Monitoring findings
+        body: |
+          A monitor finds at one site: 3 participants enrolled before EC approval of the latest protocol amendment; one SAE reported 5 days late; drug accountability log does not match returned tablets; source documents missing for blood pressure values.
+
+          Judge severity and actions: protocol deviations reported, root cause analysis, CAPA, retraining, possible site audit, notification to EC and regulator as required. Serious or persistent non-compliance can lead to closing the site.
+      mock-audit:
+        title: Site audit checklist
+        body: |
+          Use a GCP site audit checklist: delegation log, training records, consent forms (all signed and dated, correct version), eligibility checks, source data vs CRF, SAE reports and timelines, investigational product storage (temperature logs) and accountability, essential documents filed. Record findings as critical, major or minor with CAPA.
+    build:
+      title: GCP compliance pack
+      brief: Prepare a responsibility matrix for investigator, sponsor, monitor and ethics committee under GCP, a safety reporting flowchart for trial and post-marketing phases, and a site audit findings report.
+    misconceptions:
+      - The sponsor has no responsibility once a trial site is selected
+      - Safety reporting ends when a drug is approved
+    evidence:
+      look_for: [assigns GCP responsibilities, applies SAE timelines, audits site compliance]

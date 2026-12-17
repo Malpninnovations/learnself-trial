@@ -1,0 +1,610 @@
+# BP504T Pharmaceutical Dosage Forms II (PCI 2026, Sem V). DRAFT for faculty review.
+# Limits and test methods follow the current Indian Pharmacopoeia; always check the latest edition and addenda.
+code: BP504T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Monophasic liquids and their manufacture
+  hours: 6
+  topics:
+  - title: Liquid dosage forms - need, monophasic versus biphasic, and solubility enhancement
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Who needs a liquid?
+        body: |
+          Children, elderly patients with swallowing difficulty, patients with feeding tubes and those needing flexible doses need **liquids**. Liquids act faster (drug already dissolved) and doses can be adjusted by volume.
+
+          Limitations: less stable (hydrolysis, microbial growth), bulky to carry, taste is harder to mask, dosing errors with household spoons.
+
+          **Monophasic** liquids are true solutions (syrups, elixirs, solutions); **biphasic** liquids have two phases (suspensions, emulsions).
+      design-with-reasons:
+        title: When the drug won't dissolve
+        body: |
+          Many drugs are **BCS Class II** (low solubility, high permeability). Ways to raise solubility:
+
+          - **pH adjustment / salt formation** for ionisable drugs.
+          - **Cosolvents** (ethanol, propylene glycol, glycerin, PEG 400).
+          - **Surfactants** (micellar solubilisation; polysorbate 80).
+          - **Complexation** with **cyclodextrins** (hydrophobic cavity hosts the drug).
+          - **Solid dispersion** in a hydrophilic carrier (PVP, PEG), giving amorphous drug.
+          - **Particle size reduction**, hydrotropy (sodium benzoate, urea).
+      make:
+        title: Two lab methods
+        body: |
+          **Solid dispersion (solvent evaporation)**: dissolve drug and PVP K30 (e.g. 1:3) in methanol, evaporate under reduced pressure, dry, sieve (BP509P-1).
+
+          **Cyclodextrin complex (kneading)**: mix drug and β-cyclodextrin (1:1 molar) with a little water–ethanol into a paste, knead 45 min, dry, sieve (BP509P-2).
+
+          Prepare a physical mixture of the same ratio as control.
+      test:
+        title: Did solubility improve?
+        body: |
+          - **Saturation solubility**: shake excess sample in water 24 h, filter, assay by UV.
+          - **Dissolution**: USP type II apparatus, compare % released at 15 and 30 min for pure drug, physical mixture and dispersion/complex.
+          - **Phase solubility diagram** (Higuchi–Connors) for cyclodextrins: plot drug solubility against CD concentration; slope gives stability constant.
+          - DSC/XRD to confirm loss of crystallinity.
+      fix:
+        title: Common problems
+        body: |
+          - **Recrystallisation** of amorphous drug on storage → add crystallisation inhibitor (HPMC), protect from moisture.
+          - **Precipitation on dilution** of cosolvent systems (e.g. in the stomach or IV line) → reduce cosolvent fraction, add surfactant.
+          - Cyclodextrin dose too large for high-dose drugs → limited to low-dose drugs.
+          - Taste of ethanol or cosolvents → sweeteners, flavours.
+    build:
+      title: Solubility enhancement comparison
+      brief: Compare pure drug, physical mixture, solid dispersion and cyclodextrin complex of one BCS Class II drug by solubility and dissolution, plot the results and explain which method worked best.
+    misconceptions:
+      - A physical mixture with a carrier gives the same benefit as a solid dispersion
+      - All liquid medicines are more stable than tablets
+    evidence:
+      lab: [BP509P-1, BP509P-2]
+      look_for: [compares methods with controls, calculates solubility gain, explains mechanism]
+
+  - title: Vehicles and solvents - pharmaceutical waters and solvent classes by toxicity
+    type: [T4, T9]
+    learn:
+      patient-need:
+        title: Water is the main ingredient
+        body: |
+          Water is the commonest vehicle, so its quality decides product safety. Contaminated water causes microbial growth, endotoxin reactions in injections, and chemical impurities. Other solvents (ethanol, glycerin, propylene glycol, sorbitol solution, oils) are chosen when the drug or route needs them, but each carries its own safety limits.
+      design-with-reasons:
+        title: Types of pharmaceutical water
+        body: |
+          - **Potable (drinking) water**: starting material only.
+          - **Purified Water (IP)**: for non-sterile products; made by distillation, ion exchange or **reverse osmosis**; limits for conductivity, TOC (total organic carbon) and microbes.
+          - **Water for Injections (WFI)**: for parenterals; distillation (or validated membrane methods as allowed by the pharmacopoeia); endotoxin limit (< 0.25 EU/mL).
+          - **Sterile water** for injection, inhalation and irrigation.
+          - **Highly purified water** in some pharmacopoeias.
+      make:
+        title: Making purified water
+        body: |
+          Typical plant: raw water → multigrade sand filter → activated carbon (removes chlorine, organics) → softener → **RO** (two-pass) → **EDI** (electro-deionisation) → UV lamp → storage tank (stainless steel 316L) → **continuously circulating loop** at controlled temperature (hot loop at about 80 °C for WFI, or ozone-sanitised for purified water) → points of use.
+
+          **Distilled water**: multi-column or vapour compression stills for WFI.
+      test:
+        title: Quality control of waters
+        body: |
+          - **Conductivity** (online and offline) and **TOC** (≤ 500 ppb).
+          - pH, nitrates, heavy metals, oxidisable substances where specified.
+          - **Microbial count**: purified water action limit typically 100 CFU/mL; WFI 10 CFU/100 mL.
+          - **Bacterial endotoxins** (LAL test) for WFI.
+
+          **Residual solvents (ICH Q3C)**: **Class 1** avoid (benzene, carbon tetrachloride); **Class 2** limit (methanol, acetonitrile, dichloromethane); **Class 3** low toxicity (ethanol, acetone, ethyl acetate; ≤ 5000 ppm typical).
+      fix:
+        title: When water goes wrong
+        body: |
+          - **Biofilm** in dead legs of pipes → design loops without dead legs (6D rule or less), keep water moving, sanitise regularly.
+          - Rising conductivity → RO membrane fouling; check pre-treatment and replace.
+          - High TOC → carbon filter exhausted.
+          - Using a Class 2 solvent in manufacture → test and control residual levels in the final product.
+    build:
+      title: Water system diagram
+      brief: Draw a purified water and WFI generation and distribution system, mark each unit's purpose and the QC test points with limits, and list the ICH solvent class of five solvents you use in the lab.
+    misconceptions:
+      - Distilled water bought from a shop is Water for Injections
+      - Ethanol is a toxic solvent that should never be used in medicines
+    evidence:
+      lab: [BP509P-3]
+      look_for: [distinguishes water grades, places QC tests correctly, classifies solvents]
+
+  - title: Solutions, syrups and elixirs - manufacture, quality control, reconstitution, filling and packaging
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: A pleasant, accurate liquid
+        body: |
+          Paediatric paracetamol syrup must taste acceptable, stay stable for its shelf life, and deliver exactly 120 mg (or 250 mg) per 5 mL. **Syrups** are concentrated sugar solutions (simple syrup IP: 66.7% w/w sucrose) that mask taste and resist microbial growth; **elixirs** are clear, sweetened hydroalcoholic solutions; **solutions** are drugs dissolved in a vehicle. **Powders for reconstitution** (e.g. some antibiotics) are made into a solution by adding water just before use because the drug is unstable in water.
+      design-with-reasons:
+        title: Additives and their reasons
+        body: |
+          - **Sweeteners**: sucrose, sorbitol, sucralose (sugar-free for diabetics).
+          - **Viscosity modifiers**: glycerin, sorbitol, CMC.
+          - **Preservatives**: methyl and propyl parabens, sodium benzoate (best at acidic pH).
+          - **Buffers**: citrate, phosphate.
+          - **Antioxidants**: sodium metabisulfite.
+          - **Colours and flavours** matched (orange colour with orange flavour).
+          - **Artificial syrup bases** (sorbitol, glycerin, sucralose) avoid sugar (BP509P-3).
+      make:
+        title: Manufacturing a syrup
+        body: |
+          1. Dissolve sucrose in purified water by **hot process** (fast, risk of inversion and caramelisation) or **cold process** (agitation or percolation, slower, less degradation).
+          2. Add drug and additives in order (preservatives dissolved first, heat-sensitive additives after cooling).
+          3. Make up to volume, filter (clarifying filter).
+          4. **Fill** by volume or weight using piston or peristaltic fillers; check fill volume.
+          5. Cap with child-resistant or tamper-evident closures; check **container–closure integrity**. Automated lines combine bottle washing, filling, capping, labelling and inspection.
+      test:
+        title: QC of oral liquids
+        body: |
+          - Appearance, clarity, colour, odour, taste.
+          - **pH**, **specific gravity/weight per mL**, **viscosity**.
+          - Assay of drug and preservative content.
+          - **Fill volume/deliverable volume**.
+          - **Microbial limits** (TAMC, TYMC, absence of *E. coli* and others).
+          - **Preservative efficacy (challenge) test**.
+          - For reconstituted powders: reconstitution time, pH and assay after reconstitution, stability through the use period.
+      fix:
+        title: Troubleshooting
+        body: |
+          - **Crystallisation** of sucrose at the cap ("cap-locking") → use some sorbitol or glycerin, keep below saturation.
+          - **Inversion** of sucrose to glucose and fructose (browning) → avoid long heating at acidic pH.
+          - **Fermentation** or mould → check preservative and water quality.
+          - **Drug precipitation** in elixirs if alcohol evaporates → tightly closed containers.
+          - Inaccurate home dosing → supply a measuring cup or oral syringe.
+    build:
+      title: Syrup batch record
+      brief: Prepare a medicated syrup with a sucrose base and an artificial base, record the manufacturing steps and QC results (pH, viscosity, specific gravity, clarity) and compare the two.
+    misconceptions:
+      - More sugar in a syrup always gives better preservation without problems
+      - Powders for reconstitution can be kept for months after adding water
+    evidence:
+      lab: [BP509P-3]
+      look_for: [justifies each additive, records process steps, interprets QC results]
+
+- n: 2
+  title: Biphasic liquids - suspensions
+  hours: 6
+  topics:
+  - title: Suspensions - formulation, suspending agents and manufacture
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: When the drug can't dissolve
+        body: |
+          Some drugs are insoluble (e.g. albendazole, ibuprofen in paediatric forms) or unstable in solution (some antibiotics). A **suspension** disperses fine solid particles in a liquid, giving a liquid dose, better taste masking (undissolved drug tastes less), and sometimes a depot effect (intramuscular suspensions).
+
+          The patient must be able to **shake and pour an even dose** every time.
+      design-with-reasons:
+        title: Stokes' law guides design
+        body: |
+          **Stokes' law**: v = 2r²(ρs − ρl)g / 9η. Settling is slower if particles are **smaller** (r), density difference is lower, and **viscosity** (η) is higher.
+
+          Additives:
+          - **Wetting agents** (polysorbate 80, glycerin) help hydrophobic powders mix.
+          - **Suspending agents**: natural (acacia, tragacanth, xanthan gum), semi-synthetic (**methylcellulose, CMC sodium, HPMC**), clays (**bentonite, Veegum**), synthetic (carbomer, colloidal silicon dioxide).
+          - **Flocculating agents** (electrolytes, surfactants, polymers) form loose flocs.
+          - Buffers, preservatives, sweeteners, flavours.
+      make:
+        title: Making a suspension
+        body: |
+          1. Reduce particle size (milling, micronisation).
+          2. Wet the powder with wetting agent to a smooth paste.
+          3. Disperse suspending agent (hydrate gums or cellulose in water first).
+          4. Add the paste to the vehicle gradually with stirring or homogenisation.
+          5. Add other additives, make up to volume, homogenise.
+          6. Fill with continuous stirring so each bottle gets the same content.
+      test:
+        title: Flocculated versus deflocculated
+        body: |
+          - **Deflocculated**: particles separate, settle slowly, but form a hard **cake** that is hard to redisperse.
+          - **Flocculated**: particles form loose flocs, settle fast with a clear supernatant, but redisperse easily.
+
+          Ideal: **controlled flocculation** in a structured vehicle. Measure **sedimentation volume** F = Vu/Vo (ultimate sediment volume / original volume): closer to 1 is better (BP509P-7). Degree of flocculation β = F/F∞.
+      fix:
+        title: Fixing poor suspensions
+        body: |
+          - **Caking** → add a flocculating agent (e.g. controlled electrolyte or aluminium chloride for negatively charged particles) or raise viscosity.
+          - **Too thick to pour** → reduce suspending agent or use a shear-thinning (pseudoplastic) agent like xanthan gum.
+          - **Particle growth** (Ostwald ripening) → narrow particle size distribution, add polymers like PVP.
+          - **Foaming** during mixing → reduce air entry, add simethicone.
+    build:
+      title: Sedimentation study
+      brief: Prepare suspensions with three suspending agents or concentrations, record sedimentation volume over time and redispersibility, plot F against time and recommend the best formula.
+    misconceptions:
+      - The slower a suspension settles, the better it always is
+      - Suspending agents work only by making the liquid thick
+    evidence:
+      lab: [BP509P-6, BP509P-7]
+      look_for: [applies Stokes' law, distinguishes flocculation states, calculates sedimentation volume]
+
+  - title: Suspension quality control, instabilities, packaging and advances - nanosuspensions, dry powders and raft-forming systems
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Stable for the whole course
+        body: |
+          A child's antibiotic suspension must give the right dose on day 1 and day 7 after reconstitution. Patients also need clear instructions: "Shake well before use", storage temperature and discard date. Newer forms address problems that ordinary suspensions cannot: very low solubility, instability in water, or acid reflux.
+      design-with-reasons:
+        title: Advances and why they exist
+        body: |
+          - **Nanosuspensions**: drug particles < 1 µm stabilised by surfactants/polymers; much larger surface area → faster dissolution and better bioavailability (made by media milling or high-pressure homogenisation).
+          - **Dry powder for reconstitution** (amoxicillin, cefixime): stable as powder; water added at dispensing.
+          - **Raft-forming systems** (sodium alginate + bicarbonate + calcium carbonate, e.g. reflux suspensions): in stomach acid alginate gels and CO₂ makes it float as a **raft** over stomach contents, blocking reflux.
+      make:
+        title: Dry powder for reconstitution
+        body: |
+          1. Blend drug, suspending agent (xanthan gum or CMC), sweetener, flavour, buffer, preservative, and glidant.
+          2. Granulate if needed for uniformity and flow.
+          3. Fill accurate weight into bottles with headspace for water.
+          4. Label: volume of water to add, shaking instructions, storage after mixing (often refrigerate), discard after 7–14 days (BP509P-8).
+      test:
+        title: QC of suspensions
+        body: |
+          - **IPQC**: particle size, viscosity, pH, fill weight/volume, content uniformity during filling.
+          - Finished product: appearance, sedimentation volume, **redispersibility** (number of inversions needed), viscosity (rheogram), assay, **dose uniformity** (deliverable dose from container), microbial limits.
+          - For reconstituted powders: reconstitution time, pH and assay through the in-use period.
+          - Stability: temperature cycling to detect crystal growth and caking.
+      fix:
+        title: Instabilities and packaging
+        body: |
+          - **Physical**: caking, crystal growth, polymorph changes, viscosity change → controlled flocculation, polymers, stable polymorph.
+          - **Chemical**: hydrolysis of dissolved fraction → dry powder form, pH control.
+          - **Microbial** → preservatives compatible with suspending agents (some cellulose and nonionic surfactants bind parabens).
+          - **Packaging**: wide-mouth bottles with headspace for shaking, amber glass or HDPE, child-resistant caps, dosing syringe or cup.
+    build:
+      title: Reconstitution product dossier
+      brief: Formulate a dry powder for oral suspension, test reconstitution time, redispersibility, pH and assay on day 0 and day 7, and write the patient label instructions.
+    misconceptions:
+      - Reconstituted antibiotic suspensions keep as long as the powder
+      - Raft-forming products work by neutralising all stomach acid
+    evidence:
+      lab: [BP509P-8]
+      look_for: [explains advance with mechanism, plans in-use stability, writes clear labels]
+
+- n: 3
+  title: Biphasic liquids - emulsions
+  hours: 6
+  topics:
+  - title: Emulsions - types, emulsifying agents, HLB and manufacture
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Mixing oil and water
+        body: |
+          **Emulsions** disperse one liquid in another with an emulsifying agent. Oral **o/w** emulsions mask oily taste (castor oil, liquid paraffin) and improve absorption of lipophilic drugs and vitamins (calciferol, vitamin A). Topical **w/o** emulsions moisturise; IV lipid emulsions provide nutrition and carry drugs like propofol.
+
+          **Types**: oil-in-water (o/w), water-in-oil (w/o), and multiple emulsions (w/o/w, o/w/o).
+      design-with-reasons:
+        title: Choosing the emulsifier
+        body: |
+          Emulsifying agents:
+          - **Natural**: acacia, tragacanth, gelatin, lecithin, wool fat.
+          - **Surfactants**: anionic (sodium lauryl sulfate), cationic (cetrimide), non-ionic (**Spans**, **Tweens**).
+          - **Finely divided solids**: bentonite, magnesium hydroxide.
+
+          **HLB system**: high HLB (8–18) surfactants favour **o/w**; low HLB (3–6) favour **w/o**. Each oil has a **required HLB**. Blend two surfactants to match it: HLB(mix) = f₁·HLB₁ + f₂·HLB₂.
+
+          Example: required HLB 10.5 using Span 80 (4.3) and Tween 80 (15): fraction Tween = (10.5 − 4.3)/(15 − 4.3) ≈ 0.58.
+      make:
+        title: Methods of preparation
+        body: |
+          - **Dry gum (continental) method**: oil : water : gum = **4 : 2 : 1** for fixed oils; triturate oil with acacia, add water all at once, triturate rapidly to a clicking primary emulsion, then dilute.
+          - **Wet gum (English) method**: gum + water first, then oil gradually.
+          - **Bottle (Forbes) method** for volatile oils.
+          - **Beaker method** (heat oil and water phases separately to about 70 °C with emulsifiers, mix, cool with stirring) for creams and surfactant emulsions.
+          - Industrial: colloid mill, high-shear mixer, homogeniser (BP509P-4, BP509P-5).
+      test:
+        title: Identify the type
+        body: |
+          - **Dilution test**: o/w disperses in water.
+          - **Dye test**: water-soluble dye (amaranth) colours the continuous phase in o/w; oil-soluble dye (Sudan III) in w/o.
+          - **Conductivity**: o/w conducts electricity.
+          - **Fluorescence** under UV: oil fluoresces.
+
+          Plus globule size under microscope, viscosity, pH and assay.
+      fix:
+        title: Low-dose oily actives
+        body: |
+          For calciferol (vitamin D, very small dose in arachis oil), uniform distribution is critical (BP509P-5). Dissolve the active fully in the oil phase first, use geometric dilution, then emulsify. Protect from light and oxygen (antioxidant like BHT, amber bottles). Check content uniformity of doses taken from the top, middle and bottom of the bottle.
+    build:
+      title: HLB-designed emulsion
+      brief: Calculate the surfactant blend for a given oil's required HLB, prepare the emulsion and a gum-based emulsion, identify the type by three tests and compare globule size and stability.
+    misconceptions:
+      - Any surfactant can stabilise any emulsion
+      - The phase with the larger volume is always the continuous phase
+    evidence:
+      lab: [BP509P-4, BP509P-5]
+      look_for: [calculates HLB blend, uses type identification tests, controls low-dose uniformity]
+
+  - title: Emulsion stability, quality control and advances - nanoemulsions, microemulsions and SMEDDS/SNEDDS
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Stable now, absorbed better later
+        body: |
+          Patients need emulsions that do not separate on the shelf. For poorly soluble drugs (e.g. cyclosporine, some HIV and cancer drugs), lipid-based systems can make absorption more reliable, less affected by food. That need drove the development of **nano-** and **microemulsions** and **self-emulsifying systems**.
+      design-with-reasons:
+        title: Instabilities and causes
+        body: |
+          - **Creaming**: globules rise or settle (reversible); slowed by smaller globules and higher viscosity (Stokes' law).
+          - **Flocculation**: globules cluster (reversible).
+          - **Coalescence**: globules merge (irreversible) → **cracking/breaking**.
+          - **Phase inversion**: o/w becomes w/o (changes in phase ratio, temperature or added electrolytes).
+          - **Ostwald ripening**: small droplets dissolve into large ones.
+          - Chemical: **rancidity** (oxidation of oils); microbial growth in the water phase.
+      make:
+        title: Advanced lipid systems
+        body: |
+          - **Nanoemulsions**: droplets about 20–200 nm, kinetically stable, made by high-energy methods (high-pressure homogenisers, microfluidisers, ultrasound).
+          - **Microemulsions**: thermodynamically stable, clear, form spontaneously with oil + surfactant + cosurfactant + water in the right ratios (pseudo-ternary phase diagram).
+          - **SMEDDS/SNEDDS**: anhydrous mixtures of oil, surfactant and cosurfactant filled in capsules; they form micro/nanoemulsions in the gut on mild stirring. Example: cyclosporine (Neoral®-type).
+      test:
+        title: QC and stability testing
+        body: |
+          - **IPQC**: phase temperatures, mixing speed and time, globule size, viscosity, pH.
+          - Finished product: appearance, globule size distribution (microscopy, laser diffraction, DLS for nanoemulsions), zeta potential, viscosity, assay, microbial limits.
+          - **Accelerated tests**: centrifugation (e.g. 3000 rpm 30 min) for creaming; freeze–thaw cycles; storage at 40 °C/75% RH.
+          - SMEDDS: self-emulsification time, droplet size after dilution, robustness to dilution.
+      fix:
+        title: Fixing instability
+        body: |
+          - Creaming → reduce globule size (homogenise), raise continuous-phase viscosity.
+          - Cracking → right emulsifier and HLB, protect from extreme temperatures, avoid incompatible electrolytes.
+          - Rancidity → antioxidants (BHT, tocopherol), chelating agents, nitrogen flushing, amber containers.
+          - Microbial growth → preservative that partitions adequately into the water phase.
+          - **Packaging**: well-closed, light-resistant containers with headspace minimised; label "Shake well".
+    build:
+      title: Emulsion stress test report
+      brief: Subject two emulsion formulas to centrifugation and freeze-thaw cycles, measure globule size before and after, classify any instability and propose a formulation fix.
+    misconceptions:
+      - Creaming means the emulsion is permanently ruined
+      - Microemulsions are just emulsions with smaller droplets made by stronger mixing
+    evidence:
+      lab: [BP509P-4]
+      look_for: [classifies instability types, chooses suitable stress tests, explains SMEDDS principle]
+
+- n: 4
+  title: Pressurised dosage forms
+  hours: 6
+  topics:
+  - title: Aerosols and metered-dose inhalers - propellants, valves, manufacture and quality control
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Medicine straight to the lungs
+        body: |
+          An asthma patient needs salbutamol to reach the airways within seconds at a tiny dose (100 µg per puff), with fewer side effects than tablets. A **pressurised metered-dose inhaler (pMDI)** delivers an exact dose as fine droplets/particles. Topical aerosols (sprays for burns, pain relief) and nasal sprays are related forms.
+
+          For lung delivery, particles of about **1–5 µm** aerodynamic diameter reach the airways; larger particles hit the throat.
+      design-with-reasons:
+        title: Components and choices
+        body: |
+          - **Propellants**: CFCs (banned under the Montreal Protocol), now **HFAs** (HFA-134a, HFA-227ea); newer low-global-warming propellants (HFA-152a, HFO-1234ze) are being introduced. Hydrocarbons (propane, butane) and compressed gases (N₂, CO₂) for topical sprays.
+          - **Formulation**: solution (drug dissolved, cosolvent ethanol) or suspension (micronised drug, surfactant like oleic acid).
+          - **Container**: aluminium can (often internally coated).
+          - **Metering valve**: fixed volume chamber (25–100 µL), gasket, spring, stem.
+          - **Actuator**: orifice size controls spray.
+      make:
+        title: Filling methods
+        body: |
+          - **Cold filling**: cool concentrate and propellant below propellant boiling point, fill into open can, crimp valve. Not suitable for water-containing products.
+          - **Pressure filling**: crimp valve first, then inject propellant through the valve under pressure (most common, less propellant loss).
+          - **Under-the-cap filling**: propellant added while valve is lifted, then crimped.
+
+          After filling: check weight, test in a warm water bath (leak detection), fit actuator, label.
+      test:
+        title: Quality control
+        body: |
+          - **Leak rate** (weight loss over time, hot water bath test).
+          - **Delivered dose uniformity** (through life: beginning, middle, end of can).
+          - **Number of actuations** per can.
+          - **Spray pattern** and **plume geometry**.
+          - **Aerodynamic particle size distribution** using cascade impactors (Andersen cascade impactor, Next Generation Impactor) → fine particle fraction and MMAD.
+          - Pressure, moisture content, assay.
+      fix:
+        title: Problems and patient technique
+        body: |
+          - **Suspension settling/caking** in the can → surfactant, shake before use.
+          - **Valve clogging** or dose variation → valve design, formulation compatibility.
+          - **Poor technique** (pressing before inhaling, not holding breath) is the main reason patients get little drug → counsel: shake, breathe out, seal lips, press as you start a slow deep breath, hold 10 s. A **spacer** helps children and elderly.
+    build:
+      title: Inhaler counselling and QC card
+      brief: List each pMDI component with its function, explain two QC tests with acceptance criteria, and prepare a picture-based technique card for a patient with a spacer.
+    misconceptions:
+      - Larger aerosol particles reach deeper into the lungs
+      - A pMDI works well even if pressed after the breath is finished
+    evidence:
+      look_for: [explains particle size and deposition, describes filling methods, links QC to dose]
+
+  - title: Dry powder inhalers - devices, formulation, manufacture and quality control
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: No propellant, no coordination
+        body: |
+          Many patients cannot coordinate pressing and breathing with a pMDI. **Dry powder inhalers (DPIs)** are **breath-actuated**: the patient's own inhalation disperses the powder. No propellant is needed (better for the environment). But the patient must inhale **fast and deep** enough (often about 30–60 L/min), which can be hard for small children and severe COPD patients.
+      design-with-reasons:
+        title: Formulation and devices
+        body: |
+          - Micronised drug (1–5 µm) is very cohesive, so it is blended with a coarse **carrier**, usually **lactose monohydrate** (about 50–100 µm). During inhalation the drug detaches from the carrier; lactose stays in the throat.
+          - Ternary agents (fine lactose, magnesium stearate) improve detachment.
+          - **Devices**: single-dose capsule-based (Rotahaler-type, capsule pierced in device); multi-unit dose (blister strips, Diskus-type); **multi-dose reservoir** (Turbuhaler-type, meters from a powder store).
+          - Moisture-protective housing; dose counters.
+      make:
+        title: Manufacturing a DPI product
+        body: |
+          1. **Micronisation** of drug (jet milling).
+          2. **Blending** with carrier in high-shear or tumbling blenders; check blend uniformity.
+          3. **Conditioning** (time and humidity) to reduce amorphous content and static.
+          4. **Filling** into capsules, blisters or reservoir devices under low humidity.
+          5. Assembly, packing with desiccant.
+      test:
+        title: Quality control
+        body: |
+          - **Delivered dose uniformity** at specified flow rates (e.g. pressure drop of 4 kPa).
+          - **Aerodynamic particle size distribution** (cascade impactor): fine particle dose, MMAD.
+          - Moisture content, blend uniformity, assay, microbial limits, number of doses.
+          - Device robustness (drop test), dose counter accuracy.
+      fix:
+        title: Troubleshooting
+        body: |
+          - **Moisture** → powder clumps, fine particle dose falls → low-humidity manufacturing, desiccant, moisture-proof packaging; counsel patients not to breathe into the device.
+          - **Static charge** → conditioning, additives.
+          - **Low patient inspiratory flow** → choose a low-resistance device or switch to pMDI with spacer.
+          - Variable drug detachment → optimise carrier particle size and fines.
+    build:
+      title: Inhaler device comparison
+      brief: Compare a pMDI, a capsule DPI and a multi-dose DPI on mechanism, patient requirements, QC tests and which patient each suits best, and counsel one patient case.
+    misconceptions:
+      - Dry powder inhalers work with a slow gentle breath
+      - Lactose carrier reaches the lungs with the drug
+    evidence:
+      look_for: [explains carrier role, matches device to patient, describes aerodynamic testing]
+
+- n: 5
+  title: Semisolid dosage forms
+  hours: 6
+  topics:
+  - title: Skin permeation - pathways, influencing factors and permeation enhancers
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Getting through the skin barrier
+        body: |
+          Topical products treat skin conditions (eczema, fungal infections, pain) or deliver drugs into the body (nicotine patches). The outer **stratum corneum** (dead cells in lipid layers, "bricks and mortar") is the main barrier. Patients need the right amount of drug at the right depth: on the surface for sunscreens, in the skin for antifungals, through the skin for systemic drugs.
+      design-with-reasons:
+        title: Pathways and factors
+        body: |
+          **Pathways**: **intercellular** (through lipids between cells, main route), **transcellular** (through cells), **appendageal** (hair follicles, sweat glands; small fraction).
+
+          **Fick's law**: flux J = (D·K·ΔC)/h. Factors:
+          - **Drug**: molecular weight < 500 Da, moderate log P (1–3), low melting point, unionised form.
+          - **Skin**: site (scrotum and face more permeable than palms and soles), hydration, age, damage, blood flow.
+          - **Vehicle**: drug concentration and thermodynamic activity, occlusion.
+      make:
+        title: Permeation enhancers
+        body: |
+          - **Chemical enhancers**: water (hydration), alcohols (ethanol), propylene glycol, **fatty acids** (oleic acid), **terpenes** (menthol, limonene), surfactants, **DMSO**, azone, urea.
+          - **Physical enhancers**: **occlusion**, **iontophoresis** (electric current), **sonophoresis** (ultrasound), **microneedles**, electroporation, thermal ablation.
+
+          Choose enhancers that disrupt lipids reversibly without irritating the skin.
+      test:
+        title: Measuring permeation
+        body: |
+          Use a **Franz diffusion cell**: membrane (excised skin, or synthetic membrane like Strat-M or cellulose) between donor (formulation) and receptor (buffer at 32 °C, stirred). Sample the receptor at intervals, assay, plot **cumulative amount per cm² against time**. The slope of the linear part gives **steady-state flux**; extrapolation to x-axis gives **lag time**. Enhancement ratio = flux with enhancer / flux without.
+      fix:
+        title: Problems
+        body: |
+          - Low flux → raise drug's thermodynamic activity (near saturation in vehicle), add enhancer, use occlusion.
+          - **Irritation** from enhancers → lower concentration, choose milder ones (oleic acid less irritating than SLS).
+          - Variable results → standardise skin source, thickness and temperature.
+          - Drug stays on the surface (too lipophilic or too large) → change formulation or route.
+    build:
+      title: Franz cell permeation study
+      brief: Measure drug release or permeation from a gel with and without an enhancer through a membrane, plot cumulative amount against time, and calculate flux, lag time and enhancement ratio.
+    misconceptions:
+      - Applying more cream always gives more drug absorption
+      - Any drug can be delivered through the skin with the right enhancer
+    evidence:
+      lab: [BP509P-10, BP509P-15]
+      look_for: [applies Fick's law, calculates flux, chooses suitable enhancer]
+
+  - title: Ointments, creams and pastes - bases, formulation, manufacture and evaluation
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Matching base to the skin problem
+        body: |
+          Dry, scaly eczema needs a greasy **ointment** that seals in moisture. Weeping or hairy areas need a light, washable **cream**. Protection of raw skin (nappy area) needs a stiff **paste** that stays in place. The base is not just a carrier; it treats the skin too.
+      design-with-reasons:
+        title: Classes of ointment bases
+        body: |
+          - **Hydrocarbon (oleaginous)**: white soft paraffin, liquid paraffin; occlusive, emollient, not washable.
+          - **Absorption bases**: wool fat, wool alcohols; absorb water to form w/o emulsions.
+          - **Water-removable (emulsion) bases**: o/w creams (emulsifying ointment with water); washable.
+          - **Water-soluble bases**: **PEG** (macrogols); non-greasy, washable, can dehydrate skin.
+
+          **Creams**: o/w (vanishing, cooling) or w/o (cold creams, emollient). **Pastes**: high solid content (≥ 25%, e.g. zinc oxide, starch) in an ointment base; stiff and protective.
+      make:
+        title: Methods
+        body: |
+          - **Fusion**: melt bases in order of melting point (highest first), add other ingredients, stir until cool (most ointments).
+          - **Incorporation (trituration)**: levigate insoluble powders with a little base or liquid paraffin on a slab, then add the rest (pastes, insoluble drugs).
+          - **Creams**: heat oil phase and water phase separately to about 70–75 °C, add water phase to oil phase (or vice versa per type) with stirring, cool with continuous stirring, add volatile and heat-sensitive ingredients below 40 °C, homogenise.
+
+          Industrial: jacketed vessels with planetary/anchor mixers, vacuum to avoid air, colloid mill for smoothness; fill into lacquered aluminium or laminated tubes (BP509P-9).
+      test:
+        title: Evaluation
+        body: |
+          - Appearance, homogeneity, pH, **viscosity** (Brookfield), **spreadability** (slip-and-drag or parallel plate method), **extrudability** from tubes.
+          - Particle size (microscopy) and grittiness.
+          - **Drug content uniformity** and assay.
+          - **In-vitro release** (Franz cell).
+          - Microbial limits, preservative efficacy.
+          - Minimum fill, leakage of tubes.
+          - Stability: phase separation, colour, odour, centrifugation.
+      fix:
+        title: Troubleshooting
+        body: |
+          - **Gritty** product → finer powders, better levigation.
+          - **Bleeding** (oil separating) → adjust wax ratio or emulsifier.
+          - **Cream cracking** → correct emulsifier and HLB, avoid incompatible ingredients (cationic drugs with anionic emulsifiers).
+          - **Microbial growth** in creams (water phase) → preservative, hygienic manufacture.
+          - Too stiff to spread → reduce hard waxes; too runny → raise wax or thickener.
+    build:
+      title: Base selection exercise
+      brief: For four skin conditions choose and justify an ointment base, cream type or paste, then prepare one cream and evaluate spreadability, pH, viscosity and drug content.
+    misconceptions:
+      - All ointment bases are greasy and occlusive
+      - The base is only a vehicle with no effect on the skin
+    evidence:
+      lab: [BP509P-9]
+      look_for: [matches base to condition, applies correct method, evaluates spreadability and content]
+
+  - title: Gels, suppositories and pessaries, and advances - in-situ gels, emulgels and xerogels
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Non-greasy gels and rectal or vaginal dosing
+        body: |
+          **Gels** are clear, non-greasy and cooling, preferred on hairy skin and the face (diclofenac gel, clindamycin gel). **Suppositories** (rectal) and **pessaries** (vaginal) deliver drugs when the patient cannot swallow, is vomiting, is unconscious (paracetamol, diazepam rectal), or needs local action (haemorrhoids, vaginal infections).
+      design-with-reasons:
+        title: Gelling agents and suppository bases
+        body: |
+          **Gelling agents**: **carbomers** (Carbopol; need neutralisation with triethanolamine to thicken), **HPMC**, **CMC**, **sodium alginate**, **poloxamer 407** (thermoreversible), gelatin, xanthan gum.
+
+          **Suppository bases**:
+          - **Fatty** (theobroma oil/cocoa butter, hard fat/Witepsol): melt at body temperature (about 34–36 °C). Cocoa butter is polymorphic: overheating gives unstable forms that will not set.
+          - **Water-soluble/dispersible** (glycerinated gelatin, **PEG blends**): dissolve in body fluids; PEG can irritate and draws water.
+
+          **Displacement value**: weight of base displaced by 1 g of drug; used to calculate how much base to add.
+      make:
+        title: Making suppositories and gels
+        body: |
+          **Suppositories (fusion/moulding)**: calibrate the mould with base alone; calculate base needed using displacement value; melt base gently (cocoa butter not above about 34–35 °C), disperse finely powdered drug, pour into lubricated mould slightly overfilled, cool, trim, remove (BP509P-12, BP509P-13).
+
+          **Gels**: disperse polymer slowly in water with stirring, hydrate, add drug and other ingredients, neutralise carbomer to required pH, de-aerate (BP509P-10, BP509P-11).
+      test:
+        title: Evaluation
+        body: |
+          - **Gels**: clarity, pH, viscosity (effect of gelling agent concentration), spreadability, drug content, in-vitro release.
+          - **Suppositories and pessaries**: weight variation, content uniformity, **melting range / liquefaction time**, **disintegration** (water-soluble bases), **hardness/breaking strength**, appearance (cracks, fat bloom).
+          - **In-situ gels** (BP509P-14): sol–gel transition temperature or pH, gelling capacity, viscosity, release.
+          - **Emulgels** (BP509P-15): globule size, spreadability, rheology, release.
+      fix:
+        title: Advances and troubleshooting
+        body: |
+          - **In-situ gels**: liquid at administration, gel in the body (temperature: poloxamer; pH: carbomer; ions: gellan, alginate) → longer contact in eye or nose.
+          - **Emulgels**: emulsion in a gel base, carry lipophilic drugs in a non-greasy, spreadable form.
+          - **Xerogels**: dried gels (solvent removed) that swell on contact with fluid; used in wound dressings and controlled release.
+          - Suppository **fat bloom** or cracks → controlled cooling, avoid overheating cocoa butter. Too soft in hot climates → harder base blend, refrigerated storage instructions.
+          - Carbomer gel loses viscosity → check pH, avoid electrolytes.
+    build:
+      title: Gelling and moulding study
+      brief: Prepare gels with two concentrations of two gelling agents and plot viscosity against concentration, then prepare medicated suppositories using displacement value and test weight variation and melting time.
+    misconceptions:
+      - Cocoa butter can be heated to any temperature before moulding
+      - Carbomer thickens water as soon as it is added without neutralisation
+    evidence:
+      lab: [BP509P-10, BP509P-11, BP509P-12, BP509P-13, BP509P-14, BP509P-15]
+      look_for: [uses displacement value correctly, links gelling agent to viscosity, explains in-situ gelling trigger]

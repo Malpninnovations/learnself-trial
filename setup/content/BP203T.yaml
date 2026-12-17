@@ -1,0 +1,1092 @@
+# BP203T Human Anatomy, Physiology and Pathophysiology II (PCI 2026, Sem II). DRAFT for faculty review.
+# Patients are fictional. Reference ranges are typical teaching values and vary between laboratories.
+code: BP203T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Nervous system
+  hours: 14
+  topics:
+  - title: Organisation of the nervous system, neurons, neuroglia and nerve fibres
+    type: [T2, T6]
+    learn:
+      normal-flow-map:
+        title: The body's wiring
+        body: |
+          The nervous system has a **central** part (brain and spinal cord) and a **peripheral** part (cranial and spinal nerves, ganglia). Functionally: **sensory (afferent)** input → **integration** in the CNS → **motor (efferent)** output, through the **somatic** (voluntary muscle) and **autonomic** (heart, glands, smooth muscle) divisions.
+
+          A **neuron** has dendrites (receive), a cell body, an **axon** (sends) and axon terminals. **Neuroglia** support neurons: astrocytes (blood-brain barrier, chemical balance), oligodendrocytes (CNS myelin), Schwann cells (PNS myelin), microglia (immune defence), ependymal cells (line ventricles, make CSF).
+
+          Nerve fibres are classified by diameter and myelin: large myelinated **Aα** fibres conduct fastest (up to about 120 m/s); thin unmyelinated **C** fibres (slow pain) conduct at about 1 m/s.
+      break-point:
+        title: When myelin or neurons fail
+        body: |
+          - **Multiple sclerosis**: immune attack on CNS myelin → slow, patchy conduction → weakness, visual loss.
+          - **Guillain-Barré syndrome**: immune attack on peripheral myelin after an infection → rising weakness.
+          - **Peripheral neuropathy** (diabetes, vitamin B12 deficiency, alcohol, isoniazid without B6) → numbness and burning feet.
+
+          Neurons in the CNS regenerate poorly; peripheral axons can regrow slowly (about 1 mm per day) if the Schwann cell tube survives.
+      patient-thread:
+        title: Selvam's burning feet
+        body: |
+          Selvam, now known to have diabetes, complains that his feet burn at night and feel numb when he drives. Years of high glucose have damaged the small nerve fibres first (pain and temperature), then larger ones (touch, position).
+
+          Because he cannot feel small injuries, the pharmacist teaches daily foot checks and well-fitting footwear, and checks whether he takes metformin long term (which can lower vitamin B12, another cause of neuropathy).
+      lab-value-link:
+        title: Testing nerves
+        body: |
+          - **Monofilament test**: inability to feel a 10 g filament on the sole predicts foot-ulcer risk.
+          - **Nerve conduction studies**: measure speed and size of signals; slow speed suggests demyelination, small size suggests axon loss.
+          - **Vitamin B12**: below about 200 pg/mL supports deficiency neuropathy.
+
+          In BP208P you study the nervous system on specimens and models; match each glial cell to its location.
+    build:
+      title: Neuron and glia labelled model
+      brief: Draw or model a myelinated motor neuron with all parts labelled and the four CNS glial cell types around it, each with a one-line function.
+    misconceptions:
+      - All nerve fibres conduct at the same speed
+      - Neuroglia are just packing material
+    evidence:
+      lab: [BP208P-1]
+      look_for: [names glial functions, links fibre type to speed, explains neuropathy risk]
+
+  - title: Action potential, synapse, receptors and neurotransmitters
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: How a signal travels
+        body: |
+          At rest the inside of a neuron is about **−70 mV** (Na⁺/K⁺-ATPase and K⁺ leak). A stimulus that reaches **threshold** (about −55 mV) opens voltage-gated **Na⁺ channels**: Na⁺ rushes in (depolarisation to about +30 mV). Then Na⁺ channels close and **K⁺ channels** open (repolarisation), with a brief overshoot (hyperpolarisation). The **refractory period** keeps the signal moving one way.
+
+          In myelinated fibres the impulse jumps from node to node (**saltatory conduction**), which is faster.
+
+          At a **synapse**, the impulse opens Ca²⁺ channels; vesicles release a **neurotransmitter** (acetylcholine, noradrenaline, dopamine, serotonin, GABA, glutamate) that binds receptors on the next cell. Its action ends by breakdown (acetylcholinesterase) or reuptake.
+      break-point:
+        title: Blocking the signal
+        body: |
+          - **Local anaesthetics** (lidocaine) block Na⁺ channels → no impulse → no pain.
+          - **Tetrodotoxin** (pufferfish) does the same, fatally.
+          - **Organophosphate pesticides** block acetylcholinesterase → ACh floods synapses → sweating, salivation, small pupils, breathing failure (a common poisoning in rural India).
+          - **Myasthenia gravis**: antibodies against ACh receptors → muscle weakness that worsens with use.
+      patient-thread:
+        title: A farmer with pesticide poisoning
+        body: |
+          A 35-year-old farmer from Villupuram is brought in after drinking an organophosphate. He is drooling, sweating, has pinpoint pupils and is wheezing. ACh is not being broken down.
+
+          He is given **atropine** (blocks muscarinic ACh receptors, drying secretions) and **pralidoxime** (may reactivate the enzyme if given early). The pharmacy prepares large atropine stocks because doses are repeated until secretions dry.
+      lab-value-link:
+        title: Measuring what the synapse shows
+        body: |
+          - **Plasma (pseudo)cholinesterase** or red-cell cholinesterase falls markedly in organophosphate poisoning.
+          - **Electrolytes**: low Na⁺ or high K⁺ change membrane excitability (confusion, arrhythmias).
+          - **Acetylcholine receptor antibodies** support myasthenia gravis.
+    build:
+      title: Action potential graph
+      brief: Draw an action potential with voltage values, label which ion channel acts at each phase, and mark where a local anaesthetic and an organophosphate act in the signal chain.
+    misconceptions:
+      - Na+ and K+ ions are pumped during the action potential itself
+      - A bigger stimulus gives a bigger action potential
+    evidence:
+      lab: [BP208P-9]
+      look_for: [orders ionic events, explains all-or-none, links drug to step]
+
+  - title: Meninges, ventricles and cerebrospinal fluid
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: Protection and fluid
+        body: |
+          The brain and cord are wrapped in three **meninges**: tough **dura mater**, web-like **arachnoid mater**, and delicate **pia mater** on the surface. CSF flows in the **subarachnoid space** between arachnoid and pia.
+
+          **CSF** is made by the **choroid plexus** in the ventricles (about 500 mL per day; about 150 mL present at any time). It flows: lateral ventricles → third ventricle → cerebral aqueduct → fourth ventricle → subarachnoid space, and is absorbed into venous blood through **arachnoid granulations**. It cushions the brain, removes waste and keeps the chemical environment stable.
+      break-point:
+        title: Blockage and infection
+        body: |
+          - **Hydrocephalus**: CSF flow blocked or poorly absorbed → ventricles enlarge; in babies the head grows; in adults pressure rises → headache, vomiting.
+          - **Meningitis**: infection of the meninges (covered later in this unit).
+          - **Subarachnoid haemorrhage**: bleeding into CSF → sudden "worst ever" headache.
+
+          The **blood-brain barrier** (tight capillary junctions and astrocytes) keeps many drugs out of the brain, which matters when choosing antibiotics for meningitis.
+      patient-thread:
+        title: A lumbar puncture
+        body: |
+          A 20-year-old student has fever, headache and a stiff neck. A doctor performs a **lumbar puncture** between L3 and L4 (below the end of the spinal cord at about L1–L2), where a needle can enter the subarachnoid space safely.
+
+          The CSF looks cloudy and is sent for cell count, glucose, protein and culture. The pharmacy prepares high-dose intravenous antibiotics that cross inflamed meninges.
+      lab-value-link:
+        title: Normal CSF
+        body: |
+          | Feature | Normal |
+          |---|---|
+          | Appearance | Clear, colourless |
+          | Pressure | 5–20 cm H₂O (lying) |
+          | White cells | 0–5 per µL |
+          | Protein | 15–45 mg/dL |
+          | Glucose | About two-thirds of blood glucose |
+
+          Low CSF glucose with many neutrophils suggests bacterial meningitis.
+    build:
+      title: CSF flow diagram
+      brief: Draw the ventricles and CSF pathway from choroid plexus to arachnoid granulations, and mark where blockage causes hydrocephalus and where a lumbar puncture is done.
+    misconceptions:
+      - CSF is made once and stays in the brain
+      - A lumbar puncture needle enters the spinal cord
+    evidence:
+      look_for: [traces CSF pathway, interprets CSF values]
+
+  - title: Structure and functions of the brain
+    type: [T2, T6]
+    learn:
+      normal-flow-map:
+        title: Regions and jobs
+        body: |
+          - **Cerebrum**: two hemispheres, outer **cortex** (grey matter) with four lobes: **frontal** (movement, planning, personality, speech production in Broca's area), **parietal** (touch, body position), **temporal** (hearing, memory, language comprehension in Wernicke's area), **occipital** (vision). Deep: **basal ganglia** (smooth movement), **thalamus** (relay), **hypothalamus** (temperature, hunger, thirst, pituitary control), **limbic system** (emotion, memory).
+          - **Brainstem**: midbrain, pons, medulla; controls breathing, heart rate, BP, swallowing, vomiting; cranial nerve nuclei.
+          - **Cerebellum**: coordination, balance, posture.
+      break-point:
+        title: Lesions and signs
+        body: |
+          The sign tells you where the damage is:
+
+          - Left frontal lobe stroke → right-sided weakness and difficulty speaking.
+          - Cerebellar damage (alcohol, sedative overdose) → unsteady gait, slurred speech, tremor on reaching.
+          - Brainstem compression → breathing and consciousness affected: an emergency.
+          - Hypothalamus disorders → temperature or water balance problems.
+
+          Each side of the cerebrum controls the **opposite** side of the body.
+      patient-thread:
+        title: A night-time fall
+        body: |
+          Kamala, 62, recently started a sleeping tablet. She gets up at night, walks unsteadily and falls. Sedatives depress the cerebellum and reticular activating system, especially in older adults.
+
+          The pharmacist suggests a review: avoiding long-acting sedatives in older people, using a night light, and getting up slowly. Brain anatomy explains a common pharmacy safety issue.
+      lab-value-link:
+        title: Looking at the brain
+        body: |
+          - **CT scan**: fast, shows bleeding and fractures; first test in stroke.
+          - **MRI**: detailed soft tissue, early infarcts, multiple sclerosis plaques.
+          - **EEG**: electrical activity; seizure patterns.
+          - **Glasgow Coma Scale** (3–15): eye, verbal and motor responses; 8 or less means a severely reduced level of consciousness.
+    build:
+      title: Brain map with drug effects
+      brief: Draw the brain with lobes, brainstem, cerebellum, basal ganglia and hypothalamus labelled, and annotate five regions with the effect of a drug class or disease on that region.
+    misconceptions:
+      - The left brain controls the left side of the body
+      - The cerebellum is for thinking
+    evidence:
+      lab: [BP208P-1, BP208P-5]
+      look_for: [matches sign to region, applies crossed control]
+
+  - title: Spinal cord, nerve tracts and reflex activity
+    type: [T2, T6]
+    learn:
+      normal-flow-map:
+        title: The cord as a highway and a reflex centre
+        body: |
+          The spinal cord runs from the medulla to about L1–L2. In cross-section: central **grey matter** (H-shaped; dorsal horn sensory, ventral horn motor) and outer **white matter** tracts.
+
+          - **Ascending (afferent) tracts**: dorsal columns (fine touch, vibration, position); spinothalamic (pain, temperature).
+          - **Descending (efferent) tracts**: corticospinal (voluntary movement).
+
+          A **reflex arc**: receptor → sensory neuron → (interneuron) → motor neuron → effector. The **knee jerk** (stretch reflex) is monosynaptic; withdrawal from a hot object is polysynaptic.
+      break-point:
+        title: Cord injury and abnormal reflexes
+        body: |
+          - **Spinal cord injury**: loss of movement and sensation below the level; high cervical injury affects breathing.
+          - **Upper motor neuron** lesion (stroke, cord damage): weakness, **brisk reflexes**, increased tone, upgoing toe (**Babinski sign**).
+          - **Lower motor neuron** lesion (nerve damage, polio): weakness, **absent reflexes**, wasting, flaccid muscles.
+      patient-thread:
+        title: A motorbike accident
+        body: |
+          A 22-year-old injures his neck in a two-wheeler accident and cannot move his legs. He is kept immobilised to prevent further cord damage. Later, the pharmacy team supports bladder care, pressure-sore prevention, and drugs for muscle spasm (**baclofen**, which acts at spinal GABA-B receptors).
+
+          A helmet would have reduced the risk: injury prevention is part of public health practice.
+      lab-value-link:
+        title: Grading reflexes
+        body: |
+          Reflexes are graded 0 (absent) to 4+ (very brisk with clonus); 2+ is normal.
+
+          In BP208P you test the **knee jerk** (L3–L4), **ankle jerk** (S1), **biceps** (C5–C6) and **plantar reflex**. Record the side, the grade and whether both sides are equal: asymmetry matters more than the absolute grade.
+    build:
+      title: Reflex record
+      brief: Test and record four reflexes on a classmate with grades, draw the reflex arc for one, and state what an absent or brisk result would suggest.
+    misconceptions:
+      - Reflexes are controlled by the brain
+      - Brisk reflexes mean healthy nerves
+    evidence:
+      lab: [BP208P-9]
+      look_for: [draws reflex arc, separates UMN and LMN signs]
+
+  - title: Pathophysiology of epilepsy, Parkinson's disease and Alzheimer's disease
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Normal balance in the brain
+        body: |
+          Normal brain activity depends on a balance between **excitation** (glutamate) and **inhibition** (GABA), on **dopamine** in the basal ganglia for smooth movement, and on **acetylcholine** in the cortex and hippocampus for memory.
+
+          Each of these three diseases is a failure of one of these systems.
+      break-point:
+        title: Three failures
+        body: |
+          - **Epilepsy**: recurrent unprovoked seizures from groups of neurons firing excessively and in sync. Too much excitation or too little inhibition. Causes: genetic, brain injury, infection (neurocysticercosis is common in India), stroke, tumour.
+          - **Parkinson's disease**: loss of dopamine neurons in the **substantia nigra** → tremor at rest, rigidity, slowness (bradykinesia), postural instability.
+          - **Alzheimer's disease**: **amyloid-β plaques** and **tau tangles** → neuron loss, especially cholinergic neurons → progressive memory loss and dementia.
+      patient-thread:
+        title: Three patients, three systems
+        body: |
+          - A 17-year-old has a seizure in class. He is started on **levetiracetam**. The pharmacist stresses never stopping suddenly and avoiding sleep loss and alcohol.
+          - A 68-year-old retired weaver has a slow shuffling walk and resting tremor. He takes **levodopa-carbidopa** to replace dopamine.
+          - A 75-year-old woman forgets her grandchildren's names. **Donepezil** (an acetylcholinesterase inhibitor) may modestly slow decline.
+      lab-value-link:
+        title: How each is diagnosed
+        body: |
+          - **Epilepsy**: history from witnesses, **EEG**, MRI; drug levels for phenytoin, valproate, carbamazepine (therapeutic drug monitoring).
+          - **Parkinson's**: mainly clinical; response to levodopa supports it.
+          - **Alzheimer's**: memory tests (for example the Mini-Mental State Examination), MRI showing shrinkage; exclude B12 deficiency and hypothyroidism, which are treatable causes of memory loss.
+    build:
+      title: Neurotransmitter disease table
+      brief: Make a table for epilepsy, Parkinson's and Alzheimer's showing the neurotransmitter system affected, key signs, one diagnostic step and one drug class that restores balance.
+    misconceptions:
+      - Epilepsy is a mental illness
+      - Parkinson's disease only causes tremor
+      - Memory loss in old age is always Alzheimer's disease
+    evidence:
+      lab: [BP208P-14]
+      look_for: [links each disease to its transmitter system, names treatable mimics]
+
+  - title: Pathophysiology of stroke, migraine and meningitis
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: Blood supply and protection
+        body: |
+          The brain uses about 20% of the body's oxygen and has no energy store: a few minutes without blood flow kills neurons. Blood arrives through the carotid and vertebral arteries, joined at the **circle of Willis**.
+
+          The meninges and blood-brain barrier normally keep infections out. Pain-sensitive structures are the meninges and blood vessels, not the brain tissue itself.
+      break-point:
+        title: Three emergencies of the head
+        body: |
+          - **Stroke**: **ischaemic** (about 85%; a clot blocks an artery) or **haemorrhagic** (a vessel bursts, often from high BP). Sudden weakness on one side, facial droop, speech difficulty.
+          - **Migraine**: recurrent throbbing headache, often one-sided, with nausea, light sensitivity, sometimes an aura. Activation of the trigeminovascular system releases **CGRP**, dilating and inflaming meningeal vessels.
+          - **Meningitis**: bacterial (pneumococcus, meningococcus, *Haemophilus influenzae* type b), viral or tuberculous. Fever, headache, neck stiffness, light sensitivity; bacterial meningitis can kill within hours.
+      patient-thread:
+        title: Selvam's father
+        body: |
+          Selvam's father, 78, with untreated high BP, suddenly cannot lift his right arm and his speech is slurred. The family remembers **BE-FAST** (Balance, Eyes, Face, Arm, Speech, Time) and brings him to hospital within 2 hours. A CT scan shows no bleeding, so he receives a clot-dissolving drug (thrombolysis), which works best within about 4.5 hours.
+
+          Afterwards the pharmacist explains long-term BP control, an antiplatelet and a statin to prevent another stroke.
+      lab-value-link:
+        title: Tests that guide treatment
+        body: |
+          - **CT head** before any thrombolysis: bleeding must be excluded.
+          - **Blood glucose**: low glucose can mimic a stroke.
+          - **CSF in bacterial meningitis**: cloudy, high neutrophils, high protein, low glucose; Gram stain and culture.
+          - Migraine: diagnosis is clinical; scans are for warning signs (sudden worst headache, fever, neurological signs).
+    build:
+      title: BE-FAST awareness card
+      brief: Design a bilingual (Tamil and English) BE-FAST card for a pharmacy counter that explains stroke signs, why time matters, and what to do.
+    misconceptions:
+      - Stroke only happens to the elderly
+      - Migraine is just a bad headache
+      - Meningitis can wait for a morning appointment
+    evidence:
+      look_for: [separates ischaemic from haemorrhagic, explains time window, recognises meningitis signs]
+
+  - title: Pathophysiology of depression and schizophrenia
+    type: [T2, T8]
+    learn:
+      normal-flow-map:
+        title: Mood and perception circuits
+        body: |
+          Mood, motivation and perception depend on circuits linking the prefrontal cortex, limbic system and basal ganglia, tuned by **serotonin**, **noradrenaline** and **dopamine**, and shaped by stress hormones, sleep and life events.
+
+          These illnesses arise from an interplay of genes, brain chemistry and circuit changes, and life stress: no single cause explains them.
+      break-point:
+        title: Two illnesses
+        body: |
+          - **Depression**: persistent low mood or loss of interest for at least two weeks, with sleep and appetite change, low energy, guilt, poor concentration and sometimes thoughts of death. The **monoamine hypothesis** (low serotonin and noradrenaline) is a starting point; current views add stress hormones, inflammation and reduced neuroplasticity.
+          - **Schizophrenia**: **positive symptoms** (hallucinations, delusions, disorganised thinking) linked to excess **dopamine** activity in mesolimbic pathways; **negative symptoms** (withdrawal, flat emotion) and cognitive problems linked to reduced prefrontal activity.
+      patient-thread:
+        title: A quiet classmate
+        body: |
+          A second-year student has stopped attending classes, sleeps badly and says he feels nothing is worth doing. A friend encourages him to see the college counsellor, who refers him to a psychiatrist. He is started on an **SSRI** (sertraline).
+
+          The pharmacist explains that benefit usually takes 2–4 weeks, early side effects (nausea, restlessness) often settle, and stopping suddenly should be avoided. Tele-MANAS (14416) is India's free mental health helpline.
+      lab-value-link:
+        title: How illness is assessed
+        body: |
+          There is no blood test for depression or schizophrenia. Diagnosis uses clinical interviews and rating scales such as **PHQ-9** for depression (scores 0–27; 10 or more suggests moderate depression).
+
+          Blood tests are used to **exclude** other causes (thyroid function, B12, anaemia) and to **monitor** drugs: weight, glucose and lipids for antipsychotics; sodium for SSRIs in older adults; lithium levels.
+    build:
+      title: Stigma-free explainer
+      brief: Write a short explainer for students on what depression is, why it is an illness with biological and life factors, and where to get help in the college and through Tele-MANAS.
+    misconceptions:
+      - Depression is a sign of weakness
+      - Schizophrenia means a split personality
+      - Antidepressants work from the first dose
+    evidence:
+      look_for: [explains biological and life factors, separates positive and negative symptoms, uses respectful language]
+
+- n: 2
+  title: Gastrointestinal system
+  hours: 12
+  topics:
+  - title: Anatomy of the GI tract and the stomach - acid secretion and its regulation
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: The stomach's acid factory
+        body: |
+          The GI tract: mouth → pharynx → oesophagus → **stomach** → small intestine → large intestine → rectum → anus. Its wall has four layers: mucosa, submucosa, muscularis and serosa.
+
+          **Parietal cells** in the stomach secrete **HCl** through the **H⁺/K⁺-ATPase** (proton pump) and **intrinsic factor**. **Chief cells** secrete **pepsinogen**, which acid converts to **pepsin** to start protein digestion. **Mucous cells** protect the lining with mucus and bicarbonate.
+
+          Acid secretion is driven by three signals: **acetylcholine** (vagus nerve, parasympathetic), **gastrin** (G cells) and **histamine** (H₂ receptors). Phases: **cephalic** (sight and smell of food), **gastric** (food stretches the stomach) and **intestinal**.
+      break-point:
+        title: Too much acid, too little defence
+        body: |
+          Damage happens when acid and pepsin overcome the mucosal defence (mucus, bicarbonate, blood flow, **prostaglandins**). NSAIDs reduce prostaglandins; *H. pylori* damages the lining; smoking reduces blood flow and bicarbonate.
+
+          Reflux of acid into the oesophagus (GERD) causes heartburn.
+      patient-thread:
+        title: Selvam's heartburn
+        body: |
+          Selvam takes aspirin daily after his heart attack and eats late at night after long driving shifts. He gets burning pain behind the breastbone.
+
+          He is given a **proton pump inhibitor** (pantoprazole) before breakfast, because PPIs block pumps that are activated by a meal. The pharmacist also advises an early dinner and avoiding lying down right after eating.
+      lab-value-link:
+        title: Tests of the stomach
+        body: |
+          - **Gastric pH** in fasting stomach: about 1.5–3.5.
+          - **H. pylori**: urea breath test, stool antigen test, or biopsy urease test.
+          - **Upper GI endoscopy**: looks directly at ulcers and inflammation.
+          - **Serum gastrin**: very high in gastrinoma (Zollinger-Ellison syndrome).
+    build:
+      title: Acid control diagram
+      brief: Draw a parietal cell with its three receptors and the proton pump, and mark where PPIs, H2 blockers, antacids and anticholinergics each act.
+    misconceptions:
+      - Stomach acid is harmful and should be stopped completely
+      - Antacids and PPIs work the same way
+    evidence:
+      lab: [BP208P-3]
+      look_for: [names three stimuli, explains PPI timing]
+
+  - title: Intestines, accessory glands, motility, digestion and absorption
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: The long road
+        body: |
+          - **Salivary glands** (parotid, submandibular, sublingual): amylase and lubrication.
+          - **Small intestine** (duodenum, jejunum, ileum; about 6 m): most digestion and absorption; villi and microvilli give a huge surface. Bile and pancreatic juice enter the duodenum.
+          - **Pancreas**: exocrine juice (bicarbonate, amylase, lipase, trypsinogen); endocrine islets (insulin, glucagon).
+          - **Liver**: bile, protein synthesis, glucose storage, drug metabolism, detoxification. **Gallbladder** stores bile.
+          - **Large intestine**: absorbs water and electrolytes; bacteria make vitamin K.
+
+          **Motility**: peristalsis moves food forward; segmentation mixes it. The enteric nervous system coordinates this; parasympathetic activity increases it.
+      break-point:
+        title: When transit goes wrong
+        body: |
+          - **Diarrhoea**: too fast transit or secretion (cholera toxin opens chloride channels → watery diarrhoea).
+          - **Constipation**: slow transit (low fibre, opioids, anticholinergics, hypothyroidism).
+          - **Malabsorption**: coeliac disease, pancreatic insufficiency, short bowel.
+          - **Acute pancreatitis**: gallstones and alcohol; enzymes digest the pancreas itself.
+      patient-thread:
+        title: Ravi's diarrhoea
+        body: |
+          Ravi, 8, has watery diarrhoea after a school picnic. His mother asks for an antidiarrhoeal tablet. The pharmacist instead gives **ORS** and **zinc** for 14 days and explains why.
+
+          Glucose and sodium are absorbed together in the small intestine, pulling water with them, even during most diarrhoeas. Antimotility drugs like loperamide are not advised for young children.
+      lab-value-link:
+        title: Signs of dehydration and absorption
+        body: |
+          - **Dehydration**: rising urea and creatinine, high sodium or low potassium.
+          - **Stool tests**: fat (malabsorption), occult blood, culture.
+          - **Serum amylase/lipase**: more than 3× normal supports acute pancreatitis.
+          - **Liver tests**: ALT, ALP, bilirubin, albumin.
+
+          In BP208P, study the GI system on models and name each part's main job.
+    build:
+      title: Digestion relay chart
+      brief: Make a chart following a meal of idli, sambar and curd from mouth to rectum, showing which organ adds which secretion and where each nutrient is absorbed.
+    misconceptions:
+      - Most digestion happens in the stomach
+      - Antidiarrhoeal tablets are first-line for children
+    evidence:
+      lab: [BP208P-3]
+      look_for: [maps secretions to organs, explains ORS mechanism]
+
+  - title: Pathophysiology of peptic ulcer and inflammatory bowel disease
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: Defence of the lining
+        body: |
+          The GI lining renews itself every few days and is protected by mucus, bicarbonate, tight junctions, prostaglandins, good blood flow and a balanced immune response to gut bacteria.
+
+          Ulcers and IBD are failures of this defence: one from acid attack, the other from misdirected immune attack.
+      break-point:
+        title: Two different diseases
+        body: |
+          - **Peptic ulcer** (stomach or duodenum): mainly from **H. pylori** infection or **NSAIDs**. Burning upper abdominal pain; duodenal ulcer pain often eases with food. Complications: bleeding (black stools), perforation.
+          - **Inflammatory bowel disease**: chronic immune inflammation.
+            - **Crohn's disease**: any part of the GI tract, full-thickness, "skip" lesions; pain, diarrhoea, weight loss, fistulas.
+            - **Ulcerative colitis**: colon only, mucosa, continuous from the rectum; bloody diarrhoea.
+      patient-thread:
+        title: A painter's ulcer
+        body: |
+          A 45-year-old painter takes diclofenac daily for back pain, bought without a prescription. He passes black stools and feels faint. Endoscopy shows a bleeding gastric ulcer.
+
+          After treatment, the pharmacist explains why daily NSAIDs harm the stomach, suggests paracetamol and physiotherapy for his back, and checks that he finishes the full course of *H. pylori* eradication if the test is positive.
+      lab-value-link:
+        title: Clues in the results
+        body: |
+          - **Haemoglobin** falls with bleeding; **urea** rises disproportionately after an upper GI bleed (digested blood protein).
+          - **H. pylori** tests before and after treatment.
+          - **IBD**: raised CRP and ESR, low albumin, anaemia, **faecal calprotectin** (high in gut inflammation, normal in irritable bowel syndrome).
+    build:
+      title: Ulcer vs IBD comparison
+      brief: Make a comparison table of peptic ulcer, Crohn's disease and ulcerative colitis covering cause, site, key symptoms, tests and one drug class for each.
+    misconceptions:
+      - Ulcers are mainly caused by spicy food and stress
+      - Crohn's disease and ulcerative colitis are the same illness
+    evidence:
+      lab: [BP208P-14]
+      look_for: [names H. pylori and NSAIDs, separates Crohn's and UC by site and depth]
+
+  - title: Pathophysiology of jaundice, hepatitis, fatty liver disease and typhoid
+    type: [T2, T8]
+    learn:
+      normal-flow-map:
+        title: The liver at work
+        body: |
+          The liver processes everything absorbed from the gut (portal vein): stores glucose, makes albumin and clotting factors, conjugates bilirubin, makes bile, metabolises drugs and alcohol.
+
+          It has a large reserve: signs of liver failure (jaundice, bleeding, confusion, fluid in the abdomen) appear only after major damage.
+      break-point:
+        title: Ways the liver is harmed
+        body: |
+          - **Jaundice**: yellow skin and eyes from raised bilirubin (pre-hepatic, hepatic or obstructive).
+          - **Hepatitis**: viral (A and E spread by contaminated food and water; B and C by blood and body fluids), alcohol, drugs (paracetamol overdose, anti-TB drugs).
+          - **Fatty liver**: **alcoholic** or **non-alcoholic / metabolic** (linked to obesity and diabetes); can progress to inflammation, fibrosis and cirrhosis.
+          - **Typhoid**: *Salmonella* Typhi from contaminated food or water; stepwise rising fever, abdominal pain, sometimes enlarged liver and spleen; can perforate the intestine.
+      patient-thread:
+        title: Jaundice on anti-TB treatment
+        body: |
+          A 30-year-old on isoniazid, rifampicin and pyrazinamide for tuberculosis develops nausea and yellow eyes in week three. Her ALT is 8 times the upper limit.
+
+          The pharmacist recognises **drug-induced liver injury**, advises her to stop and see the doctor immediately; the drugs are stopped and later reintroduced one by one under monitoring. Asking about jaundice at every refill catches this early.
+      lab-value-link:
+        title: Reading the tests
+        body: |
+          - **Hepatitis**: very high ALT/AST; HBsAg (hepatitis B), anti-HCV, IgM anti-HAV/HEV.
+          - **Fatty liver**: mild ALT rise, ultrasound shows bright liver.
+          - **Typhoid**: **blood culture** in the first week is the best test; the **Widal test** is often misleading in endemic areas.
+          - **Liver failure**: low albumin, prolonged INR, high bilirubin.
+    build:
+      title: Liver safety checklist
+      brief: Write a pharmacy counselling checklist for a patient starting anti-TB drugs listing warning signs of liver injury, what to do, and which other medicines and alcohol to avoid.
+    misconceptions:
+      - All hepatitis spreads through food and water
+      - Fatty liver only affects people who drink alcohol
+      - A positive Widal test confirms typhoid
+    evidence:
+      lab: [BP208P-14]
+      look_for: [matches hepatitis type to spread, recognises drug-induced liver injury]
+
+- n: 3
+  title: Respiratory system and urinary system
+  hours: 12
+  topics:
+  - title: Respiratory system anatomy, mechanism and regulation of breathing
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: Air in, air out
+        body: |
+          Airway: nose → pharynx → larynx → trachea → bronchi → bronchioles → **alveoli** (about 300 million, thin walls next to capillaries). The **lungs** sit in pleural sacs; the right lung has three lobes, the left two.
+
+          **Inspiration** is active: the **diaphragm** contracts and flattens, external intercostals lift the ribs, chest volume rises, pressure falls, air flows in. **Expiration** at rest is passive elastic recoil.
+
+          **Regulation**: the medulla and pons set the rhythm. **Central chemoreceptors** respond mainly to rising CO₂ (via CSF pH); **peripheral chemoreceptors** (carotid and aortic bodies) respond to low O₂ and low pH.
+      break-point:
+        title: When breathing fails
+        body: |
+          - **Opioid** and **sedative overdose** depress the medullary centre → slow, shallow breathing.
+          - **Chest wall or muscle weakness** (myasthenia, Guillain-Barré) → poor ventilation.
+          - **Pneumothorax**: air in the pleural space collapses the lung.
+          - In severe chronic CO₂ retention, the drive may rely more on low O₂, so oxygen is given in controlled amounts.
+      patient-thread:
+        title: A post-operative patient on morphine
+        body: |
+          After surgery, a 60-year-old receives morphine for pain. The nurse notices his breathing rate has dropped to 8 per minute and he is hard to wake. Morphine has depressed the respiratory centre.
+
+          **Naloxone** reverses it. The pharmacy ensures naloxone is available wherever opioids are given, and that pain and breathing are both monitored.
+      lab-value-link:
+        title: Measuring breathing
+        body: |
+          - **Respiratory rate**: 12–20 per minute in adults.
+          - **SpO₂** (pulse oximetry): 95–100% normal.
+          - **Arterial blood gas**: PaO₂ 80–100 mmHg; PaCO₂ 35–45 mmHg; pH 7.35–7.45. A rising PaCO₂ means poor ventilation.
+
+          In BP208P, study the respiratory system on models and trace the path of one breath.
+    build:
+      title: One breath animation storyboard
+      brief: Make a six-frame storyboard of one breath showing muscles, pressure changes and air flow, and add a frame showing what an opioid overdose changes.
+    misconceptions:
+      - Expiration at rest requires muscle effort
+      - Low oxygen is the main normal drive to breathe
+    evidence:
+      lab: [BP208P-2]
+      look_for: [explains pressure-volume link, names chemoreceptor drives]
+
+  - title: Lung volumes, gas transport, artificial respiration and resuscitation
+    type: [T2, T5]
+    learn:
+      normal-flow-map:
+        title: How much air, and how gases travel
+        body: |
+          | Volume or capacity | Typical adult value |
+          |---|---|
+          | Tidal volume (TV) | about 500 mL |
+          | Inspiratory reserve volume | about 3000 mL |
+          | Expiratory reserve volume | about 1100 mL |
+          | Residual volume | about 1200 mL |
+          | **Vital capacity** = TV + IRV + ERV | about 4.6 L |
+          | Total lung capacity | about 5.8 L |
+
+          **Oxygen** travels mostly bound to **haemoglobin** (about 98.5%); the oxygen-haemoglobin curve is S-shaped and shifts right (releasing more O₂) with heat, acid, CO₂ and 2,3-BPG. **CO₂** travels as **bicarbonate** (about 70%), bound to proteins (about 23%) and dissolved (about 7%).
+      break-point:
+        title: When exchange fails
+        body: |
+          - **Carbon monoxide** binds haemoglobin about 200 times more tightly than oxygen.
+          - **Anaemia**: normal SpO₂ but less total oxygen carried.
+          - **Cardiac arrest**: circulation stops; brain damage begins within 4–6 minutes.
+
+          **CPR** keeps blood moving: push hard and fast in the centre of the chest (about 5–6 cm deep, 100–120 per minute), 30 compressions to 2 rescue breaths, and use an **AED** as soon as available.
+      patient-thread:
+        title: Collapse at the bus stand
+        body: |
+          A man collapses at the Madurai bus stand. He does not respond and is not breathing normally. A pharmacy student who trained in BP208P calls 108, starts chest compressions at once, and keeps going until the ambulance arrives with a defibrillator.
+
+          High-quality compressions, started without delay, are the step that most improves survival.
+      lab-value-link:
+        title: Measuring lung function
+        body: |
+          **Spirometry** measures **FEV₁** (air blown out in the first second) and **FVC** (total forced vital capacity).
+
+          - FEV₁/FVC below 0.7: **obstructive** pattern (asthma, COPD).
+          - FVC reduced with normal ratio: **restrictive** pattern (lung fibrosis, chest wall disease).
+
+          In BP208P you measure tidal volume and vital capacity: compare yours with predicted values for age, sex and height.
+    build:
+      title: Spirometry and CPR record
+      brief: Record your tidal volume and vital capacity, compare them with predicted values, and write a step-by-step adult CPR checklist you practised on the manikin.
+    misconceptions:
+      - Most oxygen travels dissolved in plasma
+      - A normal SpO2 means enough oxygen reaches the tissues
+      - CPR should wait until a doctor arrives
+    evidence:
+      lab: [BP208P-11, BP208P-15]
+      look_for: [calculates vital capacity, interprets FEV1/FVC, performs CPR sequence]
+
+  - title: Pathophysiology of asthma, COPD and tuberculosis
+    type: [T2, T8]
+    learn:
+      normal-flow-map:
+        title: Open airways, clean lungs
+        body: |
+          Healthy airways stay open because their smooth muscle is relaxed and the lining is not inflamed. Cilia and mucus sweep particles out; alveolar macrophages kill inhaled microbes.
+      break-point:
+        title: Three common lung diseases
+        body: |
+          - **Asthma**: chronic airway **inflammation** with **reversible** narrowing; triggers (dust mites, pollen, smoke, cold air, exercise, infections) cause wheeze, cough and breathlessness, often at night.
+          - **COPD**: **largely irreversible** narrowing and alveolar damage (emphysema) from tobacco smoke and, very commonly in India, **biomass smoke** from wood or dung cooking fires.
+          - **Tuberculosis**: *Mycobacterium tuberculosis* spreads through the air; it can lie latent or cause active disease with cough over two weeks, fever, night sweats and weight loss. Risk rises with HIV, diabetes, malnutrition and smoking.
+      patient-thread:
+        title: Two people, two inhalers
+        body: |
+          A 14-year-old with asthma uses her **salbutamol** reliever many times a week. The pharmacist explains that she also needs a **preventer** (inhaled corticosteroid) and checks her inhaler technique, which is a frequent reason for poor control.
+
+          A 64-year-old woman who cooked over a wood stove for 40 years has COPD. She learns to use a long-acting bronchodilator and is advised to get influenza and pneumococcal vaccines.
+      lab-value-link:
+        title: Tests
+        body: |
+          - **Asthma**: FEV₁ improves by 12% or more (and 200 mL) after a bronchodilator; peak flow varies through the day.
+          - **COPD**: post-bronchodilator FEV₁/FVC below 0.7.
+          - **Tuberculosis**: sputum **NAAT (CBNAAT/TrueNat)** detects TB and rifampicin resistance; chest X-ray; free treatment and **Ni-kshay** support under India's National TB Elimination Programme.
+    build:
+      title: Inhaler technique guide
+      brief: Write a step-by-step illustrated guide for using a metered-dose inhaler with a spacer, with the three most common mistakes and how to fix them.
+    misconceptions:
+      - Asthma and COPD are the same disease
+      - TB only affects poor people and cannot be cured
+      - Using the reliever often means asthma is well controlled
+    evidence:
+      lab: [BP208P-14]
+      look_for: [separates reversible and irreversible obstruction, knows TB test and programme]
+
+  - title: Kidney and nephron, urine formation and micturition
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: Filtering 180 litres a day
+        body: |
+          Each kidney has about **1 million nephrons**. A nephron: **glomerulus** in **Bowman's capsule** → proximal tubule → **loop of Henle** → distal tubule → collecting duct.
+
+          Urine formation:
+
+          1. **Filtration**: about **125 mL/min (180 L/day)** of protein-free plasma filtered at the glomerulus (GFR).
+          2. **Reabsorption**: about 99% returned; the proximal tubule takes back all glucose (up to a limit), amino acids and most Na⁺ and water.
+          3. **Secretion**: H⁺, K⁺ and many drugs (penicillin, methotrexate) added in the tubules.
+
+          About **1–2 L of urine per day**. **ADH** makes the collecting duct permeable to water. **Micturition**: bladder stretch → spinal reflex, controlled by the brain; parasympathetic nerves contract the bladder.
+      break-point:
+        title: Where each step can fail
+        body: |
+          - **Low blood flow** (dehydration, shock, heart failure) → low GFR.
+          - **Glucose above about 180 mg/dL** exceeds tubular capacity → glucose in urine (diabetes).
+          - **No ADH** (diabetes insipidus) → litres of dilute urine.
+          - **Blocked outflow** (enlarged prostate, stones) → back-pressure damage; anticholinergic drugs can cause urinary retention in older men.
+      patient-thread:
+        title: Kamala's kidney check
+        body: |
+          Kamala, 62, is prescribed a new medicine that is cleared by the kidneys. Her creatinine is 1.1 mg/dL, which looks "normal", but her calculated eGFR is 52 mL/min/1.73 m², because she is older and has less muscle.
+
+          The pharmacist uses her eGFR to check whether the dose needs reducing. Many drugs (metformin, some antibiotics, DOACs) need dose changes as kidney function falls.
+      lab-value-link:
+        title: Urine and kidney tests
+        body: |
+          - **Urine routine**: colour, specific gravity (1.005–1.030), protein, glucose, ketones, blood, pus cells.
+          - **eGFR**: 90 or above normal; below 60 for over three months indicates chronic kidney disease.
+          - **Urine albumin-creatinine ratio**: above 30 mg/g shows early kidney damage (diabetes, hypertension).
+    build:
+      title: Nephron flow map with drugs
+      brief: Draw a nephron, mark filtration, reabsorption and secretion sites, and add where ADH, aldosterone, loop diuretics and thiazides act.
+    misconceptions:
+      - The kidneys filter only a few litres of blood a day
+      - Normal creatinine always means normal kidney function
+    evidence:
+      look_for: [orders three processes, explains eGFR-based dosing]
+
+  - title: Kidneys in acid-base balance and the renin-angiotensin-aldosterone system
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Holding pH and pressure steady
+        body: |
+          **Acid-base**: blood pH stays at 7.35–7.45. Lungs remove CO₂ in minutes; kidneys act over hours to days by **reabsorbing bicarbonate**, **secreting H⁺** and making ammonia (NH₄⁺) to carry acid out.
+
+          **RAAS**: when kidney blood flow or sodium falls, **juxtaglomerular cells** release **renin** → angiotensinogen → **angiotensin I** → (**ACE**, mainly in the lungs) → **angiotensin II**. Angiotensin II constricts blood vessels, releases **aldosterone** (Na⁺ and water kept, K⁺ lost) and ADH, and triggers thirst. Blood pressure and volume rise.
+      break-point:
+        title: Imbalances
+        body: |
+          - **Metabolic acidosis**: kidney failure, DKA, lactic acidosis, diarrhoea (bicarbonate loss) → deep rapid breathing.
+          - **Metabolic alkalosis**: repeated vomiting, diuretics.
+          - **Overactive RAAS**: hypertension and heart failure (salt and water retention, vessel constriction, heart remodelling).
+      patient-thread:
+        title: Selvam's ACE inhibitor
+        body: |
+          Selvam is started on **ramipril**, an ACE inhibitor, for his blood pressure and heart. Less angiotensin II means relaxed vessels and less aldosterone.
+
+          The pharmacist explains possible dry cough (from bradykinin build-up), checks that his **potassium and creatinine** are tested in 1–2 weeks, and warns against potassium supplements, salt substitutes containing potassium, and NSAIDs.
+      lab-value-link:
+        title: Reading acid-base and electrolytes
+        body: |
+          | Test | Normal |
+          |---|---|
+          | pH | 7.35–7.45 |
+          | PaCO₂ | 35–45 mmHg |
+          | HCO₃⁻ | 22–26 mmol/L |
+          | Potassium | 3.5–5.0 mmol/L |
+          | Sodium | 135–145 mmol/L |
+
+          Low pH with low HCO₃⁻ = metabolic acidosis; low pH with high PaCO₂ = respiratory acidosis.
+    build:
+      title: RAAS drug map
+      brief: Draw the RAAS cascade and mark where ACE inhibitors, ARBs, spironolactone and aliskiren act, with one monitoring point for each.
+    misconceptions:
+      - ACE is made in the kidney
+      - The lungs alone control blood pH
+    evidence:
+      look_for: [traces RAAS steps, classifies acid-base disorder]
+
+  - title: Pathophysiology of acute and chronic renal failure and urinary tract infections
+    type: [T2, T8]
+    learn:
+      normal-flow-map:
+        title: Healthy kidneys and a clean tract
+        body: |
+          Healthy kidneys remove waste (urea, creatinine), balance water, salts and acid, make **erythropoietin** (red cells) and **active vitamin D** (calcitriol), and activate renin. The urinary tract is kept sterile by urine flow, acidity and the urethral barrier.
+      break-point:
+        title: Failure and infection
+        body: |
+          - **Acute kidney injury (AKI)**: sudden fall in function over hours to days. **Pre-renal** (dehydration, shock), **intrinsic** (toxins such as aminoglycosides, contrast, NSAIDs, snakebite), **post-renal** (obstruction). Often reversible.
+          - **Chronic kidney disease (CKD)**: loss of function over months to years, mainly from **diabetes** and **hypertension**. Consequences: anaemia, bone disease, high potassium, acidosis, fluid overload.
+          - **UTI**: mostly *E. coli* rising from the urethra; commoner in women. Cystitis (burning, frequency) or pyelonephritis (fever, flank pain).
+      patient-thread:
+        title: The "triple whammy"
+        body: |
+          An older woman on an ACE inhibitor and a diuretic buys an NSAID for knee pain and becomes dehydrated in the summer heat. Her creatinine doubles in a week: AKI.
+
+          Each drug reduces kidney blood flow or pressure in a different way. Pharmacists watch for this combination of ACE inhibitor or ARB, diuretic and NSAID at the counter.
+      lab-value-link:
+        title: Staging and tests
+        body: |
+          - **AKI**: creatinine up by 0.3 mg/dL or more within 48 hours, or to 1.5 times baseline within 7 days, or urine below 0.5 mL/kg/h for 6 hours.
+          - **CKD stages** by eGFR: G1 ≥ 90, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29, G5 < 15 (kidney failure).
+          - **UTI**: urine dipstick (nitrite, leucocyte esterase), urine culture with more than 10⁵ colony-forming units/mL.
+    build:
+      title: Kidney-safe medicines list
+      brief: Make a pharmacy reference list of ten common medicines that need dose change or avoidance in CKD, with the eGFR level at which to act and the reason.
+    misconceptions:
+      - Kidney failure always causes low urine output
+      - Cranberry juice cures urinary tract infections
+    evidence:
+      look_for: [classifies AKI cause, stages CKD by eGFR, recognises triple whammy]
+
+- n: 4
+  title: Endocrine system
+  hours: 10
+  topics:
+  - title: Hormones and their actions, pituitary, pineal and thymus
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Chemical messengers
+        body: |
+          **Hormones** travel in blood to target cells with receptors.
+
+          - **Peptide and amine hormones** (insulin, adrenaline, TSH): water-soluble; bind **cell-surface receptors**; act fast through second messengers (cAMP, Ca²⁺).
+          - **Steroid and thyroid hormones**: fat-soluble; cross membranes; bind **intracellular receptors** and change gene transcription; act over hours to days.
+
+          **Hypothalamus → pituitary**: releasing hormones control the **anterior pituitary** (GH, TSH, ACTH, FSH, LH, prolactin). The **posterior pituitary** releases **ADH** and **oxytocin** made in the hypothalamus. Most axes use **negative feedback**.
+
+          **Pineal gland**: melatonin at night (sleep timing). **Thymus**: T-cell maturation; large in children, shrinks with age.
+      break-point:
+        title: Too much or too little
+        body: |
+          - **GH excess**: gigantism in children, acromegaly in adults; **GH deficiency**: short stature.
+          - **Prolactinoma**: milk discharge, irregular periods; some antipsychotics raise prolactin.
+          - **ADH deficiency**: diabetes insipidus.
+          - **Long-term steroid tablets** suppress the hypothalamic-pituitary-adrenal axis: stopping them suddenly can cause adrenal crisis.
+      patient-thread:
+        title: Stopping prednisolone
+        body: |
+          A 40-year-old man has taken prednisolone 20 mg daily for three months for a skin disease. He feels better and wants to stop at once.
+
+          The pharmacist explains that his own adrenal glands have been "switched off" by negative feedback and need time to restart, so the dose must be **tapered** over weeks as the doctor directs. Stopping suddenly could cause weakness, low BP and collapse.
+      lab-value-link:
+        title: Testing hormone axes
+        body: |
+          Measure the hormone **and** its controller together: TSH with free T4; ACTH with cortisol; LH/FSH with testosterone or oestradiol.
+
+          A high controlling hormone with a low target hormone means the gland has failed; both low suggests the pituitary or hypothalamus is the problem. Morning cortisol is taken at about 8 a.m. because levels vary through the day.
+    build:
+      title: Feedback loop diagram
+      brief: Draw the hypothalamic-pituitary-adrenal axis with negative feedback arrows, then show how long-term prednisolone changes each level and why tapering is needed.
+    misconceptions:
+      - All hormones act through cell-surface receptors
+      - Steroid tablets can always be stopped suddenly
+    evidence:
+      look_for: [classifies hormone by receptor, explains negative feedback]
+
+  - title: Thyroid and parathyroid glands - hypothyroidism, hyperthyroidism and goitre
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Metabolic rate and calcium
+        body: |
+          The **thyroid** uses dietary **iodine** to make **T4** (thyroxine) and **T3** (more active). TRH → TSH → T4/T3, with negative feedback. Thyroid hormones raise metabolic rate, heat production, heart rate, and are essential for brain development in babies. **Calcitonin** (C cells) lowers blood calcium slightly.
+
+          **Parathyroid glands** (four, behind the thyroid) make **PTH** when calcium falls: PTH releases calcium from bone, increases kidney reabsorption and activates vitamin D.
+      break-point:
+        title: Under- and overactivity
+        body: |
+          | | Hypothyroidism | Hyperthyroidism |
+          |---|---|---|
+          | Common causes | Hashimoto's thyroiditis, iodine deficiency | **Graves' disease** (antibodies stimulate TSH receptor), toxic nodules |
+          | Signs | Tiredness, weight gain, cold intolerance, constipation, dry skin, slow pulse | Weight loss, heat intolerance, tremor, fast pulse, anxiety, bulging eyes (Graves') |
+
+          **Goitre**: an enlarged thyroid; worldwide most often from **iodine deficiency** (prevented by iodised salt). **Congenital hypothyroidism** causes intellectual disability unless treated early, which is why newborns are screened.
+      patient-thread:
+        title: Taking levothyroxine correctly
+        body: |
+          A 35-year-old teacher is diagnosed with hypothyroidism and prescribed **levothyroxine**. The pharmacist explains: take it on an empty stomach with water, 30–60 minutes before breakfast; keep calcium and iron tablets at least 4 hours apart; recheck TSH after 6–8 weeks.
+
+          These small habits decide whether the same dose works or not.
+      lab-value-link:
+        title: Thyroid function tests
+        body: |
+          | Pattern | TSH | Free T4 |
+          |---|---|---|
+          | Normal | 0.4–4.0 mIU/L | 0.8–1.8 ng/dL |
+          | Primary hypothyroidism | High | Low |
+          | Primary hyperthyroidism | Low | High |
+          | Subclinical hypothyroidism | High | Normal |
+
+          Anti-TPO antibodies support Hashimoto's; TSH receptor antibodies support Graves'. **Serum calcium** 8.5–10.5 mg/dL; high with high PTH suggests hyperparathyroidism.
+    build:
+      title: Thyroid counselling card
+      brief: Make a patient card for levothyroxine with timing, interactions, monitoring and symptoms that mean the dose may be wrong.
+    misconceptions:
+      - A normal TSH means the thyroid is missing
+      - Levothyroxine can be taken with breakfast and calcium without any effect
+    evidence:
+      look_for: [reads TSH-T4 pattern, explains iodine and goitre, counsels timing]
+
+  - title: Adrenal glands, endocrine pancreas and the pathophysiology of diabetes
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Stress and fuel hormones
+        body: |
+          **Adrenal cortex**: **aldosterone** (salt and water), **cortisol** (raises glucose, anti-inflammatory, stress response), **androgens**. **Adrenal medulla**: **adrenaline** and noradrenaline (fight or flight).
+
+          **Endocrine pancreas** (islets of Langerhans): **beta cells** → **insulin** (lowers glucose; promotes storage); **alpha cells** → **glucagon** (raises glucose); **delta cells** → somatostatin.
+      break-point:
+        title: When the balance fails
+        body: |
+          - **Cushing's syndrome**: too much cortisol, most often from long-term steroid medicines → central obesity, moon face, thin skin, high glucose and BP, weak bones.
+          - **Addison's disease**: adrenal failure → weakness, low BP, dark skin, low sodium, high potassium.
+          - **Diabetes mellitus**: **type 1** (autoimmune beta-cell loss; insulin needed from diagnosis) and **type 2** (insulin resistance with failing beta cells). Complications: microvascular (eyes, kidneys, nerves) and macrovascular (heart attack, stroke, foot disease). Acute dangers: **hypoglycaemia**, DKA, hyperosmolar state.
+      patient-thread:
+        title: Selvam's hypo
+        body: |
+          Selvam's doctor adds a **sulfonylurea** to his metformin. One afternoon he skips lunch on a busy day and becomes sweaty, shaky and confused while driving.
+
+          This is **hypoglycaemia**. The pharmacist teaches the **rule of 15**: take 15 g of fast sugar (3 teaspoons of sugar in water or half a glass of juice), recheck in 15 minutes, then eat a meal. He should not drive until recovered, and should never skip meals on this drug.
+      lab-value-link:
+        title: Tests for these glands
+        body: |
+          - **Blood glucose** below 70 mg/dL = hypoglycaemia; HbA1c for long-term control.
+          - **Body mass index** = weight (kg) ÷ height (m)². For Asian Indians, 23–24.9 is overweight and 25 or more is obese.
+          - **Cortisol**: morning level, or dexamethasone suppression test for Cushing's.
+          - **Electrolytes**: low Na⁺ with high K⁺ suggests Addison's.
+
+          In BP208P you record BMI for yourself and classmates.
+    build:
+      title: Hypoglycaemia action plan
+      brief: Create a one-page hypoglycaemia action plan for a person with diabetes on insulin or a sulfonylurea, including signs, the rule of 15 and when to call for help.
+    misconceptions:
+      - Only people on insulin get hypoglycaemia
+      - Type 2 diabetes is mild diabetes
+    evidence:
+      lab: [BP208P-12, BP208P-14]
+      look_for: [names adrenal hormones and actions, applies rule of 15, uses Asian BMI cut-offs]
+
+  - title: Pathophysiology of polycystic ovary syndrome
+    type: [T2, T8]
+    learn:
+      normal-flow-map:
+        title: A normal ovarian cycle
+        body: |
+          Each month FSH recruits ovarian follicles; one becomes dominant and makes oestrogen; a surge of LH triggers **ovulation**; the remaining follicle becomes the corpus luteum and makes progesterone. Ovaries make small amounts of androgens, converted to oestrogen.
+
+          Insulin normally has little effect on the ovary, but high insulin levels increase ovarian androgen production.
+      break-point:
+        title: What changes in PCOS
+        body: |
+          **Polycystic ovary syndrome** affects about 1 in 10 women of reproductive age. Diagnosis (Rotterdam criteria) needs two of three:
+
+          1. **Irregular or absent ovulation** (irregular periods).
+          2. **Excess androgens** (acne, excess hair, scalp hair thinning, or high testosterone in blood).
+          3. **Polycystic ovaries** on ultrasound (many small follicles).
+
+          **Insulin resistance** is common and drives androgen production. Long-term risks: type 2 diabetes, dyslipidaemia, endometrial thickening, infertility.
+      patient-thread:
+        title: Lakshmi's irregular periods
+        body: |
+          Lakshmi, 19, now treated for anaemia, mentions her periods come only every two or three months and she has acne. Her doctor diagnoses PCOS.
+
+          First-line care is lifestyle: regular activity and balanced diet, as a 5–10% weight loss can restore cycles. She may be given **metformin** for insulin resistance or a combined oral contraceptive to regulate cycles and reduce acne. The pharmacist makes clear that PCOS is common and manageable.
+      lab-value-link:
+        title: Tests used
+        body: |
+          - **Total testosterone** (raised in many women with PCOS).
+          - **LH:FSH ratio** often raised (not required for diagnosis).
+          - **Fasting glucose / OGTT, lipid profile** to screen metabolic risk.
+          - **TSH and prolactin** to exclude other causes of irregular periods.
+          - **Pelvic ultrasound**.
+    build:
+      title: PCOS myth-buster
+      brief: Write a short myth-buster leaflet for college students on PCOS covering what it is, the three diagnostic features, lifestyle and medicine options, and when to see a doctor.
+    misconceptions:
+      - PCOS means having cysts that must be removed
+      - Women with PCOS can never become pregnant
+    evidence:
+      look_for: [states two-of-three criteria, links insulin resistance to androgens]
+
+- n: 5
+  title: Reproductive system and cancer
+  hours: 12
+  topics:
+  - title: Male and female reproductive systems, sex hormones and menstruation
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: Structure and hormonal control
+        body: |
+          **Male**: testes (sperm in seminiferous tubules; **testosterone** from **Leydig cells**), epididymis, vas deferens, seminal vesicles, prostate, urethra. FSH supports **Sertoli cells** (sperm production); LH stimulates testosterone.
+
+          **Female**: ovaries, fallopian tubes, uterus (endometrium), cervix, vagina; breasts.
+
+          **Menstrual cycle** (about 28 days):
+          - Days 1–5: **menstruation** (endometrium sheds).
+          - **Follicular phase**: FSH → follicle growth → rising oestrogen → endometrium thickens.
+          - About day 14: **LH surge** → ovulation.
+          - **Luteal phase**: corpus luteum → progesterone → endometrium ready for implantation. No pregnancy → corpus luteum fades → hormones fall → menstruation.
+      break-point:
+        title: Common disorders
+        body: |
+          - **Dysmenorrhoea**: painful periods from prostaglandins; NSAIDs help.
+          - **Menorrhagia**: heavy bleeding → iron-deficiency anaemia.
+          - **Amenorrhoea**: pregnancy, PCOS, thyroid disease, very low body weight, high prolactin.
+          - **Benign prostatic hyperplasia** in older men: weak stream, frequency.
+          - **Erectile dysfunction**: often vascular (diabetes, smoking).
+      patient-thread:
+        title: Lakshmi's anaemia, again
+        body: |
+          Lakshmi's iron deficiency is partly caused by **heavy periods** lasting 8 days. Each heavy cycle loses more iron than her diet replaces.
+
+          The pharmacist suggests she track her cycles and tell her doctor, because treating the heavy bleeding (with an NSAID, tranexamic acid or hormones as prescribed) is part of curing her anaemia, not just taking iron.
+      lab-value-link:
+        title: Hormone tests in the cycle
+        body: |
+          - **FSH and LH** on days 2–5 for ovarian reserve and PCOS.
+          - **Progesterone** about day 21 (7 days before an expected period) confirms ovulation.
+          - **Testosterone** for male hypogonadism (morning sample).
+          - **Semen analysis** for male fertility.
+          - **PSA** (prostate-specific antigen) in older men, interpreted with care.
+
+          In BP208P, study the reproductive organs on models.
+    build:
+      title: 28-day hormone chart
+      brief: Plot FSH, LH, oestrogen and progesterone across a 28-day cycle with the ovarian and uterine events marked, and show where a combined pill acts.
+    misconceptions:
+      - Ovulation happens during menstruation
+      - All period pain is normal and should be endured
+    evidence:
+      lab: [BP208P-4]
+      look_for: [orders cycle events with hormones, links heavy periods to anaemia]
+
+  - title: Gametogenesis, fertilisation, pregnancy and parturition
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: From two cells to birth
+        body: |
+          - **Spermatogenesis**: continuous from puberty in the seminiferous tubules; takes about 2–2.5 months; each primary spermatocyte → four sperm.
+          - **Oogenesis**: begins before birth; oocytes pause in meiosis I until puberty; usually one egg released per cycle; meiosis II completes only after fertilisation.
+          - **Fertilisation**: usually in the **ampulla of the fallopian tube**; the zygote divides and implants in the endometrium about 6–7 days later.
+          - **Pregnancy**: the embryo's **hCG** keeps the corpus luteum making progesterone until the **placenta** takes over; organs form in weeks 3–8 (most sensitive to drugs).
+          - **Parturition**: rising oestrogen and oxytocin receptors; **oxytocin** and prostaglandins drive contractions in a **positive feedback** loop.
+      break-point:
+        title: When things go wrong
+        body: |
+          - **Ectopic pregnancy**: implantation in the tube → pain and bleeding; an emergency.
+          - **Teratogens** in weeks 3–8: isotretinoin, valproate, warfarin, thalidomide, ACE inhibitors (later pregnancy).
+          - **Pre-eclampsia**: high BP and protein in urine after 20 weeks.
+          - **Postpartum haemorrhage**: treated with oxytocin.
+      patient-thread:
+        title: A pregnancy test at the counter
+        body: |
+          A 26-year-old who takes **isotretinoin** for acne buys a pregnancy test because her period is late. The pharmacist explains how to use it with first-morning urine, and that she must stop isotretinoin and see her doctor immediately if it is positive, because the drug can cause severe birth defects.
+
+          Women on isotretinoin should use effective contraception: family planning and medicine safety are linked.
+      lab-value-link:
+        title: hCG and family planning
+        body: |
+          - **Urine hCG** tests become positive about the time of the missed period; **serum β-hCG** roughly doubles every 48 hours in early normal pregnancy.
+          - **Family planning devices**: condoms, copper-T IUCD, oral pills, injectable (DMPA), implants; emergency contraception works best within 72 hours.
+
+          In BP208P you study family planning devices and perform urine pregnancy tests.
+    build:
+      title: Medicines in pregnancy chart
+      brief: Draw a timeline of pregnancy with organ formation weeks, mark when three teratogenic drugs would cause most harm, and list safer alternatives where they exist.
+    misconceptions:
+      - Fertilisation happens in the uterus
+      - Medicines are only risky late in pregnancy
+    evidence:
+      lab: [BP208P-13]
+      look_for: [traces hCG role, names teratogen window, explains oxytocin feedback]
+
+  - title: Sexually transmitted diseases - AIDS, syphilis and gonorrhoea
+    type: [T2, T8]
+    learn:
+      normal-flow-map:
+        title: Immune defence of the body
+        body: |
+          **CD4 T helper cells** coordinate the immune response: they activate B cells (antibodies), cytotoxic T cells and macrophages. A normal adult has about **500–1500 CD4 cells per µL**. Intact skin and mucosa are the first barrier to sexually transmitted infections.
+      break-point:
+        title: Three infections
+        body: |
+          - **HIV / AIDS**: HIV (a retrovirus) infects **CD4 cells**, copies its RNA into DNA with **reverse transcriptase** and integrates into the host genome. CD4 counts fall over years; **AIDS** = CD4 below 200/µL or an AIDS-defining illness (TB, *Pneumocystis* pneumonia, candidiasis of the oesophagus). Spread by sex, blood, and mother to child.
+          - **Syphilis** (*Treponema pallidum*): painless ulcer (primary) → rash on palms and soles (secondary) → years later, heart, brain and nerve damage (tertiary). Can pass to the fetus.
+          - **Gonorrhoea** (*Neisseria gonorrhoeae*): urethral or cervical discharge and burning; can cause pelvic inflammatory disease and infertility; drug resistance is rising.
+      patient-thread:
+        title: Living well with HIV
+        body: |
+          A 32-year-old lorry driver tests HIV-positive at an ICTC (Integrated Counselling and Testing Centre). He starts free **antiretroviral therapy (ART)** at a government ART centre.
+
+          With daily adherence, his viral load becomes undetectable, his CD4 count rises, and he cannot transmit HIV sexually (**U = U**). The pharmacist supports adherence, checks interactions, and treats him with respect and confidentiality.
+      lab-value-link:
+        title: Tests
+        body: |
+          - **HIV**: rapid antibody tests (three-test strategy in India), **CD4 count**, **viral load**.
+          - **Syphilis**: **VDRL/RPR** (screening; falls with treatment) plus a specific treponemal test (TPHA).
+          - **Gonorrhoea**: Gram stain of discharge (Gram-negative diplococci), culture or NAAT.
+
+          Treatment: syphilis → **benzathine penicillin**; gonorrhoea → **ceftriaxone** (with partner treatment).
+    build:
+      title: Confidential counselling script
+      brief: Write a short, respectful counselling script for a pharmacist supporting a person starting ART, covering adherence, side effects, interactions and confidentiality.
+    misconceptions:
+      - HIV spreads through touching or sharing food
+      - A person with HIV cannot live a normal lifespan
+      - STIs always cause symptoms
+    evidence:
+      look_for: [explains CD4 decline, matches organism to treatment, uses non-judgemental language]
+
+  - title: Aetiology and pathogenesis of cancer
+    type: [T2, T1]
+    learn:
+      normal-flow-map:
+        title: Controlled cell growth
+        body: |
+          Normal cells divide only when signalled, stop when they touch neighbours, repair DNA damage, and self-destruct (**apoptosis**) when damage is too great. **Proto-oncogenes** promote growth; **tumour suppressor genes** (p53, RB, BRCA) act as brakes.
+      break-point:
+        title: How cancer develops
+        body: |
+          Cancer develops through **multiple mutations** accumulating over years:
+
+          - **Oncogenes** (activated proto-oncogenes, such as RAS, HER2) → accelerator stuck on.
+          - **Loss of tumour suppressors** (p53, RB) → brakes fail.
+          - Then: escape from apoptosis, unlimited division, new blood vessel growth (**angiogenesis**), **invasion** and **metastasis**, evasion of immunity.
+
+          **Causes**: tobacco (mouth, lung cancers: very common in India), alcohol, **HPV** (cervical cancer), **hepatitis B and C** (liver), *H. pylori* (stomach), **aflatoxin** (liver), radiation, obesity, inherited mutations (BRCA).
+
+          **Benign** tumours stay local; **malignant** tumours invade and spread.
+      patient-thread:
+        title: Prevention at the pharmacy
+        body: |
+          A mother asks whether her 12-year-old daughter should get the **HPV vaccine**. The pharmacist explains that HPV causes nearly all cervical cancers, that the vaccine works best before any exposure, and that India has announced HPV vaccination for girls aged 9–14.
+
+          The same counter can offer tobacco-cessation advice and hepatitis B vaccination: much of cancer prevention is pharmacy work.
+      lab-value-link:
+        title: Detecting cancer
+        body: |
+          - **Screening**: Pap smear or HPV test (cervix), mammography (breast), oral visual inspection (mouth).
+          - **Biopsy and histopathology** confirm cancer and grade it.
+          - **Tumour markers** (PSA, CA-125, AFP, CEA) help monitoring, but are not reliable for diagnosis alone.
+          - **Staging (TNM)**: tumour size, nodes, metastasis.
+    build:
+      title: Cancer prevention poster
+      brief: Design a poster for the college health week linking five preventable causes of cancer common in India to the gene changes they cause and one practical prevention step each.
+    misconceptions:
+      - Cancer is caused by a single mutation
+      - A raised tumour marker always means cancer
+    evidence:
+      look_for: [separates oncogenes from tumour suppressors, links cause to cancer type]

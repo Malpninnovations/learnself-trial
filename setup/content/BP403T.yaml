@@ -1,0 +1,771 @@
+# BP403T Pharmaceutical Biotechnology (PCI 2026, Sem IV). DRAFT for faculty review.
+# Regulatory and blood-centre criteria change; use current NBTC, CDSCO and ICMR guidance.
+code: BP403T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to pharmaceutical biotechnology
+  hours: 9
+  topics:
+  - title: Biotechnology in pharmacy, protein therapeutics and analytical characterisation of proteins
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Medicines made by living systems
+        body: |
+          **Pharmaceutical biotechnology** uses living cells and biological molecules to make medicines and diagnostics. Many modern medicines are **proteins**: insulin, growth hormone, erythropoietin (EPO, for anaemia in kidney disease), G-CSF (raises white cells after chemotherapy), interferons, clotting factors (Ravi's haemophilia A treatment: **factor VIII**), thrombolytic enzymes (alteplase) and **monoclonal antibodies**.
+
+          Proteins are large (thousands of atoms), fragile and often glycosylated, so they cannot usually be made by chemical synthesis or given by mouth.
+      design-with-reasons:
+        title: What makes protein drugs different
+        body: |
+          | Feature | Consequence |
+          |---|---|
+          | Large, complex 3D structure | Activity depends on correct folding; heat, shaking, freezing can denature |
+          | Made in living cells | Batch variation; host cell proteins and DNA must be removed |
+          | Often glycosylated | Sugars affect activity, half-life and immunogenicity |
+          | Digested in the gut | Given by injection (rare exceptions) |
+          | Can trigger antibodies | **Immunogenicity** may reduce effect or cause reactions |
+
+          "The process is the product": small manufacturing changes can change the protein, which is why **biosimilars** (BP304T) need extensive comparison.
+      make:
+        title: Characterising a protein
+        body: |
+          | Property | Methods |
+          |---|---|
+          | **Concentration** | UV absorbance at 280 nm; **Bradford**, BCA, Lowry assays |
+          | **Size and purity** | **SDS-PAGE**, size-exclusion HPLC (aggregates) |
+          | **Charge variants** | Isoelectric focusing, ion-exchange chromatography |
+          | **Identity and sequence** | **Peptide mapping**, **mass spectrometry** |
+          | **Structure** | Circular dichroism, FTIR, fluorescence |
+          | **Glycosylation** | Glycan analysis |
+          | **Potency** | Cell-based or enzyme **bioassays** |
+          | **Impurities** | Host cell proteins, DNA, **endotoxin** |
+
+          In BP408P-7 you analyse proteins and nucleic acids by UV-Vis and FTIR; in BP408P-14 by SDS-PAGE.
+      test:
+        title: Reading an SDS-PAGE gel
+        body: |
+          SDS coats proteins with negative charge so they separate by **size**: small proteins move further. Compare sample bands with a **molecular weight ladder**.
+
+          A single band at the expected size suggests purity; extra bands suggest impurities or degradation; a band at double the size suggests dimers or aggregates. Check that the ladder and a reference standard ran correctly before interpreting.
+      fix:
+        title: Handling protein products
+        body: |
+          - Store as labelled (usually **2–8 °C**, never frozen unless stated): freezing can aggregate many protein drugs (insulin, vaccines).
+          - Do not shake vigorously; roll insulin suspensions gently.
+          - Check appearance before use (cloudiness in a clear product, particles).
+          - Keep **cold chain** records; report temperature excursions.
+    build:
+      title: Protein drug profile
+      brief: Prepare a profile of one protein medicine covering source and production cell, structure features, characterisation tests, storage and handling advice, and one immunogenicity risk.
+    misconceptions:
+      - Protein drugs can be made cheaply by chemical synthesis
+      - Freezing always protects protein medicines
+    evidence:
+      lab: [BP408P-7, BP408P-14]
+      look_for: [lists characterisation methods, reads SDS-PAGE, gives handling advice]
+
+  - title: Antigens and monoclonal antibodies
+    type: [T4, T1]
+    learn:
+      patient-need:
+        title: Precision binders as medicines
+        body: |
+          An **antigen** is any substance recognised by antibodies or T cells; the small part actually bound is the **epitope**. An **immunogen** can trigger an immune response by itself; a **hapten** (small molecule, such as penicillin) only does so when attached to a carrier protein.
+
+          A **monoclonal antibody (mAb)** is a single type of antibody, binding one epitope, produced by a single clone of cells. mAbs treat cancers, autoimmune diseases, infections and more.
+      design-with-reasons:
+        title: From mouse to human
+        body: |
+          **Hybridoma technology** (Köhler and Milstein, 1975): immunise a mouse → fuse its antibody-producing B cells with **myeloma** cells → select fused cells in **HAT medium** → screen for the desired antibody → clone.
+
+          Mouse antibodies triggered human anti-mouse antibodies, so engineering made them more human:
+
+          | Type | Name ending (older system) | Example |
+          |---|---|---|
+          | Murine | -omab | (early agents) |
+          | Chimeric | -ximab | Rituximab, infliximab |
+          | Humanised | -zumab | Trastuzumab, bevacizumab |
+          | Fully human | -umab | Adalimumab |
+
+          Fully human mAbs are now made using transgenic mice or phage display, and produced in **CHO cells**.
+      make:
+        title: Uses of mAbs
+        body: |
+          | mAb | Target | Use |
+          |---|---|---|
+          | Trastuzumab | HER2 | HER2-positive breast cancer |
+          | Rituximab | CD20 | Lymphomas, rheumatoid arthritis |
+          | Adalimumab, infliximab | TNF-α | Rheumatoid arthritis, Crohn's disease |
+          | Bevacizumab | VEGF | Cancers, eye diseases |
+          | Pembrolizumab | PD-1 | Cancer immunotherapy |
+
+          Diagnostic uses: pregnancy tests, rapid tests, ELISA (BP202T).
+      test:
+        title: Testing mAbs
+        body: |
+          Identity (peptide mapping), purity and aggregates (SEC-HPLC, SDS-PAGE), charge variants, glycosylation, **binding** (ELISA, surface plasmon resonance), **potency** (cell-based assays), host cell proteins, endotoxin and sterility. Biosimilar mAbs must match the reference on all of these.
+      fix:
+        title: Safety issues
+        body: |
+          - **Infusion reactions** (fever, chills, low BP): premedication, slower infusion.
+          - **Infections** with TNF blockers (screen for **latent TB** first, very relevant in India), hepatitis B reactivation with rituximab.
+          - **Immunogenicity**: anti-drug antibodies reduce effect.
+          - High cost: biosimilars improve access.
+    build:
+      title: mAb fact sheet set
+      brief: Prepare fact sheets for four monoclonal antibodies with type, target, production cell, use, key safety screening, and the meaning of the name ending.
+    misconceptions:
+      - Monoclonal antibodies are made by vaccination of the patient
+      - All monoclonal antibodies are fully human
+    evidence:
+      look_for: [explains hybridoma steps, decodes name endings, links target to use]
+
+  - title: Enzyme and cell immobilisation, cell culture and pharmaceutical applications
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Reusable biocatalysts
+        body: |
+          Free enzymes and cells are lost with the product after each batch and may contaminate it. **Immobilisation** attaches or traps them in a solid support so they can be **reused**, used in **continuous** processes, made **more stable**, and easily separated from the product.
+      design-with-reasons:
+        title: Immobilisation methods
+        body: |
+          | Method | How | Notes |
+          |---|---|---|
+          | **Adsorption** | Enzyme sticks to a carrier (charcoal, ion-exchange resin) | Simple; enzyme may leak |
+          | **Covalent binding** | Chemical bonds to activated supports | Strong; may reduce activity |
+          | **Entrapment** | Trapped inside gels (**calcium alginate**, polyacrylamide) | Gentle; diffusion limits large substrates |
+          | **Encapsulation** | Inside semi-permeable membranes | Protects enzyme |
+          | **Cross-linking** | Enzyme molecules linked with **glutaraldehyde** | No carrier needed |
+
+          Industrial examples: **penicillin G acylase** (makes 6-APA for semi-synthetic penicillins), **glucose isomerase** (high-fructose syrup), lactase (lactose-free milk).
+      make:
+        title: Entrap yeast or an enzyme in alginate beads
+        body: |
+          1. Mix cells or enzyme with 2–3% sodium alginate solution.
+          2. Drip through a syringe into 0.1–0.2 M **calcium chloride**: beads form instantly as Ca²⁺ cross-links alginate.
+          3. Harden for 30 minutes, wash, and use in a reaction (yeast beads ferment sugar to ethanol; enzyme beads hydrolyse substrate).
+
+          In BP408P-9 and BP408P-10 you practise whole-cell and enzyme immobilisation and study kinetics.
+      test:
+        title: Kinetics of immobilised enzymes
+        body: |
+          Measure reaction rate at several substrate concentrations for free and immobilised enzyme; plot Michaelis-Menten and Lineweaver-Burk curves (BP202T).
+
+          Immobilised enzymes often show a higher **apparent Km** (substrate must diffuse into the bead) and lower Vmax per gram, but they can be reused many times. Report the activity retained after each reuse cycle.
+      fix:
+        title: Problems
+        body: |
+          - Beads dissolve → phosphate or citrate in the medium removes calcium; use a different buffer.
+          - Low activity → enzyme denatured during coupling, or diffusion limits: use smaller beads.
+          - Leakage → cross-link after entrapment.
+
+          Animal cell culture (BP308T) and immobilised cells in bioreactors are used to produce vaccines and biologics.
+    build:
+      title: Free versus immobilised enzyme study
+      brief: Immobilise an enzyme in alginate, compare its kinetics with the free enzyme, measure activity over five reuse cycles, and explain the change in apparent Km.
+    misconceptions:
+      - Immobilised enzymes always work faster than free enzymes
+      - Calcium alginate beads are stable in any buffer
+    evidence:
+      lab: [BP408P-9, BP408P-10]
+      look_for: [names immobilisation methods, compares kinetics, measures reuse]
+
+- n: 2
+  title: Genetic engineering and recombinant DNA technology
+  hours: 9
+  topics:
+  - title: Principles of genetic engineering and recombinant DNA technology
+    type: [T4, T1]
+    learn:
+      patient-need:
+        title: Making human proteins in microbes
+        body: |
+          **Recombinant DNA (rDNA) technology** joins DNA from different sources and puts it into a host cell that then makes the protein. This allowed safe, large-scale production of human insulin, growth hormone and vaccines, replacing animal and human tissue sources (which carried infection risks, such as prion disease from cadaver-derived growth hormone).
+      design-with-reasons:
+        title: The toolkit
+        body: |
+          - **Restriction endonucleases**: cut DNA at specific sequences (EcoRI cuts GAATTC, leaving **sticky ends**).
+          - **DNA ligase**: joins DNA fragments.
+          - **Vectors**: carry the gene into the host: **plasmids** (pBR322, pUC), bacteriophage λ, cosmids, artificial chromosomes, viral vectors for mammalian cells.
+          - **Hosts**: ***E. coli*** (fast, cheap, no glycosylation), **yeast** (*Saccharomyces*, *Pichia*: some glycosylation, secretion), **mammalian cells** (CHO: human-like glycosylation).
+          - **Selection markers**: antibiotic resistance genes; **blue-white screening** (lacZ disruption).
+          - **Promoters**: control expression (inducible lac/T7 with IPTG).
+      make:
+        title: The cloning workflow
+        body: |
+          1. Isolate or synthesise the gene (cDNA from mRNA using reverse transcriptase, since bacteria cannot splice introns).
+          2. Cut gene and plasmid with the same restriction enzyme.
+          3. Ligate gene into plasmid.
+          4. **Transform** host cells (calcium chloride heat shock or electroporation).
+          5. **Select** transformed cells on antibiotic plates; screen for the insert (blue-white, PCR).
+          6. Grow, induce expression, harvest and purify the protein.
+
+          In BP408P-11 to 13 you isolate DNA, RNA and plasmids, express a protein and run agarose gels.
+      test:
+        title: Checking each step
+        body: |
+          - Agarose gel electrophoresis: plasmid size and successful insertion (BP408P-13).
+          - Colony PCR or restriction digest: confirm the insert and its orientation.
+          - Sequencing: confirm no mutations.
+          - SDS-PAGE and Western blot: protein expressed at the right size.
+          - Activity assay: protein folded correctly.
+      fix:
+        title: Common problems
+        body: |
+          - No colonies → failed transformation or wrong antibiotic.
+          - Colonies without insert → vector re-ligated on itself (dephosphorylate the vector).
+          - Protein forms insoluble **inclusion bodies** in *E. coli* → lower temperature, slower induction, or solubilise and refold.
+          - Protein needs glycosylation → switch to yeast or CHO cells.
+    build:
+      title: Cloning plan
+      brief: Write a cloning plan to express a human protein in E. coli, naming enzymes, vector, host, selection and screening steps, and explain when you would switch to yeast or CHO cells.
+    misconceptions:
+      - Bacteria can express any human gene directly from genomic DNA
+      - All recombinant proteins are made in E. coli
+    evidence:
+      lab: [BP408P-11, BP408P-12, BP408P-13]
+      look_for: [orders cloning steps, chooses host by protein needs, troubleshoots]
+
+  - title: Production of insulin, interferons and hepatitis B vaccine
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Three landmark recombinant products
+        body: |
+          - **Human insulin** (first rDNA medicine, 1982) replaced pork and beef insulin and now supplies millions of people with diabetes.
+          - **Interferons** treat hepatitis B and C (older regimens), some cancers and multiple sclerosis.
+          - **Hepatitis B vaccine** (the first rDNA vaccine) protects against liver cirrhosis and cancer; India's first rDNA vaccine was a hepatitis B vaccine made by a Hyderabad company in the late 1990s.
+      design-with-reasons:
+        title: How each is made
+        body: |
+          | Product | Host | Key steps |
+          |---|---|---|
+          | **Insulin** | *E. coli* or yeast | Either A and B chains made separately and joined by disulphide bonds, or **proinsulin** made, folded and cut by enzymes (trypsin and carboxypeptidase B) to remove the C-peptide |
+          | **Interferon α-2a/2b** | *E. coli* | Non-glycosylated; refolding and purification; often **pegylated** for longer action |
+          | **Interferon β-1a** | CHO cells | Glycosylated (closer to the natural protein) |
+          | **Hepatitis B vaccine** | Yeast (*Saccharomyces*, *Pichia*, *Hansenula*) | **HBsAg** expressed; self-assembles into **virus-like particles**; purified and adsorbed onto **aluminium hydroxide** adjuvant |
+      make:
+        title: Downstream processing
+        body: |
+          After fermentation: **cell harvest** (centrifugation) → **cell disruption** (for intracellular products) → **clarification** → **chromatography** steps (ion-exchange, affinity, size exclusion, reverse phase) → **viral and endotoxin clearance** where needed → **formulation** (buffers, stabilisers, preservatives) → **sterile filtration** → filling.
+
+          Downstream steps often account for most of the cost of a biologic.
+      test:
+        title: Release tests
+        body: |
+          Identity (peptide map), purity (HPLC, SDS-PAGE), **potency** (bioassay: insulin by HPLC with reference standard; interferon antiviral assay; HBsAg content by ELISA and immunogenicity in mice), sterility, endotoxin, host cell DNA and protein, and for vaccines, adjuvant content and adsorption. Each vaccine lot in India is tested and released through the **Central Drugs Laboratory, Kasauli**.
+      fix:
+        title: Insulin analogues
+        body: |
+          Recombinant technology also allows **analogues**: changing amino acids alters absorption.
+
+          - Rapid-acting: **lispro** (swapped Pro-Lys), **aspart**, glulisine.
+          - Long-acting: **glargine** (precipitates at body pH), **detemir** and **degludec** (fatty acid chains bind albumin).
+
+          Counselling: rotate injection sites, store unopened pens in the refrigerator, in-use pens at room temperature for the stated days.
+    build:
+      title: Recombinant product flowsheets
+      brief: Draw production flowsheets for recombinant insulin and hepatitis B vaccine from gene to filled vial, marking host, upstream, downstream and release testing steps.
+    misconceptions:
+      - Recombinant insulin is extracted from human pancreas
+      - Hepatitis B vaccine contains live virus
+    evidence:
+      look_for: [compares hosts, describes proinsulin route and VLP vaccine, lists release tests]
+
+  - title: Polymerase chain reaction and its applications
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Copying DNA millions of times
+        body: |
+          The **polymerase chain reaction (PCR)** amplifies a chosen DNA sequence exponentially, so tiny amounts (a few copies) can be detected and studied.
+
+          Ingredients: template DNA, two **primers** flanking the target, heat-stable **Taq DNA polymerase**, dNTPs, Mg²⁺ buffer.
+
+          Limit: PCR detects DNA, not whether the organism is alive; and contamination with even a little stray DNA gives false positives.
+      choose-method:
+        title: Cycle and variants
+        body: |
+          Each cycle:
+          1. **Denaturation**: about 94–98 °C (strands separate).
+          2. **Annealing**: about 50–65 °C (primers bind).
+          3. **Extension**: 72 °C (polymerase copies).
+
+          After n cycles, up to **2ⁿ** copies: 30 cycles → about **10⁹** copies.
+
+          Variants: **RT-PCR** (RNA first converted to cDNA: COVID-19, HIV viral load), **real-time (quantitative) PCR** (fluorescent detection as it runs), **multiplex** PCR (several targets), **nested** PCR.
+      replicate:
+        title: Running PCR properly
+        body: |
+          - Separate areas for reagent preparation, sample handling and amplification.
+          - Include a **negative control** (no template) and a **positive control** in every run.
+          - Use filter tips, aliquot reagents.
+          - Check products on an **agarose gel** with a size ladder (BP408P-13).
+      interpret:
+        title: Applications in pharmacy and health
+        body: |
+          - **Diagnosis**: TB and rifampicin resistance (CBNAAT/TrueNat, BP203T), HIV and hepatitis viral loads, COVID-19.
+          - **Pharmacogenomics**: CYP2C19, HLA-B*15:02 testing (BP304T).
+          - **Herbal identity**: DNA barcoding and SCAR markers (BP401T).
+          - **Cloning** and mutation detection; **forensics** and paternity testing.
+
+          In quantitative PCR, the **Ct (threshold cycle)** is lower when more starting DNA is present: a sample with Ct 20 has much more target than one with Ct 30 (about 2¹⁰ ≈ 1000 times).
+      judge-and-investigate:
+        title: Unexpected bands
+        body: |
+          - Band in the no-template control → contamination: discard reagents, clean, repeat.
+          - No band in the positive control → reagent or cycling failure: the run is invalid.
+          - Extra bands → non-specific priming: raise annealing temperature, redesign primers.
+          - Smear → too much template or too many cycles.
+    build:
+      title: PCR troubleshooting card
+      brief: Make a card showing the PCR cycle with temperatures, the controls required, a Ct comparison calculation, and the first action for four common problems.
+    misconceptions:
+      - PCR proves an organism is alive
+      - A band in the negative control can be ignored
+    evidence:
+      look_for: [states cycle temperatures, calculates copies or Ct difference, uses controls]
+
+  - title: Mutations and types of mutants
+    type: [T1, T7]
+    learn:
+      rule:
+        title: Changes in DNA
+        body: |
+          A **mutation** is a heritable change in DNA sequence (BP202T).
+
+          - **Point mutations**: **substitutions** (transitions: purine ↔ purine; transversions: purine ↔ pyrimidine) giving **silent**, **missense** or **nonsense** effects.
+          - **Frameshifts**: insertion or deletion of bases not in multiples of three.
+          - **Chromosomal**: deletions, duplications, inversions, translocations.
+
+          **Spontaneous** mutations arise from replication errors; **induced** mutations come from **mutagens**: UV light (thymine dimers), ionising radiation, chemicals (ethyl methanesulphonate, nitrous acid, acridine dyes).
+      predict:
+        title: Predict the mutant
+        body: |
+          A bacterium loses the ability to make histidine after exposure to a mutagen. Predict how you would detect it on agar plates, and how the **Ames test** (BP304T) uses such mutants to screen chemicals for mutagenicity.
+      reveal-compare:
+        title: Types of mutants
+        body: |
+          | Mutant type | Description | Use |
+          |---|---|---|
+          | **Auxotroph** | Needs a nutrient the wild type makes | Ames test (His⁻ *Salmonella*), vitamin and amino acid assays (BP308T) |
+          | **Resistant** | Survives an antibiotic or phage | Selection markers; antibiotic resistance |
+          | **Conditional** | Grows only under certain conditions (temperature-sensitive) | Gene function studies |
+          | **Regulatory / overproducer** | Lost feedback control | Industrial strains (amino acids, antibiotics) |
+          | **Morphological** | Changed colony or cell appearance | Screening |
+
+          Auxotrophs are found by **replica plating**: colonies that grow on complete medium but not on minimal medium.
+      vary-one-group:
+        title: "Mutation for good: strain improvement"
+        body: |
+          The original *Penicillium* strains made only a few units of penicillin per mL. Repeated rounds of **mutation** (UV, X-rays, chemicals) and **selection** produced *P. chrysogenum* strains making many thousands of times more. Today, targeted genetic engineering and CRISPR complement random mutagenesis.
+      real-drug-anchor:
+        title: Mutations and antimicrobial resistance
+        body: |
+          Point mutations in bacterial targets cause resistance: *rpoB* mutations (rifampicin resistance in TB, detected by CBNAAT), *gyrA* mutations (fluoroquinolone resistance), *katG* (isoniazid). Using full courses and the right drug reduces selection of resistant mutants: a core message in antimicrobial stewardship.
+    build:
+      title: Mutant identification exercise
+      brief: Design a replica-plating experiment to isolate an auxotrophic mutant, explain how the Ames test uses auxotrophs, and link two resistance mutations to TB treatment decisions.
+    misconceptions:
+      - All mutations are harmful
+      - Mutations only happen when cells are exposed to chemicals
+    evidence:
+      look_for: [classifies mutation and mutant types, explains replica plating and Ames logic]
+
+- n: 3
+  title: Microbial biotransformation and fermentation technology
+  hours: 9
+  topics:
+  - title: Microbial biotransformation
+    type: [T4, T1]
+    learn:
+      patient-need:
+        title: Microbes as precise chemists
+        body: |
+          **Microbial biotransformation** uses microbial enzymes to convert a supplied compound into a closely related product, often at one exact position and with one stereochemistry, under mild conditions. Some steps that need many chemical reactions are done by a microbe in one.
+      design-with-reasons:
+        title: Classic examples
+        body: |
+          | Substrate → product | Organism | Reaction |
+          |---|---|---|
+          | Progesterone → **11α-hydroxyprogesterone** | *Rhizopus* species | 11α-hydroxylation (key step in early **cortisone** manufacture, 1950s) |
+          | Hydrocortisone → **prednisolone** | *Arthrobacter simplex* | Δ¹-dehydrogenation (more anti-inflammatory) |
+          | Sorbitol → **L-sorbose** | *Gluconobacter oxydans* | Oxidation (step in **vitamin C** synthesis) |
+          | Penicillin G → **6-APA** | Penicillin acylase (enzyme or cells) | Side-chain removal for semi-synthetic penicillins |
+          | Digitoxin → **digoxin** | *Digitalis lanata* cells (plant) | 12β-hydroxylation (BP401T) |
+      make:
+        title: Running a biotransformation
+        body: |
+          1. Grow the microbe to the right growth phase.
+          2. Add the substrate (often dissolved in a little solvent, because steroids are poorly water-soluble).
+          3. Incubate with aeration; sample over time.
+          4. Extract and analyse by TLC or HPLC for substrate, product and side products.
+          5. Isolate and purify the product.
+      test:
+        title: Judging success
+        body: |
+          Report **conversion** (% substrate used), **yield** (% converted to desired product), **selectivity** (side products), and stereochemistry. A good biotransformation gives high yield of one isomer.
+
+          Compare with the chemical route: number of steps, reagents, waste (BP302T green chemistry).
+      fix:
+        title: Problems
+        body: |
+          - Substrate toxic to cells → feed gradually, use resting cells or immobilised cells (Unit I).
+          - Product further metabolised → harvest earlier, use mutants lacking the next enzyme.
+          - Low solubility → co-solvents, cyclodextrins, two-phase systems.
+    build:
+      title: Biotransformation versus synthesis comparison
+      brief: Compare a microbial biotransformation route and a chemical route for one steroid or vitamin step, covering steps, selectivity, conditions, waste and cost.
+    misconceptions:
+      - Biotransformation builds the whole molecule from sugar
+      - Microbial reactions are less selective than chemical ones
+    evidence:
+      look_for: [names organism and reaction, reports conversion and selectivity]
+
+  - title: Fermentation principles, process control and industrial production of alcohol, penicillin, citric acid and vitamin B12
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Four industrial products
+        body: |
+          Fermentation (BP308T) produces solvents, antibiotics, acids and vitamins at scale. Process control decides yield and quality.
+
+          **Key controls**: temperature, pH, dissolved oxygen, agitation, foam, nutrient feeding (fed-batch), sterility, and timing of harvest.
+      design-with-reasons:
+        title: Process summaries
+        body: |
+          | Product | Organism | Key conditions | Recovery |
+          |---|---|---|---|
+          | **Ethanol** | *Saccharomyces cerevisiae* | Molasses (sugarcane), anaerobic, about 30–35 °C, pH 4.5–5, 2–3 days, about 8–10% ethanol | Distillation to about 95% (azeotrope, BP307T) |
+          | **Penicillin** | *Penicillium chrysogenum* (high-yield strains) | Aerobic **fed-batch**, corn steep liquor, slow sugar feed, **phenylacetic acid** precursor, about 25–27 °C | Filter mycelium, acidify cold (pH 2–2.5), extract quickly into butyl acetate, back-extract, crystallise as Na or K salt |
+          | **Citric acid** | *Aspergillus niger* | Molasses or sucrose, **low pH (about 2)**, limited iron and manganese | Precipitate as **calcium citrate** with lime, then H₂SO₄ releases citric acid |
+          | **Vitamin B12** | *Propionibacterium* or *Pseudomonas denitrificans* | **Cobalt** and 5,6-dimethylbenzimidazole added | Converted to **cyanocobalamin** with cyanide, purified |
+      make:
+        title: Ferment ethanol in the lab
+        body: |
+          In BP408P-8: prepare a sugar or jaggery solution with nutrients, inoculate with yeast, fit an airlock, incubate at about 30 °C for several days, then distil and measure ethanol (specific gravity or a simple test).
+
+          Record pH, temperature and gas evolution daily. Calculate yield against the theoretical maximum: about 0.51 g ethanol per g glucose.
+      test:
+        title: Why the details matter
+        body: |
+          - **Penicillin** is acid-labile: recovery at low pH must be cold and fast.
+          - Adding **phenylacetic acid** steers production to **penicillin G**; the acylase then makes **6-APA** for amoxicillin and ampicillin.
+          - **Citric acid** accumulates only when certain metals are limited (they would otherwise let the TCA cycle consume it).
+          - **B12** is made only by microorganisms, never by plants or animals: vegans rely on supplements.
+      fix:
+        title: Troubleshooting a fermentation
+        body: |
+          - Low ethanol and sour smell → bacterial contamination (lactic or acetic acid bacteria): better sanitation, lower pH.
+          - Penicillin titre falls late in the run → product degradation: harvest earlier, control pH.
+          - Citric acid yield low → trace iron from equipment or raw material: use stainless steel, treat molasses.
+          - Foaming → antifoam dosing.
+    build:
+      title: Fermentation comparison chart
+      brief: Compare the four industrial fermentations on organism, substrate, aeration, critical control, recovery and main use, and report your lab ethanol fermentation with yield calculation.
+    misconceptions:
+      - Penicillin G is made by adding the whole penicillin molecule to the fermenter
+      - Plants can produce vitamin B12
+    evidence:
+      lab: [BP408P-8, BP408P-15]
+      look_for: [explains key control for each product, calculates ethanol yield]
+
+  - title: Blood products - collection, processing and storage
+    type: [T4, T9]
+    learn:
+      patient-need:
+        title: Every unit is precious
+        body: |
+          Blood and its components save lives in trauma, surgery, childbirth, cancer, thalassaemia and haemophilia (Ravi). Blood centres must protect both **donors** and **recipients**, under the **Drugs and Cosmetics Act** (licensed blood centres) and **National Blood Transfusion Council (NBTC)** guidelines.
+      design-with-reasons:
+        title: Collection and screening
+        body: |
+          - **Voluntary, non-remunerated donors** are safest.
+          - Donor checks (typical criteria): age about 18–65, weight at least 45 kg, haemoglobin at least 12.5 g/dL, no recent illness or high-risk behaviour.
+          - Mandatory screening of every unit: **HIV**, **hepatitis B**, **hepatitis C**, **syphilis**, **malaria**; blood grouping and antibody screening.
+          - Anticoagulant-preservative bags: **CPDA-1** (red cells stored up to about 35 days) or with **SAGM** additive (up to about 42 days).
+      make:
+        title: Components from one donation
+        body: |
+          Centrifugation separates whole blood into:
+
+          | Component | Storage | Use |
+          |---|---|---|
+          | **Packed red cells** | 2–6 °C | Anaemia, blood loss, thalassaemia |
+          | **Platelets** | 20–24 °C with gentle agitation, about 5 days | Bleeding with low platelets, dengue with bleeding |
+          | **Fresh frozen plasma** | Frozen (−30 °C or colder for long storage) | Clotting factor replacement |
+          | **Cryoprecipitate** | Frozen | Fibrinogen, factor VIII |
+
+          **Plasma fractionation** (cold ethanol process) yields **albumin**, **intravenous immunoglobulin**, and **clotting factor concentrates**, with **viral inactivation** steps (solvent-detergent, heat).
+      test:
+        title: Quality checks
+        body: |
+          Volume and labelling, haemoglobin or haematocrit of red cells, platelet counts, factor VIII levels in plasma, sterility checks, temperature records for storage and transport, and **compatibility testing** (cross-match) before transfusion.
+
+          Haemovigilance programmes record transfusion reactions.
+      fix:
+        title: Risks and responses
+        body: |
+          - **Wrong blood to wrong patient** (ABO incompatibility) is the most dangerous error → bedside identity checks.
+          - **Bacterial contamination** of platelets (stored warm) → visual checks, testing.
+          - **Febrile and allergic reactions** → stop the transfusion, assess, report.
+          - **Iron overload** in repeatedly transfused thalassaemia patients → chelation (deferasirox, deferoxamine, BP402T).
+    build:
+      title: Blood component guide
+      brief: Prepare a guide for ward staff showing each blood component, storage condition, shelf life, main indication and two safety checks before transfusion.
+    misconceptions:
+      - Platelets are stored in the refrigerator like red cells
+      - Screening tests remove every possible infection risk
+    evidence:
+      look_for: [matches component to storage and use, lists mandatory screening tests]
+
+- n: 4
+  title: Gene therapy, genomics and personalised medicine
+  hours: 9
+  topics:
+  - title: Gene therapy - types, methods, delivery, ethics and challenges
+    type: [T4, T9]
+    learn:
+      patient-need:
+        title: Treating the cause, not just the symptoms
+        body: |
+          **Gene therapy** treats disease by adding, silencing, replacing or editing genes. For Ravi's **haemophilia A** (missing factor VIII), gene therapy aims to give liver cells a working factor VIII gene so they make their own, reducing or ending regular infusions.
+
+          Other targets: inherited diseases (spinal muscular atrophy, sickle cell disease, thalassaemia), cancers (CAR-T cells), and some eye diseases.
+      design-with-reasons:
+        title: Types and approaches
+        body: |
+          - **Somatic** (body cells; not inherited) versus **germline** (eggs, sperm, embryos; changes would pass to children: **not permitted** clinically in India and most countries).
+          - **Ex vivo**: cells removed, modified in the lab, returned (CAR-T, edited blood stem cells).
+          - **In vivo**: vector given directly to the patient (AAV for haemophilia or SMA).
+          - Approaches: **gene addition**, **gene silencing** (siRNA, antisense oligonucleotides), **gene editing** (CRISPR-Cas9; the first CRISPR-based therapy for sickle cell disease and β-thalassaemia was approved abroad in 2023), **suicide genes** in cancer.
+      make:
+        title: Delivery systems
+        body: |
+          | Vector | Features | Concerns |
+          |---|---|---|
+          | **Retrovirus / lentivirus** | Integrate into the genome; long-lasting | **Insertional mutagenesis** (early trials caused leukaemia) |
+          | **Adenovirus** | Large capacity, high expression, does not integrate | Strong immune response |
+          | **Adeno-associated virus (AAV)** | Small, low immunogenicity, long-term expression in non-dividing cells | Limited capacity; pre-existing antibodies |
+          | **Non-viral** (lipid nanoparticles, liposomes, electroporation, naked DNA) | Safer, easier to make | Lower efficiency, transient |
+      test:
+        title: Evaluating a gene therapy
+        body: |
+          Vector identity and titre, purity (empty capsids, host cell DNA), potency (expression in cells), sterility and endotoxin, replication-competent virus testing, and long-term patient follow-up (often 15 years) for delayed effects.
+
+          In India, the **ICMR National Guidelines for Gene Therapy Product Development and Clinical Trials** and CDSCO regulate development and trials.
+      fix:
+        title: Ethical concerns and challenges
+        body: |
+          - **Informed consent** for complex, irreversible treatments.
+          - **Germline editing** controversy (the 2018 case of gene-edited babies in China was widely condemned).
+          - **Safety**: immune reactions (a trial death in 1999), insertional cancer.
+          - **Cost and equity**: some therapies cost crores of rupees per patient; affordable local development (such as India's own CAR-T therapy) matters.
+          - Distinguishing **therapy** from **enhancement**.
+    build:
+      title: Gene therapy case brief
+      brief: Write a brief for a gene therapy for one disease covering type (somatic, ex vivo or in vivo), vector choice with reasons, evaluation tests, and three ethical questions the ethics committee should ask.
+    misconceptions:
+      - Gene therapy changes the genes a patient passes to children
+      - Viral vectors cause the disease of the original virus
+    evidence:
+      look_for: [distinguishes somatic and germline, matches vector to need, raises ethical issues]
+
+  - title: Human Genome Project, bioinformatics and AI in personalised medicine
+    type: [T10, T3]
+    learn:
+      run:
+        title: Reading the book of life
+        body: |
+          The **Human Genome Project** (1990–2003) sequenced the human genome: about **3.1 billion base pairs** and about **20 000 protein-coding genes**. A complete "telomere-to-telomere" sequence followed in 2022. Sequencing costs have fallen from billions of dollars to a few hundred per genome.
+
+          India's **GenomeIndia** project has sequenced thousands of genomes from diverse Indian populations, important because most earlier data came from people of European ancestry.
+      modify:
+        title: Bioinformatics tools
+        body: |
+          | Resource | Purpose |
+          |---|---|
+          | **GenBank / ENA** | DNA sequences |
+          | **UniProt** | Protein sequences and functions |
+          | **PDB** | 3D protein structures |
+          | **BLAST** | Find similar sequences |
+          | **AlphaFold** (AI) | Predicts protein 3D structures |
+          | **ClinVar, PharmGKB** | Variant meaning, drug-gene links |
+
+          Try a BLAST search: paste a short DNA sequence (from a barcode in BP401T) and see which species it matches, and with what percentage identity.
+      own-data:
+        title: AI in personalised medicine
+        body: |
+          AI and machine learning (BP301T) help:
+
+          - predict drug response and adverse reactions from genetic and clinical data;
+          - find new drug targets and design molecules;
+          - interpret medical images and pathology slides;
+          - flag drug interactions and dosing errors in prescriptions.
+
+          Choose one application and list the data it needs, the output, and how a pharmacist would check it.
+      interpret:
+        title: Promise and caution
+        body: |
+          **Personalised (precision) medicine** chooses treatment by a person's genes, biomarkers and circumstances (BP304T). Cautions:
+
+          - Models trained on one population may fail in another (Indian genomic diversity).
+          - Genetic data are highly sensitive: consent, privacy and security under the **DPDP Act, 2023**.
+          - Cost and access: tests must be affordable to change care.
+          - A gene variant changes **probability**, not certainty, of a response.
+    build:
+      title: Bioinformatics mini-project
+      brief: Use a public database to find the gene, protein structure and known drug interactions for one pharmacogene (such as CYP2C19), summarise the findings, and write a privacy note on handling genetic data.
+    misconceptions:
+      - The genome tells us exactly how every person will respond to a drug
+      - AI predictions do not need checking by health professionals
+    evidence:
+      look_for: [uses databases appropriately, explains limits of genomic prediction, addresses privacy]
+
+- n: 5
+  title: Immunology, vaccines and sera
+  hours: 9
+  topics:
+  - title: Basics of immunology
+    type: [T2, T1]
+    learn:
+      normal-flow-map:
+        title: Two lines of defence
+        body: |
+          **Innate immunity** (fast, non-specific): skin and mucous barriers, phagocytes (neutrophils, macrophages), natural killer cells, complement, fever and inflammation.
+
+          **Adaptive immunity** (slower at first, specific, with **memory**):
+          - **B cells** → plasma cells → **antibodies** (IgG: main blood antibody, crosses placenta; IgM: first response; IgA: mucosal, breast milk; IgE: allergy, parasites; IgD).
+          - **T cells**: **CD4 helper** cells coordinate; **CD8 cytotoxic** cells kill infected cells.
+
+          **Primary response** (first exposure): slow, mostly IgM. **Secondary response**: fast, strong, mostly IgG: the basis of vaccination.
+      break-point:
+        title: When immunity fails or overreacts
+        body: |
+          - **Immunodeficiency**: HIV (CD4 loss, BP203T), chemotherapy, congenital defects.
+          - **Hypersensitivity**: Type I (IgE; anaphylaxis, asthma, hay fever), Type II (antibody against cells; transfusion reactions), Type III (immune complexes; serum sickness), Type IV (T-cell delayed; contact dermatitis, tuberculin test).
+          - **Autoimmunity**: type 1 diabetes, rheumatoid arthritis, Graves' disease.
+      patient-thread:
+        title: Ravi's vaccines and inhibitors
+        body: |
+          Ravi, 8, has haemophilia A. Vaccines are given **subcutaneously** or with special care to avoid muscle bleeding, and he follows the national schedule.
+
+          Some children with haemophilia make antibodies (**inhibitors**) against infused factor VIII, an example of the immune system treating a needed protein as foreign: treatment then becomes much harder.
+      lab-value-link:
+        title: Immune tests
+        body: |
+          - **Total and differential white cell count** (BP109P).
+          - **Immunoglobulin levels**, **CD4 count** (HIV).
+          - **Antibody titres** after vaccination (anti-HBs ≥ 10 mIU/mL indicates protection against hepatitis B).
+          - **Skin tests**: tuberculin (Type IV), allergen prick tests (Type I).
+          - **Inflammatory markers**: CRP, ESR.
+    build:
+      title: Immune response diagram
+      brief: Draw innate and adaptive responses to a first and second exposure to a pathogen, label antibody classes and memory, and add one example of each hypersensitivity type.
+    misconceptions:
+      - Innate immunity has memory like adaptive immunity
+      - All antibodies are the same
+    evidence:
+      look_for: [separates innate and adaptive, explains primary versus secondary response]
+
+  - title: Vaccines - types, generations, immunisation strategies, preparation, evaluation and regulation
+    type: [T4, T9]
+    learn:
+      patient-need:
+        title: Preventing disease at scale
+        body: |
+          Vaccines train the immune system safely, creating memory without disease. They have eradicated smallpox, nearly eradicated polio (India was certified polio-free in 2014), and prevent millions of deaths.
+      design-with-reasons:
+        title: Types and generations
+        body: |
+          | Generation | Type | Examples |
+          |---|---|---|
+          | **First** | **Live attenuated** | BCG, oral polio (OPV), MMR, rotavirus, varicella, yellow fever |
+          | | **Inactivated (killed)** | Injectable polio (IPV), hepatitis A, rabies, whole-cell pertussis |
+          | **Second** | **Toxoid** | Tetanus, diphtheria |
+          | | **Subunit / recombinant protein** | Hepatitis B, HPV |
+          | | **Conjugate** (polysaccharide linked to protein) | Hib, pneumococcal (PCV) |
+          | **Third** | **Viral vector** | ChAdOx1 COVID-19 vaccine (Covishield) |
+          | | **Nucleic acid** | mRNA vaccines; India's ZyCoV-D (the world's first DNA vaccine approved for humans, 2021) |
+
+          Live vaccines give strong immunity but are generally avoided in pregnancy and severe immunodeficiency.
+      make:
+        title: Preparation and immunisation strategies
+        body: |
+          **Preparation**: master and working **seed lots** → growth (eggs, cell culture, bacterial fermentation, recombinant yeast) → harvest → inactivation or attenuation or purification of antigen → **adjuvant** (aluminium salts) → formulation with stabilisers and preservatives → sterile filling.
+
+          **Strategies**: routine immunisation under India's **Universal Immunization Programme (UIP)** (BCG, OPV, IPV, pentavalent DTwP-HepB-Hib, rotavirus, PCV, MR, JE in endemic areas, Td), mass campaigns (pulse polio), **catch-up** campaigns, **ring vaccination**, outbreak response. **Herd immunity** threshold ≈ 1 − 1/R₀ (measles with R₀ about 15 needs about 93% coverage).
+      test:
+        title: Evaluation and standardisation
+        body: |
+          - **Identity**, **potency** (animal or in vitro assays, antigen content by ELISA), **sterility**, **endotoxin**, safety tests, adjuvant content and adsorption, pH, preservative, stability.
+          - Each lot is reviewed and released through the **Central Drugs Laboratory, Kasauli**; licensing by **CDSCO** under the NDCT Rules; many Indian vaccines are **WHO-prequalified** for global supply.
+          - **Cold chain** at 2–8 °C (some frozen); the **vaccine vial monitor (VVM)** shows cumulative heat exposure; **shake test** detects frozen-damaged adsorbed vaccines.
+          - **AEFI** (adverse events following immunisation) surveillance.
+      fix:
+        title: Counselling for vaccination
+        body: |
+          In BP409P-12 you prepare an immunisation chart and counsel a parent. Practise:
+
+          - explaining the schedule and catch-up doses;
+          - common side effects (fever, sore arm) and what to do;
+          - real contraindications (severe allergy to a previous dose; live vaccines in severe immunodeficiency) versus false ones (mild cold);
+          - addressing hesitancy respectfully with evidence.
+    build:
+      title: Vaccine type and cold chain chart
+      brief: Classify fifteen vaccines from the UIP and private market by type and generation, mark storage temperature and freeze sensitivity, and write counselling points for parents.
+    misconceptions:
+      - Vaccines give the disease they protect against
+      - All vaccines can be frozen safely
+    evidence:
+      lab: [BP409P-12]
+      look_for: [classifies vaccine types, explains herd immunity, describes lot release and cold chain]
+
+  - title: Sera therapy, marketed products, challenges and newer approaches
+    type: [T4, T8]
+    learn:
+      patient-need:
+        title: Borrowed antibodies for emergencies
+        body: |
+          **Sera (antisera) and immunoglobulins** give **passive immunity**: ready-made antibodies act immediately but last only weeks. They are used when there is no time to wait for vaccination or for toxins that need instant neutralisation.
+      design-with-reasons:
+        title: Key products
+        body: |
+          | Product | Use |
+          |---|---|
+          | **Polyvalent anti-snake venom (ASV)** | India's "big four" snakes: spectacled cobra, common krait, Russell's viper, saw-scaled viper; equine F(ab')₂ fragments |
+          | **Rabies immunoglobulin** (human or equine) and rabies monoclonal antibodies | Category III animal bites, infiltrated into the wound with vaccination |
+          | **Tetanus immunoglobulin** | Tetanus-prone wounds in unimmunised people |
+          | **Anti-diphtheria serum** | Diphtheria |
+          | **Hepatitis B immunoglobulin** | Babies of HBsAg-positive mothers, needle-stick exposure |
+          | **Anti-D immunoglobulin** | Rh-negative mothers, to prevent haemolytic disease of the newborn |
+      make:
+        title: Production of equine antisera
+        body: |
+          Horses are immunised with gradually increasing doses of detoxified venom or toxin → plasma collected → antibodies purified and digested to **F(ab')₂** fragments (reducing reactions) → formulated, tested for **neutralising potency** (in mice or in vitro), sterility and pyrogens → lyophilised or liquid filling.
+
+          ASV is often supplied as lyophilised powder that tolerates warmer storage better: important for rural health centres.
+      test:
+        title: Safety of sera
+        body: |
+          Animal-derived sera can cause **anaphylaxis** (early) and **serum sickness** (Type III, 1–2 weeks later). Administer where adrenaline and resuscitation are available, monitor closely, and record reactions.
+
+          In BP409P you practise first aid and basic life support; snakebite first aid: reassure, immobilise the limb, remove tight items, rush to hospital, **no cutting, sucking or tourniquets**.
+      fix:
+        title: Challenges and newer approaches
+        body: |
+          **Challenges**: cold chain gaps, vaccine hesitancy, new and re-emerging pathogens, antimicrobial resistance, cost, regional variation in snake venoms (ASV less effective against some regional species).
+
+          **Newer approaches**: mRNA and vector platforms, **intranasal vaccines** (India's iNCOVACC), thermostable formulations, **reverse vaccinology** (designing vaccines from genome data), therapeutic cancer vaccines, and **monoclonal antibodies** replacing animal sera (rabies mAbs, anti-RSV mAbs for infants).
+    build:
+      title: Passive immunity reference
+      brief: Create a reference sheet of eight sera and immunoglobulins with source, indication, timing, key safety precaution, and one newer alternative where available, plus snakebite first-aid do's and don'ts.
+    misconceptions:
+      - Antisera give lifelong protection
+      - Tourniquets and cutting help in snakebite
+    evidence:
+      lab: [BP409P-9, BP409P-17]
+      look_for: [separates passive from active immunity, gives safety precautions, names newer approaches]

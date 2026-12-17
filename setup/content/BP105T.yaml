@@ -1,0 +1,665 @@
+# BP105T Introduction to Pharmacognosy (PCI 2026, Sem I). DRAFT for faculty review.
+code: BP105T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Fundamentals of pharmacognosy
+  hours: 10
+  topics:
+  - title: Definition, history, scope and milestone drugs from nature
+    type: [T6, T1]
+    learn:
+      observe-describe:
+        title: What pharmacognosy studies
+        body: |
+          **Pharmacognosy** (from Greek *pharmakon*, drug, and *gnosis*, knowledge; the term was used by Seydler in 1815) is the study of drugs from natural sources: their identity, quality, chemistry and uses.
+
+          Its scope today runs from identifying a crude drug in a market to standardising herbal products, discovering new molecules, conserving medicinal plants and supporting AYUSH industries. Many modern medicines started as natural products, and around a third of new drugs still trace back to nature.
+      compare-lookalikes:
+        title: Natural product, derivative or synthetic?
+        body: |
+          It helps to place each medicine on a line from nature to laboratory:
+
+          | Medicine | Origin |
+          |---|---|
+          | **Morphine** (1804, Sertürner) | isolated directly from opium poppy |
+          | **Quinine** (1820) | isolated from cinchona bark |
+          | **Aspirin** (1897) | made by modifying salicylic acid, related to salicin in willow bark |
+          | **Warfarin** | developed from dicoumarol in spoiled sweet clover |
+          | **Penicillin** (1928) and **cephalosporins** | from moulds (*Penicillium*, *Acremonium*) |
+          | **Paclitaxel (Taxol)** | from the bark of the Pacific yew |
+          | **Artemisinin** | from *Artemisia annua*; Tu Youyou, Nobel Prize 2015 |
+      identify-by-key:
+        title: Tracing a drug back to its source
+        body: |
+          For any medicine, ask four questions:
+
+          1. Is the active molecule found in a living source? (plant, microbe, animal, marine organism)
+          2. Is it used as found, purified, or chemically modified?
+          3. Which part of the organism contains it? (bark, root, leaf, fermentation broth)
+          4. What clue led people to it? (traditional use, an accident, a poisoning, screening)
+
+          Warfarin's clue was cattle bleeding to death after eating mouldy clover; artemisinin's clue came from an ancient Chinese text. Observation of nature is where many drugs begin.
+      confirm-test:
+        title: Checking the story
+        body: |
+          Confirm the origin of a drug by checking reliable sources: the pharmacopoeia monograph (which gives the biological source), a pharmacognosy textbook, or a peer-reviewed review. Popular websites often repeat myths.
+
+          Write the biological source in the standard form: **part used, botanical name (italic), family**. For example: dried bark of *Cinchona officinalis* (Rubiaceae).
+    build:
+      title: Nature-to-medicine timeline
+      brief: Build an illustrated timeline of eight milestone drugs from nature with source organism, part used and the clue that led to discovery.
+    misconceptions:
+      - Natural drugs are an old idea with no role in modern medicine
+      - Aspirin is extracted directly from willow bark
+    evidence:
+      look_for: [writes biological source correctly, separates isolated from modified drugs]
+
+  - title: Sources of drugs and classification of crude drugs
+    type: [T6, null]
+    learn:
+      observe-describe:
+        title: Where natural drugs come from
+        body: |
+          Sources of drugs of natural origin:
+
+          - **Plants:** most crude drugs (cinchona bark, senna leaves, ginger rhizome).
+          - **Animals:** honey, beeswax, wool fat (lanolin), gelatin.
+          - **Microbes:** antibiotics, enzymes, vitamins (B₁₂ from fermentation).
+          - **Marine organisms:** cod liver oil, agar (seaweed), anticancer compounds from sponges.
+          - **Minerals:** kaolin, bentonite, talc.
+          - **Plant tissue culture:** cells grown in the lab to make compounds.
+
+          A **crude drug** is the natural material dried and processed only enough to preserve it.
+      compare-lookalikes:
+        title: Six ways to classify
+        body: |
+          | System | Groups by | Strength | Weakness |
+          |---|---|---|---|
+          | Alphabetical | name | quick lookup | no scientific link |
+          | Morphological | part used (leaf, bark, root) | helps identification | ignores chemistry |
+          | Taxonomical | plant family | shows relationships | ignores use |
+          | Chemical | main constituent (alkaloid, glycoside) | links to action | many drugs have several constituents |
+          | Pharmacological | therapeutic use | useful for practice | one drug, many uses |
+          | Chemotaxonomic | chemistry + taxonomy | modern, predictive | needs chemical data |
+      identify-by-key:
+        title: Classifying one drug every way
+        body: |
+          Take **senna**:
+
+          - Morphological: **leaf** (and pod).
+          - Taxonomical: family **Fabaceae**.
+          - Chemical: **anthraquinone glycosides** (sennosides).
+          - Pharmacological: **stimulant laxative**.
+
+          Repeat for ginger and cinchona. No single system is "correct"; each answers a different question.
+      confirm-test:
+        title: Checking your classification
+        body: |
+          Check the family name against a botanical reference (names change; Leguminosae is now Fabaceae). Confirm the main constituent in the pharmacopoeia monograph. If two sources disagree, record both and note which is more authoritative.
+    build:
+      title: Classification matrix
+      brief: Build a matrix classifying ten crude drugs from your practical list by all six systems, with sources for each entry.
+    misconceptions:
+      - Each crude drug fits only one classification
+      - Crude drugs are always from plants
+    evidence:
+      look_for: [classifies one drug by several systems, cites sources]
+
+  - title: Herbal pharmacopoeias and official, non-official, codified and non-codified drugs
+    type: [T9, T6]
+    learn:
+      rule-and-reason:
+        title: Why herbal drugs need standards
+        body: |
+          A herbal drug is only as good as its identity and quality. Standards make sure that "Ashwagandha root" from any supplier is the right plant, the right part, and of acceptable purity.
+
+          - **Official drugs** have a monograph in an official pharmacopoeia (IP, the **Ayurvedic Pharmacopoeia of India**, the **Siddha** and **Unani** pharmacopoeias). **Non-official** drugs are used but not listed.
+          - **Codified** drugs are described in classical texts of a traditional system (Ayurveda, Siddha, Unani). **Non-codified** drugs come from folk or tribal use without such texts.
+
+          These distinctions decide how a product is regulated and what evidence it needs.
+      scenario-judgement:
+        title: Applying the categories
+        body: |
+          A company wants to sell (a) a Siddha formulation from a classical text, (b) a tribal remedy from the Nilgiris with no classical reference, and (c) a turmeric extract standardised to curcumin.
+
+          Decide for each: codified or non-codified, and which pharmacopoeia or standard would apply. Product (b) needs more safety and efficacy evidence because it lacks a classical record.
+      mock-audit:
+        title: Checking a herbal product label
+        body: |
+          Pick a herbal product from a pharmacy and check its label: Is the botanical name given? The part used? The quantity per dose? A licence number? The system (Ayurveda, Siddha, Unani) or "proprietary"? Batch number and expiry?
+
+          Note what is present, what is missing, and why each item matters for safety.
+    build:
+      title: Herbal label checklist
+      brief: Audit three herbal product labels against a checklist you design from the pharmacopoeia and licensing requirements.
+    misconceptions:
+      - Herbal products do not need standards
+      - Codified and official mean the same
+    evidence:
+      look_for: [correct categorisation of scenarios, label audit with reasons]
+
+- n: 2
+  title: Cultivation, collection, processing and storage of drugs of natural origin
+  hours: 8
+  topics:
+  - title: Cultivation and Good Agricultural and Collection Practices
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Quality starts in the field
+        body: |
+          The patient taking a herbal medicine depends on decisions made long before manufacture: where the plant grew, in what soil, when it was harvested and how it was dried. Cultivated plants give more consistent quality and protect wild populations from over-collection.
+
+          WHO's **Good Agricultural and Collection Practices (GACP)** set standards for seeds, soil, water, fertilisers, pesticides, harvesting, worker hygiene and records.
+      design-with-reasons:
+        title: Factors that change potency
+        body: |
+          Constituent levels depend on:
+
+          - **Genetics:** chemical races (chemotypes) of the same species differ.
+          - **Climate and altitude:** temperature, rainfall, light.
+          - **Soil:** nutrients, pH, contaminants (heavy metals).
+          - **Fertilisers and pesticides:** may raise yield but leave residues.
+          - **Plant age and time of harvest:** many constituents peak at a particular season or time of day.
+
+          Each GACP rule controls one of these factors.
+      make:
+        title: Growing a medicinal plant well
+        body: |
+          A typical cultivation plan: authenticated seed or planting material, a site free from contamination, suitable irrigation, organic or controlled fertilisation, integrated pest management, labelled plots, and a harvest at the stage of maximum content.
+
+          Every step is recorded so a batch can be traced back to its plot.
+      test:
+        title: Checking crop quality
+        body: |
+          Tests on the harvested material: identity (macroscopy, microscopy), moisture, ash values, constituent assay (for example, total withanolides in Ashwagandha), and limits for **pesticide residues, heavy metals and aflatoxins**.
+      fix:
+        title: When a crop fails standards
+        body: |
+          | Problem | Likely cause | Fix |
+          |---|---|---|
+          | Low constituent content | wrong harvest time or chemotype | adjust timing, select planting material |
+          | Heavy metals high | contaminated soil or water | change site, test soil |
+          | Pesticide residues | overuse, wrong interval before harvest | integrated pest management, respect intervals |
+          | Batch-to-batch variation | mixed sources | traceable, uniform planting material |
+    build:
+      title: GACP plan for a local plant
+      brief: Write a one-page cultivation and harvest plan for a medicinal plant grown in Tamil Nadu (for example Nilavembu or Aloe), with the quality checks for each stage.
+    misconceptions:
+      - Wild-collected plants are always better than cultivated ones
+      - Organic means free of all contaminants
+    evidence:
+      look_for: [links each practice to a quality factor]
+
+  - title: Collection, processing and storage of crude drugs
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Preserving what the plant made
+        body: |
+          After harvest, enzymes, moisture, heat, light and microbes start destroying constituents. Collection, drying and storage aim to keep the drug as close as possible to its harvested state, so the patient receives the expected potency without contamination.
+      design-with-reasons:
+        title: Right part, right time
+        body: |
+          General collection rules:
+
+          - **Leaves:** when the plant is flowering (photosynthesis at its peak).
+          - **Flowers:** just before full opening.
+          - **Fruits and seeds:** when fully mature.
+          - **Barks:** in spring, when bark separates easily.
+          - **Roots and rhizomes:** after the growing season (autumn), when reserves are highest.
+
+          Exceptions exist, which is why each monograph specifies its own conditions.
+      make:
+        title: Drying and processing
+        body: |
+          Drying stops enzyme activity and microbial growth. Methods: **sun drying** (cheap; may destroy light-sensitive compounds), **shade drying** (for volatile oils and colours), and **artificial drying** in ovens at controlled temperature (often below about 50–60 °C for volatile constituents).
+
+          Further processing: garbling (removing foreign matter), cutting, grinding, and sometimes fermentation (vanilla, black tea) to develop constituents.
+      test:
+        title: Checking storage quality
+        body: |
+          - **Moisture content** within limits (often below about 10–12%).
+          - **Microbial load** and **aflatoxin** limits.
+          - **Insect infestation** by inspection.
+          - **Constituent assay** over time (stability).
+      fix:
+        title: Storage problems
+        body: |
+          | Problem | Cause | Fix |
+          |---|---|---|
+          | Mould growth | damp storage | dry thoroughly, airtight containers |
+          | Loss of aroma | volatile oil evaporation | cool, airtight storage |
+          | Insect damage | poor hygiene | clean stores, fumigation as permitted |
+          | Colour fading | light exposure | opaque containers |
+    build:
+      title: Collection calendar
+      brief: Make a collection and drying calendar for five medicinal plants from the practical list, with the reason for each timing.
+    misconceptions:
+      - Sun drying suits every crude drug
+      - Once dried, a crude drug keeps indefinitely
+    evidence:
+      look_for: [justifies collection time by plant part, links storage fault to cause]
+
+  - title: Improving medicinal plants and conserving them
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Enough plants for tomorrow's patients
+        body: |
+          Demand for medicinal plants is rising while wild populations fall. Over-harvested Himalayan species such as **kutki** (*Picrorhiza kurroa*) and **chirata** (*Swertia chirayita*) show the risk: when a plant disappears, so does a medicine. **Eco-pharmacognosy** studies sustainable use, combining quality with conservation.
+      design-with-reasons:
+        title: Tools for better plants
+        body: |
+          - **Plant hormones** (auxins, gibberellins, cytokinins) control rooting, growth and flowering in propagation.
+          - **Polyploidy** (extra chromosome sets, induced with colchicine) can enlarge plants and raise constituent content.
+          - **Mutation** (radiation or chemicals) creates new variants to select from.
+          - **Hybridisation** combines desirable traits from two parents.
+          - **Selection** of high-yielding, true-to-type plants for propagation.
+      make:
+        title: Conservation in practice
+        body: |
+          - **In-situ conservation:** protecting plants in their natural habitat (Medicinal Plant Conservation Areas, sacred groves).
+          - **Ex-situ conservation:** outside the habitat (herbal gardens, seed banks, tissue culture, botanical gardens).
+
+          Your college herbal garden is a small ex-situ collection; voucher specimens record what it holds.
+      test:
+        title: Measuring success
+        body: |
+          Success is measured by survival and spread of conserved populations, by yield and constituent content of improved varieties, and by genetic diversity kept in collections. A high-yielding variety that loses diversity can be wiped out by a single disease.
+      fix:
+        title: Balancing yield and diversity
+        body: |
+          If a single improved variety replaces all others, keep seed of older varieties in a seed bank, rotate varieties, and continue in-situ protection. If wild collection continues to fall, support farmer cultivation and fair prices so that collection from the wild becomes unnecessary.
+    build:
+      title: Herbal garden conservation plan
+      brief: Propose an ex-situ conservation section for your college herbal garden for three threatened medicinal plants, with propagation method and records.
+    misconceptions:
+      - Conservation means never using a plant
+      - Polyploidy always improves a plant
+    evidence:
+      look_for: [distinguishes in-situ and ex-situ, justifies improvement method]
+
+- n: 3
+  title: Quality control of drugs of natural origin (WHO guidelines)
+  hours: 8
+  topics:
+  - title: Adulteration and methods of evaluation
+    type: [T6, T7]
+    learn:
+      observe-describe:
+        title: What adulteration looks like
+        body: |
+          **Adulteration** is substituting or mixing a genuine drug with an inferior, spoiled, cheaper or wrong material, deliberately or by mistake. Types: **inferior quality** of the same plant, **spoiled** (mouldy or exhausted) material, **artificial** imitations, **substitution** with related or unrelated species, **exhausted** drugs (already extracted), and **harmful** additions (synthetic drugs added to "herbal" products).
+
+          Evaluation methods: **organoleptic** (colour, odour, taste, texture), **microscopic**, **physical**, **chemical** and **biological**.
+      compare-lookalikes:
+        title: Genuine versus substitute
+        body: |
+          - **Saffron** is adulterated with dyed corn silk or safflower; genuine stigmas are trumpet-shaped and release colour slowly in water.
+          - **Black pepper** with papaya seeds: papaya seeds are lighter, wrinkled and float.
+          - **Senna**: genuine Tinnevelly senna (*Cassia angustifolia*, grown around Tirunelveli) and Alexandrian senna (*C. acutifolia*) can be adulterated with leaves of *C. auriculata* (avaram), which are identified by their blunter leaflets and microscopy.
+          - **Chilli powder** with brick powder: brick settles in water, chilli floats.
+      identify-by-key:
+        title: Evaluation in order
+        body: |
+          1. **Organoleptic:** describe appearance, odour, taste (where safe), fracture.
+          2. **Microscopic:** characteristic cells (stomata types, trichomes, calcium oxalate crystals, fibres).
+          3. **Physical:** moisture, ash, extractive values, swelling and foaming index.
+          4. **Chemical:** identity tests and assays of constituents.
+          5. **Biological:** activity in a test system (for example, antimicrobial activity), used when no chemical test exists.
+      confirm-test:
+        title: Confirming suspected adulteration
+        body: |
+          Confirm with at least two independent tests (for example, microscopy plus a chemical test). Compare with an authenticated reference sample. For high-value or doubtful samples, **DNA barcoding** or chromatographic fingerprints give stronger proof. Record each finding with the method and the reference compared.
+    build:
+      title: Market sample study
+      brief: Buy two market samples of a common spice or crude drug, evaluate them by organoleptic and simple physical tests against a reference sample, and report any suspected adulteration.
+    misconceptions:
+      - Adulteration is always deliberate fraud
+      - One test is enough to prove adulteration
+    evidence:
+      lab: [BP110P-2, BP110P-3, BP110P-4, BP110P-5]
+      look_for: [names diagnostic features, confirms with two methods]
+
+  - title: Physical and chemical constants - ash, extractive, moisture, swelling, foaming and others
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Numbers that define quality
+        body: |
+          Physical constants give each crude drug a numerical identity:
+
+          - **Ash values:** total ash (inorganic matter), **acid-insoluble ash** (mainly sand and silica: high values suggest earthy contamination), water-soluble ash.
+          - **Extractive values:** amount extracted by water or alcohol; low values suggest exhausted or poor material.
+          - **Moisture content (loss on drying).**
+          - **Foreign organic matter.**
+          - **Swelling index** (mucilage drugs such as psyllium), **foaming index** (saponins), **bitterness value** (compared with quinine hydrochloride), **haemolytic index** (saponins).
+          - For oils and resins: **acid value, saponification value, refractive index, optical rotation, viscosity.**
+      choose-method:
+        title: Matching the test to the drug
+        body: |
+          Choose the constant that reflects the drug's key property: swelling index for psyllium (its action depends on swelling), foaming index for saponin drugs, bitterness value for bitter tonics such as chirata, volatile oil content for clove, acid value for oils that can go rancid.
+
+          A constant that does not relate to the drug's action or main risk adds little information.
+      replicate:
+        title: Getting a reliable value
+        body: |
+          Run each test at least in duplicate (triplicate is better), using the same sample preparation, mesh size and drying conditions given in the pharmacopoeia. Report the mean and the spread. A large difference between replicates means the technique, not the drug, needs attention.
+      interpret:
+        title: Worked example
+        body: |
+          Total ash: 2.000 g of powdered drug in a tared crucible; after ignition the residue weighs 0.142 g.
+
+          Total ash = 0.142 ÷ 2.000 × 100 = **7.1%**.
+
+          If the monograph limit is not more than 8%, the sample passes. If acid-insoluble ash from the same sample is 3.5% against a limit of 1%, the drug has excess sand or earth even though total ash passed.
+      judge-and-investigate:
+        title: When a value is out of limit
+        body: |
+          First check the analysis: weighing, ignition to constant weight, calculation. Then consider the sample: high acid-insoluble ash → earthy contamination (poor washing); low alcohol-soluble extractive → exhausted or old drug; high moisture → poor drying or storage. Report the failure and the likely cause separately.
+    build:
+      title: Quality profile card
+      brief: Determine four physical constants for one crude drug in duplicate, compare them with the monograph limits, and present a quality profile card with your conclusion.
+    misconceptions:
+      - Total ash alone detects sand contamination
+      - A single measurement is a reliable result
+    evidence:
+      lab: [BP110P-6, BP110P-7, BP110P-10, BP110P-11]
+      look_for: [calculates with units, runs replicates, links failure to cause]
+
+  - title: Microscopic constants, biological evaluation and DNA barcoding
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Seeing and measuring cells
+        body: |
+          Leaf drugs can be identified and checked with **quantitative microscopy**:
+
+          - **Stomatal number** (stomata per mm²) and **stomatal index** = S ÷ (E + S) × 100, where S is stomata and E epidermal cells in the same area.
+          - **Vein-islet number** and **vein-termination number** (per mm²).
+          - **Palisade ratio.**
+          - **Lycopodium spore method** for percentage purity of powdered drugs.
+          - **Eyepiece micrometry** for measuring crystals and fibres.
+      choose-method:
+        title: When biology or DNA is needed
+        body: |
+          **Biological evaluation** measures a drug's effect when chemistry cannot (some cardiac glycosides were once standardised this way). **DNA barcoding** reads short standard DNA regions (such as **ITS2**, **rbcL**, **matK**) and compares them with reference databases. It identifies species even in powders where microscopy fails, but it cannot measure potency or detect added synthetic drugs.
+      replicate:
+        title: Counting carefully
+        body: |
+          Count stomata in at least ten fields on the same leaf surface and calculate a mean. Use the same magnification and field area each time. Calibrate the eyepiece micrometer with a stage micrometer before measuring.
+      interpret:
+        title: Worked example
+        body: |
+          In one field: 18 stomata and 102 epidermal cells.
+
+          Stomatal index = 18 ÷ (102 + 18) × 100 = **15**.
+
+          Stomatal index varies little within a species, so it helps separate closely related leaves (for example, different *Cassia* species) better than stomatal number, which varies with leaf age and growing conditions.
+      judge-and-investigate:
+        title: When the numbers do not fit
+        body: |
+          If your stomatal index falls outside the reported range, check whether you used the correct leaf surface, counted at least ten fields and calibrated the micrometer. If it still does not fit, suspect substitution and confirm with another method (chemical test or DNA barcoding).
+    build:
+      title: Leaf identity profile
+      brief: Determine stomatal index and vein-islet number for one leaf drug, compare with literature values, and write whether the sample is authentic.
+    misconceptions:
+      - Stomatal number and stomatal index are equally reliable
+      - DNA barcoding shows how potent a drug is
+    evidence:
+      lab: [BP110P-8, BP110P-9, BP110P-12, BP110P-13]
+      look_for: [correct index formula, calibrates micrometer, cross-checks unexpected result]
+
+- n: 4
+  title: Metabolites of plant origin and traditional systems of medicine
+  hours: 12
+  topics:
+  - title: Primary metabolites - carbohydrates, proteins and lipids
+    type: [T1, T6]
+    learn:
+      rule:
+        title: Molecules every plant makes
+        body: |
+          **Primary metabolites** are essential for growth and are found in all plants: **carbohydrates** (sugars, starch, cellulose, gums, mucilages), **proteins and amino acids**, and **lipids** (fixed oils, fats, waxes).
+
+          Pharmaceutical uses are mostly as excipients and nutrients: starch (diluent, disintegrant), acacia and tragacanth (suspending agents), agar, fixed oils (castor oil, a laxative; groundnut oil, a vehicle), and enzymes such as papain.
+      predict:
+        title: Predict before testing
+        body: |
+          Before running identity tests in the practical, predict the result from the structure: starch contains amylose, which forms a blue complex with iodine; reducing sugars have a free aldehyde or ketone group; proteins have peptide bonds.
+
+          Write down your prediction for starch, glucose and gelatin, then test.
+      reveal-compare:
+        title: The tests and why they work
+        body: |
+          - **Iodine test:** starch turns **blue-black** (iodine enters the amylose helix).
+          - **Fehling's or Benedict's test:** reducing sugars reduce Cu²⁺ to red **Cu₂O**.
+          - **Molisch's test:** all carbohydrates give a violet ring.
+          - **Biuret test:** proteins give a **violet** colour with Cu²⁺ in alkali.
+          - **Sudan III:** fats stain red.
+
+          Compare each result with your prediction and explain any mismatch.
+      vary-one-group:
+        title: Small changes, different properties
+        body: |
+          Starch and cellulose are both chains of glucose. The only difference is how the glucose units are linked (α-1,4 in starch, β-1,4 in cellulose). That single change makes starch digestible and swellable, while cellulose is indigestible fibre. Similarly, saturated fats are solid, while the same chain with double bonds gives a liquid oil.
+      real-drug-anchor:
+        title: In the medicine cabinet
+        body: |
+          Psyllium husk works as a laxative because its mucilage swells with water (a primary metabolite doing a drug's job). Lactulose, a synthetic sugar, is used as a laxative because the gut cannot absorb it. Castor oil is a laxative because its ricinoleic acid is released in the gut and stimulates it.
+    build:
+      title: Excipient origins chart
+      brief: Make a chart of ten common excipients from primary metabolites, with plant source and function in a dosage form.
+    misconceptions:
+      - Primary metabolites have no medicinal use
+      - All sugars give a positive Fehling's test
+    evidence:
+      look_for: [predicts test results from structure, explains structure-property difference]
+
+  - title: Secondary metabolites - alkaloids, glycosides, flavonoids, tannins, terpenoids, volatile oils and resins
+    type: [T6, T1]
+    learn:
+      observe-describe:
+        title: The chemical weapons of plants
+        body: |
+          **Secondary metabolites** are not essential for growth but help plants defend, attract pollinators and survive stress. Most medicinal activity lives here:
+
+          - **Alkaloids:** nitrogen-containing bases, often bitter and strongly active (morphine, quinine, atropine).
+          - **Glycosides:** a sugar joined to an active part (aglycone): cardiac glycosides (digoxin), anthraquinones (senna).
+          - **Flavonoids:** coloured phenolics, antioxidants (quercetin).
+          - **Tannins:** astringent phenolics that bind proteins (in amla, catechu).
+          - **Terpenoids:** built from isoprene units (menthol, artemisinin).
+          - **Volatile oils:** fragrant mixtures (clove, eucalyptus).
+          - **Resins:** solid or semisolid secretions (benzoin, guggul).
+      compare-lookalikes:
+        title: Telling classes apart
+        body: |
+          - **Alkaloid vs glycoside:** alkaloids contain basic nitrogen and form salts with acids; glycosides release a sugar on hydrolysis.
+          - **Tannin vs flavonoid:** both phenolic; tannins precipitate proteins (gelatin test) and give blue-black or green colours with ferric chloride.
+          - **Volatile oil vs fixed oil:** a drop of volatile oil on filter paper evaporates without a stain; a fixed oil leaves a permanent grease spot.
+      identify-by-key:
+        title: Identity tests
+        body: |
+          - **Alkaloids:** precipitates with **Dragendorff's** (orange), **Mayer's** (cream), **Wagner's** (brown) reagents.
+          - **Anthraquinone glycosides:** **Borntrager's test** (pink to red in ammonia layer).
+          - **Cardiac glycosides:** **Keller–Killiani test** (brown ring).
+          - **Flavonoids:** **Shinoda test** (magnesium + HCl, pink-red).
+          - **Tannins:** **ferric chloride** (blue-black or green) and **gelatin** (precipitate).
+          - **Saponins:** persistent **froth** on shaking.
+      confirm-test:
+        title: Confirming results
+        body: |
+          False positives happen: proteins can give precipitates with alkaloid reagents. So run tests on an extract cleaned of proteins, use a positive control (a known drug) and a negative control (water), and confirm with a second test or thin-layer chromatography.
+    build:
+      title: Phytochemical screening report
+      brief: Screen one plant extract for the main metabolite classes using controls, and present a results table with interpretation.
+    misconceptions:
+      - Secondary metabolites are waste products
+      - A positive alkaloid reagent test always proves an alkaloid
+    evidence:
+      look_for: [uses positive and negative controls, distinguishes metabolite classes]
+
+  - title: Traditional systems of medicine - AYUSH and Traditional Chinese Medicine
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Principles of traditional systems
+        body: |
+          India recognises several systems under the Ministry of **AYUSH** (Ayurveda, Yoga and Naturopathy, Unani, Siddha, Sowa-Rigpa, Homoeopathy):
+
+          - **Ayurveda:** health as balance of three doshas (vata, pitta, kapha).
+          - **Siddha** (strong in Tamil Nadu): based on three humours (vatham, pitham, kabam); uses herbs, minerals and metals.
+          - **Unani:** four humours (blood, phlegm, yellow bile, black bile).
+          - **Traditional Chinese Medicine (TCM):** balance of yin and yang and the flow of qi.
+
+          Each system has its own dosage forms: churna (powders), kashayam/kudineer (decoctions), lehyam (semisolid confections), arishtam and asavam (fermented liquids), bhasma and chendooram (calcined minerals).
+      scenario-judgement:
+        title: Nilavembu kudineer
+        body: |
+          During dengue outbreaks in Tamil Nadu, **Nilavembu kudineer**, a Siddha decoction with *Andrographis paniculata* as a key herb, has been widely distributed. Consider: what evidence would a pharmacist need before recommending it? How should it be used alongside, not instead of, medical care for fever?
+
+          The role of pharmacognosy is to bring identity, quality and evidence to traditional knowledge without dismissing it or accepting every claim.
+      mock-audit:
+        title: Checking traditional products
+        body: |
+          For an AYUSH product, check: licence and system, ingredient list with botanical names, heavy-metal testing for products containing minerals or metals, storage, and claims made on the label. Note claims that sound like cures of serious diseases, which are not allowed in advertising.
+    build:
+      title: Traditional dosage form guide
+      brief: Make a guide to ten traditional dosage forms (Siddha, Ayurveda, Unani) with their nearest modern equivalent and quality concerns.
+    misconceptions:
+      - Traditional means untested and unsafe
+      - Traditional means always safe
+    evidence:
+      look_for: [explains system principles fairly, identifies evidence and quality needs]
+
+- n: 5
+  title: Phyto-therapeutic agents
+  hours: 7
+  topics:
+  - title: Adaptogens and immune modulators - Ashwagandha, Tulsi, Giloy, Shatavari and Amla
+    type: [T6, T3]
+    learn:
+      observe-describe:
+        title: Five widely used herbs
+        body: |
+          | Herb | Part used, source | Key constituents | Main uses |
+          |---|---|---|---|
+          | Ashwagandha | root, *Withania somnifera* (Solanaceae) | withanolides | adaptogen, stress, strength |
+          | Tulsi | leaves, *Ocimum tenuiflorum* (Lamiaceae) | eugenol, ursolic acid | cough, cold, stress |
+          | Giloy (Guduchi) | stem, *Tinospora cordifolia* (Menispermaceae) | diterpenoid lactones, alkaloids | fever, immunity |
+          | Shatavari | roots, *Asparagus racemosus* (Asparagaceae) | steroidal saponins (shatavarins) | women's health, lactation |
+          | Amla | fruit, *Phyllanthus emblica* (Phyllanthaceae) | vitamin C, tannins (emblicanin) | antioxidant, Rasayana |
+      compare-lookalikes:
+        title: Easily confused material
+        body: |
+          - Ashwagandha root powder may be mixed with stem or root of other *Withania* species; root has a starchy fracture and characteristic odour (ashwa: horse).
+          - Tulsi varieties (green Rama and purple Krishna Tulsi) differ in colour and eugenol content; other *Ocimum* species may be substituted.
+          - Giloy stem is often confused with other *Tinospora* species; the genuine stem has a papery bark and a cartwheel-like cut surface.
+      identify-by-key:
+        title: Identification points
+        body: |
+          Identify each by: part used, macroscopic features (shape, colour, fracture, odour), powder microscopy (starch grains in Ashwagandha root; glandular trichomes in Tulsi), and a chemical test or TLC fingerprint against a reference. In the practical you will examine Tulsi, Ashwagandha and Amla powders.
+      confirm-test:
+        title: Safety confirms usefulness
+        body: |
+          "Natural" is not the same as safe. Ashwagandha has been linked to rare liver injury; Giloy too has case reports of liver injury; herbs can interact with prescribed medicines (for example, those for diabetes or thyroid conditions). Confirm the product's identity, check for interactions, and advise patients to tell their doctor about herbal use.
+    build:
+      title: Herb monograph cards
+      brief: Write one-page monograph cards for two of these herbs with source, constituents, uses, identification points and safety notes.
+    misconceptions:
+      - Herbal supplements cannot interact with medicines
+      - All Tulsi plants are chemically identical
+    evidence:
+      lab: [BP110P-2, BP110P-3]
+      look_for: [writes biological source correctly, includes safety notes]
+
+  - title: Herbs for liver, heart and metabolism - Milk thistle, Kutki, Garlic, Arjuna, Gymnema, Fenugreek and Turmeric
+    type: [T6, T3]
+    learn:
+      observe-describe:
+        title: Seven herbs at a glance
+        body: |
+          | Herb | Part, source | Key constituents | Main use |
+          |---|---|---|---|
+          | Milk thistle | fruit, *Silybum marianum* | silymarin | liver protection |
+          | Kutki | rhizome, *Picrorhiza kurroa* | picrosides (kutkin) | liver protection |
+          | Garlic | bulb, *Allium sativum* | alliin → allicin | lipids, blood pressure |
+          | Arjuna | bark, *Terminalia arjuna* | arjunolic acid, flavonoids, tannins | heart support |
+          | Gymnema | leaves, *Gymnema sylvestre* | gymnemic acids | blood sugar ("gurmar", sugar destroyer) |
+          | Fenugreek | seeds, *Trigonella foenum-graecum* | mucilage, trigonelline, diosgenin | blood sugar |
+          | Turmeric | rhizome, *Curcuma longa* | curcuminoids, volatile oil | anti-inflammatory |
+      compare-lookalikes:
+        title: Common mix-ups
+        body: |
+          - Turmeric powder can be coloured with **metanil yellow** or lead chromate (toxic); a few drops of HCl turn metanil yellow pink.
+          - Kutki is often substituted because it is scarce; microscopy and picroside assay help.
+          - Fenugreek seeds are distinctive (yellow-brown, rhomboid, with a groove) but powders can be mixed with other legumes.
+      identify-by-key:
+        title: Linking constituents to action
+        body: |
+          - Crushing garlic converts **alliin** to **allicin** (enzyme alliinase), so fresh and dried garlic differ in activity.
+          - **Gymnemic acids** block sweet taste receptors: chewing a leaf makes sugar taste like sand.
+          - **Curcumin** is poorly absorbed; black pepper's **piperine** increases its absorption.
+          - Fenugreek's mucilage slows sugar absorption in the gut.
+      confirm-test:
+        title: Safety and interactions
+        body: |
+          - **Garlic** supplements may increase bleeding risk with anticoagulants such as warfarin.
+          - **Gymnema and fenugreek** can add to the effect of diabetes medicines and cause low blood sugar.
+          - High-dose turmeric supplements have been linked to rare liver injury.
+
+          Always ask patients about herbal products along with their prescribed medicines.
+    build:
+      title: Herb-drug interaction table
+      brief: Create a herb-drug interaction table for these seven herbs with the mechanism and the patient advice for each, verified from reliable sources.
+    misconceptions:
+      - Cooking or drying garlic does not change its activity
+      - Turmeric powder from any market is pure
+    evidence:
+      lab: [BP110P-4, BP110P-5]
+      look_for: [links constituent to action, identifies interaction risk]
+
+  - title: Other phyto-therapeutic agents - Boswellia, Brahmi, Neem, Andrographis, Psyllium, Aloe, Chasteberry and Vasaka
+    type: [T6, T3]
+    learn:
+      observe-describe:
+        title: Eight more herbs
+        body: |
+          | Herb | Part, source | Key constituents | Main use |
+          |---|---|---|---|
+          | Boswellia (Salai guggul) | gum resin, *Boswellia serrata* | boswellic acids | joint inflammation |
+          | Brahmi | whole plant, *Bacopa monnieri* | bacosides | memory |
+          | Neem | leaves, bark, *Azadirachta indica* | azadirachtin, nimbin | skin, antimicrobial |
+          | Andrographis (Nilavembu) | aerial parts, *Andrographis paniculata* | andrographolide | fever, colds |
+          | Psyllium (Isabgol) | seed husk, *Plantago ovata* | mucilage | bulk laxative |
+          | Aloe | leaf gel and latex, *Aloe vera* | gel polysaccharides; latex anthraquinones | skin (gel); laxative (latex) |
+          | Chasteberry | fruit, *Vitex agnus-castus* | iridoids, flavonoids | premenstrual symptoms |
+          | Vasaka (Adulsa) | leaves, *Justicia adhatoda* | vasicine | cough, expectorant |
+      compare-lookalikes:
+        title: Same plant, different parts
+        body: |
+          Aloe shows why "part used" matters: the clear inner **gel** soothes skin and burns, while the yellow **latex** under the skin contains anthraquinones that are strongly laxative. Brahmi is also confused with *Centella asiatica* (Mandukaparni), which shares the common name in some regions; check the botanical name.
+      identify-by-key:
+        title: From herb to modern drug
+        body: |
+          Vasicine from Vasaka was the starting point for the synthetic mucolytics **bromhexine** and **ambroxol**, which are still in cough syrups today. Psyllium husk is official in pharmacopoeias and is identified by its swelling index (practical BP110P-7).
+      confirm-test:
+        title: Using them safely
+        body: |
+          - Psyllium must be taken with **plenty of water**, or it can cause choking or obstruction.
+          - Aloe latex is not suitable for long-term use, in pregnancy or for children.
+          - Chasteberry may interact with hormonal treatments.
+          - Neem oil is toxic if swallowed by small children.
+
+          Confirm the plant part and form, then the patient's situation, before any advice.
+    build:
+      title: From plant to pharmacy shelf
+      brief: Trace one herb (Vasaka or Psyllium) from plant to a modern product on a pharmacy shelf, with the evidence for its use and safety advice.
+    misconceptions:
+      - All parts of a medicinal plant have the same effect
+      - Brahmi refers to only one plant everywhere
+    evidence:
+      lab: [BP110P-1, BP110P-7]
+      look_for: [distinguishes plant parts, links herb to modern derivative]

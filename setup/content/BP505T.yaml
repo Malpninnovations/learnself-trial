@@ -1,0 +1,527 @@
+# BP505T Pharmaceutical Quality Assurance (PCI 2026, Sem V). DRAFT for faculty review.
+# GMP rules and guidelines are revised often; check the current Schedule M, ICH guidelines and Indian Pharmacopoeia.
+code: BP505T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Quality assurance and quality management systems
+  hours: 10
+  topics:
+  - title: Quality control, quality assurance, GMP and total quality management
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Three levels of quality
+        body: |
+          - **Quality control (QC)**: testing samples of materials and products against specifications (laboratory work, release or reject).
+          - **Quality assurance (QA)**: the whole system of planned actions that gives confidence the product is right every time (documents, training, validation, audits, change control).
+          - **Good Manufacturing Practice (GMP)**: the part of QA that ensures products are consistently made and controlled to quality standards. In India: **Revised Schedule M** of the Drugs Rules (strengthened in 2023–24, aligned with WHO-GMP).
+
+          Reason: you cannot test quality into a product; testing a sample cannot find every defect, so quality must be **built in**.
+      scenario-judgement:
+        title: QC or QA problem?
+        body: |
+          1. A batch of tablets fails dissolution. Is this only a QC issue?
+          2. Operators skip a cleaning step because they were never trained on the new SOP.
+          3. A supplier changes the source of an excipient without telling the company.
+
+          Answers: (1) QC detects it, but QA must find the root cause (deviation, CAPA); (2) QA (training system failure); (3) QA (supplier qualification and change control).
+      mock-audit:
+        title: TQM in a pharmacy unit
+        body: |
+          **Total quality management (TQM)**: everyone in the organisation is responsible for quality, with focus on the **customer**, **continuous improvement** (kaizen, PDCA cycle: Plan–Do–Check–Act), **employee involvement**, **process approach**, **fact-based decisions** and **supplier partnership**. Philosophies from **Deming** (14 points, PDCA), **Juran** (quality trilogy: planning, control, improvement) and **Crosby** (zero defects, cost of quality).
+
+          Audit your college pharmacy lab or hospital pharmacy against these elements and suggest one PDCA improvement project.
+    build:
+      title: QC-QA-GMP map
+      brief: Draw how QC, QA and GMP fit together in a tablet manufacturing unit, list five activities under each, and design one PDCA improvement project for a real process.
+    misconceptions:
+      - Quality assurance is just more testing
+      - Only the QC department is responsible for quality
+    evidence:
+      look_for: [distinguishes QC QA and GMP, applies PDCA, assigns responsibility correctly]
+
+  - title: ICH guidelines and Quality by Design
+    type: [T9, T7]
+    learn:
+      rule-and-reason:
+        title: Harmonised rules for medicines
+        body: |
+          The **International Council for Harmonisation (ICH)** brings regulators and industry together to write common guidelines, so one dataset can support approval in many countries. Categories: **Q** (quality), **S** (safety), **E** (efficacy), **M** (multidisciplinary, e.g. M4 Common Technical Document).
+
+          Key **Q-series**: Q1 stability, Q2 analytical validation, Q3 impurities (Q3A/B/C/D), Q6 specifications, **Q7** GMP for APIs, **Q8** pharmaceutical development, **Q9** quality risk management, **Q10** pharmaceutical quality system, Q11 drug substance development, Q12 lifecycle management, Q14 analytical procedure development.
+
+          Process: concept → draft → consultation → adoption → implementation by each regulator (CDSCO follows many ICH guidelines).
+      scenario-judgement:
+        title: Applying Quality by Design
+        body: |
+          **QbD** (ICH Q8): systematic development starting with objectives, based on science and risk.
+
+          Elements: **QTPP** (quality target product profile) → **CQAs** (critical quality attributes: assay, dissolution, impurities) → **risk assessment** linking material attributes and process parameters to CQAs → **design of experiments (DoE)** → **design space** (proven acceptable ranges) → **control strategy** → continual improvement.
+
+          Scenario: tablet dissolution varies with granulation water amount and compression force. How would QbD handle it? Answer: DoE across both factors, define a design space where dissolution meets spec, control within it.
+      mock-audit:
+        title: Risk tools check
+        body: |
+          Review a development report for QbD tools: **Ishikawa (fishbone)** diagram of causes, **FMEA** (failure mode and effects analysis: severity × occurrence × detection = risk priority number), DoE (factorial, Box-Behnken), **PAT** (process analytical technology, e.g. NIR for blend uniformity). Note which are present and whether the design space and control strategy are clearly justified.
+    build:
+      title: QbD outline for a tablet
+      brief: Write a QTPP and CQA list for a simple tablet, draw a fishbone of factors affecting dissolution, score three risks by FMEA and propose a small DoE.
+    misconceptions:
+      - ICH guidelines are laws that apply automatically in every country
+      - Quality by Design removes the need for any final testing
+    evidence:
+      look_for: [names key Q guidelines, sequences QbD elements, applies FMEA scoring]
+
+  - title: ISO 9000, ISO 14000 and NABL accreditation
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: International management standards
+        body: |
+          - **ISO 9000 family** (ISO 9001: quality management systems): based on principles of customer focus, leadership, engagement, process approach, improvement, evidence-based decisions and relationship management. Applicable to any organisation.
+          - **ISO 14000 family** (ISO 14001: environmental management systems): controls environmental impacts (waste, emissions, effluents), important for pharma plants (BP302T).
+          - **NABL** (National Accreditation Board for Testing and Calibration Laboratories) accredits labs to **ISO/IEC 17025** (testing and calibration) and **ISO 15189** (medical labs): proves technical competence and reliable results.
+
+          Benefits: customer and regulator confidence, export acceptance, fewer errors, structured improvement.
+      scenario-judgement:
+        title: Which standard fits?
+        body: |
+          1. A contract testing lab wants hospitals and drug companies to trust its microbiology results → **NABL (ISO/IEC 17025)**.
+          2. An API plant faces complaints from nearby villages about effluent → **ISO 14001** plus pollution control board compliance.
+          3. A packaging supplier wants to show consistent processes to pharma customers → **ISO 9001** (and ISO 15378 for primary packaging materials).
+
+          Note: ISO certification does **not** replace GMP licence requirements.
+      mock-audit:
+        title: Steps for registration and accreditation
+        body: |
+          ISO registration steps: management commitment → gap analysis → document the system (quality manual, procedures) → implement and train → **internal audit** → management review → choose a certification body → stage 1 (documents) and stage 2 (on-site) audits → certification → surveillance audits.
+
+          NABL: application → document review → pre-assessment → assessment (including **proficiency testing** results, measurement uncertainty, traceability) → corrective actions → accreditation and surveillance. Draw this as a flowchart and mark where your college lab would need the most work.
+    build:
+      title: Accreditation readiness checklist
+      brief: Prepare a gap-analysis checklist for your college lab against ISO/IEC 17025 key clauses, score each item and plan corrective actions.
+    misconceptions:
+      - ISO 9001 certification means a factory meets GMP
+      - NABL accreditation covers the whole company rather than specific tests
+    evidence:
+      look_for: [matches standard to need, lists registration steps, performs gap analysis]
+
+- n: 2
+  title: Organisation, personnel, premises and materials management
+  hours: 10
+  topics:
+  - title: Organisation and personnel - responsibilities, training, hygiene and records
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: People make quality
+        body: |
+          GMP requires an **organisation chart** with clear responsibilities; heads of **production** and **quality** must be **independent** of each other; the **authorised person** (or QA head) releases batches. Key personnel must be qualified and experienced.
+
+          **Training**: induction GMP training, job-specific SOP training, periodic refresher, assessment of effectiveness, recorded in personal training files.
+
+          **Hygiene**: medical examination before and during employment, reporting of illness or open wounds, no eating, drinking or smoking in production areas, gowning procedures, hand washing.
+      scenario-judgement:
+        title: What should happen?
+        body: |
+          1. An operator in the sterile area has a skin infection on the hand but does not want to lose pay.
+          2. The production head wants to release a batch himself because QA is busy.
+          3. A new trainee is asked to run the coating machine before SOP training.
+
+          Answers: (1) must report and be moved away from product exposure, company policy should not penalise reporting; (2) not allowed, QA release must be independent; (3) not allowed, training must be completed and recorded first.
+      mock-audit:
+        title: Personnel audit
+        body: |
+          Pick three employees' records (use dummy data). Check: job description signed, qualification documents, training matrix up to date with all SOPs of their area, GMP refresher within one year, medical check record, gowning qualification (for sterile areas). Record findings and classify them as critical, major or minor.
+    build:
+      title: Training matrix
+      brief: Build a training matrix for a tablet section listing roles against required SOPs and frequencies, and audit three dummy personnel files against it.
+    misconceptions:
+      - Training once at joining is enough for GMP
+      - The production head can release batches if QA agrees by phone
+    evidence:
+      look_for: [explains independence of QA, judges hygiene cases, audits training records]
+
+  - title: Premises - design, layout, environmental control, utilities and contamination control
+    type: [T9, T4]
+    learn:
+      rule-and-reason:
+        title: Buildings that prevent mix-ups
+        body: |
+          Premises must be designed for a **logical, one-way flow** of materials and people to prevent **mix-ups** and **cross-contamination**. Requirements:
+
+          - Smooth, cleanable surfaces (epoxy floors, coved corners).
+          - Separate areas for receipt, sampling, quarantine, dispensing, manufacturing, packing, quarantine of finished goods, rejected and returned goods.
+          - **Air handling units (HVAC)** with filtration (HEPA for sterile), controlled temperature, humidity and **pressure differentials** (cleaner area at higher pressure; airlocks).
+          - Dedicated facilities for highly sensitising products (penicillins, cephalosporins), some hormones and cytotoxics.
+          - **Utilities**: purified water, compressed air, HVAC, steam, all qualified.
+      scenario-judgement:
+        title: Spot the design flaw
+        body: |
+          1. Dispensing room for penicillin opens directly into the general tablet corridor.
+          2. Clean equipment is stored next to the drain in the washing area.
+          3. Pressure in the granulation room is higher than in the corridor, and fine powder is generated.
+
+          Answers: (1) penicillin needs a dedicated, segregated facility with separate AHU; (2) separate clean equipment storage; (3) powder-generating rooms should be at **lower** pressure (or have airlocks) to keep dust in, while sterile rooms are higher.
+      mock-audit:
+        title: Walk-through checklist
+        body: |
+          Audit a plant layout drawing: material and personnel flow arrows, airlocks, pressure cascade labels, clean-room grades for sterile areas (Grade A–D), drains (none in Grade A/B), pest control, sanitation schedule, maintenance records, and environmental monitoring (particle counts, settle plates, temperature, RH). Note three risks and corrective actions.
+    build:
+      title: Plant layout review
+      brief: Draw a simple oral solid dosage plant layout with material and personnel flows and pressure cascade, then audit a given layout and list design corrections.
+    misconceptions:
+      - All production rooms should have higher pressure than corridors
+      - Any clean room can be used for penicillin products after cleaning
+    evidence:
+      look_for: [designs one-way flow, applies pressure cascade logic, identifies segregation needs]
+
+  - title: Equipment selection, user requirement specifications, raw material handling and good warehousing
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Right equipment, right materials
+        body: |
+          **Equipment** must suit its purpose, be easy to clean, not react with product (316L stainless steel contact parts), and be **qualified** and **calibrated**. Selection begins with a **User Requirement Specification (URS)**: what the user needs (capacity, accuracy, materials of construction, cleaning, safety, controls, data integrity features). The URS drives design qualification (BP505T unit 5).
+
+          **Raw materials**: approved suppliers only, receipt check (labels, seals, quantities), **quarantine** label, sampling under controlled conditions, QC testing, **approved/rejected** status labels, **FIFO/FEFO** (first expiry, first out) use.
+      scenario-judgement:
+        title: Warehouse decisions
+        body: |
+          1. A drum of lactose arrives with a damaged seal.
+          2. Two lots of the same API are on one pallet, one approved and one in quarantine.
+          3. A temperature-sensitive excipient is stored next to the warehouse door in summer.
+
+          Answers: (1) quarantine, inform supplier and QA, investigate before use; (2) physically separate, label clearly; (3) move to controlled storage, check temperature records, assess impact.
+      mock-audit:
+        title: Good warehousing practice audit
+        body: |
+          Check: receiving bay protected from weather; quarantine area separate (physical or validated electronic system); status labels; storage on pallets away from walls; temperature and humidity mapping and monitoring; pest control; cold room alarms; rejected materials locked; stock records reconciled; dispatch by FEFO; returned goods segregated. Record each gap with a corrective action.
+    build:
+      title: URS and warehouse SOP
+      brief: Write a URS for a tablet compression machine and a one-page receiving-to-dispensing SOP for raw materials with status labelling.
+    misconceptions:
+      - Equipment can be bought first and the requirements written later
+      - Materials can be used while QC results are pending if production is urgent
+    evidence:
+      look_for: [writes clear URS items, applies quarantine logic, uses FEFO]
+
+- n: 3
+  title: Quality control and good laboratory practices
+  hours: 10
+  topics:
+  - title: In-process and finished product quality control of tablets and capsules
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: What each test answers
+        body: |
+          - **Weight variation / uniformity of weight**: is each unit the right size?
+          - **Content uniformity** (for low-dose drugs): does each unit contain the right drug amount?
+          - **Hardness and friability** (≤ 1% loss): will tablets survive handling?
+          - **Disintegration**: will the tablet break up?
+          - **Dissolution**: will the drug be released in time?
+          - **Assay** and **related substances**: right amount and purity.
+
+          Limits: a passing sample does not prove every unit passes; sampling plans and process control fill the gap.
+      choose-method:
+        title: IPQC versus finished product tests
+        body: |
+          **IPQC** during compression: average weight every 15–30 min, hardness, thickness, friability, disintegration (quick). For coating: weight gain, appearance. For capsules: fill weight, lock length.
+
+          **Finished product**: description, identification, uniformity of dosage units, dissolution, assay, related substances, microbial limits, water content where relevant.
+      replicate:
+        title: Running a dissolution test
+        body: |
+          Apparatus (IP/USP): basket (I) or **paddle (II)**; medium per monograph (e.g. 900 mL 0.1 M HCl or phosphate buffer pH 6.8), **37 ± 0.5 °C**, set rpm (50–75 for paddle). Place six units, withdraw samples at specified time(s), filter, assay by UV/HPLC. Check apparatus calibration and degassing before use.
+      interpret:
+        title: Reading dissolution results
+        body: |
+          Monograph: not less than **Q = 80%** in 30 min.
+
+          Stage S1 (6 units): each ≥ Q + 5% (85%). Results: 88, 91, 86, 83, 90, 89 → one unit below 85%, so go to **S2** (6 more): average of 12 ≥ Q and none < Q − 15%. If needed, S3 (12 more).
+
+          Learn to follow the stage rules rather than reporting "fail" after one low unit.
+      judge-and-investigate:
+        title: When results fail
+        body: |
+          A batch fails dissolution at S3. Investigate (**OOS procedure**): check lab error first (wrong medium, sampling, calculation, apparatus), then manufacturing (granulation over-wetting, over-hardening, lubricant over-mixing, coating thickness). Only a proven lab error allows a retest; otherwise the batch is rejected and **CAPA** prevents recurrence.
+    build:
+      title: Tablet QC report
+      brief: Perform weight variation, hardness, friability, disintegration and dissolution on a marketed tablet, apply pharmacopoeial acceptance criteria including stage rules, and write a QC report.
+    misconceptions:
+      - Passing disintegration guarantees good dissolution
+      - One failed unit in dissolution means the batch fails immediately
+    evidence:
+      look_for: [applies stage rules, separates IPQC and finished tests, follows OOS logic]
+
+  - title: Quality control of ointments, creams, ophthalmic and parenteral preparations
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: Special risks of each form
+        body: |
+          - **Ointments and creams**: uniform drug distribution, minimum fill, microbial limits, consistency.
+          - **Ophthalmic** preparations: **sterility**, particulate matter, pH, tonicity, preservative content; ointments for the eye tested for **metal particles**.
+          - **Parenterals**: **sterility**, **bacterial endotoxins/pyrogens**, **particulate matter**, extractable volume, container closure integrity, clarity.
+      choose-method:
+        title: Choosing tests
+        body: |
+          - **Sterility test** (IP): membrane filtration (preferred) or direct inoculation; incubate in fluid thioglycollate medium (anaerobes, bacteria) and soybean-casein digest medium (fungi, aerobes) for 14 days.
+          - **Bacterial endotoxin test** (LAL: gel-clot, turbidimetric, chromogenic).
+          - **Particulate matter**: light obscuration or microscopic count.
+          - **Visible particle inspection**: against black and white backgrounds.
+          - **Leak test**: dye bath or vacuum decay for ampoules and vials.
+          - Ointments: minimum fill, metal particles (eye), microbial limits, content uniformity.
+      replicate:
+        title: Running a sterility test properly
+        body: |
+          Perform in a **Grade A** isolator or laminar airflow inside a clean room. Include **negative controls** (media and rinse fluid) and verify media growth promotion. Filter samples through a 0.45 µm membrane, rinse to remove preservatives, transfer membrane halves into each medium, incubate and read daily. Document everything.
+      interpret:
+        title: Reading results
+        body: |
+          Growth in the test but not in controls: product fails unless an investigation proves the test was invalid (e.g. lab environment contamination with the same organism, failed negative control). Remember: sterility testing samples only a few units, so it cannot prove a batch is sterile; **sterility assurance** comes from validated sterilisation and aseptic processing.
+      judge-and-investigate:
+        title: Investigating a particle complaint
+        body: |
+          A hospital reports visible particles in vials of an injection. Investigate: retained samples, 100% visual inspection records, filter integrity tests, rubber stopper and glass quality (delamination), compounding records, environment monitoring. Decide on recall if risk is confirmed (unit 4).
+    build:
+      title: Sterile product QC plan
+      brief: Prepare a QC test plan for an eye drop and an injection with each test, method, acceptance criterion and reason, and explain why sterility testing alone cannot assure sterility.
+    misconceptions:
+      - Passing the sterility test proves every unit is sterile
+      - Eye ointments need the same tests as skin ointments
+    evidence:
+      look_for: [selects tests for sterile forms, includes controls, interprets growth correctly]
+
+  - title: Quality control of raw materials and packaging materials - containers, rubber closures and secondary packing
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: Bad inputs make bad products
+        body: |
+          Raw materials (API and excipients) and packaging can carry impurities, wrong identity, moisture, microbes or leachables. Every lot is sampled and tested against a specification (pharmacopoeia or in-house). Limit: testing a sample from a few containers; identity is tested on **each container** of an API lot (or as justified).
+      choose-method:
+        title: Tests by material
+        body: |
+          - **Raw materials**: description, identification (IR, TLC, chemical tests), assay, related substances, water content (Karl Fischer), loss on drying, heavy metals/elemental impurities, residual solvents, microbial limits, particle size where critical.
+          - **Glass containers**: type (I, II, III), **hydrolytic resistance** (powdered glass and surface tests), arsenic, light transmission for amber glass.
+          - **Plastic containers**: identity, extractables, transparency, water vapour permeability, leakage.
+          - **Rubber closures**: identity, sterility (where needed), **penetrability**, **fragmentation (coring)**, **self-sealability**, extractables.
+          - **Secondary packing**: dimensions, printing accuracy (text, barcode), carton strength, colour shade.
+      replicate:
+        title: Sampling plans
+        body: |
+          Use a statistical sampling plan (e.g. √n + 1 containers for raw materials of a uniform lot). For packaging materials use **AQL** (acceptable quality level) plans with critical, major and minor defect classes. Sample in a clean sampling booth with clean tools, label sampled containers.
+      interpret:
+        title: Interpreting a printed carton check
+        body: |
+          A carton lot shows 3 cartons with a missing batch-number field (critical defect) in a sample of 80. Critical defects usually have **zero acceptance**: reject the lot, inform the vendor, and check whether any cartons were already used.
+      judge-and-investigate:
+        title: Mix-up risk
+        body: |
+          Printed packaging mix-ups (wrong strength printed) are a top cause of recalls. Controls: vendor qualification, artwork approval, separate locked storage of printed materials, reconciliation of issued, used and destroyed quantities, online vision systems. Investigate any reconciliation mismatch before releasing the batch.
+    build:
+      title: Material specification sheet
+      brief: Write specifications and sampling plans for one API, one glass vial and one printed carton, and evaluate a dummy AQL inspection result.
+    misconceptions:
+      - Packaging materials do not need QC because they are not medicines
+      - A supplier's certificate of analysis replaces in-house identity testing
+    evidence:
+      look_for: [lists tests per material, applies AQL decisions, recognises reconciliation controls]
+
+  - title: Good laboratory practices and data integrity - ALCOA principles
+    type: [T9, T7]
+    learn:
+      rule-and-reason:
+        title: Trustworthy lab data
+        body: |
+          **GLP** (OECD principles; in India, Schedule L-1 for QC labs and the National GLP Compliance Monitoring Authority for non-clinical safety studies) covers: organisation and personnel (study director, quality assurance unit), facilities and equipment (calibrated, maintained), **reference standards** (traceable, stored properly), test facility operations (SOPs), reporting, archiving, and **disqualification** of facilities that fail.
+
+          **Data integrity** follows **ALCOA**: **A**ttributable, **L**egible, **C**ontemporaneous, **O**riginal, **A**ccurate. **ALCOA+** adds Complete, Consistent, Enduring, Available.
+      scenario-judgement:
+        title: Is this acceptable?
+        body: |
+          1. An analyst writes results on a sticky note and copies them into the notebook at the end of the day.
+          2. An HPLC run was injected five times and only the best result reported.
+          3. A shared login is used on the HPLC software.
+          4. A mistake in the notebook is corrected with whitener.
+
+          All are violations: not contemporaneous/original (1), incomplete and "testing into compliance" (2), not attributable (3), not legible/original (4: correct by single line, initial, date, reason).
+      mock-audit:
+        title: Data integrity audit
+        body: |
+          Audit a lab notebook and an instrument audit trail (dummy data): Are entries in ink, dated and signed? Are all injections, including aborted ones, explained? Are user accounts individual, with audit trail on? Are reference standards within expiry and logged? Are raw data backed up? Classify each finding and propose CAPA.
+    build:
+      title: ALCOA audit of a lab record
+      brief: Audit a set of dummy laboratory records and an audit trail printout against ALCOA+ and GLP requirements, list findings by severity and write corrective actions.
+    misconceptions:
+      - Only fraud counts as a data integrity problem
+      - Rewriting a messy notebook neatly is good practice
+    evidence:
+      look_for: [applies ALCOA+ to cases, identifies GLP elements, writes CAPA]
+
+- n: 4
+  title: Documentation, complaints and product recall
+  hours: 8
+  topics:
+  - title: Documentation - master formula, batch records, drug master file, SOPs and quality audits
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: If it isn't written, it didn't happen
+        body: |
+          Documents prove that each batch was made and tested correctly.
+
+          - **Master Formula Record (MFR)**: approved master instructions: product name, strength, batch size, ingredients and quantities, equipment, process steps, in-process controls, yields, packaging.
+          - **Batch Manufacturing Record (BMR)** / **Batch Packaging Record (BPR)**: copy of MFR filled during each batch with actual weights, times, signatures, deviations.
+          - **Drug Master File (DMF)**: confidential file submitted to a regulator by an API or material maker with manufacturing and quality details (the user refers to it in their application).
+          - **SOPs**: step-by-step instructions for routine tasks.
+          - **Quality audits**: internal (self-inspection), supplier, and regulatory.
+      scenario-judgement:
+        title: Handling documents
+        body: |
+          1. A BMR page is lost after the batch is complete.
+          2. A supervisor signs "checked by" for a step he did not witness.
+          3. An SOP is changed but old copies remain on the shop floor.
+
+          Answers: (1) deviation investigation; batch release may not be possible without complete records; (2) false documentation, serious GMP violation; (3) **document control**: issue controlled copies, retrieve and destroy obsolete versions, train on the new version.
+      mock-audit:
+        title: BMR review before release
+        body: |
+          Review a dummy BMR: all steps signed and dated, actual quantities within limits, in-process results recorded, equipment IDs and cleaning status, line clearance records, yields reconciled, deviations closed, labels attached. Then check record **archival** (retention: at least one year after expiry, or as per Schedule M) and distribution records for traceability. List missing items.
+    build:
+      title: Mini MFR and BMR review
+      brief: Write a one-page master formula for a simple product and review a filled dummy BMR, listing all documentation errors and their impact on batch release.
+    misconceptions:
+      - A batch record can be completed after the batch from memory
+      - A drug master file is a public document
+    evidence:
+      look_for: [distinguishes MFR BMR and DMF, applies document control, reviews BMR thoroughly]
+
+  - title: Complaints, returned goods, product recall and waste disposal
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Listening to the market
+        body: |
+          A **complaint** is any report of a possible quality defect or adverse effect. Each complaint is logged, assessed for risk, investigated (retained samples, batch records), answered and trended.
+
+          **Returned goods** are held in quarantine and destroyed unless QA confirms quality (storage conditions known, packaging intact).
+
+          **Recall**: removing a batch from the market. Classes (CDSCO recall guidelines): **Class I** (serious hazard, possibly fatal), **Class II** (temporary or reversible harm), **Class III** (unlikely to cause harm but violates standards). Depth: consumer, retail or wholesale level.
+      scenario-judgement:
+        title: How serious is it?
+        body: |
+          1. Tablets in one batch are labelled 500 mg but contain 250 mg.
+          2. Syrup bottles have a slightly faded label colour.
+          3. Eye drops from one batch fail sterility in a stability sample.
+
+          Decide the recall class and depth for each, and who must be informed (QA head, licensing authority, distributors, pharmacies, possibly the public). Suggested: (1) Class I/II depending on drug; (2) likely no recall or Class III; (3) Class I to consumer level.
+      mock-audit:
+        title: Mock recall
+        body: |
+          Run a **mock recall** with dummy distribution records: identify all distributors who received batch X, contact them, record quantities in stock and sold, calculate **reconciliation** (made = in stock + recovered + used/sold + destroyed). Measure time taken. Effective systems trace a batch within 24 hours.
+
+          **Waste disposal**: recalled and rejected products destroyed under supervision with records, following biomedical/hazardous waste rules (BP302T).
+    build:
+      title: Complaint-to-recall flowchart
+      brief: Draw the flow from receiving a complaint to closing a recall, then run a mock recall on dummy distribution data and report reconciliation and time taken.
+    misconceptions:
+      - Returned medicines can be resold if the pack looks fine
+      - Recalls only happen when someone has been harmed
+    evidence:
+      look_for: [classifies recall correctly, reconciles quantities, closes complaint loop]
+
+- n: 5
+  title: Calibration and validation
+  hours: 7
+  topics:
+  - title: Calibration and qualification - balances, pH meter, UV-visible, IR and HPLC
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: Trusting an instrument
+        body: |
+          - **Calibration**: comparing an instrument's readings with a traceable standard and adjusting if needed (e.g. weights, buffers, wavelength standards).
+          - **Qualification**: documented proof that equipment is correctly installed and works as intended: **DQ** (design), **IQ** (installation), **OQ** (operation), **PQ** (performance).
+          - **Validation**: documented proof that a process or method consistently gives the intended result (process, cleaning, analytical method, computer systems).
+
+          Limit: calibration only confirms the points tested, at that time; daily checks and scheduled recalibration keep confidence.
+      choose-method:
+        title: Key checks for each instrument
+        body: |
+          - **Balance**: daily check with standard weights, **repeatability**, eccentricity (corner load), linearity, minimum weight; calibration weights traceable (e.g. OIML class).
+          - **pH meter**: two- or three-point calibration with standard buffers (pH 4.0, 7.0, 9.2), slope 95–105%.
+          - **UV-visible**: wavelength accuracy (holmium oxide, deuterium lines), **absorbance accuracy** (potassium dichromate), stray light (KCl), resolution (toluene in hexane).
+          - **IR**: wavenumber accuracy and resolution using **polystyrene film**.
+          - **HPLC**: pump flow accuracy, gradient accuracy, injector precision and carryover, detector wavelength accuracy and linearity, column oven temperature.
+      replicate:
+        title: UV absorbance check
+        body: |
+          Prepare **potassium dichromate** in 0.005 M sulfuric acid (about 60 mg/L, dried standard). Measure absorbance at 235, 257, 313 and 350 nm. Calculate A(1%, 1 cm) and compare with pharmacopoeial limits. Record instrument ID, standard lot, temperature and analyst.
+      interpret:
+        title: Out-of-calibration finding
+        body: |
+          The balance used all week fails its Friday check (reads 0.3% high). Interpret: all results since the last passing check are at risk. Next: label the balance "out of calibration", assess which tests and batches were affected, and judge impact (is 0.3% significant for the assay limits?).
+      judge-and-investigate:
+        title: Planning qualification
+        body: |
+          For a new HPLC: DQ (does the URS match the vendor design?), IQ (correct installation, utilities, software version, documents), OQ (flow, temperature, wavelength, injector tests across operating range), PQ (system suitability with your actual method over several days). Write a calibration schedule with frequency and acceptance criteria.
+    build:
+      title: Instrument qualification file
+      brief: Prepare a calibration log and acceptance table for a balance, pH meter and UV spectrophotometer in your lab, perform the checks and write a qualification summary.
+    misconceptions:
+      - Calibration and qualification mean the same thing
+      - If an instrument passes calibration once it stays accurate forever
+    evidence:
+      look_for: [distinguishes calibration qualification validation, selects correct standards, assesses impact of failure]
+
+  - title: Analytical method validation as per ICH Q2
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Does the method measure what it should?
+        body: |
+          **Method validation** proves an analytical procedure is fit for its purpose (assay, impurity test, identification). **ICH Q2(R2)** lists characteristics:
+
+          - **Specificity/selectivity**: measures the analyte without interference.
+          - **Linearity** and **range**.
+          - **Accuracy** (closeness to true value, % recovery).
+          - **Precision**: repeatability, intermediate precision, reproducibility.
+          - **Detection limit (LOD)** and **quantitation limit (LOQ)**.
+          - **Robustness**: small deliberate changes do not affect results.
+      choose-method:
+        title: Which parameters for which test?
+        body: |
+          - **Assay**: specificity, linearity, range (typically 80–120% of label), accuracy, precision, robustness. LOD/LOQ not needed.
+          - **Impurity (quantitative)**: all, including **LOQ**.
+          - **Impurity (limit test)**: specificity and **LOD**.
+          - **Identification**: specificity only.
+
+          **System suitability** is checked every run (plates, tailing, resolution, RSD of replicate injections).
+      replicate:
+        title: Doing an accuracy and precision study
+        body: |
+          Accuracy: spike placebo with drug at **80%, 100% and 120%**, three preparations each (9 determinations), calculate % recovery (usually 98–102% for assays).
+
+          Precision (repeatability): six samples at 100%, calculate **%RSD** (typically ≤ 2%).
+
+          Intermediate precision: repeat on another day, analyst or instrument.
+      interpret:
+        title: Working with validation numbers
+        body: |
+          Linearity data: r² = 0.9995 over 50–150% → acceptable. Recovery at 80% = 95.2% (others 99–101%) → investigate: incomplete extraction at low concentration? LOD and LOQ from the calibration: **LOD = 3.3σ/S**, **LOQ = 10σ/S** (σ = SD of response, S = slope). If σ = 0.002 AU and S = 0.05 AU per µg/mL, LOQ = 0.4 µg/mL.
+      judge-and-investigate:
+        title: When validation fails
+        body: |
+          Robustness test: changing mobile phase pH by 0.2 units shifts retention and merges two peaks. Decision: narrow the allowed pH range in the method, add a system suitability requirement for resolution, or re-develop the method (ICH Q14 lifecycle approach). Never report validation as passed by dropping inconvenient data.
+    build:
+      title: Mini validation study
+      brief: Validate a simple UV assay for linearity, accuracy, precision, LOD and LOQ, calculate all statistics, and write a validation report with acceptance criteria.
+    misconceptions:
+      - A high r² alone proves a method is accurate
+      - Every method needs every ICH Q2 parameter tested
+    evidence:
+      look_for: [selects parameters by test type, calculates recovery RSD LOD LOQ, judges failures honestly]

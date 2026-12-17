@@ -1,0 +1,590 @@
+# BP706T Pharmacy Practice (PCI 2026, Sem VII). DRAFT for faculty review.
+# Standards (NABH, Pharmacy Practice Regulations, OTC lists) and dosing references are updated; check current versions before teaching specifics.
+code: BP706T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to pharmacy practice
+  hours: 8
+  topics:
+  - title: Evolution and scope of hospital and clinical pharmacy, WHO and FIP guidance, Good Pharmacy Practice and Indian regulations
+    type: [T8, T9]
+    learn:
+      case:
+        title: From dispenser to care provider
+        body: |
+          Fifty years ago, a pharmacist mainly compounded and dispensed. Today, in a teaching hospital in Chennai, a clinical pharmacist joins ward rounds, reviews antibiotic choices, counsels discharged patients and runs a drug information service.
+
+          **Hospital pharmacy** manages medicines in hospitals (procurement, storage, distribution, manufacturing of some preparations). **Clinical pharmacy** focuses on patient-centred optimisation of drug therapy. **Pharmaceutical care** (Hepler and Strand, 1990): the responsible provision of drug therapy to achieve definite outcomes that improve quality of life.
+      roleplay:
+        title: The "seven-star pharmacist"
+        body: |
+          WHO and FIP describe the **seven-star pharmacist**: caregiver, decision-maker, communicator, manager, lifelong learner, teacher, leader (plus researcher). In groups, each student acts out one role in a short scene (e.g. communicator explaining inhaler use; manager handling a stock-out). Discuss which roles you have seen pharmacists play in India.
+      apply-tool:
+        title: Good Pharmacy Practice and regulations
+        body: |
+          **Good Pharmacy Practice (GPP)** (joint FIP/WHO guidelines): pharmacists contribute to health promotion and disease prevention; supply and use of medicines; self-care support; improving rational prescribing and use. Standards cover facilities, processes, staff and quality.
+
+          **India**: Pharmacy Act 1948 (BP606T), **Pharmacy Practice Regulations, 2015** (PCI) define the role and code of conduct of registered pharmacists in practice, patient counselling, records, continuing education. Drugs and Cosmetics Rules govern sale and dispensing. NABH standards cover hospital medication management.
+      reflect:
+        title: Your role in public health and policy
+        body: |
+          Pharmacists contribute to **public health** (vaccination, screening, antimicrobial stewardship, TB case-finding, family planning, tobacco cessation) and **policy** (essential medicines lists, pricing, Jan Aushadhi, PvPI). Reflect: Which of these could you lead in your community, and what training would you need?
+    build:
+      title: Pharmacy practice role map
+      brief: Map the seven-star pharmacist roles to real activities in Indian hospital and community settings, and summarise GPP and Pharmacy Practice Regulations requirements in a one-page guide.
+    misconceptions:
+      - Pharmacy practice only means selling medicines
+      - Clinical pharmacists replace doctors in prescribing decisions
+    evidence:
+      look_for: [describes evolution of roles, applies GPP, links to Indian regulations]
+
+  - title: Healthcare delivery, levels of care, interprofessional collaboration and rational use of medicines
+    type: [T8, null]
+    learn:
+      case:
+        title: Lakshmi's journey through the system
+        body: |
+          Lakshmi from a village near Madurai first visits a **sub-centre / Ayushman Arogya Mandir (Health and Wellness Centre)**, then a **Primary Health Centre (PHC)** for blood tests, is referred to a **Community Health Centre (CHC)** (secondary care), then to the **District Hospital** and finally to a **Medical College Hospital** (tertiary care) for specialist management.
+
+          At each level, medicine needs differ, and so do the pharmacist's tasks.
+      roleplay:
+        title: The team huddle
+        body: |
+          Role-play an interprofessional ward meeting with a doctor, nurse, pharmacist, dietitian and physiotherapist discussing a diabetic patient with a foot ulcer. The pharmacist raises: renal dosing of an antibiotic, insulin timing with meals, and discharge counselling. Practise clear, respectful communication (SBAR: Situation, Background, Assessment, Recommendation).
+      apply-tool:
+        title: Pharmacist roles by level
+        body: |
+          - **Primary (PHC, Health and Wellness Centres)**: essential medicines supply from state lists, storage, dispensing and counselling, national programme drugs (TB, malaria, family planning), stock records (often online systems like DVDMS/e-Aushadhi).
+          - **Secondary (CHC, sub-district hospitals)**: inpatient supply, emergency drugs, blood bank coordination.
+          - **Tertiary (district hospitals, medical colleges)**: clinical pharmacy services, drug information, TDM, PvPI AMC, formulary management, oncology and parenteral nutrition preparation.
+
+          **Inpatient vs outpatient** settings need different distribution and counselling approaches.
+      reflect:
+        title: Promoting rational use
+        body: |
+          **Rational use of medicines** (WHO): patients receive medications appropriate to their clinical needs, in doses that meet their requirements, for an adequate time, at the lowest cost. Irrational practices: polypharmacy, antibiotic overuse, injection overuse, irrational fixed-dose combinations, self-medication with prescription drugs. Reflect on one irrational practice you have seen and how a pharmacist could change it.
+    build:
+      title: Health system and pharmacist role chart
+      brief: Draw the Indian public health system levels with the pharmacist's tasks at each, and analyse one case of irrational medicine use with a pharmacist-led solution.
+    misconceptions:
+      - Pharmacists in primary health centres only hand out tablets
+      - Rational drug use means always choosing the newest drug
+    evidence:
+      look_for: [describes care levels, uses structured team communication, identifies irrational use]
+
+- n: 2
+  title: Hospital and community pharmacy
+  hours: 10
+  topics:
+  - title: Hospital organisation, classification and hospital pharmacy organisation, layout and staffing
+    type: [T8, T9]
+    learn:
+      case:
+        title: Setting up a hospital pharmacy
+        body: |
+          A new 300-bed hospital in Coimbatore must plan its pharmacy. Questions: Where should it be located? How much space? How many pharmacists? Which services first?
+
+          **Hospital classification**: by ownership (government, private, trust, corporate), by size (bed strength), by type (general, specialty, teaching), by level of care (primary to tertiary), by length of stay (acute, long-term).
+      roleplay:
+        title: Director's meeting
+        body: |
+          Role-play the hospital director, medical superintendent, nursing superintendent and chief pharmacist discussing the pharmacy plan. The chief pharmacist argues for: location near OPD and emergency with lift access to wards; separate areas for receiving, bulk store, cold storage, dispensing (IP and OP), compounding, controlled drug store, and counselling; adequate staffing.
+      apply-tool:
+        title: Organisation and functions
+        body: |
+          **Hospital organisation**: governing body → medical superintendent/director → clinical departments, nursing, pharmacy, laboratory, administration, support services.
+
+          **Hospital pharmacy structure**: chief pharmacist → deputy/section in-charges (procurement and stores, inpatient dispensing, outpatient dispensing, clinical pharmacy, drug information, manufacturing/compounding, oncology/IV admixture) → pharmacists → technicians and assistants.
+
+          **Functions**: procurement, storage, distribution, dispensing, manufacturing/repacking, IV admixture, clinical services, drug information, education, research, PV, participating in committees.
+      reflect:
+        title: Staffing and quality
+        body: |
+          Staffing norms vary (PCI and state rules, NABH expectations); busy hospitals need more pharmacists per bed and per prescription load. Reflect: what happens to patient safety when one pharmacist dispenses 600 prescriptions a day? Suggest two ways to protect quality (workflow redesign, technicians, automation).
+    build:
+      title: Hospital pharmacy layout plan
+      brief: Design a layout and organisation chart for a 300-bed hospital pharmacy with areas, staffing and key functions, justifying location and flow.
+    misconceptions:
+      - Hospital pharmacy location does not affect patient care
+      - All hospital pharmacy work can be done by untrained staff
+    evidence:
+      look_for: [classifies hospitals, plans layout and staffing, lists pharmacy functions]
+
+  - title: Pharmacy and Therapeutics Committee and the hospital formulary
+    type: [T8, T9]
+    learn:
+      case:
+        title: Should we add this drug?
+        body: |
+          A cardiologist requests adding a new, expensive anticoagulant to the hospital formulary. The **Pharmacy and Therapeutics Committee (PTC)** must decide: Is it better than existing options? Is it safe? Is it affordable? Who may prescribe it?
+      roleplay:
+        title: PTC meeting
+        body: |
+          Role-play a PTC meeting: chairperson (senior physician), **member-secretary (chief pharmacist)**, specialists, nursing representative, administrator. The pharmacist presents a **drug evaluation monograph**: indication, efficacy evidence, safety, interactions, cost comparison, alternatives. The committee votes: add, add with restrictions, or reject.
+      apply-tool:
+        title: Functions, policies and the formulary
+        body: |
+          **PTC functions**: develop and revise the **hospital formulary**; set policies (therapeutic substitution, generic prescribing, **automatic stop orders** for antibiotics, opioids, anticoagulants after set days unless renewed; restricted drugs; investigational drugs); monitor ADRs and medication errors; run drug use evaluations; prepare **emergency drug lists** (crash cart contents); educate staff.
+
+          **Hospital formulary**: a continually revised list of approved medicines plus useful information (doses, policies, therapeutic guidelines). Differs from a simple **drug list** (names only) because it includes guidance and is maintained by a committee. Contents: introduction and policies, drug monographs by therapeutic class, indexes, appendices (antibiotic policy, dose tables, IV compatibility).
+      reflect:
+        title: Inpatient and outpatient prescriptions
+        body: |
+          Policies define who may prescribe, prescription format (generic names, legible, dose, route, frequency, duration), verbal orders (limited, read back), and outpatient prescription rules. Reflect: how does a good formulary save money and improve safety at the same time? Give one example of a restriction that protects patients (e.g. reserve antibiotics).
+    build:
+      title: Formulary addition monograph
+      brief: Prepare a drug evaluation monograph for a proposed formulary addition with efficacy, safety and cost comparison, and draft an automatic stop order policy for two drug classes.
+    misconceptions:
+      - A hospital formulary is just a list of drug names
+      - The PTC exists only to cut costs
+    evidence:
+      look_for: [structures evaluation monograph, explains PTC policies, distinguishes formulary from drug list]
+
+  - title: Drug distribution in hospitals - procurement, inventory control, inpatient and outpatient dispensing, controlled drugs and NABH standards
+    type: [T8, T5]
+    learn:
+      case:
+        title: The night the insulin ran out
+        body: |
+          At 2 a.m., a ward nurse finds no insulin glargine in stock. The emergency pharmacy has none either. Investigation shows the reorder level was set too low and a supplier delay was not noticed. Good **inventory control** and **distribution systems** prevent such failures.
+      roleplay:
+        title: Choosing a distribution system
+        body: |
+          Groups represent wards in a hospital and debate distribution systems:
+          - **Individual prescription order**: each patient's drugs dispensed separately (small hospitals).
+          - **Complete floor stock**: ward keeps stock (fast, but errors and pilferage).
+          - **Combination** of the above.
+          - **Unit dose dispensing**: drugs in single-dose packages for each patient for 24 hours (fewer errors, less waste; more pharmacy work).
+          - **Automated dispensing cabinets**.
+
+          Present which system suits ICU, general ward and outpatient settings.
+      apply-tool:
+        title: Inventory control tools
+        body: |
+          - **ABC analysis**: by annual consumption value (A: about 10–20% of items, 70–80% of value → tight control).
+          - **VED analysis**: Vital, Essential, Desirable (clinical importance). Combine as ABC–VED matrix.
+          - **FSN**: fast-, slow-, non-moving.
+          - **Economic order quantity** EOQ = √(2DS/H) (D annual demand, S ordering cost, H holding cost per unit per year).
+          - **Reorder level** = average daily use × lead time + safety stock.
+
+          Example: daily use 20 vials, lead time 7 days, safety stock 60 → reorder level = 140 + 60 = **200 vials**.
+
+          Also: charging policy and labelling for inpatients, dispensing to ambulatory patients, **controlled drugs** (NDPS register, double-lock, witnessed wastage).
+      reflect:
+        title: NABH medication management
+        body: |
+          **NABH** (National Accreditation Board for Hospitals and Healthcare Providers) standards on **medication management** include: documented procurement and storage policies, formulary, safe prescribing and dispensing, high-risk medication policies, look-alike sound-alike (LASA) controls, medication administration checks, monitoring of adverse events and errors, and reconciliation. Reflect: which of these would have prevented the insulin stock-out?
+    build:
+      title: Inventory and distribution plan
+      brief: Perform ABC-VED analysis on a dummy drug list, calculate EOQ and reorder levels for three items, and recommend a distribution system for three wards with NABH-aligned safeguards.
+    misconceptions:
+      - Floor stock systems are the safest way to distribute drugs
+      - Inventory control is only about saving money
+    evidence:
+      look_for: [applies ABC-VED, calculates reorder level and EOQ, matches distribution system to ward]
+
+  - title: Community pharmacy - organisation, legal requirements, records, prescription handling, OTC medicines and vaccination services
+    type: [T8, T9]
+    learn:
+      case:
+        title: Opening a pharmacy in your town
+        body: |
+          Priya, a new B.Pharm graduate, plans to open a retail pharmacy in her hometown. She must decide on the type of store, design, licences, staff, stock, records and services. She also wants to offer more than sales: counselling, screening and, where permitted, vaccination.
+      roleplay:
+        title: Handling a prescription
+        body: |
+          Role-play the full prescription process: receive and check the prescription (patient and prescriber details, date, legibility, signature, drug, dose, frequency, duration); check for interactions and allergies; select and label the medicine (name, strength, directions in the patient's language, cautionary labels); final check; counsel the patient; record (H1 register if needed); file or return prescription as required.
+      apply-tool:
+        title: Organisation, records and OTC
+        body: |
+          - **Types**: independent, chain, hospital-attached, Jan Aushadhi Kendra, wholesale.
+          - **Design**: visible licence and pharmacist name, separate dispensing area, refrigerator, storage away from sunlight and moisture, counselling corner, Schedule N requirements.
+          - **Legal**: retail/wholesale licences, registered pharmacist on duty, GST registration, trade licence.
+          - **Records**: purchase invoices, sale bills, prescription registers (H1, X), expiry and returns records, cold-chain logs.
+          - **Dispensing proprietary products**: check composition and avoid unnecessary combinations.
+          - **OTC (over-the-counter) medicines**: drugs that can be sold without prescription. India has no single comprehensive legal OTC list yet (policy work is ongoing); generally, drugs not in Schedules G, H, H1, X are sold without prescription. Pharmacists still counsel and refer.
+          - **Vaccination services**: in some countries pharmacists vaccinate; in India, pharmacists support immunisation through storage, cold chain and awareness (check current rules).
+      reflect:
+        title: The trusted neighbourhood professional
+        body: |
+          For many people, the pharmacist is the most accessible health professional. Reflect: how will you balance business pressure with professional duty (refusing antibiotics without prescription, recommending cheaper generics)? Write three principles for your future pharmacy.
+    build:
+      title: Community pharmacy business and compliance plan
+      brief: Prepare a plan for opening a community pharmacy covering design, licences, records, prescription handling workflow, OTC counselling approach and one added service.
+    misconceptions:
+      - India has a complete official list of OTC drugs that can be sold without any advice
+      - Prescription handling ends once the medicine is handed over
+    evidence:
+      look_for: [follows full dispensing process, lists legal requirements, plans counselling services]
+
+- n: 3
+  title: Clinical pharmacy services
+  hours: 9
+  topics:
+  - title: Clinical pharmacy concept, medication history, medication chart review, ward rounds and pharmacist interventions
+    type: [T8, T3]
+    learn:
+      case:
+        title: Ward round on a medical ward
+        body: |
+          On a medical ward, Selvam (62, Parkinson's, admitted with pneumonia) has a medication chart showing levodopa/carbidopa four times daily, ceftriaxone, and a new order for **metoclopramide** for nausea. The clinical pharmacist notices metoclopramide blocks dopamine and can worsen Parkinson's.
+      roleplay:
+        title: Making an intervention
+        body: |
+          Role-play the pharmacist raising the issue on the ward round using **SBAR**: "Mr Selvam has Parkinson's disease on levodopa (S/B). Metoclopramide can worsen his rigidity by blocking dopamine (A). Could we use domperidone or ondansetron instead (R)?" Practise accepting the doctor's response professionally and documenting it.
+      apply-tool:
+        title: Core clinical activities
+        body: |
+          - **Medication history**: from patient, family, previous records, pharmacy, including OTC and herbals; best possible medication history (BPMH) for **medication reconciliation** at admission, transfer and discharge.
+          - **Medication chart review**: check each drug for indication, dose, route, frequency, duration, interactions, allergies, duplication, renal/hepatic adjustments.
+          - **Clinical review**: link drugs with lab results (creatinine, potassium, INR, LFTs), vitals and progress notes.
+          - **Ward round participation**: contribute to decisions in real time.
+          - **Pharmacist interventions**: recommend changes; document type, outcome (accepted/rejected), and significance.
+      reflect:
+        title: Measuring impact
+        body: |
+          Studies in Indian teaching hospitals show high acceptance rates of pharmacist interventions and reductions in medication errors. Reflect: how would you record interventions so the hospital can see their value (intervention log with category, drug, recommendation, acceptance, potential harm avoided)?
+    build:
+      title: Medication chart review and intervention log
+      brief: Review a mock inpatient medication chart with lab values, identify drug-related problems, write SBAR interventions and record them in an intervention log.
+    misconceptions:
+      - Medication history is complete if the patient lists their prescription tablets
+      - Pharmacist interventions are criticism of doctors
+    evidence:
+      look_for: [takes full medication history, finds chart problems, communicates by SBAR]
+
+  - title: Drug-related problems and pharmaceutical care
+    type: [T8, T3]
+    learn:
+      case:
+        title: A pharmaceutical care plan
+        body: |
+          Ravi's grandmother Kamala (71) has diabetes, hypertension, heart failure and early Alzheimer's. She takes 11 medicines. Her sugar is uncontrolled, she feels dizzy, and she skips the evening dose of furosemide because of night-time urination.
+
+          **Pharmaceutical care** process: (1) assess the patient's drug-related needs, (2) identify **drug-related problems (DRPs)**, (3) set goals, (4) develop a care plan, (5) implement, (6) follow up and evaluate outcomes.
+      roleplay:
+        title: Care plan conversation
+        body: |
+          Role-play: pharmacist, Kamala and her daughter agree on goals (sugar control without hypoglycaemia, fewer dizzy spells, sleeping without frequent urination). The pharmacist proposes, with the doctor's agreement: furosemide in the morning, check BP standing, review a sedating drug, simplify the regimen, a pill organiser.
+      apply-tool:
+        title: DRP categories
+        body: |
+          Using a DRP classification (Hepler–Strand or PCNE):
+          1. **Indication without drug** (untreated condition).
+          2. **Drug without indication** (unnecessary).
+          3. **Wrong drug** (less effective, contraindicated).
+          4. **Dose too low**.
+          5. **Dose too high**.
+          6. **Adverse drug reaction**.
+          7. **Drug interaction**.
+          8. **Non-adherence** (failure to receive drug).
+
+          For each DRP, record cause, intervention, and outcome.
+      reflect:
+        title: Patient-centred goals
+        body: |
+          Pharmaceutical care puts the patient's goals at the centre, not just lab numbers. Reflect: How would Kamala's goals differ from a younger patient with the same diseases? Why is follow-up essential to know whether the plan worked?
+    build:
+      title: Pharmaceutical care plan
+      brief: Write a full pharmaceutical care plan for a multimorbid elderly patient with DRPs classified, goals, interventions, monitoring parameters and follow-up schedule.
+    misconceptions:
+      - A care plan is complete once recommendations are made
+      - Drug-related problems only involve wrong doses
+    evidence:
+      look_for: [classifies DRPs, sets patient-centred goals, plans monitoring and follow-up]
+
+  - title: Drug and poison information services
+    type: [T8, T7]
+    learn:
+      case:
+        title: Calls to the drug information centre
+        body: |
+          Questions arriving at a **Drug Information Centre (DIC)** in a teaching hospital:
+          - "Is ciprofloxacin safe during breastfeeding?"
+          - "Can ceftriaxone be given in the same IV line as calcium gluconate?"
+          - "A child swallowed 10 iron tablets 1 hour ago: what to do?" (**poison information**)
+      roleplay:
+        title: Answering a query systematically
+        body: |
+          Pairs role-play requester and pharmacist using a structured approach (Watanabe's systematic method):
+          1. Get **background** (who is asking, patient details, urgency).
+          2. **Clarify** the real question.
+          3. **Classify** the query (dose, interaction, ADR, pregnancy, poisoning).
+          4. **Search** (tertiary → secondary → primary sources).
+          5. **Evaluate** and formulate the answer.
+          6. **Respond** clearly and document; follow up.
+      apply-tool:
+        title: Information sources
+        body: |
+          - **Tertiary**: textbooks and references (Martindale, AHFS, BNF, NFI, Lexicomp/Micromedex, Stockley's Drug Interactions, Briggs for pregnancy, LactMed).
+          - **Secondary**: indexing and abstracting databases (PubMed, Embase, IPA).
+          - **Primary**: original research articles.
+          - Poison information: Toxbase, poison control centres (e.g. AIIMS National Poisons Information Centre), local protocols.
+
+          For the iron overdose: estimate elemental iron ingested per kg; > 20 mg/kg may cause toxicity, > 60 mg/kg serious; refer to emergency for assessment, serum iron and possibly deferoxamine.
+      reflect:
+        title: Quality of answers
+        body: |
+          An answer must be accurate, current, evidence-based, and suited to the requester (doctor vs patient). Reflect: why should every query be documented? How would you handle a question where evidence is weak or conflicting? Write a response template including references and limitations.
+    build:
+      title: Drug information query portfolio
+      brief: Answer five drug and poison information queries using the systematic approach, cite appropriate sources, and document each on a standard query form.
+    misconceptions:
+      - An internet search engine is a reliable primary source for drug information
+      - Poison information can wait until the patient shows symptoms
+    evidence:
+      look_for: [clarifies the real question, uses tiered sources, documents answer with references]
+
+  - title: Therapeutic drug monitoring
+    type: [T8, T5]
+    learn:
+      case:
+        title: A vancomycin level
+        body: |
+          A patient on vancomycin for MRSA bacteraemia has a rising creatinine. The doctor asks the pharmacist: is the dose right? **Therapeutic drug monitoring (TDM)** measures drug concentrations to individualise dosing for drugs with a **narrow therapeutic index**, large inter-patient variability, a clear concentration–effect relationship, and no easy clinical endpoint.
+      roleplay:
+        title: TDM consult
+        body: |
+          Role-play the pharmacist explaining to a resident doctor: when to draw the sample (trough before the 4th dose at steady state, or AUC-based sampling), how renal function changes the dose, and the recommendation (reduce dose or extend interval; recheck level and creatinine in 48 hours).
+      apply-tool:
+        title: Drugs and ranges
+        body: |
+          Common TDM drugs and typical ranges (check local lab and current guidelines):
+          - **Digoxin**: 0.5–0.9 ng/mL in heart failure (sample ≥ 6 h after dose).
+          - **Phenytoin**: 10–20 mg/L total (correct for albumin).
+          - **Carbamazepine**: 4–12 mg/L. **Valproate**: 50–100 mg/L.
+          - **Lithium**: 0.6–1.0 mmol/L (12 h post dose).
+          - **Gentamicin** (once daily): trough < 1 mg/L.
+          - **Vancomycin**: AUC/MIC 400–600 (trough 10–20 mg/L used in older protocols).
+          - **Tacrolimus, cyclosporine**: per transplant protocol.
+          - **Theophylline**: 10–20 mg/L (often 5–15).
+      reflect:
+        title: Interpreting levels wisely
+        body: |
+          A level is meaningful only with: correct timing, dose and time of last dose, steady state status, patient condition (albumin, renal function), and clinical response. "Treat the patient, not the number." Reflect on a case where the level is "normal" but the patient is toxic (e.g. digoxin with low potassium).
+    build:
+      title: TDM case interpretation
+      brief: Interpret three TDM cases (digoxin, phenytoin with low albumin, vancomycin with renal impairment) considering timing and patient factors, and write dose recommendations.
+    misconceptions:
+      - Any blood sample time is fine for TDM
+      - A level within range guarantees no toxicity
+    evidence:
+      look_for: [checks sampling time and steady state, adjusts for patient factors, makes clear recommendations]
+
+- n: 4
+  title: Patient-oriented services
+  hours: 9
+  topics:
+  - title: Medication adherence - factors, assessment tools and strategies
+    type: [T8, null]
+    learn:
+      case:
+        title: Why Ravi stopped his tablets
+        body: |
+          Ravi (19) was started on levetiracetam after seizures. After two months he stopped: he felt fine, the tablets made him irritable, and he was embarrassed to take them at college. He had a seizure in the exam hall.
+
+          **Adherence**: the extent to which a person's behaviour (taking medication, diet, lifestyle) corresponds with agreed recommendations from a health provider. WHO estimates that in chronic diseases only about **50%** of patients adhere in many settings.
+      roleplay:
+        title: Motivational conversation
+        body: |
+          Role-play the pharmacist with Ravi using open questions, reflective listening and no judgement: "What has been hard about taking the tablets?" Explore his concerns (side effects, stigma), give information (why stopping is risky, what to do about irritability), and agree a plan (talk to the neurologist about side effects, phone reminder, discreet pill case).
+      apply-tool:
+        title: Factors and tools
+        body: |
+          **Factors** (WHO five dimensions): social/economic (cost, distance), health system (poor communication), condition-related (no symptoms, depression), therapy-related (complex regimen, side effects), patient-related (beliefs, forgetfulness, knowledge).
+
+          **Assessment**:
+          - Indirect: pill counts, refill records (proportion of days covered), self-report questionnaires (e.g. **MMAS-8**, **ARMS**, **Brief Medication Questionnaire**), electronic monitoring caps.
+          - Direct: drug levels, observed therapy (TB DOT).
+
+          **Strategies**: simplify regimen (once daily, fixed-dose combinations), reminders (apps, alarms), pill organisers, education, address side effects, involve family, reduce cost (generics, Jan Aushadhi), regular follow-up.
+      reflect:
+        title: Non-adherence is not a character flaw
+        body: |
+          Some non-adherence is **intentional** (decisions based on beliefs or side effects) and some **unintentional** (forgetting, confusion). Reflect: why does blaming patients reduce honesty? How can pharmacists make it easy for patients to tell the truth about missed doses?
+    build:
+      title: Adherence assessment and plan
+      brief: Assess adherence in a case using a validated questionnaire and refill data, classify barriers by WHO dimensions, and design a tailored adherence plan.
+    misconceptions:
+      - Non-adherent patients simply do not care about their health
+      - Adherence can be measured perfectly by asking the patient once
+    evidence:
+      look_for: [uses assessment tools, identifies barrier types, tailors strategies]
+
+  - title: Patient counselling - steps, communication skills, educational materials and barriers
+    type: [T8, null]
+    learn:
+      case:
+        title: First inhaler
+        body: |
+          Lakshmi (34) is newly prescribed a salbutamol inhaler and a budesonide inhaler for asthma. She is anxious, speaks Tamil, and has 5 minutes before her bus. What must she know, and how will the pharmacist make sure she has understood?
+      roleplay:
+        title: Counselling with teach-back
+        body: |
+          Role-play counselling using the steps:
+          1. **Preparation**: review prescription and history.
+          2. **Opening**: introduce yourself, explain purpose, ensure privacy.
+          3. **Content**: name and purpose of each medicine, how and when to use, technique demonstration, expected effects, side effects (e.g. rinse mouth after steroid inhaler), what to do if a dose is missed, storage, when to seek help.
+          4. **Process**: check understanding by **teach-back** ("Show me how you'll use it").
+          5. **Closing**: summarise, invite questions, give written material, arrange follow-up.
+      apply-tool:
+        title: Communication skills and materials
+        body: |
+          - **Verbal**: simple words, local language, short sentences, avoid jargon.
+          - **Non-verbal**: eye contact, open posture, attentive listening.
+          - **With prescribers**: concise, evidence-based, respectful (SBAR).
+          - **Educational materials**: leaflets in regional languages, pictograms (helpful for low literacy), demonstration devices, videos, QR codes, medication calendars.
+      reflect:
+        title: Barriers and strategies
+        body: |
+          Barriers: **patient** (low health literacy, hearing or vision problems, language, anxiety, cultural beliefs), **pharmacist** (time pressure, lack of training, poor attitude), **environment** (no private space, noise, crowding), **system** (no reimbursement for counselling). Strategies: counselling corner, appointment-based counselling for complex cases, pictograms, involving family, prioritising high-risk medicines. Reflect on your own communication strengths and one skill to improve.
+    build:
+      title: Counselling session assessment
+      brief: Conduct and record a role-played counselling session for a new inhaler or insulin, use teach-back, prepare a pictogram leaflet, and self-assess against a counselling checklist.
+    misconceptions:
+      - Giving a printed leaflet replaces verbal counselling
+      - Asking "Do you understand?" checks understanding
+    evidence:
+      look_for: [follows counselling steps, uses teach-back, adapts to barriers]
+
+  - title: Health screening services and telemedicine
+    type: [T8, T5]
+    learn:
+      case:
+        title: A screening camp at the pharmacy
+        body: |
+          During World Diabetes Day, a community pharmacy runs a free screening: blood pressure, random blood glucose, BMI and peak flow. Selvam's younger brother is found to have BP 162/98 mmHg and glucose 248 mg/dL, though he feels fine.
+
+          **Health screening**: testing apparently healthy people to detect disease early, so treatment can prevent complications.
+      roleplay:
+        title: Giving results and referring
+        body: |
+          Role-play informing the brother of his results: calm explanation, what the numbers may mean, need for confirmation (repeat BP on another day, fasting glucose or HbA1c), referral to a doctor with a written note, lifestyle advice. Avoid diagnosing; encourage follow-up.
+      apply-tool:
+        title: Methods
+        body: |
+          - **Blood pressure**: rested 5 min, seated, arm at heart level, correct cuff size, two readings 1–2 min apart; ≥ 140/90 mmHg suggests hypertension (confirm on repeat visits).
+          - **Blood sugar**: glucometer with quality control; fasting ≥ 126 mg/dL or random ≥ 200 mg/dL with symptoms suggests diabetes (confirm in lab).
+          - **BMI** = weight (kg)/height (m)². Example: 78 kg, 1.65 m → 78/2.7225 = **28.7 kg/m²**. Asian cut-offs: overweight ≥ 23, obese ≥ 25 (as used in Indian guidelines).
+          - **Lung function**: peak expiratory flow meter (compare with predicted for age, sex, height); spirometry in clinics.
+
+          Pharmacist role: screening, interpretation within scope, referral, record-keeping, infection control (lancets, sharps disposal), follow-up.
+      reflect:
+        title: Telemedicine
+        body: |
+          India's **Telemedicine Practice Guidelines (2020)** allow registered medical practitioners to consult remotely; **eSanjeevani** is the national telemedicine service. Pharmacists support by dispensing e-prescriptions (check validity), counselling by phone or video, and helping patients connect. Reflect: what are the risks (incorrect identity, missing physical examination, unsafe online sales) and how can pharmacists keep telemedicine safe?
+    build:
+      title: Screening camp protocol
+      brief: Write a protocol for a pharmacy screening camp covering BP, glucose, BMI and peak flow with methods, cut-offs, referral criteria, records and infection control, and outline the pharmacist's role in telemedicine.
+    misconceptions:
+      - One high BP reading confirms hypertension
+      - Pharmacists can diagnose diabetes from a single glucometer reading
+    evidence:
+      look_for: [uses correct technique and cut-offs, refers appropriately, applies telemedicine rules]
+
+- n: 5
+  title: Prescribing guidelines, essential drug concept and rational drug therapy
+  hours: 9
+  topics:
+  - title: Prescribing guidelines for special populations and ISMP guidance on high-alert medications
+    type: [T8, T3]
+    learn:
+      case:
+        title: High-risk prescriptions
+        body: |
+          A paediatric ward pharmacist sees an order for "paracetamol 150 mg" for a 5 kg infant (30 mg/kg per dose: too high). A geriatric patient is prescribed diphenhydramine for sleep. A pregnant woman's prescription contains enalapril. An ICU order reads "KCl 20 mEq IV push". Each needs immediate action.
+      roleplay:
+        title: Stopping a dangerous order
+        body: |
+          Role-play the pharmacist contacting the prescriber about the IV potassium push: explain that undiluted potassium chloride by IV push can cause fatal cardiac arrest, recommend diluted infusion at a safe rate per hospital protocol with monitoring, and document the intervention. Practise firm but respectful language when patient safety is at risk.
+      apply-tool:
+        title: Guidelines by group
+        body: |
+          - **Paediatrics**: dose by weight (mg/kg) or BSA, check maximum adult dose, suitable formulations, avoid aspirin (Reye's), codeine, tetracyclines under 8 years, fluoroquinolones unless needed.
+          - **Geriatrics**: start low, go slow; review renal function; avoid Beers list drugs (anticholinergics, long-acting benzodiazepines, NSAIDs long-term); minimise polypharmacy.
+          - **Pregnancy**: use drugs with established safety (paracetamol, methyldopa, labetalol, insulin); avoid ACE inhibitors/ARBs, warfarin (most of pregnancy), valproate, isotretinoin, statins.
+          - **Lactation**: prefer drugs with low milk transfer and long safety record.
+
+          **ISMP high-alert medications**: insulin, anticoagulants (heparin, warfarin, DOACs), opioids, concentrated electrolytes (KCl), chemotherapy, neuromuscular blockers, sedatives, oral methotrexate (weekly). Safeguards: standard concentrations, double checks, smart pumps, tall-man lettering, separate storage.
+      reflect:
+        title: Systems over memory
+        body: |
+          Reflect: Why should hospitals rely on systems (restricted stock of concentrated KCl on wards, dose-range alerts, independent double checks) rather than individual memory? Choose one high-alert drug and design a three-layer safety system for it.
+    build:
+      title: High-alert medication safety system
+      brief: Prepare prescribing checklists for paediatric, geriatric, pregnant and lactating patients, and design layered safeguards for one ISMP high-alert medication.
+    misconceptions:
+      - Children can be given adult doses scaled by age alone
+      - High-alert drugs cause errors more often than other drugs
+    evidence:
+      look_for: [applies population-specific rules, recognises high-alert drugs, designs system safeguards]
+
+  - title: The essential drug concept and rational use of antibiotics, injections and OTC drugs, with antibiotic stewardship
+    type: [T8, T9]
+    learn:
+      case:
+        title: Fever, injection and three antibiotics
+        body: |
+          A patient with 2 days of fever and runny nose visits a clinic and receives an injection "for quick relief", a 3-day antibiotic, an antipyretic, a multivitamin and a cough syrup combination. This is a common pattern of **irrational drug use**: likely viral illness, unnecessary antibiotic and injection, polypharmacy, unnecessary costs.
+      roleplay:
+        title: Stewardship conversation
+        body: |
+          Role-play an **antimicrobial stewardship (AMS)** team review: an infectious disease physician, microbiologist and clinical pharmacist review a patient on meropenem for 7 days with a negative culture. The pharmacist recommends **de-escalation** to a narrower antibiotic or stopping, based on culture and clinical status. Practise using local antibiogram data.
+      apply-tool:
+        title: Essential medicines and stewardship
+        body: |
+          **Essential medicines** (WHO): those that satisfy the priority health care needs of the population, selected for **public health relevance**, **evidence of efficacy and safety**, and **comparative cost-effectiveness**; available at all times, in adequate amounts, appropriate dosage forms, assured quality, affordable price. WHO Model List (first in 1977, updated every 2 years); India's **NLEM** (2022: 384 medicines). Adding a drug: application with evidence → expert committee review → comparison with existing options → decision and publication.
+
+          **Antibiotic stewardship programme** components (ICMR AMSP guidance): leadership, AMS team, antibiotic policy based on local antibiogram, prescription audit and feedback, prior authorisation for reserve antibiotics, de-escalation, IV-to-oral switch, dose optimisation, education, monitoring of use (DDD) and resistance. Use **WHO AWaRe** categories.
+      reflect:
+        title: Consequences of irrational use
+        body: |
+          Irrational use causes ADRs, antimicrobial resistance, infections from unsafe injections (hepatitis B/C, HIV), wasted money, loss of patient trust. **Rational OTC use**: correct self-diagnosis support, appropriate product, dose, duration, and referral when needed. Reflect: What can a pharmacist do when patients demand antibiotics or injections? Write a short, polite script.
+    build:
+      title: Rational use audit
+      brief: Audit 20 dummy prescriptions with WHO prescribing indicators (drugs per encounter, antibiotics, injections, generic names, essential list use) and propose stewardship and education actions.
+    misconceptions:
+      - Essential medicines are low-quality cheap drugs
+      - Injections work better than tablets for most common illnesses
+    evidence:
+      look_for: [applies essential medicine criteria, uses WHO indicators, proposes stewardship actions]
+
+  - title: Dose calculations in chemotherapy, renal failure and hepatic failure
+    type: [T5, T8]
+    learn:
+      plot-first:
+        title: Picture the patient first
+        body: |
+          Before calculating, note: weight, height, age, sex, serum creatinine, albumin, bilirubin, liver function status. Draw a simple table with each drug, its normal dose, main elimination route (renal or hepatic) and whether it needs adjustment. This prevents applying the wrong formula to the wrong drug.
+      estimate:
+        title: Key formulas
+        body: |
+          - **Body surface area (Mosteller)**: BSA (m²) = √[height (cm) × weight (kg) / 3600].
+          - **Carboplatin (Calvert)**: dose (mg) = target AUC × (GFR + 25).
+          - **Creatinine clearance (Cockcroft–Gault)**: CrCl = [(140 − age) × weight] / (72 × SCr in mg/dL), × 0.85 for women.
+          - Renal adjustment: reduce dose, extend interval, or both, based on fraction excreted unchanged and CrCl bands from references.
+          - **Hepatic impairment**: no simple formula; use **Child–Pugh** class (A, B, C) and product information; reduce doses of drugs with high hepatic metabolism and narrow margins.
+      calculate-with-units:
+        title: Worked examples
+        body: |
+          1. **BSA**: height 160 cm, weight 64 kg → √(160 × 64 / 3600) = √2.844 = **1.69 m²**. Cyclophosphamide 600 mg/m² → about **1012 mg** (round per protocol).
+          2. **Carboplatin**: AUC 5, GFR 60 mL/min → 5 × (60 + 25) = **425 mg**.
+          3. **CrCl**: woman, 70 years, 50 kg, SCr 1.4 mg/dL → (70 × 50)/(72 × 1.4) = 3500/100.8 = 34.7 × 0.85 = **29.5 mL/min**. A drug requiring 50% dose reduction below 30 mL/min → reduce.
+      plausibility-check:
+        title: Double-check everything
+        body: |
+          - Is the BSA plausible (adults usually 1.4–2.2 m²)?
+          - Has the weight been updated (patients lose weight during chemotherapy)?
+          - Is the creatinine stable (Cockcroft–Gault is unreliable when kidney function is changing rapidly)?
+          - Was a dose cap applied where protocols require (e.g. vincristine 2 mg max)?
+          - Chemotherapy orders need independent double checks by two professionals.
+          - In liver disease, check bilirubin and albumin; avoid hepatotoxic drugs where possible.
+    build:
+      title: Special dosing calculation set
+      brief: Calculate BSA-based chemotherapy doses, a carboplatin dose by Calvert, and renal dose adjustments using Cockcroft-Gault for five patients, with plausibility checks and Child-Pugh notes.
+    misconceptions:
+      - Chemotherapy doses are the same for every adult
+      - Cockcroft-Gault is accurate in unstable kidney function
+    evidence:
+      look_for: [calculates BSA CrCl and Calvert doses correctly, applies adjustment rules, double-checks plausibility]

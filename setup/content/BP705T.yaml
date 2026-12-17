@@ -1,0 +1,545 @@
+# BP705T Pharmacovigilance (PCI 2026, Sem VII). DRAFT for faculty review.
+# Reporting forms, timelines and PvPI procedures are updated periodically; check the current IPC-PvPI guidance and CDSCO notices.
+code: BP705T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Fundamentals of pharmacovigilance
+  hours: 10
+  topics:
+  - title: Concept, history and importance of pharmacovigilance
+    type: [T8, null]
+    learn:
+      case:
+        title: The thalidomide tragedy
+        body: |
+          In the late 1950s and early 1960s, **thalidomide** was sold in many countries as a safe sedative and remedy for morning sickness. Thousands of babies were born with **phocomelia** (severe limb defects). The link was recognised in 1961 by doctors who noticed a pattern and reported it.
+
+          The tragedy led to stricter drug approval laws, the **WHO Programme for International Drug Monitoring** (1968), and the idea of **pharmacovigilance (PV)**: "the science and activities relating to the detection, assessment, understanding and prevention of adverse effects or any other drug-related problem" (WHO).
+      roleplay:
+        title: The first report
+        body: |
+          Role-play: a hospital pharmacist notices three patients on a new antibiotic developed similar severe skin rashes this month. One student plays the pharmacist, another the treating doctor, a third the hospital's ADR monitoring centre coordinator.
+
+          Practise: describing the cases clearly, agreeing to complete ADR forms, deciding who informs the patients. Discuss: why might doctors hesitate to report, and how can pharmacists help?
+      apply-tool:
+        title: Why pre-marketing trials are not enough
+        body: |
+          Clinical trials before approval are **small** (often a few thousand patients), **short**, and exclude children, pregnant women, the elderly and people with many diseases. A reaction occurring in 1 in 10,000 patients will usually not be seen.
+
+          **Rule of three**: to have 95% confidence of detecting at least one case of an ADR with incidence 1 in N, about **3N** patients must be observed. For 1 in 10,000 → about **30,000 patients**. Post-marketing PV fills this gap.
+
+          Historic withdrawals: rofecoxib (cardiovascular risk), cerivastatin (rhabdomyolysis), terfenadine (QT prolongation).
+      reflect:
+        title: Your role
+        body: |
+          Every pharmacist is a potential "first reporter". Reflect: In your internship pharmacy, how would you notice a possible ADR? What stops people from reporting (time, fear of blame, not knowing how)? Write two personal commitments for safety reporting in your future practice.
+    build:
+      title: PV history timeline
+      brief: Build a timeline of five drug safety disasters or withdrawals with what was learnt and which PV system or law followed, and calculate trial size needed by the rule of three for two ADR rates.
+    misconceptions:
+      - A drug approved after clinical trials is fully known to be safe
+      - Pharmacovigilance is only the job of regulators
+    evidence:
+      look_for: [explains purpose of PV, applies rule of three, reflects on reporting role]
+
+  - title: Drug classification systems - ATC and ICD
+    type: [T8, null]
+    learn:
+      case:
+        title: Coding a report
+        body: |
+          A PvPI report lists "Tab. Augmentin 625 for chest infection; developed diarrhoea". To compare reports worldwide, drugs and diseases must be **coded** in standard systems, not brand names or local terms.
+
+          - **ATC** (Anatomical Therapeutic Chemical classification, WHO): classifies active substances in five levels. Amoxicillin + clavulanic acid: **J01CR02** (J anti-infectives for systemic use → J01 antibacterials → J01C β-lactam penicillins → J01CR combinations with β-lactamase inhibitors → J01CR02 amoxicillin and β-lactamase inhibitor).
+          - **ICD** (International Classification of Diseases, WHO; ICD-10 in wide use, **ICD-11** in force since 2022): codes diagnoses and causes of death.
+      roleplay:
+        title: Coder and reporter
+        body: |
+          Pair up: one student reads out five ADR case notes with brand names and local disease terms; the other finds the ATC code for each drug (WHO ATC/DDD index online) and the ICD code for the indication. Swap. Discuss difficulties: combination products, herbal ingredients, vague indications ("fever").
+      apply-tool:
+        title: ATC with DDD
+        body: |
+          The **Defined Daily Dose (DDD)** is the assumed average maintenance dose per day for the main indication in adults (e.g. amoxicillin oral DDD 1.5 g). **DDD per 1000 inhabitants per day** or **per 100 bed-days** allows comparison of drug use between hospitals or countries, useful in antibiotic stewardship and in judging how many people are exposed when assessing ADR report rates.
+      reflect:
+        title: Why standard codes matter
+        body: |
+          Without standard codes, a cluster of reactions to the same drug sold under 10 brand names might never be noticed. Reflect on how accurate coding in a small hospital in Tamil Nadu contributes to global safety knowledge in VigiBase.
+    build:
+      title: Coding practice sheet
+      brief: Code ten drugs to full ATC level and their indications to ICD, and calculate DDD-based antibiotic use for a hypothetical ward.
+    misconceptions:
+      - Brand names are sufficient for safety databases
+      - DDD is the recommended dose for every patient
+    evidence:
+      look_for: [codes ATC levels correctly, uses ICD, applies DDD]
+
+  - title: Drug-related problems and medication safety
+    type: [T8, T3]
+    learn:
+      case:
+        title: More than ADRs
+        body: |
+          Mrs Kamala, 71, on 9 medicines, is admitted with confusion and a fall. Review finds: duplicate benzodiazepines from two doctors, metformin continued despite reduced kidney function, and she was not taking her antihypertensive because she could not open the strip.
+
+          **Drug-related problems (DRPs)** include: unnecessary drug, needed drug missing, wrong drug, dose too low, dose too high, **ADR**, **drug interaction**, **non-adherence**. **Medication errors** are preventable mistakes in prescribing, transcribing, dispensing, administering or monitoring.
+      roleplay:
+        title: Medication review conversation
+        body: |
+          Role-play a medication review with Kamala's daughter: the pharmacist collects a full medication history (prescribed, OTC, herbal), checks each drug's indication and dose, identifies DRPs and discusses solutions with the doctor. Practise non-judgemental language when discussing missed doses.
+      apply-tool:
+        title: Classify and prevent
+        body: |
+          Use a DRP classification (e.g. **PCNE**) to code each problem found. For medication errors, use the **NCC MERP** categories (A: circumstances that could cause error … I: error contributed to death). Preventive strategies: computerised prescribing, tall-man lettering for look-alike names, double checks for high-alert drugs (insulin, heparin, opioids, potassium chloride), clear labels, patient education.
+      reflect:
+        title: A culture of safety
+        body: |
+          Errors are usually caused by **system weaknesses**, not just individual carelessness (Swiss cheese model). Reflect: Why does a blame culture reduce reporting and make care less safe? What system changes in your college or hospital pharmacy could prevent one type of error?
+    build:
+      title: Medication review case
+      brief: Perform a mock medication review on a polypharmacy case, classify each drug-related problem, rate any medication errors, and propose system-level prevention measures.
+    misconceptions:
+      - All drug-related problems are adverse drug reactions
+      - Medication errors are mainly caused by careless individuals
+    evidence:
+      look_for: [identifies and classifies DRPs, distinguishes error and ADR, proposes system fixes]
+
+  - title: Drug safety in special populations - paediatrics, geriatrics, pregnancy and lactation
+    type: [T8, T3]
+    learn:
+      case:
+        title: Three patients, three risks
+        body: |
+          - A 3-year-old given an adult cough syrup with codeine develops breathing difficulty.
+          - An 80-year-old on amitriptyline for sleep develops urinary retention and falls.
+          - A 28-year-old woman on valproate for epilepsy discovers she is 8 weeks pregnant.
+
+          These groups are usually excluded from trials, have different pharmacokinetics, and face higher or unique risks.
+      roleplay:
+        title: Counselling the pregnant patient
+        body: |
+          Role-play the pharmacist speaking with the pregnant woman on valproate: do not tell her to stop suddenly (seizures harm mother and baby); arrange urgent review with her neurologist; explain folic acid; reassure while being honest about risks; report the exposure to a pregnancy registry if available.
+      apply-tool:
+        title: Key differences
+        body: |
+          - **Paediatrics**: immature liver enzymes and kidneys in neonates (chloramphenicol grey baby syndrome), weight-based dosing errors (10-fold errors), formulation excipients (alcohol, propylene glycol), off-label use. Avoid codeine and aspirin (Reye's syndrome) in children.
+          - **Geriatrics**: reduced renal function, more fat (lipophilic drugs accumulate), polypharmacy, falls, cognitive effects. Tools: **Beers Criteria**, **STOPP/START**.
+          - **Pregnancy**: teratogenic periods (organogenesis weeks 3–8), known teratogens (valproate, isotretinoin, warfarin, ACE inhibitors in later pregnancy, thalidomide), physiological changes in PK.
+          - **Lactation**: drug transfer into milk depends on lipid solubility, protein binding, pKa; check resources such as LactMed.
+      reflect:
+        title: Speaking up for the vulnerable
+        body: |
+          Reflect: why are these groups called "therapeutic orphans"? How can PV data (registries, spontaneous reports) protect them when trials cannot? Write one change you would make in your pharmacy to protect each group.
+    build:
+      title: Special population safety guide
+      brief: Prepare a one-page safety guide for paediatric, geriatric, pregnant and lactating patients with key risks, tools such as Beers criteria, and example drugs to avoid or monitor.
+    misconceptions:
+      - Children are simply small adults for drug dosing
+      - All drugs are unsafe during breastfeeding
+    evidence:
+      look_for: [explains PK differences, uses Beers and pregnancy information, counsels safely]
+
+- n: 2
+  title: Pharmacovigilance systems and regulatory framework
+  hours: 10
+  topics:
+  - title: Objectives of pharmacovigilance and methods of data collection - spontaneous reporting, cohort and case-control studies
+    type: [T8, T7]
+    learn:
+      case:
+        title: Is this drug causing liver injury?
+        body: |
+          A regulator receives 40 spontaneous reports of liver injury with a new antidiabetic drug over two years. Are these just coincidence, or a real risk? Answering needs different methods.
+
+          **Objectives of PV**: improve patient care and safety; detect new ADRs and changes in frequency; assess benefit–risk; promote rational, safe use; educate and communicate.
+      roleplay:
+        title: Choosing a study design
+        body: |
+          In small groups, act as a PV committee. One member argues for relying on spontaneous reports; another for a **cohort study**; another for a **case-control study**. Each presents strengths and weaknesses, then the group decides how to investigate the liver injury signal.
+      apply-tool:
+        title: Methods compared
+        body: |
+          - **Spontaneous (passive) reporting**: voluntary reports from health professionals, patients, companies. Cheap, wide coverage, good for **signal detection** of rare ADRs; but **under-reporting** (often > 90% not reported), no denominator, biased reporting.
+          - **Intensive/active monitoring**: e.g. prescription event monitoring, sentinel sites.
+          - **Cohort study**: follow exposed and unexposed patients forward; gives **incidence** and **relative risk**; expensive for rare events.
+          - **Case-control study**: start with cases (liver injury) and controls; compare past exposure; efficient for rare outcomes; gives **odds ratio**; prone to recall bias.
+          - **Registries**, EHR and claims databases, **meta-analyses** of trials.
+      reflect:
+        title: Combining evidence
+        body: |
+          No single method answers every question. Reflect: Why does a strong signal from spontaneous reports usually need confirmation by epidemiological studies before major regulatory action? What role can Indian hospital databases play?
+    build:
+      title: Study design proposal for a signal
+      brief: Propose how to investigate a given safety signal using spontaneous reports, a cohort and a case-control study, listing what each would show and its main biases.
+    misconceptions:
+      - Spontaneous reports show how common an adverse reaction is
+      - Case-control studies give incidence rates
+    evidence:
+      look_for: [states PV objectives, compares methods, recognises under-reporting]
+
+  - title: Global pharmacovigilance systems - WHO international programme, CIOMS, USFDA and EMA
+    type: [T8, T9]
+    learn:
+      case:
+        title: One report, worldwide impact
+        body: |
+          An ICSR filed in a small hospital in India enters **VigiFlow**, then **VigiBase**, the WHO global database managed by the **Uppsala Monitoring Centre (UMC)**, Sweden. With tens of millions of reports from over 150 member countries, UMC screens for signals that no single country could see.
+      roleplay:
+        title: International safety meeting
+        body: |
+          Simulate a meeting: UMC presents a signal of a skin reaction with a widely used drug; representatives of **USFDA**, **EMA** (and its PRAC committee), **CDSCO/PvPI**, and the manufacturer discuss next steps (label change, Dear Healthcare Professional letter, further study). Practise respectful, evidence-based discussion.
+      apply-tool:
+        title: Who does what
+        body: |
+          - **WHO Programme for International Drug Monitoring** (since 1968): national centres share reports; UMC maintains VigiBase, tools (VigiFlow, VigiLyze), WHODrug dictionary.
+          - **CIOMS** (Council for International Organizations of Medical Sciences): working groups producing guidance (e.g. CIOMS I form for reporting, PSUR concepts, signal management), many later adopted by ICH.
+          - **USFDA**: FAERS database, MedWatch reporting, REMS (risk evaluation and mitigation strategies), boxed warnings.
+          - **EMA**: EudraVigilance, PRAC (Pharmacovigilance Risk Assessment Committee), GVP modules, additional monitoring (black triangle ▼).
+      reflect:
+        title: Why harmonisation helps
+        body: |
+          Reflect: How do common forms, coding (MedDRA) and ICH standards make it possible for an Indian company to report a case once and meet several countries' requirements? What problems arise when systems differ?
+    build:
+      title: Global PV system comparison
+      brief: Compare WHO-UMC, USFDA and EMA pharmacovigilance systems by database, reporting route, committee and risk tools, and trace one ICSR's path from India to VigiBase.
+    misconceptions:
+      - Each country's ADR reports stay only in that country
+      - CIOMS is a regulatory agency that approves drugs
+    evidence:
+      look_for: [names global bodies and roles, traces report flow, explains harmonisation]
+
+  - title: Pharmacovigilance Programme of India and ADR monitoring centres
+    type: [T8, T9]
+    learn:
+      case:
+        title: Reporting in India
+        body: |
+          A community pharmacist in Madurai sees a patient with swelling of lips after starting a new antibiotic. How does this become a national safety record?
+
+          The **Pharmacovigilance Programme of India (PvPI)** was launched in **2010** by the Ministry of Health; the **Indian Pharmacopoeia Commission (IPC), Ghaziabad** is the **National Coordination Centre (NCC)**. Hundreds of **ADR Monitoring Centres (AMCs)**, mostly in medical colleges and hospitals, collect and assess reports and enter them into VigiFlow. CDSCO uses the data for regulatory decisions.
+      roleplay:
+        title: Filling the Suspected ADR Reporting Form
+        body: |
+          Pairs: one plays the patient, the other the pharmacist completing the **PvPI Suspected Adverse Drug Reaction Reporting Form** (or the consumer form). Required minimum: an identifiable **patient**, a **reporter**, a **suspect drug**, and a **reaction**. Also record onset date, dose, route, indication, concomitant drugs, outcome, dechallenge/rechallenge. Practise asking questions clearly and checking details.
+      apply-tool:
+        title: Reporting routes and AMC role
+        body: |
+          Routes in India: paper form to nearest AMC, **PvPI helpline (toll-free 1800-180-3024)**, **ADR PvPI mobile app**, email, online forms; companies report to CDSCO/PvPI as per rules. **Materiovigilance** (devices) and other programmes also run under IPC.
+
+          AMC functions: collect reports, check completeness, causality assessment, data entry into VigiFlow, training and awareness in the hospital, feedback to reporters, follow-up of serious cases.
+      reflect:
+        title: Increasing reporting
+        body: |
+          India's reporting rate per population is still lower than in many countries. Reflect on barriers among pharmacists and doctors in your area and design one awareness activity (poster, short talk, WhatsApp message) for your college hospital during **National Pharmacovigilance Week**.
+    build:
+      title: PvPI reporting kit
+      brief: Complete a PvPI suspected ADR form for a case scenario, map the report's journey from AMC to NCC and VigiBase, and design an awareness activity to improve reporting.
+    misconceptions:
+      - Only doctors can report adverse drug reactions in India
+      - A report needs proof that the drug caused the reaction
+    evidence:
+      look_for: [completes minimum report criteria, describes PvPI structure, plans awareness]
+
+- n: 3
+  title: Adverse drug reactions
+  hours: 8
+  topics:
+  - title: Classification, mechanisms and risk factors of ADRs
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: What counts as an ADR
+        body: |
+          WHO definition: an **adverse drug reaction** is a response to a drug which is noxious and unintended and occurs at doses normally used for prophylaxis, diagnosis or therapy. An **adverse event** is any untoward occurrence during treatment, which may or may not be caused by the drug. **Side effects** are unintended effects (may be beneficial or harmful) related to pharmacological properties.
+      mechanism-chain:
+        title: Classification (Rawlins–Thompson extended)
+        body: |
+          - **Type A (Augmented)**: dose-related, predictable from pharmacology, common, low mortality (bleeding with warfarin, hypoglycaemia with insulin).
+          - **Type B (Bizarre)**: not dose-related, unpredictable, often immunological or idiosyncratic, rare, serious (anaphylaxis with penicillin, SJS with carbamazepine).
+          - **Type C (Chronic)**: dose- and time-related (adrenal suppression with steroids).
+          - **Type D (Delayed)**: teratogenesis, carcinogenesis.
+          - **Type E (End of use)**: withdrawal (rebound hypertension after clonidine).
+          - **Type F (Failure)**: unexpected treatment failure (contraceptive failure with enzyme inducers).
+      prototype:
+        title: Mechanisms
+        body: |
+          - **Pharmacokinetic**: altered absorption, distribution, metabolism (CYP inhibition/induction, genetic polymorphisms), excretion (renal impairment).
+          - **Pharmacodynamic**: excessive effect at target, effect at other receptors, altered sensitivity.
+          - **Immunological (hypersensitivity)**: Gell and Coombs types I (IgE: anaphylaxis), II (cytotoxic: haemolytic anaemia), III (immune complex: serum sickness), IV (delayed T-cell: contact dermatitis, SJS/TEN, DRESS).
+          - **Genetic**: G6PD deficiency (haemolysis with primaquine), HLA-B*5801 and allopurinol SCAR, slow acetylators and isoniazid.
+      class-differences:
+        title: Risk factors
+        body: |
+          Patient factors: extremes of age, female sex (for some ADRs), pregnancy, kidney and liver disease, genetics, history of allergy, multiple diseases. Drug factors: **polypharmacy** (interaction risk rises steeply with number of drugs), narrow therapeutic index drugs (warfarin, digoxin, lithium, aminoglycosides), high doses, long duration, inappropriate prescribing, self-medication.
+      dose-response:
+        title: Dose matters for Type A
+        body: |
+          Type A reactions increase with dose and with anything that raises drug levels (renal failure, interactions). Example: digoxin toxicity in an elderly patient with dehydration and new clarithromycin (P-gp inhibition) → nausea, visual changes, arrhythmia. Prevention: dose adjustment, level monitoring, interaction checks. Type B reactions are not prevented by dose reduction; prevention relies on history, genetic screening where available, and avoidance.
+    build:
+      title: ADR classification exercise
+      brief: Classify fifteen ADR case descriptions by Rawlins-Thompson type and mechanism, identify risk factors in each, and suggest prevention strategies.
+    misconceptions:
+      - All adverse drug reactions are allergies
+      - Reducing the dose prevents every type of ADR
+    evidence:
+      look_for: [classifies ADR types, links mechanisms to examples, identifies risk factors]
+
+  - title: Detection, causality, severity, predictability and preventability assessment, and management of ADRs
+    type: [T8, T3]
+    learn:
+      case:
+        title: Assessing a real-looking case
+        body: |
+          Ravi, 19, starts phenytoin; after 3 weeks he develops fever, widespread rash, facial swelling, raised liver enzymes and eosinophilia. Phenytoin is stopped and he improves over 2 weeks with steroids. Was the drug responsible? How serious was it? Could it have been prevented?
+      roleplay:
+        title: Causality committee
+        body: |
+          Act as an AMC causality committee. Apply the **WHO-UMC causality categories**: **certain** (plausible time, cannot be explained by disease or other drugs, positive dechallenge, rechallenge positive if done), **probable/likely**, **possible**, **unlikely**, **conditional/unclassified**, **unassessable**. Then apply the **Naranjo algorithm** (10 questions; score ≥ 9 definite, 5–8 probable, 1–4 possible, ≤ 0 doubtful). Compare results and discuss disagreements.
+      apply-tool:
+        title: Severity, predictability, preventability
+        body: |
+          - **Seriousness** (regulatory): results in death, is life-threatening, requires or prolongs hospitalisation, causes persistent disability, congenital anomaly, or other medically important condition.
+          - **Severity** (intensity): mild, moderate, severe (e.g. **Hartwig and Siegel** scale levels 1–7).
+          - **Predictability**: predictable (type A, known) or not.
+          - **Preventability**: **Schumock and Thornton** criteria (e.g. was the drug inappropriate, dose wrong, known allergy ignored, monitoring not done?).
+
+          Ravi's case: **DRESS** syndrome; WHO-UMC "probable"; serious (hospitalised); not preventable unless history or genetic risk known.
+      reflect:
+        title: Managing ADRs
+        body: |
+          Management steps: identify and stop or reduce the suspect drug, treat the reaction (antihistamines, adrenaline for anaphylaxis, steroids, supportive care), consider alternatives, document clearly in records and **allergy alert**, inform the patient (give an alert card), report to PvPI. Reflect: why must the patient know the name of the drug that harmed them?
+    build:
+      title: Causality and assessment report
+      brief: Assess three ADR cases with WHO-UMC and Naranjo causality, Hartwig severity and Schumock-Thornton preventability, and write a management and documentation plan.
+    misconceptions:
+      - Causality must be certain before reporting an ADR
+      - Serious and severe mean the same thing in pharmacovigilance
+    evidence:
+      look_for: [applies causality tools consistently, distinguishes seriousness and severity, plans management]
+
+  - title: Online reporting systems, databases and MedDRA - WHO-ART, VigiBase, VigiFlow, Oracle Argus and OpenVigil
+    type: [T8, T10]
+    learn:
+      case:
+        title: From paper to database
+        body: |
+          An AMC receives 50 paper ADR forms a month. Each is entered into **VigiFlow** (WHO's web-based ICSR management system used by PvPI) so it can be shared with **VigiBase**. Companies use commercial safety databases like **Oracle Argus Safety** to manage cases and submit **E2B** electronic reports to regulators. Researchers can explore public FAERS data with tools like **OpenVigil**.
+      roleplay:
+        title: Coding the reaction
+        body: |
+          Pair activity: one reads a reporter's description ("patient had swelling of face and lips, difficulty breathing after injection"); the other codes it in **MedDRA** (Medical Dictionary for Regulatory Activities). MedDRA hierarchy: **SOC** (System Organ Class) → **HLGT** → **HLT** → **PT** (Preferred Term) → **LLT** (Lowest Level Term). Here: LLT "lip swelling", PT "Lip swelling", and "Anaphylactic reaction" as appropriate; SOC Immune system disorders. Discuss choosing the most specific accurate term.
+      apply-tool:
+        title: Old and new terminologies
+        body: |
+          - **WHO-ART** (WHO Adverse Reaction Terminology): older terminology, now replaced by **MedDRA** in most systems.
+          - **MedDRA**: ICH-endorsed, used for adverse events, indications, medical history in regulatory reporting; updated twice a year; Standardised MedDRA Queries (**SMQs**) group terms for signal searches.
+          - **WHODrug**: drug dictionary for coding medicines.
+          - **VigiLyze**: tool for national centres to search VigiBase.
+          - **OpenVigil**: free analysis of FAERS data (disproportionality, BP703T).
+      reflect:
+        title: Data quality
+        body: |
+          A database is only as good as its data. Reflect: how do incomplete forms, wrong coding or duplicates affect signal detection? What checks should an AMC do before submitting reports? List three quality checks you would apply.
+    build:
+      title: MedDRA coding and database exercise
+      brief: Code ten reported reactions to MedDRA preferred terms and SOCs, enter one mock case into a VigiFlow-like form, and run a simple OpenVigil or FAERS query.
+    misconceptions:
+      - MedDRA and WHO-ART are the same and used equally today
+      - Typing a description in free text is enough for a safety database
+    evidence:
+      look_for: [codes at correct MedDRA level, names reporting systems, applies data quality checks]
+
+- n: 4
+  title: Immunovigilance and other disciplines of pharmacovigilance
+  hours: 7
+  topics:
+  - title: Immunovigilance, cosmetovigilance, nutraceutical-vigilance, materiovigilance, herbovigilance, ecopharmacovigilance and haemovigilance
+    type: [T8, T9]
+    learn:
+      case:
+        title: Vigilance beyond medicines
+        body: |
+          - A woman develops dermatitis from a hair dye (**cosmetovigilance**).
+          - A patient's heart stent shows early failure (**materiovigilance**: devices; India's **Materiovigilance Programme of India**, MvPI).
+          - A man develops liver injury after a "fat burner" supplement (**nutraceutical-vigilance**).
+          - A child develops a reaction after an Ayurvedic syrup (**herbovigilance**; Ayush pharmacovigilance programme).
+          - A transfusion reaction occurs (**haemovigilance**; **Haemovigilance Programme of India**, HvPI under NIB).
+          - Antibiotic residues in river water near pharma factories (**ecopharmacovigilance**).
+          - A vaccine reaction (**immunovigilance/vaccinovigilance**).
+      roleplay:
+        title: Which programme?
+        body: |
+          Students draw cards with incident scenarios and role-play the person reporting it: they must name the correct programme, the reporting route and the minimum information to provide. Classmates check accuracy.
+      apply-tool:
+        title: Scope and significance
+        body: |
+          Each discipline applies PV principles (detect, assess, understand, prevent) to its product type:
+          - Devices: adverse events often relate to design, use errors or malfunction; report to MvPI.
+          - Blood: transfusion reactions, transfusion-transmitted infections; report to HvPI via blood centres.
+          - Herbals and nutraceuticals: variable composition, adulteration, interactions; reports help regulators (Ayush, FSSAI).
+          - Cosmetics: allergy, irritation, contamination.
+          - Ecopharmacovigilance: environmental impact of drug residues (AMR, effects on wildlife, e.g. diclofenac and vulture decline in India).
+      reflect:
+        title: The pharmacist's wider role
+        body: |
+          Reflect: Pharmacies sell supplements, cosmetics and devices as well as medicines. How can a community pharmacist act as a single point for reporting problems with all these products? Write a short protocol for your future pharmacy.
+    build:
+      title: Vigilance programme map
+      brief: Map each vigilance discipline to its Indian programme, example incident, reporting route and responsible body, and write a pharmacy protocol for reporting non-drug product problems.
+    misconceptions:
+      - Pharmacovigilance covers only allopathic medicines
+      - Environmental drug residues are not a safety concern
+    evidence:
+      look_for: [distinguishes disciplines, names Indian programmes, plans pharmacy reporting]
+
+  - title: Vaccine pharmacovigilance - vaccination failure, AEFI and immunisation safety monitoring in India
+    type: [T8, T9]
+    learn:
+      case:
+        title: Fever after a vaccine
+        body: |
+          A 1-year-old child develops high fever and a seizure the day after a routine vaccination at a primary health centre. The mother is frightened and neighbours talk about stopping vaccination. How should the system respond?
+
+          An **Adverse Event Following Immunization (AEFI)** is any untoward medical occurrence after immunisation that does not necessarily have a causal relationship with the vaccine.
+      roleplay:
+        title: Talking to a worried parent
+        body: |
+          Role-play the pharmacist or health worker with the mother: listen, acknowledge concern, explain that febrile seizures can follow fever from any cause including vaccines, that serious harm is rare, that the case will be reported and investigated, and that the child should be seen by a doctor. Avoid dismissing or exaggerating.
+      apply-tool:
+        title: AEFI categories and India's system
+        body: |
+          **WHO AEFI cause categories**: (1) vaccine product-related reaction, (2) vaccine quality defect-related, (3) **immunisation error**-related (wrong diluent, contaminated vial, wrong route), (4) **immunisation anxiety**-related (fainting), (5) coincidental event.
+
+          **Vaccination failure**: disease occurs despite vaccination (primary failure: no immune response; secondary: waning immunity), or failure due to cold-chain or administration problems.
+
+          India's **AEFI surveillance** under the Universal Immunization Programme: AEFI committees at district, state and national levels; serious AEFIs (death, hospitalisation, cluster) reported and investigated with case investigation forms; causality assessed by committees using WHO methodology; data linked with PvPI. Dedicated AEFI reporting software (SAFE-VAC) and CoWIN-linked reporting were used during COVID-19 vaccination; check the current system.
+      reflect:
+        title: Trust in vaccines
+        body: |
+          Reflect: why is transparent investigation and communication of AEFIs essential for public trust? How can mishandling one event cause a drop in coverage and outbreaks of preventable disease? Write a short message you would share with your community after a publicised AEFI.
+    build:
+      title: AEFI investigation summary
+      brief: Investigate a mock AEFI case, classify it with WHO cause categories, outline reporting through India's AEFI system, and write a community communication message.
+    misconceptions:
+      - Every event after a vaccine is caused by the vaccine
+      - Vaccine safety monitoring stops after licensing
+    evidence:
+      look_for: [applies AEFI categories, describes Indian system, communicates risk clearly]
+
+- n: 5
+  title: Risk communication, evaluation, management and ICH guidelines
+  hours: 10
+  topics:
+  - title: Risk evaluation, risk management and communication in drug safety crises with real-world case studies
+    type: [T8, T9]
+    learn:
+      case:
+        title: Contaminated cough syrups
+        body: |
+          In 2022–23, cough syrups contaminated with **diethylene glycol (DEG)** and **ethylene glycol** were linked to deaths of children from acute kidney injury in several countries (and earlier incidents occurred within India). WHO issued medical product alerts; regulators suspended manufacturers' licences and introduced mandatory testing of exported syrups.
+
+          Other cases: **rofecoxib** withdrawal (2004), **pioglitazone** bladder cancer concerns and label changes, **valproate** pregnancy prevention programmes, **ranitidine** NDMA recall (2019–20).
+      roleplay:
+        title: Crisis communication drill
+        body: |
+          Teams play the regulator, manufacturer, hospital pharmacy and media in a simulated crisis (a batch of injection linked to serious reactions). Tasks: agree the facts, decide actions (quarantine, recall, alert), draft a **Dear Healthcare Professional Letter** and a public statement in plain language, and plan communication with **business partners** (distributors, importers) and **healthcare facilities**.
+      apply-tool:
+        title: Risk management tools
+        body: |
+          **Benefit–risk evaluation**: weigh effectiveness against harms for the population and subgroups.
+
+          **Risk minimisation measures**:
+          - **Routine**: product information (label, package insert), pack size, prescription status.
+          - **Additional**: educational materials, patient alert cards, controlled access, pregnancy prevention programmes, restricted prescribing, registries.
+
+          **Risk management plans (RMP)** (EU GVP) and **REMS** (USA) describe safety concerns, PV activities and minimisation measures. Measure the effectiveness of measures (e.g. surveys, prescribing data).
+      reflect:
+        title: Emerging trends and challenges
+        body: |
+          Trends: **AI** and big data for signal detection (BP703T), social media monitoring, patient reporting via apps, real-world evidence, biosimilars and advanced therapies (gene, cell), global supply-chain quality problems. Challenges: under-reporting, data privacy, misinformation, resource limits in low-income settings. Reflect on one lesson from the case studies that you would apply as a future pharmacist.
+    build:
+      title: Safety crisis response pack
+      brief: Prepare a crisis response pack for a simulated product safety problem including risk evaluation, minimisation measures, a Dear Healthcare Professional letter and a public message.
+    misconceptions:
+      - Risk communication means hiding problems to avoid panic
+      - Withdrawal is the only possible response to a safety signal
+    evidence:
+      look_for: [evaluates benefit-risk, selects minimisation measures, communicates clearly to each audience]
+
+  - title: Safety data generation and ICH guidelines - expedited and aggregate reporting, ICSRs, PSURs and GCP
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Structured safety reporting
+        body: |
+          **ICH E2 guidelines** standardise safety reporting:
+          - **E2A**: definitions and standards for **expedited** reporting in clinical trials (serious, unexpected suspected adverse reactions, **SUSARs**: fatal/life-threatening within **7 days**, others within **15 days** in many regions).
+          - **E2B**: electronic format for **Individual Case Safety Reports (ICSRs)**.
+          - **E2C(R2)**: **Periodic Benefit-Risk Evaluation Report (PBRER)**, successor of the **PSUR**: aggregate, periodic analysis of the product's benefit–risk.
+          - **E2D**: post-approval safety data management (expedited reporting of serious ADRs within 15 days).
+          - **E2E**: pharmacovigilance planning.
+          - **E2F**: Development Safety Update Report (DSUR) for drugs in trials.
+          - **E6**: Good Clinical Practice.
+
+          In India, the **New Drugs and Clinical Trials Rules, 2019** set timelines (e.g. SAEs reported to CDSCO, sponsor and ethics committee within set days; PSURs for new drugs every 6 months for the first 2 years, then annually for 2 years).
+      scenario-judgement:
+        title: Which report, how fast?
+        body: |
+          1. A trial participant dies unexpectedly; investigator suspects the study drug. (SUSAR: expedited, fatal → 7 calendar days for initial report in ICH terms; follow Indian NDCT timelines too.)
+          2. A company has 12 months of post-marketing data for a new drug in India. (PSUR due as per NDCT schedule.)
+          3. A non-serious, expected rash reported spontaneously. (Include in periodic reports; no expedited report.)
+          4. A serious unexpected post-marketing ADR. (Expedited ICSR within 15 days.)
+      mock-audit:
+        title: ICSR and PSUR quality check
+        body: |
+          Audit a dummy ICSR: four minimum criteria, MedDRA coding, seriousness and expectedness assessed against the reference safety information, causality, narrative clarity, follow-up attempts, submission date within timeline. Then review a PSUR outline: interval, exposure estimate, summary of cases, signals, benefit–risk conclusion, actions proposed. Note gaps. Also check **GCP** obligations around safety in trials (investigator reporting, sponsor review, ethics committee notification).
+    build:
+      title: Safety reporting timeline chart
+      brief: Create a chart of ICH E2 reports and Indian NDCT requirements with triggers and timelines, and audit one dummy ICSR and PSUR outline for completeness.
+    misconceptions:
+      - All adverse events in a trial must be reported within 7 days
+      - PSURs are only lists of case reports without analysis
+    evidence:
+      look_for: [names ICH E2 guidelines, applies timelines, audits reports for completeness]
+
+  - title: Pharmacogenomics and pharmacometrics in pharmacovigilance
+    type: [T3, T10]
+    learn:
+      physiology-backlink:
+        title: Genes and drug safety
+        body: |
+          **Pharmacogenomics** studies how genetic variation affects drug response. Variants in **drug-metabolising enzymes** (CYP2C9, CYP2C19, CYP2D6, TPMT, NUDT15, DPYD, NAT2, UGT1A1), **transporters** (SLCO1B1) and **immune genes** (HLA) change the risk of ADRs.
+
+          **Pharmacometrics** uses mathematical models (population PK/PD, exposure–response, PBPK) to quantify variability and predict safety at different doses and in different groups.
+      mechanism-chain:
+        title: From gene to ADR
+        body: |
+          - **HLA-B*1502** → T-cell recognition of carbamazepine → **SJS/TEN** (higher frequency in parts of Asia).
+          - **HLA-B*5801** → allopurinol severe skin reactions.
+          - **TPMT/NUDT15 deficiency** → toxic thiopurine levels → **bone-marrow suppression** with azathioprine.
+          - **CYP2D6 ultra-rapid metabolisers** → excess morphine from codeine → respiratory depression.
+          - **DPYD deficiency** → 5-FU/capecitabine toxicity.
+          - **SLCO1B1** variants → higher simvastatin levels → myopathy.
+      prototype:
+        title: Using genetics to prevent ADRs
+        body: |
+          Pre-treatment testing recommended or required in some guidelines: HLA-B*1502 before carbamazepine in at-risk ancestry, HLA-B*5801 before allopurinol (in some populations), TPMT/NUDT15 before thiopurines, DPYD before fluoropyrimidines. Guidance resources: **CPIC** guidelines, **PharmGKB**, drug labels with pharmacogenomic information.
+      class-differences:
+        title: Pharmacometrics in PV
+        body: |
+          - **Population PK** models identify covariates (renal function, weight, age) explaining exposure differences → dose adjustments to avoid toxicity.
+          - **Exposure–response** models link drug levels to adverse events (e.g. QT prolongation vs concentration) → safe dose limits.
+          - **PBPK** models predict drug interactions and exposure in children or organ impairment where trials are lacking.
+          - Model-informed safety evaluation supports label changes and risk minimisation.
+      dose-response:
+        title: Limits and equity
+        body: |
+          Genetic testing is not always available or affordable in India, and allele frequencies differ between communities, so evidence from other populations may not transfer directly. A negative test does not remove all risk. Use genetic information alongside clinical monitoring, and support Indian pharmacogenomic research and data sharing to make recommendations fit local populations.
+    build:
+      title: Pharmacogenomic safety table
+      brief: Prepare a table of eight gene-drug pairs with mechanism, ADR, recommended action from CPIC or label, and explain how one pharmacometric model could prevent toxicity.
+    misconceptions:
+      - Genetic testing removes all risk of adverse reactions
+      - Pharmacogenomic evidence from one population always applies to all populations
+    evidence:
+      look_for: [links genotype to ADR mechanism, cites guidance resources, explains pharmacometric use]

@@ -1,0 +1,512 @@
+# BP601T Advanced Pharmacognosy (PCI 2026, Sem VI). DRAFT for faculty review.
+# Databases, regulations and case outcomes change; check current AYUSH, CDSCO, NBA and patent office sources.
+code: BP601T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Reverse pharmacology and integrative approaches
+  hours: 6
+  topics:
+  - title: Reverse pharmacology, integrative approaches and herbal adjuvant therapy in non-communicable diseases
+    type: [T7, T8]
+    learn:
+      question-and-limit:
+        title: Starting from the bedside
+        body: |
+          Classical drug discovery goes **lab → animals → humans**. **Reverse pharmacology** goes the other way: start from **documented clinical experience** (Ayurveda, Siddha, Unani texts and practitioners' observations) → observational studies and small clinical trials in humans → then lab studies to find active compounds and mechanisms.
+
+          Question it answers: "Does this traditional remedy really work in patients, and why?"
+
+          Limits: traditional records lack controls; formulations vary; placebo effects and publication bias are real. Reverse pharmacology reduces cost and time because safety is partly known, but it still needs rigorous trials.
+      choose-method:
+        title: Steps in a reverse pharmacology programme
+        body: |
+          1. **Select** a formulation with strong documented use (e.g. classical texts, practitioner surveys).
+          2. **Experiential phase**: systematic recording of outcomes in clinics.
+          3. **Exploratory clinical studies**: dose-finding, safety, preliminary efficacy.
+          4. **Standardise** the formulation (markers, fingerprint).
+          5. **Experimental studies**: in-vitro and animal studies to find mechanism and active fractions.
+          6. **Controlled clinical trials**.
+
+          Indian examples studied this way include **Ayush-64** (antimalarial, later used in COVID-19 studies) and polyherbal antidiabetic formulations.
+      replicate:
+        title: Integrative medicine done safely
+        body: |
+          **Integrative approaches** combine evidence-based traditional medicine with modern care, not as a replacement. Example: AIIMS and Ayush institutes run integrative clinics.
+
+          A trustworthy integrative study has: standardised product, defined dose, randomisation, comparison group, blinding where possible, objective endpoints (HbA1c, lipid profile, liver enzymes), and adverse event recording. Repeating results in another centre strengthens trust.
+      interpret:
+        title: Adjuvant therapy in metabolic disease
+        body: |
+          **Adjuvant (add-on) therapy** means a herbal product is added to standard treatment, not substituted. In type 2 diabetes, *Gymnema*, fenugreek or bitter gourd may modestly lower glucose when added to metformin; in dyslipidaemia, guggul or garlic show variable effects.
+
+          Read results carefully: a fall in HbA1c of 0.3% may be statistically significant but small clinically; look at study size, duration and dropouts.
+      judge-and-investigate:
+        title: Risks to check
+        body: |
+          Adding herbs to modern drugs can cause **interactions** (hypoglycaemia with sulfonylureas; bleeding with anticoagulants) and patients may stop essential medicines. Judge each claim by: quality of evidence, standardisation, safety data, interaction potential. Investigate any adverse event through pharmacovigilance (BP502T).
+    build:
+      title: Reverse pharmacology project outline
+      brief: Choose one classical formulation, outline a reverse pharmacology programme from documentation to controlled trial, and list the safety and interaction checks for its use as an adjuvant.
+    misconceptions:
+      - Traditional use alone proves clinical effectiveness
+      - Adjuvant herbal therapy means stopping modern medicines
+    evidence:
+      look_for: [sequences reverse pharmacology steps, distinguishes adjuvant from replacement, weighs evidence size]
+
+  - title: Ethnopharmacology, bioprospecting and traditional medicine databases with docking and ADMET screening
+    type: [T10, T6]
+    learn:
+      run:
+        title: From traditional knowledge to candidate molecules
+        body: |
+          **Ethnopharmacology** studies how communities use plants, animals and minerals as medicine. **Bioprospecting** searches nature for useful compounds, ideally with consent and benefit sharing.
+
+          Key databases:
+          - **AYUSH Research Portal**: published research on Ayush systems.
+          - **ICMR Quality Standards of Indian Medicinal Plants**: monographs.
+          - **TKDL** (Traditional Knowledge Digital Library): Indian traditional formulations in patent-office format.
+          - **NAPRALERT**: natural product literature and activities.
+          - **Super Natural** (and successors such as COCONUT, IMPPAT for Indian plants): structures of natural compounds.
+
+          Run a search: choose a plant (e.g. *Andrographis paniculata*), list its reported uses and compounds.
+      modify:
+        title: Narrowing to candidates
+        body: |
+          Take the list of compounds and screen them:
+
+          1. **ADMET prediction** (SwissADME, pkCSM): Lipinski rule, solubility, GI absorption, CYP inhibition, toxicity alerts.
+          2. **Molecular docking** (AutoDock Vina, PyRx): dock compounds into a target protein structure from the PDB (e.g. α-glucosidase for diabetes).
+          3. Change one input at a time (protein structure, grid box, ligand protonation) and see how the ranking changes.
+      own-data:
+        title: Your own mini-screen
+        body: |
+          Pick ten compounds from one plant and one target. Record for each: docking score (kcal/mol), key interactions (hydrogen bonds, residues), predicted oral absorption and toxicity flags. Add a known drug (e.g. acarbose) as a **reference** so you can compare scores fairly.
+      interpret:
+        title: What docking scores mean
+        body: |
+          A more negative docking score suggests stronger predicted binding, but it is **only a hypothesis**. Scoring functions are approximate; water, protein flexibility and real concentrations are ignored. A compound that docks well but has poor absorption or is a PAINS (pan-assay interference) structure is a weak lead. Always confirm with **laboratory assays**.
+    build:
+      title: In-silico bioprospecting report
+      brief: Use databases to select one plant and target, screen ten constituents by ADMET prediction and docking with a reference drug, and rank three candidates with stated limitations.
+    misconceptions:
+      - A good docking score proves a compound is active
+      - Traditional knowledge in databases can be freely patented by anyone
+    evidence:
+      look_for: [uses named databases, includes reference compound, interprets docking with caution]
+
+- n: 2
+  title: Metabolomics and systems biology
+  hours: 11
+  topics:
+  - title: Metabolomics - NMR and HRMS tools, profiling, dereplication and quality control
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Seeing all the small molecules
+        body: |
+          **Metabolomics** measures as many small molecules (metabolites, < about 1500 Da) as possible in a sample (plant extract, blood, urine). For herbal medicine it answers: What is in this extract? Do batches match? Which compounds change with season, region or processing? Which compounds track with biological activity?
+
+          Limits: no single method detects everything; results depend on extraction, instrument and data processing.
+      choose-method:
+        title: NMR versus HRMS
+        body: |
+          - **NMR** (¹H, 2D): non-destructive, quantitative, highly reproducible, little sample preparation; lower sensitivity (micromolar).
+          - **HRMS** (LC-QTOF, Orbitrap): very sensitive (nanomolar), gives accurate mass and formula, MS/MS fragments for identification; needs separation and is less quantitative without standards.
+
+          **Targeted** metabolomics measures known compounds; **untargeted** profiling looks for patterns. Data are analysed by **multivariate statistics** (PCA, PLS-DA) (BP604T).
+      replicate:
+        title: A reproducible profiling study
+        body: |
+          Standardise every step: plant collection (time, part), drying, extraction solvent and ratio, storage at −20 °C, randomised run order, **pooled QC samples** injected regularly to check drift, blanks, internal standards. Record all metadata so others can repeat the study.
+      interpret:
+        title: Dereplication
+        body: |
+          **Dereplication** quickly identifies **known** compounds in an extract (using accurate mass, MS/MS spectra, UV and retention time matched against databases such as GNPS, MassBank, Dictionary of Natural Products) so researchers do not waste effort re-isolating them. Only unknown peaks linked to activity are pursued.
+
+          A PCA plot where authentic and market samples separate into two groups suggests adulteration or different sources; look at the **loadings** to find which metabolites cause the difference.
+      judge-and-investigate:
+        title: Using metabolomics for claims and QC
+        body: |
+          Metabolomics can support **quality control** (whole-fingerprint consistency) and **validate traditional claims** (e.g. showing that a decoction's traditional processing increases an active compound). But correlation is not causation: a metabolite linked to activity must be tested alone and in combination. Investigate outliers before discarding them; they may reveal adulteration.
+    build:
+      title: Metabolomics study design
+      brief: Design a metabolomics study comparing authentic and market samples of one herb, specifying sampling, extraction, NMR or HRMS choice, QC samples and how dereplication and PCA will be used.
+    misconceptions:
+      - Metabolomics detects every compound in a sample
+      - Separation on a PCA plot proves which compound is responsible
+    evidence:
+      look_for: [compares NMR and HRMS, plans QC samples, explains dereplication]
+
+  - title: Network pharmacology, systems biology, spectral libraries and chemoinformatics databases
+    type: [T10, T3]
+    learn:
+      run:
+        title: Many compounds, many targets
+        body: |
+          Herbal medicines contain many compounds acting on many targets. **Network pharmacology** maps these links: **compounds → predicted targets → disease genes → pathways**. **Systems biology** studies how these networks behave as a whole.
+
+          Run a basic workflow: compounds from IMPPAT/TCMSP → targets from SwissTargetPrediction → disease genes from GeneCards/DisGeNET → overlap (Venn) → protein–protein interaction network in STRING → visualise in Cytoscape → pathway enrichment (KEGG, GO).
+      modify:
+        title: Change the inputs, watch the network
+        body: |
+          Modify one input at a time: use a stricter target probability cut-off; remove compounds with poor predicted absorption; use a different disease gene database. Note how **hub targets** (highly connected nodes such as AKT1, TNF, IL6) change. Robust conclusions survive these changes.
+      own-data:
+        title: Build your own network
+        body: |
+          For one herb and one disease (e.g. turmeric and rheumatoid arthritis), build a compound–target–disease network. Record the number of compounds, targets, overlapping genes, top five hub genes and top three enriched pathways. Save files and settings so the analysis can be repeated.
+      interpret:
+        title: Reading networks and libraries carefully
+        body: |
+          Networks often highlight the same popular inflammation and cancer genes for almost any herb because databases are biased toward well-studied proteins. A hub gene is a **hypothesis** to test, not proof of mechanism.
+
+          **Spectral libraries** (NIST, MassBank, GNPS) and **chemoinformatics databases** (PubChem, ChEMBL, ZINC, COCONUT) speed up identification and virtual screening, but entries can contain errors; check structures and sources.
+    build:
+      title: Herb-disease network analysis
+      brief: Construct a compound-target-disease network for one herb and disease, report hub genes and enriched pathways with settings used, and propose one lab experiment to test the top prediction.
+    misconceptions:
+      - Network pharmacology alone proves how a herb works
+      - All database entries are reliable without checking
+    evidence:
+      look_for: [follows reproducible workflow, tests robustness of hubs, proposes validation experiment]
+
+- n: 3
+  title: Modern techniques in natural product discovery
+  hours: 10
+  topics:
+  - title: AI, machine learning and big data, virtual screening and pharmacophore modelling in natural product discovery
+    type: [T10, T1]
+    learn:
+      run:
+        title: Where AI helps
+        body: |
+          Natural product discovery produces huge datasets (genomes, spectra, bioassay results). **Machine learning** finds patterns: predicting bioactivity from structure, predicting targets, identifying compounds from MS/MS spectra, predicting biosynthetic gene clusters, and prioritising extracts for screening.
+
+          **Virtual screening** ranks thousands of molecules computationally before lab testing: **structure-based** (docking into a protein) or **ligand-based** (similarity to known actives, pharmacophore matching).
+      modify:
+        title: Pharmacophore modelling
+        body: |
+          A **pharmacophore** is the 3D arrangement of features needed for activity: hydrogen-bond donors and acceptors, hydrophobic regions, aromatic rings, charged groups.
+
+          Build one from three known actives (e.g. α-glucosidase inhibitors), then screen a natural product library. Modify the model by adding or removing one feature, and observe how many hits are retrieved and how many known actives are found (enrichment).
+      own-data:
+        title: Your own virtual screen
+        body: |
+          Screen a small library (e.g. 200 compounds from an Indian plant database) against one target using docking or pharmacophore matching. Include known actives and **decoys** (inactive look-alikes). Record how many actives rank in the top 10% (enrichment factor). This tells you if your screen works before trusting new hits.
+      interpret:
+        title: Limits of AI and big data
+        body: |
+          AI models are only as good as their training data. Natural products are under-represented and structurally complex, so predictions can be unreliable outside the training set (applicability domain). Big data may contain duplicates and errors. Use AI to **prioritise**, then confirm with experiments. Explain predictions in chemical terms (BP604T covers model-building in detail).
+    build:
+      title: Validated virtual screen
+      brief: Run a docking or pharmacophore screen with known actives and decoys, calculate the enrichment factor, and select five natural product hits with reasons and limitations.
+    misconceptions:
+      - AI can discover a drug without laboratory testing
+      - A pharmacophore is a real chemical group in the molecule
+    evidence:
+      look_for: [includes actives and decoys, calculates enrichment, states applicability limits]
+
+  - title: Genomic and transcriptomic tools in medicinal plant research
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Genes behind medicines
+        body: |
+          Plants make medicinal compounds through **biosynthetic pathways** encoded by genes. Genomic and transcriptomic tools ask: Which genes make artemisinin, withanolides or vinblastine? Is this plant sample authentic? Can we raise yield?
+
+          - **Genomics**: whole genome sequencing of medicinal plants (e.g. *Withania*, *Catharanthus*, neem).
+          - **Transcriptomics** (RNA-seq): which genes are switched on in a tissue or condition.
+          - **DNA barcoding** (rbcL, matK, ITS2): species identification.
+      choose-method:
+        title: Matching tool to question
+        body: |
+          - Authenticate a powdered herb → **DNA barcoding** (works when microscopy cannot).
+          - Find genes for a compound made only in roots → **RNA-seq** comparing root and leaf, then co-expression with known pathway genes.
+          - Raise yield → **metabolic engineering** (overexpress a rate-limiting enzyme) or transfer pathway into yeast (semi-synthetic artemisinin).
+          - Check gene function → silencing (VIGS) or **CRISPR** knockout.
+      replicate:
+        title: Reliable barcoding
+        body: |
+          Extract DNA (CTAB method for polyphenol-rich plants), amplify barcode region by PCR, sequence, compare with reference databases (BOLD, GenBank). Include a verified reference specimen and a negative control. Processed products (decoctions, extracts) may have degraded DNA, so barcoding may fail on finished products.
+      interpret:
+        title: Reading an RNA-seq result
+        body: |
+          Genes with high expression in the tissue that accumulates the compound, and which rise after elicitor treatment (e.g. methyl jasmonate), are strong candidates. Look at fold change and adjusted p-value, not raw counts. Confirm by qRT-PCR and enzyme assays.
+      judge-and-investigate:
+        title: Judging claims
+        body: |
+          A barcode match proves species identity, not quality or potency; a plant can be authentic yet low in active compounds. Combine DNA tools with chemical fingerprinting. Investigate mismatches: wrong reference sequence, contamination or a related species.
+    build:
+      title: Genomics tool selection plan
+      brief: For three research questions on medicinal plants (authentication, pathway discovery, yield improvement), choose genomic or transcriptomic tools, outline the workflow and state one limitation each.
+    misconceptions:
+      - DNA barcoding confirms the potency of a herbal product
+      - Every gene expressed in a plant is involved in making its medicinal compounds
+    evidence:
+      look_for: [matches tool to question, includes controls, combines DNA and chemical evidence]
+
+  - title: High-throughput screening and bioautography
+    type: [T6, T7]
+    learn:
+      observe-describe:
+        title: Screening many samples quickly
+        body: |
+          **High-throughput screening (HTS)** tests thousands of extracts or compounds against a biological target in microplates (96, 384, 1536 wells) using robots and plate readers (absorbance, fluorescence, luminescence). Output: a list of **hits** that pass a set activity threshold.
+
+          **Bioautography** combines TLC with a bioassay: the developed TLC plate is sprayed or overlaid with bacteria, fungi or an enzyme–substrate mix, so the **active spot** shows as a zone of inhibition or colour change directly on the chromatogram.
+      compare-lookalikes:
+        title: Three types of bioautography
+        body: |
+          - **Direct (contact-free)**: plate dipped or sprayed with microorganism suspension; growth inhibition zones appear (often with tetrazolium dye: live cells purple, inhibition zones clear).
+          - **Contact**: compounds transfer from the TLC plate to inoculated agar.
+          - **Agar overlay (immersion)**: inoculated agar poured over the plate.
+          - **Enzyme bioautography**: e.g. acetylcholinesterase or α-glucosidase inhibitors show as clear or coloured spots.
+      identify-by-key:
+        title: Running and reading an HTS assay
+        body: |
+          Each plate has **positive controls** (known inhibitor), **negative controls** (solvent), and samples. Assay quality is measured by **Z′-factor**: Z′ = 1 − 3(σp + σn)/|μp − μn|; Z′ > 0.5 means a robust assay.
+
+          Natural extracts can give **false positives**: coloured or fluorescent compounds, tannins that precipitate proteins, aggregators. Counter-screens and removal of tannins (polyamide columns) help.
+      confirm-test:
+        title: Confirming a hit
+        body: |
+          A bioautography spot at Rf 0.45 inhibits *Staphylococcus aureus*. Confirm: scrape the zone, elute, re-test in a broth MIC assay, run LC-MS to identify the compound, and test the pure compound. For HTS hits: re-test in duplicate, run dose–response (IC₅₀), test in an orthogonal assay. Only reproducible, dose-dependent hits move forward.
+    build:
+      title: Bioautography and hit confirmation plan
+      brief: Design a TLC bioautography experiment for an antibacterial plant extract and an HTS plate layout with controls, calculate a Z-prime from sample data, and plan hit confirmation.
+    misconceptions:
+      - Every HTS hit is a real active compound
+      - Bioautography shows the identity of the active compound
+    evidence:
+      look_for: [includes plate controls, calculates Z-prime, plans orthogonal confirmation]
+
+- n: 4
+  title: Validation and development of herbal leads
+  hours: 12
+  topics:
+  - title: Bioactivity-guided fractionation and structure elucidation
+    type: [T6, T7]
+    learn:
+      observe-describe:
+        title: Following the activity
+        body: |
+          **Bioactivity-guided fractionation** separates an active crude extract step by step, testing every fraction, and always following the most active fraction until a pure active compound is isolated.
+
+          Typical scheme: crude methanol extract → solvent partition (hexane, chloroform/dichloromethane, ethyl acetate, butanol, water) → column chromatography of the active fraction (silica, Sephadex LH-20) → preparative HPLC → pure compound.
+      compare-lookalikes:
+        title: When activity disappears
+        body: |
+          Sometimes activity is high in the crude extract but low in every pure fraction. Possible reasons: **synergy** (compounds work together), compound degradation during separation, or activity from many weak compounds. Compare: sum of fraction activities versus crude activity; recombine fractions to test synergy.
+      identify-by-key:
+        title: Elucidating the structure
+        body: |
+          For a pure compound, combine data:
+          - **UV**: chromophore type (flavone, coumarin).
+          - **IR**: functional groups (OH, C=O, lactone).
+          - **HRMS**: molecular formula; MS/MS fragments.
+          - **¹H and ¹³C NMR**: number and type of H and C.
+          - **2D NMR** (COSY, HSQC, HMBC, NOESY): connections and spatial arrangement.
+          - **X-ray crystallography**: absolute structure when crystals form.
+
+          Compare with literature data (dereplication) to see if it is known.
+      confirm-test:
+        title: Confirming the active principle
+        body: |
+          Confirm that the isolated compound explains the activity: test dose–response (IC₅₀), compare potency with the crude extract (accounting for its content in the extract), test a commercial or synthetic standard if available. Report yield (% of dry plant) to judge commercial feasibility.
+    build:
+      title: Fractionation flowchart with activity data
+      brief: Draw a bioactivity-guided fractionation flowchart for an example extract with yields and activity at each step, and outline the spectroscopic data needed to elucidate the final structure.
+    misconceptions:
+      - The most abundant compound in an extract is always the active one
+      - One spectroscopic method is enough to prove a new structure
+    evidence:
+      look_for: [follows activity through fractions, explains loss of activity, combines spectral evidence]
+
+  - title: Lead optimisation by SAR and QSAR - salicin, artemisinin, piperine, papaverine and andrographolide
+    type: [T1, T3]
+    learn:
+      rule:
+        title: Nature gives the lead, chemistry improves it
+        body: |
+          Natural compounds often have useful activity but problems: poor solubility, instability, toxicity, low potency or short half-life. **Lead optimisation** makes semi-synthetic derivatives guided by **SAR** (which groups matter) and **QSAR** (mathematical models relating descriptors such as log P, electronic and steric parameters to activity: e.g. Hansch equation log 1/C = a·log P + b·σ + c).
+      predict:
+        title: Predict the improvement
+        body: |
+          For each natural lead, predict a change that would fix the problem:
+
+          1. **Salicin** (willow bark glycoside) is a weak prodrug of salicylic acid, which irritates the stomach.
+          2. **Artemisinin** is poorly soluble in water and oil, unstable and short-acting.
+          3. **Papaverine** (opium alkaloid, PDE inhibitor, smooth muscle relaxant) is short-acting.
+          4. **Andrographolide** has poor water solubility and bioavailability.
+      reveal-compare:
+        title: What chemists did
+        body: |
+          1. Salicin → salicylic acid → **acetylsalicylic acid (aspirin)**: acetylating the phenol reduced direct irritation and added irreversible COX acetylation.
+          2. Artemisinin → reduce lactone to **dihydroartemisinin** → **artemether** (methyl ether, oil-soluble, IM/oral), **artesunate** (hemisuccinate, water-soluble, IV). Endoperoxide kept (essential).
+          3. Papaverine → **drotaverine** (ethoxy analogue with a modified ring; more potent, longer-acting antispasmodic).
+          4. Andrographolide → **14-deoxy-11,12-didehydro** analogues and sulfonate salts (e.g. water-soluble derivatives used in China) to improve solubility and reduce toxicity.
+      vary-one-group:
+        title: Piperine as a bioenhancer lead
+        body: |
+          **Piperine** (black pepper) inhibits CYP3A4, P-gp and glucuronidation, raising blood levels of co-administered drugs (curcumin, rifampicin). SAR: the **methylenedioxyphenyl** ring and the **conjugated diene amide** are important; changing the piperidine amide to other amines alters potency. India's CSIR-IIIM developed **Risorine** (rifampicin + isoniazid + piperine), allowing a lower rifampicin dose. Vary one part at a time and note changes in enzyme inhibition.
+      real-drug-anchor:
+        title: Building a simple QSAR
+        body: |
+          For a series of 10 andrographolide derivatives, tabulate log P, molar refractivity and Hammett σ with measured IC₅₀. Fit a multiple linear regression in a spreadsheet; check r², cross-validated q² and residuals. A good model (q² > 0.5) can predict new analogues, but only within the range of structures used to build it.
+    build:
+      title: Natural lead optimisation chart
+      brief: For the five natural leads, draw the parent and one optimised derivative, mark the changed group, state the property improved, and build a small QSAR table for one series.
+    misconceptions:
+      - Natural compounds are already optimal drugs
+      - A QSAR model predicts activity for any new structure
+    evidence:
+      look_for: [links modification to property, keeps essential pharmacophore, validates QSAR model]
+
+  - title: Preclinical evaluation of herbal products - OECD toxicity testing, pharmacokinetics and bioavailability
+    type: [T9, T7]
+    learn:
+      rule-and-reason:
+        title: Safety must be shown, not assumed
+        body: |
+          Herbal products and leads need **preclinical safety** data before human trials, following **OECD Test Guidelines** and India's **New Drugs and Clinical Trials Rules, 2019** (and Ayush-specific guidelines for Ayurvedic, Siddha, Unani drugs).
+
+          Key OECD tests:
+          - **Acute oral toxicity**: TG 423 (acute toxic class), TG 425 (up-and-down).
+          - **Repeated dose**: TG 407 (28-day), TG 408 (90-day).
+          - **Genotoxicity**: TG 471 (Ames), TG 474 (micronucleus).
+          - Reproductive, carcinogenicity tests as needed.
+
+          Animal work needs **IAEC** approval under CCSEA rules (BP606T).
+      scenario-judgement:
+        title: Planning the right studies
+        body: |
+          1. A herbal extract to be used for 2 weeks for cough → acute toxicity + 28-day repeated dose may suffice for early trials.
+          2. A product for lifelong diabetes use → 90-day (and possibly longer) studies, genotoxicity.
+          3. A product containing a **bhasma** (metal) → heavy metal distribution, kidney and liver markers.
+
+          **Pharmacokinetics** of herbals is hard: many compounds, low levels. Measure **marker compounds** in plasma by LC-MS/MS; study bioavailability and food or drug interactions.
+      mock-audit:
+        title: Review a toxicity report
+        body: |
+          Audit a dummy 28-day study report: guideline followed, species/strain, sex, group size, three dose levels plus control, test item characterisation (batch, fingerprint), dose justification, observations (clinical signs, weight, food intake), haematology, biochemistry, organ weights, histopathology, statistics, NOAEL determined, GLP statement, ethics approval number. List missing elements.
+    build:
+      title: Preclinical package plan
+      brief: Prepare a preclinical testing plan for a new standardised herbal extract, listing OECD guidelines, study durations, PK approach and ethics requirements, and identify the NOAEL from a sample dataset.
+    misconceptions:
+      - Herbal products do not need toxicity testing
+      - Acute toxicity data is enough for a medicine taken for years
+    evidence:
+      look_for: [selects OECD guidelines by use, includes ethics approval, reads NOAEL]
+
+  - title: Clinical evaluation and approval of herbal leads - trials, IND, NDA, regulatory review and post-marketing surveillance
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: From lab to licence
+        body: |
+          A herbal lead developed as a **new drug** (e.g. a purified compound or a new phytopharmaceutical) follows the drug pathway:
+
+          1. **IND / clinical trial application** to CDSCO with preclinical data, manufacturing (CMC) data and protocols.
+          2. **Phase I** (safety, PK in healthy volunteers), **Phase II** (dose, preliminary efficacy), **Phase III** (confirmatory efficacy and safety).
+          3. **NDA (marketing authorisation)** with full dossier.
+          4. **Regulatory review** by CDSCO and Subject Expert Committee.
+          5. **Post-marketing surveillance (Phase IV)**, PSURs, pharmacovigilance.
+
+          India's **phytopharmaceutical drug** category (Drugs Rules, 2015 amendment) covers purified, standardised fractions with defined markers; only a few have been approved so far, and others (such as a *Cocculus hirsutus* extract for dengue) have gone through clinical trials.
+      scenario-judgement:
+        title: Designing a fair herbal trial
+        body: |
+          A company wants to test a herbal extract for knee osteoarthritis.
+
+          - Placebo or active control? If no harm from delay, **placebo-controlled** with rescue paracetamol is reasonable; otherwise compare with standard treatment.
+          - Blinding: matching placebo (colour, smell, taste of herbs is difficult to mask).
+          - Endpoints: pain score (VAS/WOMAC), function, **quality of life** (SF-36), rescue medicine use.
+          - Safety: liver and kidney tests, **adverse event reporting** (serious AEs within 24 hours).
+          - Ethics committee approval, informed consent, CTRI registration.
+      mock-audit:
+        title: Review a trial protocol
+        body: |
+          Check a dummy protocol for: objectives, eligibility criteria, randomisation and allocation concealment, sample size calculation, blinding method, standardised product with CoA, dose and duration, primary and secondary endpoints, AE reporting process, statistical analysis plan, CTRI registration, ethics approval, informed consent in local language, compensation provisions under NDCT Rules 2019. Flag gaps.
+    build:
+      title: Herbal trial protocol synopsis
+      brief: Write a one-page synopsis for a randomised trial of a herbal product including design, endpoints with a quality-of-life measure, AE reporting and the regulatory steps from IND to post-marketing.
+    misconceptions:
+      - Herbal products never need placebo-controlled trials
+      - Approval ends the need to monitor safety
+    evidence:
+      look_for: [sequences IND to PMS, designs blinding and endpoints, includes AE reporting]
+
+- n: 5
+  title: Patenting of natural products
+  hours: 6
+  topics:
+  - title: IPR, farmers' and breeders' rights, bioprospecting and biopiracy, NBA and the Nagoya Protocol
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Key terms
+        body: |
+          - **Intellectual property rights (IPR)**: legal rights over creations of the mind (BP603T).
+          - **Patent**: exclusive right for 20 years to an invention that is new, inventive and industrially applicable. In India, plants, seeds and **traditional knowledge** as such, and mere discovery of a natural substance, are **not patentable** (Patents Act, Section 3).
+          - **Farmers' rights** and **breeders' rights**: under India's **Protection of Plant Varieties and Farmers' Rights Act, 2001**, breeders register new varieties; farmers may save, use, exchange and sell farm-saved seed (not branded).
+          - **Bioprospecting**: lawful search for useful bio-resources with consent and benefit sharing.
+          - **Biopiracy**: using bio-resources or traditional knowledge without permission or benefit sharing, often by patenting it.
+      scenario-judgement:
+        title: Is this allowed?
+        body: |
+          1. A foreign company collects a medicinal plant in the Western Ghats and files a patent on an extract without approval.
+          2. An Indian researcher wants to send plant samples abroad for analysis.
+          3. A company uses tribal knowledge to make a product and shares profits under an agreement.
+
+          Under the **Biological Diversity Act, 2002** (amended 2023), foreign entities need prior approval of the **National Biodiversity Authority (NBA)** to access Indian bio-resources, and anyone needs NBA approval before applying for IPR based on Indian bio-resources or associated knowledge. Case 1 is likely biopiracy; case 2 needs permission for transfer; case 3 is **access and benefit sharing (ABS)**, as required by the **Nagoya Protocol**.
+      mock-audit:
+        title: ABS compliance check
+        body: |
+          Audit a dummy bioprospecting project: source of material (location, permits), prior informed consent from communities, mutually agreed terms, NBA/State Biodiversity Board approval, benefit-sharing arrangement (money, jobs, technology), record of traditional knowledge holders, and compliance with Nagoya Protocol reporting. List any missing approval and its risk.
+    build:
+      title: Bioprospecting compliance checklist
+      brief: Prepare a compliance checklist for a natural product discovery project covering NBA approval, consent, benefit sharing and patentability limits in India.
+    misconceptions:
+      - Any plant extract can be patented in India
+      - Bioprospecting and biopiracy are the same thing
+    evidence:
+      look_for: [defines key terms, applies NBA and Nagoya rules, identifies non-patentable subject matter]
+
+  - title: Traditional Knowledge Digital Library and the turmeric and neem patent cases
+    type: [T8, T9]
+    learn:
+      case:
+        title: Turmeric and neem
+        body: |
+          **Turmeric**: In 1995, a US patent was granted for the use of **turmeric powder for wound healing**. India's CSIR challenged it, showing **prior art** in old Sanskrit texts and a 1953 Indian medical journal article. The USPTO **revoked** the patent in 1997 because the use was not new.
+
+          **Neem**: A European patent on using neem oil extract as a fungicide was challenged by Indian farmers' groups and others. The European Patent Office **revoked** it (2000, upheld 2005) because the use was already known in India.
+
+          Both cases showed that traditional knowledge written only in Indian languages was invisible to patent examiners.
+      roleplay:
+        title: The patent hearing
+        body: |
+          Role-play a patent opposition hearing:
+          - **Applicant**: argues the extraction and use are new.
+          - **Opponent (Indian institute)**: presents prior art from classical texts and published use.
+          - **Examiner**: asks whether the claim is novel and inventive.
+
+          Discuss: what evidence counted, and how could earlier documentation have prevented the patent?
+      apply-tool:
+        title: TKDL as a defensive tool
+        body: |
+          India created the **Traditional Knowledge Digital Library (TKDL)** (CSIR and Ministry of Ayush), translating hundreds of thousands of Ayurveda, Unani, Siddha, Sowa Rigpa formulations and yoga practices into patent-searchable formats (English, French, German, Japanese, Spanish). Patent offices (EPO, USPTO and others) can access it under agreements.
+
+          TKDL submits **third-party observations** against applications; many applications have been withdrawn or amended. Use: search TKDL concepts before filing to check prior art.
+      reflect:
+        title: Protecting knowledge fairly
+        body: |
+          TKDL protects against misappropriation but does not by itself give communities money. Reflect: How can communities benefit when their knowledge leads to a product? Consider benefit-sharing agreements (e.g. the **Kani tribe and Jeevani** case from Kerala, where the tribe shared licence fees for a product based on *Arogyapacha*), community registers, and fair research partnerships.
+    build:
+      title: Case study comparison
+      brief: Compare the turmeric, neem and Jeevani cases on knowledge involved, legal action, outcome and lessons, and suggest how TKDL and benefit sharing would apply to a new example.
+    misconceptions:
+      - TKDL makes traditional knowledge freely patentable by anyone
+      - Revoking a wrongly granted patent automatically gives money to communities
+    evidence:
+      look_for: [explains prior art role, describes TKDL use, discusses benefit sharing]

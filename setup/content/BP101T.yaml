@@ -1,0 +1,740 @@
+# BP101T Basics of Python Programming for Pharmaceutical Sciences (PCI 2026, Sem I). DRAFT for faculty review.
+# All datasets are dummy or anonymised class data. Programs are for learning, never for real patient dosing.
+code: BP101T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to Python programming
+  hours: 6
+  topics:
+  - title: Installing Python and using an IDE
+    type: [T10, null]
+    learn:
+      run:
+        title: Your first program
+        body: |
+          Python is a free programming language widely used in science. Install it with an **IDE** (integrated development environment) such as **Jupyter Notebook**, **VS Code** or **PyCharm**. An IDE helps you write, run and fix code: it colours the syntax, shows errors and lets you run one piece at a time. A plain text editor does none of this.
+
+          In a Jupyter cell, type and run:
+
+          ```python
+          print("Hello from the pharmacy lab")
+          ```
+
+          The output appears below the cell. Jupyter is ideal for learning because code, results and notes sit together.
+      modify:
+        title: Change one thing at a time
+        body: |
+          Edit the message, run again, and watch the output change. Then deliberately break it: remove the closing quote and run. Read the **error message**: Python tells you the type of error (`SyntaxError`) and roughly where it is.
+
+          Learning to read errors calmly is the most useful programming skill. Change one thing, run, observe, and only then change the next thing.
+      own-data:
+        title: Make it about your work
+        body: |
+          Write a cell that prints your name, your batch and the name of today's practical, each on its own line:
+
+          ```python
+          print("Student: Kavya")
+          print("Batch: 2026-27, Section A")
+          print("Practical: Enumeration of RBC")
+          ```
+
+          Save the notebook with a clear name (`bp101_week1.ipynb`). From now on, each notebook you save becomes part of a record of what you can do.
+      interpret:
+        title: What just happened
+        body: |
+          `print()` is a **function**: a named action that takes input in brackets and does something with it. The text in quotes is a **string**. Python read your cell from top to bottom, line by line.
+
+          Write a short note in a Markdown cell explaining, in your own words, what each line did. If you can explain code, you understand it; if you cannot, run it again with a small change until you can.
+    build:
+      title: Lab notebook template
+      brief: Create a Jupyter notebook template for your practical records with title, date, aim and a results cell that you will reuse all semester.
+    misconceptions:
+      - An error message means the computer is broken
+      - Jupyter and Python are the same thing
+    evidence:
+      look_for: [runs and modifies code, explains an error message in own words]
+
+  - title: Variables, data types, type casting and operators
+    type: [T10, T5]
+    learn:
+      run:
+        title: Storing values
+        body: |
+          A **variable** stores a value under a name:
+
+          ```python
+          drug = "Paracetamol"          # string (str)
+          strength_mg = 500             # integer (int)
+          weight_kg = 18.5              # float
+          is_tablet = True              # boolean (bool)
+          print(type(weight_kg))        # <class 'float'>
+          ```
+
+          Operators: arithmetic (`+ - * / // % **`), comparison (`== != > < >= <=`) and logical (`and or not`). `input()` reads text from the user.
+      modify:
+        title: Type casting
+        body: |
+          `input()` always returns a **string**, so numbers must be converted before arithmetic:
+
+          ```python
+          w = input("Weight in kg: ")   # "18.5" (text)
+          w = float(w)                  # 18.5 (number)
+          print(w * 2)                  # 37.0
+          ```
+
+          Try `"18.5" * 2` without converting: you get `"18.518.5"`, because multiplying a string repeats it. Small type mistakes give answers that look like numbers but are wrong.
+      own-data:
+        title: A strength converter
+        body: |
+          Write a program that asks for a strength in **% w/v** and prints it in **mg/mL** (1% w/v = 10 mg/mL):
+
+          ```python
+          pct = float(input("Strength (% w/v): "))
+          mg_per_ml = pct * 10
+          print(pct, "% w/v =", mg_per_ml, "mg/mL")
+          ```
+
+          Test it with values you know: 0.9% saline should give 9 mg/mL. Testing with known answers is how you trust a program.
+      interpret:
+        title: Reading the result critically
+        body: |
+          Python does exactly what you tell it, including mistakes. If you write `pct * 100` by error, the program runs without complaint and gives 90 mg/mL for saline.
+
+          So check outputs against what you know (Unit II of General Pharmacy: estimate first). A program is only as reliable as the checks you build around it.
+    build:
+      title: Unit converter
+      brief: Build a converter for % w/v, mg/mL, mg and g with a built-in test on known values, and show the tests passing.
+    misconceptions:
+      - input() returns a number when the user types a number
+      - A program that runs without errors gives correct answers
+    evidence:
+      look_for: [converts types correctly, tests with known values]
+
+  - title: Strings and Python libraries
+    type: [T10, null]
+    learn:
+      run:
+        title: Working with text
+        body: |
+          Strings have useful **methods**:
+
+          ```python
+          name = "  Paracetamol Tablets IP  "
+          print(name.strip())            # remove spaces
+          print(name.lower())            # all lower case
+          print(name.replace("IP", "BP"))
+          print("tablet" in name.lower())  # True
+          print(len(name.strip()))
+          ```
+
+          Cleaning text matters because real data is messy: "PCM", "paracetamol" and " Paracetamol " must be recognised as the same drug.
+      modify:
+        title: Libraries extend Python
+        body: |
+          A **library** is a ready-made collection of code. The **standard library** comes with Python (`math`, `statistics`, `csv`, `datetime`). **Third-party libraries** are installed separately with `pip`:
+
+          ```bash
+          pip install numpy pandas matplotlib
+          pip uninstall somepackage
+          ```
+
+          Then use them with `import`:
+
+          ```python
+          import math
+          print(math.log10(1000))  # 3.0
+          ```
+      own-data:
+        title: Clean a list of drug names
+        body: |
+          Given entries copied from different prescriptions:
+
+          ```python
+          entries = [" Amoxicillin", "AMOXICILLIN ", "amoxycillin", "Metformin"]
+          clean = [e.strip().lower() for e in entries]
+          print(clean)
+          ```
+
+          Notice that "amoxycillin" (old spelling) still differs. Decide how you would handle spelling variants, and write that decision as a comment in your code.
+      interpret:
+        title: Why cleaning comes first
+        body: |
+          If names are not cleaned, a count of "how many amoxicillin prescriptions" will be wrong without any error appearing. Most errors in health data come from inconsistent text, not from the analysis itself.
+
+          Write two sentences on what your cleaning step fixes and what it cannot fix.
+    build:
+      title: Drug name cleaner
+      brief: Write a function that standardises a list of drug names (spaces, case, a few known spelling variants) and reports names it could not match.
+    misconceptions:
+      - Strings that look the same to us are the same to Python
+      - pip install is done inside Python code
+    evidence:
+      look_for: [handles case and spaces, documents unmatched names]
+
+- n: 2
+  title: Control structures and functions
+  hours: 6
+  topics:
+  - title: Conditional statements
+    type: [T10, null]
+    learn:
+      run:
+        title: Making decisions
+        body: |
+          `if`, `elif` and `else` let a program choose:
+
+          ```python
+          bmi = 27.4
+          if bmi < 18.5:
+              print("Underweight")
+          elif bmi < 25:
+              print("Normal")
+          elif bmi < 30:
+              print("Overweight")
+          else:
+              print("Obese")
+          ```
+
+          Indentation (four spaces) shows which lines belong to each branch. Python checks the conditions in order and runs only the first one that is true. (Indian guidance often uses lower cut-offs for Asians; your teacher will specify which to use.)
+      modify:
+        title: Nested and combined conditions
+        body: |
+          Conditions can be combined or nested:
+
+          ```python
+          temp = 4.5
+          if temp < 2 or temp > 8:
+              print("Out of cold-chain range: quarantine the vaccine")
+          else:
+              print("Within 2-8 °C")
+          ```
+
+          Change the boundaries and test the edge values (2, 8, 1.9, 8.1). Bugs often hide at the boundaries.
+      own-data:
+        title: Classify your own readings
+        body: |
+          Write a program that classifies a blood pressure reading (systolic, diastolic) into normal, high-normal or hypertension using the categories from BP104T. Test it with your own practical readings.
+
+          Remember that a single reading never diagnoses hypertension; make your program print "repeat and confirm" for high readings.
+      interpret:
+        title: Order matters
+        body: |
+          If you test `bmi < 30` before `bmi < 25`, a BMI of 22 is labelled "Overweight", because the first true condition wins.
+
+          Write the order of your conditions as a small table and check that every possible value falls into exactly one category.
+    build:
+      title: Cold-chain checker
+      brief: Write a program that reads a list of fridge temperature logs and flags every reading outside 2–8 °C with its time.
+    misconceptions:
+      - Python checks all elif branches even after one is true
+      - Indentation is only for appearance
+    evidence:
+      look_for: [tests edge values, orders conditions correctly]
+
+  - title: Loops, break and continue
+    type: [T10, null]
+    learn:
+      run:
+        title: Repeating actions
+        body: |
+          A `for` loop repeats for each item; a `while` loop repeats while a condition is true:
+
+          ```python
+          weights = [498, 502, 505, 470, 499]   # tablet weights in mg
+          for w in weights:
+              print(w)
+
+          n = 1
+          while n <= 3:
+              print("Count", n)
+              n += 1
+          ```
+      modify:
+        title: break and continue
+        body: |
+          `break` stops a loop; `continue` skips to the next item:
+
+          ```python
+          for w in weights:
+              if w < 0:
+                  continue          # skip impossible values
+              if w > 600:
+                  print("Check balance!")
+                  break
+              print(w)
+          ```
+
+          Forgetting to change the condition in a `while` loop creates an **infinite loop**; stop it with the Jupyter stop button.
+      own-data:
+        title: Weight variation check
+        body: |
+          IP weight-variation limits depend on average tablet weight (for example ±5% for tablets above 250 mg). Write a loop that calculates the average of 20 tablet weights and counts how many fall outside ±5%:
+
+          ```python
+          avg = sum(weights) / len(weights)
+          outside = 0
+          for w in weights:
+              if abs(w - avg) / avg * 100 > 5:
+                  outside += 1
+          print(f"Average {avg:.1f} mg, outside limit: {outside}")
+          ```
+      interpret:
+        title: What the count means
+        body: |
+          The IP test allows **not more than 2** tablets outside the limit, and **none** outside twice the limit. Extend your program to check both rules and print PASS or FAIL.
+
+          Then ask: if the batch fails, is it the balance, the operator or the tablets? The program only finds the problem; you investigate it.
+    build:
+      title: Weight variation tool
+      brief: Build a tool that applies the IP weight-variation rules to 20 tablet weights and prints a clear PASS/FAIL report, tested on a passing and a failing dataset.
+    misconceptions:
+      - A loop always runs at least once
+      - break and continue do the same thing
+    evidence:
+      look_for: [implements both IP rules, tests pass and fail cases]
+
+  - title: Functions and modular programs - dosage and BMI calculators
+    type: [T10, T5]
+    learn:
+      run:
+        title: Packaging code as a function
+        body: |
+          A **function** packages a calculation so you can reuse it:
+
+          ```python
+          def bmi(weight_kg, height_m):
+              """Return body mass index."""
+              return weight_kg / height_m ** 2
+
+          print(round(bmi(68, 1.72), 1))   # 23.0
+          ```
+
+          Arguments go in; a value comes out with `return`. The text in triple quotes (docstring) explains what it does.
+      modify:
+        title: A dose-check function
+        body: |
+          ```python
+          def dose_mg(mg_per_kg, weight_kg, max_mg=None):
+              """Weight-based dose for learning exercises only."""
+              d = mg_per_kg * weight_kg
+              if max_mg is not None and d > max_mg:
+                  d = max_mg
+              return d
+
+          print(dose_mg(15, 18))            # 270
+          print(dose_mg(15, 90, max_mg=1000))  # capped at 1000
+          ```
+
+          Add a check that rejects negative or zero weights with a clear message.
+      own-data:
+        title: Build a small module
+        body: |
+          Put `bmi()`, `dose_mg()` and a unit converter in one file `pharmcalc.py`, then import it in a notebook:
+
+          ```python
+          from pharmcalc import bmi, dose_mg
+          ```
+
+          Test each function with three known cases from General Pharmacy and BP104T. A module you trust saves you from rewriting (and re-erring) the same calculation.
+      interpret:
+        title: Limits of a calculator
+        body: |
+          Your dose function knows nothing about the patient's kidneys, age, allergies or other medicines. That is why real dosing uses references and clinical judgement, and why your program must be labelled **for learning only**.
+
+          Write a short "known limitations" note at the top of `pharmcalc.py`. Documenting limits is part of professional software.
+    build:
+      title: pharmcalc module
+      brief: Build and test a small Python module with BMI, weight-based dose (learning only), dilution and unit-conversion functions, including input checks and a limitations note.
+    misconceptions:
+      - A function that runs is a function that is safe to use clinically
+      - Functions must always print their result
+    evidence:
+      look_for: [functions return values, input validation, tested with known cases]
+
+- n: 3
+  title: Data structures and file handling
+  hours: 6
+  topics:
+  - title: Lists, tuples and dictionaries
+    type: [T10, null]
+    learn:
+      run:
+        title: Three ways to hold many values
+        body: |
+          ```python
+          weights = [498, 502, 505]               # list: ordered, changeable
+          normal_hb = (12.0, 15.5)                # tuple: ordered, fixed
+          drug = {"name": "Metformin",            # dictionary: key -> value
+                  "strength_mg": 500,
+                  "form": "tablet"}
+          print(weights[0], weights[-1])          # first, last
+          print(weights[0:2])                     # slicing
+          print(drug["name"])
+          ```
+
+          Lists suit measurements; tuples suit fixed facts such as a reference range; dictionaries suit records with named fields.
+      modify:
+        title: Common operations
+        body: |
+          ```python
+          weights.append(499)
+          weights.sort()
+          drug["schedule"] = "H"        # add a key
+          for key, value in drug.items():
+              print(key, "->", value)
+          ```
+
+          Try `normal_hb[0] = 11`: Python refuses, because tuples cannot be changed. That protection is exactly why reference values belong in tuples.
+      own-data:
+        title: Your practical results as records
+        body: |
+          Store each classmate's anonymised haemoglobin result as a dictionary in a list:
+
+          ```python
+          results = [{"id": "S01", "hb": 12.8}, {"id": "S02", "hb": 10.9}]
+          low = [r["id"] for r in results if r["hb"] < 12.0]
+          print(low)
+          ```
+
+          Use IDs, not names. Handling health data respectfully starts with your first dataset.
+      interpret:
+        title: Choosing the right structure
+        body: |
+          For each of these, decide the best structure and write one line of reasoning: a day's fridge temperatures; the normal range of WBC; a drug's details; a list of patient records.
+
+          Choosing well makes code simpler and errors less likely.
+    build:
+      title: Class Hb dataset
+      brief: Create an anonymised dataset of class haemoglobin results as a list of dictionaries and write functions to find values outside a reference tuple.
+    misconceptions:
+      - Lists and tuples are interchangeable
+      - Dictionary keys can repeat
+    evidence:
+      look_for: [chooses appropriate structures, uses IDs instead of names]
+
+  - title: NumPy arrays
+    type: [T10, T5]
+    learn:
+      run:
+        title: Fast arithmetic on many numbers
+        body: |
+          **NumPy** handles arrays of numbers efficiently:
+
+          ```python
+          import numpy as np
+          conc = np.array([12.0, 9.1, 6.9, 5.2, 3.9])   # mg/L
+          print(conc.mean(), conc.max())
+          print(conc * 1000)          # every value in µg/L at once
+          times = np.arange(0, 10, 2) # 0, 2, 4, 6, 8
+          ```
+
+          With lists you would need a loop for each operation; with arrays the operation applies element by element.
+      modify:
+        title: Calculations across arrays
+        body: |
+          ```python
+          log_c = np.log(conc)
+          slope = (log_c[-1] - log_c[0]) / (times[-1] - times[0])
+          k = -slope                  # elimination rate constant (per hour)
+          half_life = np.log(2) / k
+          print(round(k, 3), round(half_life, 2))
+          ```
+
+          Change one concentration value and see how the half-life responds. This previews pharmacokinetics in later semesters.
+      own-data:
+        title: Your dissolution data
+        body: |
+          Enter percent drug released at each time point from a dissolution practical (or a teacher-provided dataset) as arrays, and calculate the time at which 80% was first exceeded:
+
+          ```python
+          t = np.array([5, 10, 15, 30, 45])
+          rel = np.array([22, 48, 71, 86, 94])
+          print(t[rel >= 80][0])     # 30 minutes
+          ```
+      interpret:
+        title: Numbers need context
+        body: |
+          A half-life of 2.1 h calculated from two points is an estimate; with noisy data, using all points (regression, later) is better. Write what your result means and what could make it wrong (a missed sample time, an analysis error, too few points).
+    build:
+      title: Half-life estimator
+      brief: Build a NumPy notebook that estimates the elimination rate constant and half-life from concentration-time data and shows how one bad point changes the result.
+    misconceptions:
+      - NumPy arrays behave exactly like lists
+      - A calculated value from two points is exact
+    evidence:
+      look_for: [vectorised calculation, explains sensitivity to data errors]
+
+  - title: Reading and writing CSV files and healthcare datasets
+    type: [T10, null]
+    learn:
+      run:
+        title: Files that hold tables
+        body: |
+          A **CSV** (comma-separated values) file stores a table as plain text, one row per line. Reading and writing with the `csv` module:
+
+          ```python
+          import csv
+          with open("hb_results.csv", newline="") as f:
+              for row in csv.DictReader(f):
+                  print(row["id"], row["hb"])
+          ```
+
+          `with` closes the file automatically. Values arrive as **strings**, so convert numbers with `float()`.
+      modify:
+        title: Writing results back
+        body: |
+          ```python
+          rows = [{"id": "S01", "hb": 12.8, "flag": ""},
+                  {"id": "S02", "hb": 10.9, "flag": "low"}]
+          with open("hb_flagged.csv", "w", newline="") as f:
+              w = csv.DictWriter(f, fieldnames=["id", "hb", "flag"])
+              w.writeheader()
+              w.writerows(rows)
+          ```
+
+          Open the output in a spreadsheet to confirm it looks right.
+      own-data:
+        title: Structured healthcare data
+        body: |
+          Healthcare datasets are **structured**: each row is one record (a patient visit, a sample, an adverse event) and each column one variable with a defined meaning, unit and allowed values. A **data dictionary** documents these.
+
+          Import a small teacher-provided dataset, write its data dictionary (column, meaning, unit, type), and count the rows with missing values.
+      interpret:
+        title: Data you can trust
+        body: |
+          Before analysis, ask: who collected this, how, in what units, and what is missing? A column called "dose" without units is unusable. Write three questions you would ask the dataset's owner before using it.
+    build:
+      title: Data dictionary
+      brief: Write a data dictionary and a small CSV-cleaning script for a teacher-provided pharmaceutical dataset, reporting missing and impossible values.
+    misconceptions:
+      - CSV files remember data types
+      - A dataset without missing cells is complete
+    evidence:
+      look_for: [converts types after reading, documents units, finds missing values]
+
+- n: 4
+  title: Data handling with Pandas
+  hours: 6
+  topics:
+  - title: Pandas Series and DataFrames, reading CSV and Excel files
+    type: [T10, null]
+    learn:
+      run:
+        title: Tables in Python
+        body: |
+          **Pandas** handles tables. A **Series** is one labelled column; a **DataFrame** is a table of columns:
+
+          ```python
+          import pandas as pd
+          pk = pd.read_csv("pk_study.csv")        # or pd.read_excel("adr.xlsx")
+          print(pk.head())       # first rows
+          print(pk.tail())       # last rows
+          pk.info()              # columns, types, missing counts
+          print(pk.describe())   # summary statistics
+          ```
+
+          `read_excel` needs the `openpyxl` library installed.
+      modify:
+        title: Selecting columns and rows
+        body: |
+          ```python
+          conc = pk["conc_mg_L"]                  # one column (Series)
+          sub = pk[["subject", "time_h", "conc_mg_L"]]
+          first = pk.iloc[0]                      # row by position
+          s1 = pk[pk["subject"] == "S1"]          # rows by condition
+          ```
+
+          Change the subject ID, re-run, and check that the number of rows makes sense.
+      own-data:
+        title: Explore a PK dataset
+        body: |
+          With a teacher-provided pharmacokinetic dataset (dummy subjects): how many subjects, how many time points each, the highest concentration and its time (C_max and T_max). Use `groupby` later; for now filter one subject at a time.
+      interpret:
+        title: Reading describe() honestly
+        body: |
+          `describe()` gives count, mean, standard deviation, minimum, quartiles and maximum. If `count` differs between columns, values are missing. If `min` is negative for a concentration, the data contains an error.
+
+          Write down three things `describe()` told you about the dataset's quality before any analysis.
+    build:
+      title: PK dataset explorer
+      brief: Make a notebook that loads a PK dataset and reports subjects, sampling times, C_max and T_max per subject, with a data-quality summary.
+    misconceptions:
+      - head() shows the whole dataset
+      - A Series and a list are the same
+    evidence:
+      look_for: [uses info and describe for quality, filters correctly]
+
+  - title: Cleaning data and handling missing values
+    type: [T10, null]
+    learn:
+      run:
+        title: Finding problems
+        body: |
+          ```python
+          adr = pd.read_csv("adr_reports.csv")
+          print(adr.isna().sum())        # missing per column
+          print(adr.duplicated().sum())  # duplicate rows
+          print(adr["drug"].unique())    # spelling variants?
+          ```
+
+          Real adverse drug reaction (ADR) report data often has missing ages, repeated reports and inconsistent drug names.
+      modify:
+        title: Fixing them transparently
+        body: |
+          ```python
+          adr = adr.drop_duplicates()
+          adr["drug"] = adr["drug"].str.strip().str.lower()
+          adr["age"] = pd.to_numeric(adr["age"], errors="coerce")
+          adr = adr[adr["age"].between(0, 110) | adr["age"].isna()]
+          ```
+
+          Decide case by case whether to **drop** rows with missing values or **keep** them and note the gap. Filling with an average can hide real problems.
+      own-data:
+        title: Clean, then count
+        body: |
+          Clean a teacher-provided ADR dataset and report how many rows you removed at each step and why. Keep a cleaning log: step, rows before, rows after, reason. Others must be able to repeat your cleaning exactly.
+      interpret:
+        title: Cleaning changes conclusions
+        body: |
+          Compare the most-reported drug before and after cleaning. If duplicates or spelling variants changed the answer, that is the lesson: conclusions depend on cleaning decisions, so those decisions must be written down and justified.
+    build:
+      title: Cleaning log
+      brief: Produce a cleaned ADR dataset and a step-by-step cleaning log that a classmate can repeat exactly.
+    misconceptions:
+      - Missing values should always be filled with the mean
+      - Cleaning never changes conclusions
+    evidence:
+      look_for: [keeps a cleaning log, justifies drop or keep decisions]
+
+  - title: Filtering, grouping and aggregation
+    type: [T10, null]
+    learn:
+      run:
+        title: Asking questions of a table
+        body: |
+          ```python
+          serious = adr[adr["seriousness"] == "serious"]
+          by_drug = adr.groupby("drug")["report_id"].count()
+          print(by_drug.sort_values(ascending=False).head(5))
+
+          pk.groupby("subject")["conc_mg_L"].max()   # C_max per subject
+          ```
+
+          `groupby` splits the table into groups, applies a function to each, and combines the results.
+      modify:
+        title: Several summaries at once
+        body: |
+          ```python
+          summary = adr.groupby("drug").agg(
+              reports=("report_id", "count"),
+              mean_age=("age", "mean"),
+              serious=("seriousness", lambda s: (s == "serious").sum()))
+          print(summary)
+          ```
+
+          Change the grouping column (to age group or gender) and see how the story changes.
+      own-data:
+        title: Group your class data
+        body: |
+          Using the anonymised class haematology dataset, compute mean haemoglobin by section and the count below the reference range in each. Present the result as a small table with units in the column names.
+      interpret:
+        title: Counts are not rates
+        body: |
+          A drug with more ADR reports may simply be prescribed more often. Raw counts must be compared with how much the drug is used before you conclude it is "more dangerous". Write this caveat beside any ranking you produce.
+    build:
+      title: ADR summary table
+      brief: Create a grouped summary of a dummy ADR dataset by drug and seriousness, with a written caveat about counts versus rates.
+    misconceptions:
+      - More reports means a more dangerous drug
+      - groupby changes the original data
+    evidence:
+      look_for: [correct aggregation, states counts-versus-rates caveat]
+
+- n: 5
+  title: Data visualisation with Matplotlib
+  hours: 6
+  topics:
+  - title: Line plots, histograms, scatter plots and box plots
+    type: [T10, null]
+    learn:
+      run:
+        title: Four basic charts
+        body: |
+          ```python
+          import matplotlib.pyplot as plt
+          plt.plot(t, rel, marker="o")      # line: change over time
+          plt.show()
+          plt.hist(hb_values, bins=8)       # histogram: distribution
+          plt.scatter(weight, height)       # scatter: relationship
+          plt.boxplot([sec_a, sec_b])       # box plot: compare groups
+          ```
+
+          Choose by question: change over time → line; spread of one variable → histogram; relation of two → scatter; groups compared → box plot.
+      modify:
+        title: Labels make a chart usable
+        body: |
+          ```python
+          plt.plot(t, rel, marker="o", label="Batch 1")
+          plt.xlabel("Time (min)")
+          plt.ylabel("Drug released (%)")
+          plt.title("Dissolution profile")
+          plt.legend()
+          plt.show()
+          ```
+
+          A chart without axis labels and units cannot be interpreted by anyone else.
+      own-data:
+        title: Your class data, four ways
+        body: |
+          Plot the anonymised class haemoglobin data as a histogram, compare sections with a box plot, and plot pulse against BP as a scatter. Save each with `plt.savefig("name.png", dpi=150)`.
+      interpret:
+        title: What each chart shows
+        body: |
+          Under each chart, write one sentence on what it shows and one on what it cannot show. A box plot shows the median and spread but hides the number of students; a scatter shows association, not cause.
+    build:
+      title: Class health charts
+      brief: Produce four labelled charts from anonymised class data with a one-line interpretation and limitation for each.
+    misconceptions:
+      - Any chart type works for any data
+      - A scatter plot proves cause and effect
+    evidence:
+      look_for: [chooses chart by question, labels axes with units, states limitations]
+
+  - title: Plotting pharmaceutical data - concentration-time curves, ADR rates and dissolution
+    type: [T10, T5]
+    learn:
+      run:
+        title: Concentration-time curves
+        body: |
+          ```python
+          t = np.array([0, 0.5, 1, 2, 4, 6, 8, 12])
+          oral = np.array([0, 4.1, 6.8, 8.2, 6.5, 4.6, 3.2, 1.6])
+          iv = np.array([12, 10.6, 9.4, 7.4, 4.6, 2.9, 1.8, 0.7])
+          plt.plot(t, iv, "o-", label="IV bolus")
+          plt.plot(t, oral, "s-", label="Oral")
+          plt.xlabel("Time (h)"); plt.ylabel("Plasma conc. (mg/L)")
+          plt.legend(); plt.show()
+          ```
+
+          IV starts highest and falls; oral rises (absorption), peaks (C_max at T_max) and then falls.
+      modify:
+        title: Log scale reveals elimination
+        body: |
+          Add `plt.yscale("log")`. The IV curve becomes a **straight line**, showing first-order elimination. The oral curve becomes straight in its later part. Changing the scale changes what you can see, which is why pharmacokineticists often plot concentrations on a log axis.
+      own-data:
+        title: ADR rates and dissolution
+        body: |
+          Plot ADR reports per drug as a **bar chart** sorted from highest to lowest, and dissolution profiles of two batches on one line plot. Add a horizontal line at 80% released (`plt.axhline(80)`) to compare batches against a typical acceptance point.
+      interpret:
+        title: Scientific interpretation
+        body: |
+          For each plot, write: what is the main pattern, which point or batch stands out, and what further data would confirm your reading. For example, "Batch 2 releases more slowly and reaches 80% only at 45 min; repeat with six units before concluding."
+    build:
+      title: PK and dissolution figure set
+      brief: Produce a publication-style set of labelled figures (linear and log concentration-time curves, dissolution comparison) with written interpretation.
+    misconceptions:
+      - The oral curve's peak is the drug's strength
+      - A straight line on a log plot means zero-order kinetics
+    evidence:
+      look_for: [uses log scale correctly, interprets C_max/T_max, compares batches cautiously]

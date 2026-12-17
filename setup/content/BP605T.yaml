@@ -1,0 +1,705 @@
+# BP605T Pharmaceutical Analysis (PCI 2026, Sem VI). DRAFT for faculty review.
+# Instrument settings and limits are typical teaching values; follow the IP monograph and lab SOP for actual work.
+code: BP605T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Electrochemical methods of analysis
+  hours: 10
+  topics:
+  - title: Potentiometry - electrode potential, reference and indicator electrodes, membrane electrodes and pH measurement
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Measuring concentration as voltage
+        body: |
+          **Potentiometry** measures the potential (voltage) of an electrochemical cell at almost zero current. The **Nernst equation** links potential to ion activity: E = E° + (0.0592/n) log [ion] at 25 °C. For pH: about **59 mV per pH unit**.
+
+          Question it answers: What is the activity of H⁺ or another ion? Limits: measures **activity**, not concentration; affected by temperature, ionic strength, and interfering ions.
+      choose-method:
+        title: Electrodes
+        body: |
+          - **Reference electrodes** (constant potential): **standard hydrogen electrode** (primary standard, impractical), **saturated calomel electrode** (Hg/Hg₂Cl₂, KCl), **silver–silver chloride** (most common today).
+          - **Indicator electrodes**: metal electrodes (silver for Ag⁺, platinum for redox), **glass membrane electrode** (pH), **ion-selective electrodes** (fluoride, sodium, potassium, calcium), gas-sensing electrodes.
+          - **Combined pH electrode**: glass + reference in one body.
+      replicate:
+        title: Reliable pH measurement
+        body: |
+          Calibrate with at least **two buffers** bracketing the sample (e.g. pH 4.0 and 7.0, or 7.0 and 9.2) at the same temperature. Check **slope** (95–105%). Rinse with water between solutions, blot (do not wipe) the glass bulb, stir gently, wait for a stable reading. Store the electrode in storage solution (not distilled water). Record temperature.
+      interpret:
+        title: Reading the meter
+        body: |
+          A pH meter reads 4.02 in pH 4.00 buffer and 7.01 in pH 7.00 buffer after calibration: good. If the slope is 88%, the glass membrane may be aged or dirty: clean (dilute HCl, pepsin for protein deposits) or replace. Drift in samples with low ionic strength (e.g. purified water) is normal; use a special low-ionic-strength method.
+      judge-and-investigate:
+        title: Errors to watch for
+        body: |
+          - **Alkaline (sodium) error**: at pH > 11–12 with high Na⁺, glass electrodes read too low.
+          - **Acid error**: below pH 1, readings too high.
+          - Clogged reference junction: slow, unstable readings.
+          - Temperature mismatch: use automatic temperature compensation.
+
+          Investigate an out-of-limit pH result by checking calibration records, electrode condition and sample temperature before concluding the product failed.
+    build:
+      title: pH meter qualification and use record
+      brief: Calibrate a pH meter with two buffers, calculate slope, measure three pharmaceutical samples, and write an investigation note for a simulated unstable reading.
+    misconceptions:
+      - A pH meter measures hydrogen ion concentration directly
+      - One buffer is enough to calibrate a pH meter
+    evidence:
+      lab: [BP609P-1]
+      look_for: [applies Nernst relation, calibrates correctly, identifies electrode errors]
+
+  - title: Potentiometric titrations, end-point detection and Karl Fischer titration
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Titrations without indicators
+        body: |
+          In **potentiometric titration**, the potential (or pH) is measured as titrant is added; the end point is the sharp jump. Useful for coloured or turbid solutions, weak acids/bases, non-aqueous titrations, mixtures, and when no suitable indicator exists.
+
+          **Karl Fischer (KF) titration** measures **water content**: iodine reacts with water in the presence of SO₂, a base and methanol. End point detected electrochemically (bipotentiometric, "dead-stop").
+      choose-method:
+        title: End-point detection methods
+        body: |
+          - **Direct plot**: E (or pH) vs volume; end point at the steepest point.
+          - **First derivative**: ΔE/ΔV vs volume; end point at the peak.
+          - **Second derivative**: Δ²E/ΔV² vs volume; end point where it crosses zero.
+          - **Gran's plot**: linearised method using points before the end point.
+
+          KF: **volumetric** (water > about 1%) or **coulometric** (trace water, ppm levels).
+      replicate:
+        title: Running the titration
+        body: |
+          Add titrant in larger steps away from the end point and **small increments (0.05–0.1 mL)** near it; wait for stable readings. For KF: standardise reagent with **sodium tartrate dihydrate** (15.66% water) or pure water, keep the vessel sealed from atmospheric moisture, use dry methanol, run a blank (drift).
+      interpret:
+        title: Calculate from data
+        body: |
+          Near the end point: V 9.8 mL → pH 5.2; 9.9 → 6.0; 10.0 → 8.4; 10.1 → 10.1; 10.2 → 10.6.
+          ΔpH/ΔV: 9.85 → 8; 9.95 → 24; 10.05 → 17; 10.15 → 5. Peak at about **9.95–10.0 mL** (the end point).
+
+          KF: water factor F = mg water / mL reagent. Sample 0.500 g uses 1.20 mL with F = 5.0 mg/mL → water = 6.0 mg → **1.2% w/w**.
+      judge-and-investigate:
+        title: Troubleshooting
+        body: |
+          A flat, gradual curve → weak acid too weak in water; switch to non-aqueous titration. KF results drift upward → leak or wet solvent; check seals and replace molecular sieves. Ketones and aldehydes react with normal KF methanol reagent; use special methanol-free reagents. Compare with **loss on drying** to understand what LOD measures (all volatiles) versus KF (only water).
+    build:
+      title: Titration curve and KF report
+      brief: Perform a potentiometric acid-base titration, find the end point by direct, first and second derivative plots, and calculate water content of a sample by Karl Fischer with standardisation.
+    misconceptions:
+      - Loss on drying and Karl Fischer give the same result
+      - The end point is where the pH equals 7
+    evidence:
+      lab: [BP609P-1]
+      look_for: [uses derivative plots, calculates KF water content, explains interferences]
+
+  - title: Conductometry - conductivity cells, conductometric titrations and applications
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Ions carry current
+        body: |
+          **Conductometry** measures how well a solution conducts electricity, which depends on the number, charge and mobility of ions. **H⁺** and **OH⁻** are much more mobile than other ions (molar ionic conductivities about 350 and 198 S·cm²/mol vs Na⁺ about 50).
+
+          Specific conductance κ = (1/R) × cell constant (cm⁻¹). Units: S/cm (μS/cm for water).
+
+          Limits: not specific (all ions contribute); temperature affects conductivity about 2% per °C.
+      choose-method:
+        title: When to use it
+        body: |
+          - **Purity of water** (purified water, WFI conductivity limits).
+          - **Conductometric titrations**: acid–base (including very weak acids and mixtures), precipitation (AgNO₃ with chloride), complexometric.
+          - Determining solubility of sparingly soluble salts, kinetics.
+
+          The **conductivity cell** has two platinum electrodes (often platinised) a fixed distance apart; cell constant is determined with standard KCl solution.
+      replicate:
+        title: A titration done well
+        body: |
+          Keep temperature constant, stir, add titrant in equal portions, record conductance after each addition. Use a **titrant 10–20 times more concentrated** than the analyte so dilution changes volume little (or apply volume correction: κ_corrected = κ × (V + v)/V).
+      interpret:
+        title: Reading the V-shaped curve
+        body: |
+          Strong acid (HCl) with strong base (NaOH): conductance **falls** (H⁺ replaced by slower Na⁺) to a minimum at the equivalence point, then **rises** (excess OH⁻). The intersection of the two straight lines is the end point.
+
+          Weak acid (acetic acid) with NaOH: initial slight change, then gradual rise (sodium acetate), then steeper rise after end point.
+
+          Mixture of HCl and acetic acid gives two breaks: first for HCl, second for acetic acid.
+      judge-and-investigate:
+        title: Unusual curves
+        body: |
+          Rounded curves near the end point → hydrolysis of salt or weak electrolyte; use the straight portions away from it. Drifting readings → temperature changes or electrode fouling (clean, re-platinise). If purified water conductivity is out of limit, check the RO/EDI system and sampling point before rejecting batches (BP504T).
+    build:
+      title: Conductometric titration analysis
+      brief: Titrate a strong acid, a weak acid and their mixture with base conductometrically, apply volume correction, plot curves and locate end points by intersection.
+    misconceptions:
+      - Conductance always rises during a titration
+      - Conductometry identifies which ion is present
+    evidence:
+      lab: [BP609P-2]
+      look_for: [explains ion mobility effects, applies volume correction, reads intersections]
+
+  - title: Polarography - currents, dropping mercury electrode, polarographic wave and applications
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Current as potential is swept
+        body: |
+          **Polarography** (a voltammetric method) measures **current** as the applied potential is gradually changed, using a **dropping mercury electrode (DME)** as the working electrode. Reducible (or oxidisable) substances give a **polarographic wave**.
+
+          Currents:
+          - **Residual current**: small current without analyte (charging current, impurities).
+          - **Migration current**: from electrostatic attraction of ions; suppressed by adding a **supporting electrolyte** (e.g. KCl).
+          - **Diffusion current**: controlled by diffusion of analyte to the electrode; proportional to concentration.
+          - **Limiting current**: plateau = residual + diffusion current.
+
+          Limits: mercury toxicity; dissolved oxygen interferes (remove by bubbling nitrogen).
+      choose-method:
+        title: The DME and Ilkovic's equation
+        body: |
+          The DME gives a fresh, renewable surface every few seconds, high hydrogen overpotential (allowing reduction of many ions), and reproducible results.
+
+          **Ilkovic's equation** (statement): diffusion current id = 708·n·D^½·m^⅔·t^⅙·C (for maximum current), showing **id ∝ concentration**. **Half-wave potential (E½)** is characteristic of the substance (qualitative identification).
+      replicate:
+        title: Running a polarogram
+        body: |
+          Prepare sample in supporting electrolyte, add a maximum suppressor (gelatin or Triton X-100) if needed, deoxygenate with nitrogen for 10 min, set drop time, sweep potential, record current. Run standards for a calibration curve or use **standard addition**.
+      interpret:
+        title: Reading the wave
+        body: |
+          Wave height (diffusion current) gives concentration; E½ identifies the species. Two reducible species with E½ values separated by more than about 0.2 V can be measured in one run. A sudden spike (polarographic maximum) above the plateau indicates the need for a suppressor.
+      judge-and-investigate:
+        title: Applications and modern alternatives
+        body: |
+          Applications: trace metals (Pb, Cd, Zn, Cu), drugs with reducible groups (nitro, carbonyl, azo: e.g. chloramphenicol, nitrofurantoin), dissolved oxygen, vitamins. Because of mercury hazards, modern labs use **differential pulse voltammetry**, **stripping voltammetry** with other electrodes, or AAS/ICP for metals. Judge whether polarography is still the best choice for a given task.
+    build:
+      title: Polarogram interpretation sheet
+      brief: Label the currents on a sample polarogram, calculate concentration from wave heights using standard addition, and compare polarography with a modern alternative for one application.
+    misconceptions:
+      - Migration current is used for quantitative analysis
+      - Polarography needs no supporting electrolyte
+    evidence:
+      look_for: [distinguishes currents, applies proportionality to concentration, judges method choice]
+
+- n: 2
+  title: Spectroscopy
+  hours: 10
+  topics:
+  - title: Electromagnetic radiation and UV-visible theory - Beer-Lambert law, transitions, chromophores and spectral shifts
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Light and molecules
+        body: |
+          **Electromagnetic radiation** has wave and particle properties: E = hν = hc/λ. The spectrum runs from gamma and X-rays (short λ, high energy) through **UV (200–400 nm)**, **visible (400–800 nm)**, **IR**, microwave to radio waves.
+
+          **Beer–Lambert law**: A = ε·b·c (absorbance = molar absorptivity × path length × concentration). Also A = log(I₀/I) = −log T. Or A = A(1%, 1 cm) × b × c (g/100 mL), used in IP.
+
+          Limits: linear only for dilute solutions, monochromatic light, no chemical change.
+      choose-method:
+        title: Transitions and chromophores
+        body: |
+          Electronic transitions: **σ→σ*** (far UV, < 150 nm), **n→σ*** (150–250 nm), **π→π*** (200–700 nm, strong, conjugated systems), **n→π*** (weak, carbonyls, around 280–300 nm).
+
+          - **Chromophore**: group responsible for absorption (C=C, C=O, NO₂, aromatic rings).
+          - **Auxochrome**: group that shifts or intensifies absorption (OH, NH₂, Cl).
+          - **Shifts**: **bathochromic** (red, longer λ), **hypsochromic** (blue), **hyperchromic** (↑ intensity), **hypochromic** (↓).
+          - **Solvent effect**: polar solvents cause a blue shift of n→π* and a red shift of π→π*.
+      replicate:
+        title: Determining λmax and solvent effect
+        body: |
+          Scan the compound (e.g. 10 μg/mL) from 200 to 400 nm in methanol, water, 0.1 M HCl and 0.1 M NaOH using matched quartz cuvettes and a solvent blank. Record λmax in each. Phenols show a red shift in NaOH (phenolate ion) (BP609P-3).
+      interpret:
+        title: Calculations
+        body: |
+          Paracetamol A(1%, 1 cm) at 257 nm in 0.1 M NaOH ≈ 715. A sample solution reads A = 0.572 in a 1 cm cell.
+          c = 0.572 / 715 = 0.0008 g/100 mL = **8 μg/mL**.
+
+          Molar absorptivity from A(1%, 1 cm): ε = A(1%, 1 cm) × MW / 10 = 715 × 151.2 / 10 ≈ **10,810 L/mol·cm**.
+      judge-and-investigate:
+        title: Deviations from Beer's law
+        body: |
+          - **Real**: high concentrations (> 0.01 M) change refractive index and molecular interactions.
+          - **Chemical**: association, dissociation, pH-dependent equilibria (indicators).
+          - **Instrumental**: polychromatic light, **stray light** (absorbance flattens at high values), mismatched cells.
+
+          Keep absorbance between about **0.2 and 0.8** for best accuracy. If calibration curves bend, dilute samples or check stray light.
+    build:
+      title: Solvent effect and Beer's law study
+      brief: Record UV spectra of a drug in four solvents, explain observed shifts by transition type, prepare a calibration curve and identify the linear range and any deviation.
+    misconceptions:
+      - Beer-Lambert law holds at any concentration
+      - Auxochromes absorb UV light by themselves like chromophores
+    evidence:
+      lab: [BP609P-3]
+      look_for: [classifies transitions and shifts, calculates with A1% and epsilon, explains deviations]
+
+  - title: UV-visible instrumentation and applications - single and multicomponent analysis, colorimetry
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Parts of a spectrophotometer
+        body: |
+          - **Sources**: deuterium lamp (UV, 190–350 nm), tungsten-halogen lamp (visible, 350–800 nm), xenon flash lamp.
+          - **Wavelength selectors**: filters (colorimeters), **monochromators** (prisms, diffraction gratings).
+          - **Sample cells**: **quartz** (UV and visible), glass/plastic (visible only).
+          - **Detectors**: **phototube**, **photomultiplier tube** (very sensitive), **photovoltaic (barrier-layer) cell** (simple colorimeters), **silicon photodiode** and **photodiode arrays** (whole spectrum at once).
+          - Single-beam vs **double-beam** (compensates lamp drift).
+      choose-method:
+        title: Choosing the assay approach
+        body: |
+          - **Single component**: direct absorbance at λmax using A(1%, 1 cm) or a calibration curve (BP609P-5).
+          - **Colorimetry**: drug without strong chromophore is reacted to give a coloured product (e.g. diazotisation-coupling for sulfonamides; ferric chloride for phenols) (BP609P-4).
+          - **Multicomponent** (BP609P-6): **simultaneous equations (Vierordt's)**, **absorbance ratio (Q-value)**, **derivative spectroscopy**, **difference spectroscopy**, or chemometrics (BP604T).
+      replicate:
+        title: Simultaneous equations method
+        body: |
+          For drugs X and Y with λmax λ1 and λ2, measure absorptivities of each pure drug at both wavelengths (ax1, ax2, ay1, ay2). For the mixture: A1 = ax1·Cx + ay1·Cy; A2 = ax2·Cx + ay2·Cy. Solve:
+
+          Cx = (A2·ay1 − A1·ay2)/(ax2·ay1 − ax1·ay2); Cy = (A1·ax2 − A2·ax1)/(ax2·ay1 − ax1·ay2).
+
+          Prepare standards fresh, use the same solvent and cells, and check with a synthetic mixture of known composition.
+      interpret:
+        title: Is the assay right?
+        body: |
+          A tablet labelled 500 mg paracetamol gives an assay of 492 mg (98.4%): within a typical 95–105% limit. Recovery of a synthetic mixture of two drugs at 99.5% and 101.2% shows the simultaneous equation method works. If one drug's recovery is 110%, the excipients may absorb at that wavelength: check a placebo blank.
+      judge-and-investigate:
+        title: Instrument and method checks
+        body: |
+          Check wavelength accuracy (holmium oxide), absorbance accuracy (potassium dichromate), stray light (KCl), resolution (toluene in hexane) (BP505T). Investigate high results: excipient interference, turbidity (filter samples), wrong dilution. For colorimetric methods, control reaction time and temperature, since colour develops and fades.
+    build:
+      title: Multicomponent UV assay
+      brief: Assay a two-drug tablet by the simultaneous equation method, validate with synthetic mixtures and placebo, and compare with a single-component colorimetric assay of another drug.
+    misconceptions:
+      - Glass cuvettes can be used for UV measurements below 300 nm
+      - Two drugs in a tablet always need separation before UV assay
+    evidence:
+      lab: [BP609P-4, BP609P-5, BP609P-6]
+      look_for: [names instrument components, solves simultaneous equations, checks interference]
+
+  - title: Infrared spectroscopy - vibrations, instrumentation, FTIR and sample handling
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Molecules vibrate
+        body: |
+          IR (4000–400 cm⁻¹) makes bonds **vibrate**. A vibration is IR-active only if it **changes the dipole moment**. Non-linear molecules have **3N − 6** fundamental vibrations (linear: 3N − 5). Types: **stretching** (symmetric, asymmetric) and **bending** (scissoring, rocking, wagging, twisting).
+
+          IR answers: which functional groups are present, and does the sample match a reference (identity)? Limits: complex spectra; not ideal for quantitative work; water absorbs strongly.
+      choose-method:
+        title: Factors and characteristic bands
+        body: |
+          Vibration frequency depends on **bond strength** and **atomic masses** (Hooke's law), plus conjugation, hydrogen bonding, ring strain, electronic effects.
+
+          Key bands: O–H 3200–3600 (broad, H-bonded), N–H 3300–3500, C–H 2850–3100, **C≡N** about 2250, **C=O** 1650–1800 (ester ~1735, ketone ~1715, amide ~1650), C=C 1600–1680, aromatic 1450–1600. **Fingerprint region** 1500–400 cm⁻¹ unique to each compound.
+
+          Conjugation lowers C=O frequency; ring strain raises it (β-lactam ~1770).
+      replicate:
+        title: Sample handling and instruments
+        body: |
+          - **Solids**: **KBr pellet** (1–2 mg sample in 200 mg dry KBr, pressed), **Nujol mull**, **ATR** (attenuated total reflectance; no preparation).
+          - **Liquids**: thin film between NaCl/KBr plates.
+          - **Gases**: long-path gas cells.
+
+          **Dispersive IR**: source (Nernst glower, globar), monochromator, thermocouple detector. **FTIR**: Michelson **interferometer** + Fourier transform; faster, more sensitive (Fellgett and Jacquinot advantages), accurate wavenumbers (laser reference). Calibrate with **polystyrene film**.
+      interpret:
+        title: Identifying functional groups
+        body: |
+          A spectrum shows: broad 3300 cm⁻¹, 3050 (aromatic C–H), 1650 (strong), 1560 and 1510 cm⁻¹. Interpretation: O–H/N–H, aromatic ring, amide C=O and N–H bend → consistent with **paracetamol**. Confirm by overlaying with the IP reference spectrum (identity test: same transmission minima). In BP609P-7 you identify functional groups of official compounds.
+      judge-and-investigate:
+        title: Spectral problems
+        body: |
+          - Broad band at 3400 and 1640 cm⁻¹ in a KBr disc → **moisture** in KBr; dry KBr.
+          - Flat-topped peaks → sample too concentrated.
+          - Spectrum differs from reference for a known pure drug → **polymorphism**; dissolve and recrystallise both under the same conditions as the pharmacopoeia directs.
+          - Sloping baseline → poor pellet (scattering).
+    build:
+      title: IR identification exercise
+      brief: Record or interpret IR spectra of three official compounds, assign major bands to functional groups, compare with reference spectra and explain any differences.
+    misconceptions:
+      - Every molecular vibration produces an IR band
+      - A different IR spectrum always means a different compound
+    evidence:
+      lab: [BP609P-7]
+      look_for: [assigns bands correctly, explains sampling choice, recognises polymorphism and moisture]
+
+- n: 3
+  title: Fluorimetry, flame photometry, AAS and nephelo-turbidimetry
+  hours: 7
+  topics:
+  - title: Fluorimetry - luminescence, factors affecting fluorescence, quenching and applications
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Molecules that glow
+        body: |
+          **Luminescence**: emission of light after excitation. **Fluorescence**: fast emission (nanoseconds) from the singlet excited state, at **longer wavelength** than excitation (Stokes shift). **Phosphorescence**: slow emission from the triplet state (Jablonski diagram).
+
+          Fluorimetry is **10–1000 times more sensitive** than UV and more selective (two wavelengths: excitation and emission). Intensity F = K·I₀·ε·b·c (linear at low concentrations). Limits: few drugs fluoresce strongly; quenching and inner-filter effects.
+      choose-method:
+        title: Factors and instrumentation
+        body: |
+          Factors: **rigid, conjugated, planar** structures fluoresce more (quinine, fluorescein); electron-donating groups (–OH, –NH₂) increase, heavy atoms (Br, I) and –NO₂ decrease fluorescence; pH, temperature (↑ T → ↓ F), solvent viscosity, dissolved oxygen.
+
+          **Quenching**: decrease in fluorescence by **self-quenching** (high concentration), **collisional** (halide ions with quinine), **static** (complex formation), oxygen.
+
+          **Instrument**: xenon arc source → excitation monochromator → sample cell (quartz, 4 clear sides) → emission measured at **90°** → emission monochromator → photomultiplier tube.
+      replicate:
+        title: Assay of quinine sulphate
+        body: |
+          Quinine in **0.05 M sulfuric acid**: excitation about **350 nm**, emission about **450 nm**. Prepare standards (e.g. 0.1–1 μg/mL), measure intensity, plot calibration, measure sample (BP609P-8). Use the same solvent and temperature; keep concentrations low.
+      interpret:
+        title: The quenching experiment
+        body: |
+          Add increasing NaCl to quinine solution: fluorescence drops. **Stern–Volmer**: F₀/F = 1 + Ksv[Q]. If F₀/F = 1.5 at [Cl⁻] = 0.01 M, Ksv = 0.5/0.01 = **50 M⁻¹**. A straight line suggests one quenching mechanism (BP609P-9). Practical lesson: quinine standards must not be prepared in HCl.
+      judge-and-investigate:
+        title: Applications and pitfalls
+        body: |
+          Applications: quinine, riboflavin, thiamine (after oxidation to thiochrome), reserpine, adrenaline, fluorescent derivatisation of amino acids (dansyl chloride, OPA), HPLC fluorescence detectors, immunoassays. At high concentrations the calibration curves bend (**inner filter effect**, self-absorption): dilute. Unexpected low readings → check for quenchers (chloride, oxygen) and temperature.
+    build:
+      title: Fluorimetric assay and quenching report
+      brief: Assay quinine sulphate by fluorimetry with a calibration curve, study chloride quenching, plot a Stern-Volmer graph and calculate Ksv.
+    misconceptions:
+      - Fluorescence occurs at the same wavelength as excitation
+      - More concentrated solutions always give brighter fluorescence
+    evidence:
+      lab: [BP609P-8, BP609P-9]
+      look_for: [explains Stokes shift, performs calibration, calculates Stern-Volmer constant]
+
+  - title: Flame photometry and atomic absorption spectrometry
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Atoms in a flame
+        body: |
+          A sample solution is **nebulised** into a flame: solvent evaporates → salts vaporise → molecules dissociate into **atoms**.
+
+          - **Flame photometry (flame emission)**: excited atoms emit light at characteristic wavelengths (Na 589 nm yellow, K 766 nm violet, Li 671 nm, Ca 622 nm). Best for alkali and alkaline earth metals.
+          - **Atomic absorption spectrometry (AAS)**: ground-state atoms **absorb** light from a **hollow cathode lamp** made of the same element. More selective, works for many metals (Pb, Cd, Zn, Cu, Fe, Hg by cold vapour, As by hydride generation).
+      choose-method:
+        title: Flames, temperatures and interferences
+        body: |
+          Flames: air–propane (about 1900 °C), **air–acetylene** (about 2300 °C, most common), **nitrous oxide–acetylene** (about 2800 °C, refractory elements like Al). Graphite furnace AAS gives much higher sensitivity (ppb).
+
+          Interferences:
+          - **Spectral**: overlapping lines, background absorption (corrected by deuterium lamp or Zeeman).
+          - **Chemical**: stable compounds (phosphate with Ca²⁺) → add **releasing agent** (lanthanum).
+          - **Ionisation**: easily ionised atoms in hot flames → add **ionisation suppressor** (excess K or Cs).
+          - **Physical/matrix**: viscosity differences → matrix-matched standards.
+      replicate:
+        title: Assay of sodium and potassium
+        body: |
+          Prepare standard NaCl and KCl solutions (e.g. 10–100 ppm of Na or K), zero with distilled water, read emission of standards and samples, plot calibration (BP609P-10, BP609P-11). Keep flame conditions, aspiration rate and dilutions constant. Run a standard after every few samples to check drift.
+      interpret:
+        title: Working a calculation
+        body: |
+          An ORS solution diluted 1 in 50 reads 42 ppm Na from the calibration. Original Na = 42 × 50 = 2100 ppm = 2.1 g/L = **91 mmol/L** (2100 mg ÷ 23 mg/mmol). WHO low-osmolarity ORS contains 75 mmol/L sodium: this sample is high; check dilution and preparation.
+      judge-and-investigate:
+        title: Choosing and troubleshooting
+        body: |
+          Flame photometry is cheap and good for Na, K, Li in IV fluids, ORS and serum; AAS is preferred for heavy metal limits in drugs and herbals (BP502T) and elemental impurities (ICH Q3D, along with ICP-MS). Unstable readings → blocked nebuliser or unsteady gas flow; low readings in calcium samples → phosphate interference.
+    build:
+      title: Electrolyte assay report
+      brief: Assay sodium and potassium in an IV fluid or ORS by flame photometry with calibration curves, convert results to mmol/L, compare with label claims and explain possible interferences.
+    misconceptions:
+      - Flame photometry can measure any metal accurately
+      - AAS measures light emitted by excited atoms
+    evidence:
+      lab: [BP609P-10, BP609P-11]
+      look_for: [distinguishes emission and absorption, handles interferences, converts units correctly]
+
+  - title: Nephelometry and turbidimetry - principles, instruments and applications
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Measuring cloudiness
+        body: |
+          Suspended particles **scatter** light.
+          - **Turbidimetry**: measures light **transmitted** (decrease in intensity) through the suspension, at 180°; suits higher turbidity.
+          - **Nephelometry**: measures **scattered** light, usually at **90°**; more sensitive for low turbidity.
+
+          Question answered: how much of a precipitate-forming substance is present (sulphate as BaSO₄, chloride as AgCl), or how turbid is a solution? Limits: depends on particle size, which depends on precipitation conditions.
+      choose-method:
+        title: Instruments
+        body: |
+          Turbidimeter: like a colorimeter (source, filter, sample, detector in line). Nephelometer: source and detector at 90°. Standards: **formazin** suspensions (units NTU, nephelometric turbidity units).
+
+          Applications: **limit tests** for chloride and sulphate (IP), clarity of injections and solutions, microbial growth in antibiotic **turbidimetric assays**, water quality, immunoassays.
+      replicate:
+        title: Controlling precipitation
+        body: |
+          For sulphate: add sample to acidified solution, add **barium chloride** with a stabiliser (glycerol/ethanol or gelatin) to keep particles uniform; mix the same way each time; read after a fixed time (e.g. 5 min). Prepare standards the same way (BP609P-12). Reproducible particle size is the key to reproducible results.
+      interpret:
+        title: Reading the calibration
+        body: |
+          Plot nephelometric readings of sulphate standards (5–40 ppm). A sample reading falls at 18 ppm. If the IP limit test uses a standard equivalent to 300 ppm in the original substance and your dilution gives a lower opalescence than the standard, the sample **passes** the limit test. Calibration curves may curve at high concentrations; work in the linear range.
+      judge-and-investigate:
+        title: Sources of error
+        body: |
+          Variable stirring, temperature or reagent addition rate → different particle sizes and readings. Dust, bubbles, scratched cells → falsely high scatter. Coloured samples absorb light → errors in turbidimetry. Investigate inconsistent replicates by standardising the precipitation step first.
+    build:
+      title: Sulphate and chloride estimation
+      brief: Determine sulphate and chloride in a sample by nephelo-turbidimetry with standards, plot calibration, calculate content and compare with an IP limit test.
+    misconceptions:
+      - Nephelometry and turbidimetry measure light at the same angle
+      - Precipitation conditions don't affect turbidity readings
+    evidence:
+      lab: [BP609P-12]
+      look_for: [distinguishes scattered and transmitted light, controls particle size, interprets against limits]
+
+- n: 4
+  title: Introduction to chromatographic techniques
+  hours: 8
+  topics:
+  - title: Column, paper and thin layer chromatography
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Separating by distribution
+        body: |
+          **Chromatography** separates components distributed between a **stationary phase** and a **mobile phase**. Mechanisms: **adsorption** (silica, alumina), **partition** (liquid on support, e.g. water held by cellulose paper), ion exchange, size exclusion, affinity.
+
+          - **Column chromatography**: preparative separation and purification.
+          - **Paper chromatography (PC)**: partition on cellulose; amino acids, sugars.
+          - **TLC**: thin adsorbent layer on glass/aluminium; fast, cheap, many samples.
+
+          **Rf** = distance moved by spot / distance moved by solvent front (0–1). Limits: semi-quantitative unless densitometry is used.
+      choose-method:
+        title: Phases and development techniques
+        body: |
+          - Stationary phases: silica gel G (with gypsum binder), silica F254 (fluorescent indicator), alumina, cellulose, reversed-phase C18 plates.
+          - Mobile phase chosen by **eluotropic series** (hexane < toluene < chloroform < ethyl acetate < acetone < methanol < water): increase polarity to move polar compounds on silica.
+          - Development: ascending, descending (paper), **two-dimensional** (two solvents at 90°), radial (circular).
+          - Detection: UV 254/366 nm, iodine vapour, **ninhydrin** (amino acids, purple), Dragendorff (alkaloids, orange), anisaldehyde–H₂SO₄ (terpenes), ferric chloride (phenols).
+      replicate:
+        title: A clean TLC run
+        body: |
+          Spot small (2–3 mm), 1.5 cm from the bottom, with standards alongside. **Saturate** the chamber with filter paper lining for 30 min. Keep the solvent below the spots. Mark the solvent front immediately when removed. In BP609P-13 you separate amino acids by paper chromatography; in BP609P-14 a mixture by TLC.
+      interpret:
+        title: Calculating and reading
+        body: |
+          Solvent front 8.0 cm; spot A 2.4 cm, spot B 5.6 cm → Rf A = **0.30**, Rf B = **0.70**. Unknown spot at Rf 0.69 matching standard B in the same plate suggests identity, but confirm with a second solvent system or co-spotting (mixed spot stays single).
+      judge-and-investigate:
+        title: Troubleshooting
+        body: |
+          - **Streaking/tailing** → sample overloaded or too polar; dilute, add a little acid/base to mobile phase.
+          - Spots running at the front → mobile phase too polar; at the origin → not polar enough.
+          - Uneven front → chamber not saturated or plate touching the lining.
+          - Rf varies between days → temperature, saturation, layer activity; always run standards on the same plate.
+    build:
+      title: TLC method development record
+      brief: Develop a TLC system for a two- or three-component mixture by adjusting mobile phase polarity, calculate Rf values, confirm identity by co-spotting and record troubleshooting steps.
+    misconceptions:
+      - An Rf value alone proves a compound's identity
+      - A more polar mobile phase always separates compounds better
+    evidence:
+      lab: [BP609P-13, BP609P-14]
+      look_for: [selects phases by polarity, calculates Rf, confirms identity properly]
+
+  - title: Ion-exchange, gel filtration and affinity chromatography
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Separating by charge, size and binding
+        body: |
+          - **Ion-exchange**: resin with charged groups swaps its counter-ions for sample ions. **Cation exchangers** (–SO₃H strong; –COOH weak) bind cations; **anion exchangers** (–N⁺(CH₃)₃ strong; –NH₂ weak) bind anions.
+          - **Gel filtration (size exclusion)**: porous beads (Sephadex, agarose); **large molecules elute first** (excluded from pores), small ones later.
+          - **Affinity**: a ligand attached to the support binds the target specifically (antibody–antigen, enzyme–inhibitor, Protein A–IgG, His-tag–nickel).
+      choose-method:
+        title: Choosing the technique
+        body: |
+          - Water softening, demineralised water, separating amino acids, removing ionic impurities → **ion exchange**.
+          - Desalting proteins, estimating molecular weight, separating aggregates in biologics → **gel filtration**.
+          - Purifying monoclonal antibodies or recombinant proteins in one step → **affinity**.
+
+          Factors affecting ion exchange: resin cross-linking, particle size, ion charge and size, pH (controls ionisation), ionic strength of eluent.
+      replicate:
+        title: Running an ion-exchange column
+        body: |
+          Swell and pack resin evenly (no air bubbles), convert to the required form (e.g. H⁺ form with dilute HCl), wash to neutral, load sample slowly, elute with buffers of increasing ionic strength or changing pH (**gradient elution**), collect fractions, test each (UV, conductivity). Regenerate resin after use.
+      interpret:
+        title: Reading the elution profile
+        body: |
+          In gel filtration, plot elution volume against log molecular weight for standard proteins: a straight line lets you estimate the MW of an unknown protein from its elution volume. In ion exchange, amino acids elute in order of their charge at the buffer pH (acidic first from cation exchanger at low pH).
+      judge-and-investigate:
+        title: Problems
+        body: |
+          Poor resolution → column too short, flow too fast, overloaded. Channelling (uneven packing) → broad, distorted peaks. Protein loss in affinity → ligand leaching or harsh elution (low pH denatures antibodies; neutralise fractions immediately). Choose conditions that preserve biological activity for biologics.
+    build:
+      title: Separation technique selector
+      brief: For six separation problems choose ion-exchange, gel filtration or affinity chromatography, describe the conditions and predict elution order, and estimate a protein's molecular weight from given gel filtration data.
+    misconceptions:
+      - In gel filtration small molecules come out first
+      - Affinity chromatography separates proteins by size
+    evidence:
+      look_for: [matches technique to separation basis, predicts elution order, estimates MW from calibration]
+
+  - title: Electrophoresis - mobility, paper, gel and capillary techniques
+    type: [T7, null]
+    learn:
+      question-and-limit:
+        title: Moving in an electric field
+        body: |
+          **Electrophoresis** separates charged molecules moving in an electric field. **Electrophoretic mobility** depends on **charge** (more charge → faster), **size and shape** (larger → slower), medium (viscosity, pore size of gel), buffer **pH** and **ionic strength**, voltage and temperature.
+
+          Used for proteins, DNA/RNA, amino acids, serum protein patterns, purity of biologics.
+      choose-method:
+        title: Techniques
+        body: |
+          - **Paper electrophoresis**: simple; amino acids, serum proteins (older method).
+          - **Agarose gel**: DNA and RNA fragments (stain with ethidium bromide or safer dyes like SYBR); BP510P-16 demonstrates this.
+          - **Polyacrylamide gel (PAGE)**: proteins; **SDS-PAGE** coats proteins with negative charge so separation is by **size only** → molecular weight estimation.
+          - **Isoelectric focusing**: separates by isoelectric point (pI) in a pH gradient.
+          - **Capillary electrophoresis (CE)**: narrow silica capillary, high voltage, fast, small samples, **electro-osmotic flow**; used for chiral separations, ions and biopharmaceutical purity.
+      replicate:
+        title: Running SDS-PAGE
+        body: |
+          Prepare stacking and resolving gels (e.g. 12% acrylamide), denature samples with SDS and reducing agent (heat 95 °C, 5 min), load equal protein amounts with a **molecular weight marker**, run at constant voltage in cold buffer, stain with Coomassie blue, destain, photograph.
+      interpret:
+        title: Estimating molecular weight
+        body: |
+          Plot **log MW** of markers against relative mobility (Rf = band distance / dye-front distance): a straight line. An unknown band with Rf 0.45 falling at log MW 4.70 has MW ≈ **50 kDa**. Multiple unexpected bands in a biologic sample suggest degradation or aggregates.
+      judge-and-investigate:
+        title: Troubleshooting gels
+        body: |
+          "Smiling" bands → gel overheating (run at lower voltage, cool buffer). Smears → overloaded or degraded sample. No bands → wrong polarity (DNA moves to the **anode** +). Distorted lanes → bubbles, uneven wells. Investigate before concluding a sample is impure.
+    build:
+      title: Electrophoresis analysis
+      brief: Run or interpret an SDS-PAGE gel and an agarose DNA gel, construct a log MW versus mobility plot, estimate unknown sizes and list causes of three common artefacts.
+    misconceptions:
+      - SDS-PAGE separates proteins by their natural charge
+      - DNA moves toward the negative electrode
+    evidence:
+      lab: [BP510P-16]
+      look_for: [explains mobility factors, estimates MW from markers, diagnoses gel artefacts]
+
+- n: 5
+  title: Gas chromatography, HPLC and HPTLC
+  hours: 10
+  topics:
+  - title: Gas chromatography - theory, instrumentation, derivatisation, temperature programming and applications
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: Separating vapours
+        body: |
+          **Gas chromatography (GC)**: an inert **carrier gas** (helium, nitrogen, hydrogen) carries vaporised sample through a column; components separate by **partition** between gas and a liquid stationary phase coated on the column wall (capillary columns) and by boiling point/polarity.
+
+          Suitable for **volatile, thermally stable** compounds: residual solvents (ICH Q3C), essential oils, fatty acids, alcohol content, pesticide residues. Not suitable for large, polar, thermally unstable drugs unless **derivatised**.
+      choose-method:
+        title: Instrument parts
+        body: |
+          - **Carrier gas** with flow controllers.
+          - **Injector**: split/splitless, **headspace** sampler (for residual solvents in solids).
+          - **Column**: packed (older) or **capillary** (fused silica, 30 m × 0.25 mm; stationary phases like 5% phenyl polysiloxane, PEG "wax").
+          - **Oven** with **temperature programming** (start low, ramp up: separates both early and late eluting compounds, sharper late peaks).
+          - **Detectors**: **FID** (flame ionisation; organic compounds, universal), **ECD** (electron capture; halogenated pesticides), TCD (thermal conductivity; universal, less sensitive), NPD, **MS** (identification).
+      replicate:
+        title: Theory parameters you calculate
+        body: |
+          Retention time (tR), **resolution** Rs = 2(tR2 − tR1)/(W1 + W2) (≥ 1.5 for baseline separation), **theoretical plates** N = 16(tR/W)², **HETP** = L/N (van Deemter: H = A + B/u + C·u, optimum flow gives minimum H).
+
+          Example: tR1 = 4.0 min, tR2 = 4.6 min, W1 = 0.20, W2 = 0.22 min → Rs = 2(0.6)/0.42 = **2.86**.
+      interpret:
+        title: Derivatisation and quantitation
+        body: |
+          **Derivatisation** makes polar compounds volatile and stable: **silylation** (BSTFA → TMS ethers of OH, COOH, NH), **acylation**, **methylation** (fatty acid methyl esters). Quantitation by **external standard**, **internal standard** (corrects injection variation), or area normalisation. A residual solvent at 650 ppm methanol is within the Class 2 limit (3000 ppm).
+      judge-and-investigate:
+        title: Advantages, limits and faults
+        body: |
+          Advantages: high resolution, sensitivity, speed, MS coupling. Disadvantages: needs volatility, high temperatures can degrade samples. Faults: peak tailing (active sites in liner; replace or deactivate), ghost peaks (septum bleed, carryover), shifting retention times (leaks, flow changes). BP609P-15 demonstrates GC operation.
+    build:
+      title: GC method parameters worksheet
+      brief: Calculate resolution, plates and HETP from given chromatogram data, design a temperature program for a solvent mixture, and choose detector and derivatisation for three analytes.
+    misconceptions:
+      - GC can analyse any drug without preparation
+      - A higher oven temperature always improves separation
+    evidence:
+      lab: [BP609P-15]
+      look_for: [calculates Rs and N, selects detector, explains derivatisation]
+
+  - title: High performance liquid chromatography - theory, instrumentation and applications
+    type: [T7, T5]
+    learn:
+      question-and-limit:
+        title: The workhorse of pharmaceutical analysis
+        body: |
+          **HPLC** pumps a liquid mobile phase at high pressure through a column packed with small particles (3–5 μm; UPLC < 2 μm). Most drug assays use **reversed-phase** (non-polar C18 or C8 stationary phase, polar mobile phase of water/buffer with methanol or acetonitrile): polar compounds elute first. **Normal phase** (polar silica, non-polar mobile phase) is used for some separations; also ion-exchange, size-exclusion and chiral HPLC.
+
+          HPLC handles non-volatile, polar and thermally unstable compounds: assay, impurities, dissolution, stability-indicating methods.
+      choose-method:
+        title: Instrumentation
+        body: |
+          - **Solvent reservoirs** and **degasser**.
+          - **Pump**: reciprocating; isocratic or **gradient**.
+          - **Injector**: manual loop or **autosampler**.
+          - **Column** (with guard column) in a column oven.
+          - **Detectors**: **UV/PDA** (most common; PDA gives spectra for peak purity), fluorescence, refractive index (sugars), ELSD/CAD (no chromophore), electrochemical, **MS**.
+          - Data system (chromatography software, audit trail).
+      replicate:
+        title: System suitability before every run
+        body: |
+          Inject the standard (usually 5–6 times): check **%RSD of peak areas** (≤ 2.0%), **tailing factor** (≤ 2.0), **theoretical plates** (e.g. > 2000), **resolution** between critical peaks (≥ 2.0 often required). Only proceed when all pass. Filter and degas mobile phase; equilibrate the column until the baseline is stable (BP609P-16).
+      interpret:
+        title: External standard calculation
+        body: |
+          Standard 0.10 mg/mL gives mean area 1,250,000. Sample (equivalent to 0.10 mg/mL label) gives area 1,231,000.
+          Assay = (1,231,000 / 1,250,000) × 100 = **98.5% of label claim**.
+
+          Unknown peak at 0.5% area with a PDA spectrum different from the drug suggests an impurity or degradant; compare with the specification and identify by LC-MS if above the identification threshold (ICH Q3B).
+      judge-and-investigate:
+        title: Troubleshooting HPLC
+        body: |
+          - **High pressure** → blocked frit or guard column, buffer precipitation (never mix high organic with concentrated phosphate).
+          - **Drifting retention** → temperature, mobile phase composition, column ageing.
+          - **Split or tailing peaks** → column void, sample solvent stronger than mobile phase, secondary interactions (add buffer, adjust pH).
+          - **Ghost peaks** → carryover, contaminated mobile phase.
+
+          Investigate systematically, change one thing at a time, and document every step (data integrity).
+    build:
+      title: HPLC assay and system suitability report
+      brief: Perform or simulate an HPLC assay of a tablet, evaluate system suitability parameters against limits, calculate assay by external standard and troubleshoot one deliberate fault.
+    misconceptions:
+      - In reversed-phase HPLC non-polar compounds elute first
+      - System suitability is optional if the instrument was calibrated
+    evidence:
+      lab: [BP609P-16]
+      look_for: [explains reversed-phase elution, checks suitability criteria, calculates assay]
+
+  - title: High performance thin layer chromatography - principle, instrumentation and applications
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: TLC made precise
+        body: |
+          **HPTLC** is an advanced, instrumental form of TLC using plates with finer, uniform particles (about 5–6 μm), automated sample application, controlled development and **densitometric** scanning. It gives better resolution, reproducibility and quantitation than classical TLC.
+
+          Strengths: many samples in parallel on one plate (cost-effective), minimal sample clean-up, visual **fingerprints**, post-chromatographic derivatisation. Widely used for herbal drug identification and standardisation (BP502T) and in pharmacopoeias.
+      choose-method:
+        title: Instrumentation
+        body: |
+          - **Pre-coated HPTLC plates** (silica gel 60 F254).
+          - **Automatic sample applicator** (bands by spray-on, precise volumes).
+          - **Development chamber** (twin-trough, automated developing chamber with humidity control).
+          - **Derivatisation** device (sprayer, dipping, heating plate).
+          - **Densitometer (TLC scanner)**: measures absorbance or fluorescence of bands at set wavelengths; gives peak areas.
+          - **Documentation system** (images at 254 nm, 366 nm, white light).
+      replicate:
+        title: Standard workflow
+        body: |
+          Pre-wash and activate the plate (if needed) → apply standards and samples as 6–8 mm bands → develop over a fixed distance (e.g. 70 mm) after chamber saturation → dry → derivatise if needed → scan → capture images. Keep relative humidity and saturation constant; record all parameters for reproducibility (BP609P-17 demonstration).
+      interpret:
+        title: Quantitation and fingerprints
+        body: |
+          Plot peak area against amount of standard per band (e.g. 100–600 ng/band); fit a linear or polynomial calibration. A herbal sample's marker band area gives its content. For fingerprints, compare band positions (Rf), colours after derivatisation and relative intensities against a reference extract; matching **all** characteristic bands supports identity.
+      judge-and-investigate:
+        title: Pitfalls
+        body: |
+          Variable band width or position → inconsistent application or chamber saturation. Diffuse bands → too large application volume or wet plate. Non-linear calibration at high loads is normal for densitometry: use the right range or a polynomial fit. Compare HPTLC with HPLC: HPTLC is faster for many samples and fingerprints; HPLC is generally more precise for single-component assays.
+    build:
+      title: HPTLC fingerprint and assay
+      brief: Run or interpret an HPTLC analysis of a herbal extract with marker standards, construct a calibration, quantify the marker and compare the sample fingerprint with a reference.
+    misconceptions:
+      - HPTLC is just ordinary TLC with a different name
+      - HPTLC cannot be used for quantitative analysis
+    evidence:
+      lab: [BP609P-17]
+      look_for: [describes instrumental steps, builds calibration, compares fingerprints]

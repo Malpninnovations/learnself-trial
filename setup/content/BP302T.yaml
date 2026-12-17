@@ -1,0 +1,406 @@
+# BP302T Environmental Sciences (PCI 2026, Sem III). DRAFT for faculty review.
+# Legal limits and rules change; always check the current notification from MoEFCC, CPCB or the State Pollution Control Board.
+code: BP302T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Environmental pollution
+  hours: 3
+  topics:
+  - title: Scope of environmental studies and types of pollution
+    type: [T8, null]
+    learn:
+      case:
+        title: One street, five pollutions
+        body: |
+          Walk along a busy road near an industrial area in Chennai and you meet all five types of pollution covered here:
+
+          - **Air**: vehicle exhaust, factory stacks, burning waste (particulate matter PM₂.₅ and PM₁₀, SO₂, NO₂, CO, ozone).
+          - **Water**: untreated sewage and industrial effluent in the canal (high BOD and COD, heavy metals, drug residues).
+          - **Soil**: dumped plastic, leaching from landfills, excess pesticides.
+          - **Noise**: horns, generators, construction.
+          - **Nuclear (radioactive)**: rare, but includes improper disposal of radioactive sources from hospitals and industry.
+
+          **Environmental studies** looks at how human activity affects air, water, land and living things, and how to prevent harm.
+      roleplay:
+        title: The residents' meeting
+        body: |
+          In groups, play a residents' welfare meeting near a pharmaceutical unit: a resident with a child who has asthma, a factory manager, a municipal officer and a pharmacist.
+
+          Each person states their concern and one thing they could do. The pharmacist's role: explain how polluted air worsens asthma and COPD, and what the factory can control (scrubbers, closed solvent handling, effluent treatment).
+      apply-tool:
+        title: Limits and indices
+        body: |
+          | Measure | Indian standard (example) |
+          |---|---|
+          | PM₂.₅, 24-hour average (NAAQS) | 60 µg/m³ |
+          | PM₁₀, 24-hour average | 100 µg/m³ |
+          | Noise, residential zone | 55 dB(A) day, 45 dB(A) night |
+          | Noise, silence zone (near hospitals) | 50 dB(A) day, 40 dB(A) night |
+
+          Check today's **Air Quality Index (AQI)** for your city on the CPCB website or app. Control measures: emission controls (scrubbers, bag filters, electrostatic precipitators), sewage and effluent treatment, waste segregation, noise barriers and zoning.
+      reflect:
+        title: Health and the pharmacist
+        body: |
+          Air pollution is one of the largest causes of illness in India (asthma, COPD, heart disease, stroke). Contaminated water spreads diarrhoea, typhoid and hepatitis A and E.
+
+          Write three sentences: which type of pollution affects people in your hometown most, which illnesses it links to, and one thing a community pharmacist could do about it (counselling on masks for high-AQI days, safe water, awareness).
+    build:
+      title: Hometown pollution profile
+      brief: Prepare a one-page profile of your hometown listing the main sources of each pollution type, one week of AQI readings, linked health problems, and two realistic control measures.
+    misconceptions:
+      - Pollution is only a problem in big cities
+      - Noise is a nuisance, not a health hazard
+    evidence:
+      look_for: [names sources and effects for each type, links pollution to health]
+
+  - title: Solid and hazardous waste in pharmaceuticals and the pharmacist's role in conservation
+    type: [T8, T9]
+    learn:
+      case:
+        title: Where does it all go?
+        body: |
+          A busy community pharmacy produces in one month: cardboard boxes, plastic wrappers, used gloves, broken glass bottles, expired tablets and syrups, and (if it gives injections) used syringes.
+
+          **Solid waste** includes municipal-type waste (packaging, paper). **Hazardous waste** includes expired or contaminated medicines, cytotoxic drugs, solvents, and chemical residues: it can poison soil and water, harm waste pickers, and enter the illegal resale market.
+      roleplay:
+        title: The customer with a bag of old medicines
+        body: |
+          A customer brings a bag of a late relative's medicines and asks what to do. Act out the conversation.
+
+          Good practice: thank the customer, do not resell or reuse returned medicines, do not advise flushing them or throwing them in household bins, and use the pharmacy's take-back arrangement or the local authorised collection system. Explain why: residues end up in water and soil, and expired drugs in bins can be misused.
+      apply-tool:
+        title: Reduce, reuse, recycle, recover
+        body: |
+          Apply the waste hierarchy in a pharmacy or plant:
+
+          1. **Reduce**: order stock to avoid expiry (first-expiry-first-out), smaller pack sizes.
+          2. **Reuse**: returnable crates and transport containers.
+          3. **Recycle**: segregate cardboard, paper and clean plastics.
+          4. **Recover**: energy recovery by authorised incineration where required.
+          5. **Dispose** safely only what remains.
+
+          Under the **Hazardous and Other Wastes Rules, 2016**, hazardous waste must go only to authorised handlers.
+      reflect:
+        title: Conservation is part of the job
+        body: |
+          Pharmacists use water, energy and plastics daily and influence patients' choices. Ideas: switch off unused equipment, fix leaking taps in the dispensary, use digital records, counsel patients not to stockpile medicines.
+
+          Write two changes you could make in the college laboratory this semester and how you would measure their effect.
+    build:
+      title: Pharmacy waste audit
+      brief: Carry out a one-week waste audit of the college pharmacy or laboratory, classify each waste stream, apply the waste hierarchy, and propose three changes with expected savings.
+    misconceptions:
+      - Expired tablets can safely be flushed down the toilet
+      - Returned medicines can be resold if the seal is intact
+    evidence:
+      look_for: [classifies waste streams, applies hierarchy, counsels on medicine take-back]
+
+- n: 2
+  title: Pharmaceutical waste and effluent management
+  hours: 3
+  topics:
+  - title: Types of pharmaceutical waste and the Biomedical Waste Management Rules, 2016
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Colour coding and why it matters
+        body: |
+          The **Bio-Medical Waste Management Rules, 2016** (with later amendments) require waste to be **segregated at source** into colour-coded containers:
+
+          | Colour | What goes in | Typical treatment |
+          |---|---|---|
+          | **Yellow** | Human anatomical waste, soiled dressings, **expired or discarded medicines**, chemical waste, microbiology lab cultures | Incineration or deep burial (where allowed) |
+          | **Red** | Contaminated recyclable plastics: tubing, IV sets, catheters, syringes without needles, gloves | Autoclave or microwave, shredding, recycling |
+          | **White (translucent, puncture-proof)** | Sharps: needles, blades, scalpels | Autoclave, shredding, encapsulation |
+          | **Blue** | Glassware, broken vials, metallic implants | Disinfection, recycling |
+
+          Reason: correct segregation protects waste handlers from infection and injury, and allows safe recycling. Untreated biomedical waste must not be stored for more than **48 hours**.
+      scenario-judgement:
+        title: Which bin?
+        body: |
+          Decide the correct container for each:
+
+          1. A used insulin pen needle.
+          2. A broken glass ampoule of an injection.
+          3. An expired strip of antibiotics.
+          4. A used IV set (without needle).
+          5. Gloves used while preparing a cytotoxic infusion.
+          6. Agar plates from the microbiology practical.
+
+          Answers: 1 white, 2 blue, 3 yellow, 4 red, 5 yellow (cytotoxic waste: incineration at high temperature or return to supplier), 6 yellow (after pre-treatment such as autoclaving on site).
+      mock-audit:
+        title: Audit the practical lab
+        body: |
+          Using a checklist based on the BMW Rules and **CPCB guidelines**, audit your microbiology or pharmacology laboratory:
+
+          - Are colour-coded bins labelled and lined with the right bags?
+          - Are sharps containers puncture-proof and closed when three-quarters full?
+          - Is there a waste register with daily quantities?
+          - Are cultures autoclaved before leaving the lab?
+          - Is the waste collected by an authorised Common Biomedical Waste Treatment Facility (CBWTF)?
+
+          Record each item as compliant or not, with a corrective action.
+    build:
+      title: Lab waste compliance checklist
+      brief: Create a one-page biomedical waste checklist for your college laboratories based on the BMW Rules 2016, use it in one lab, and report findings with corrective actions.
+    misconceptions:
+      - All hospital waste goes into one black bin
+      - Sharps can go in red bags with plastics
+    evidence:
+      look_for: [assigns colour codes correctly, identifies cytotoxic handling, records audit findings]
+
+  - title: Effluent treatment plants and water purification in pharmaceutical settings
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Two kinds of water problem
+        body: |
+          A pharmaceutical plant has two water jobs: making water **pure enough to use** in medicines, and making waste water **clean enough to release**.
+
+          Untreated pharmaceutical effluent can carry solvents, acids, active drug residues and high organic load (high **BOD** and **COD**), killing aquatic life and spreading antimicrobial resistance.
+      design-with-reasons:
+        title: Stages of an effluent treatment plant (ETP)
+        body: |
+          1. **Preliminary**: screens remove solids; equalisation tank evens out flow and strength; **neutralisation** adjusts pH.
+          2. **Primary**: coagulation and flocculation (alum, polymers), then **sedimentation** removes suspended solids.
+          3. **Secondary (biological)**: microbes digest dissolved organic matter: **activated sludge** process, moving bed bioreactor (MBBR), trickling filters.
+          4. **Tertiary**: sand and **activated carbon** filtration, membrane filtration, **reverse osmosis**, disinfection.
+          5. **Sludge handling**: thickening, dewatering, safe disposal.
+
+          Many pharmaceutical clusters now aim for **zero liquid discharge (ZLD)**: water is recovered and reused, salts are evaporated to solids.
+      make:
+        title: Water purification methods for medicines
+        body: |
+          | Method | Removes | Use |
+          |---|---|---|
+          | **Filtration** (sand, cartridge, 0.2 µm membranes) | Particles, microbes (sterilising grade) | Pre-treatment, final filtration |
+          | **Reverse osmosis (RO)** | Most dissolved salts, organics, microbes | Purified water systems |
+          | **Ion exchange / EDI** | Ions | Purified water polishing |
+          | **UV light** (254 nm) | Kills microbes (no removal of chemicals) | Loop sanitisation |
+          | **Distillation** | Salts, microbes, **endotoxins** | Water for Injections |
+
+          Pharmacopoeial grades: potable water → **Purified Water** (oral and topical products) → **Water for Injections** (parenteral products).
+      test:
+        title: Testing what comes out
+        body: |
+          - **Effluent**: pH, BOD, COD, total suspended solids, oil and grease, specific contaminants; results compared with the plant's consent conditions from the State Pollution Control Board.
+          - **Purified water and WFI**: conductivity, total organic carbon (TOC), microbial count, and for WFI, **bacterial endotoxins**.
+
+          COD is always higher than BOD, because it measures all oxidisable matter, not just what microbes can break down. A rising COD:BOD ratio suggests hard-to-degrade chemicals.
+      fix:
+        title: When results fail
+        body: |
+          - High COD after treatment: check equalisation (shock loads), sludge health in the biological tank, or toxic batches killing the microbes.
+          - Microbial counts rising in purified water: check UV lamp hours, dead legs in pipework, loop temperature and sanitisation schedule.
+          - pH out of range: check dosing pumps and probes.
+
+          Record the investigation and corrective action, as in any quality deviation.
+    build:
+      title: ETP and water system flow diagram
+      brief: Draw a flow diagram of a pharmaceutical ETP and a purified water system side by side, label what each stage removes, and list the tests at the outlet of each.
+    misconceptions:
+      - UV treatment removes dissolved chemicals from water
+      - Drinking water is good enough for making all medicines
+    evidence:
+      look_for: [orders ETP stages, matches water grade to use, interprets BOD and COD]
+
+- n: 3
+  title: Environmental impact of the pharmaceutical industry
+  hours: 3
+  topics:
+  - title: Pollution from pharmaceutical manufacturing and drug residues in ecosystems
+    type: [T8, T1]
+    learn:
+      case:
+        title: Three real warnings
+        body: |
+          - **Antibiotic effluents**: studies of a bulk-drug manufacturing cluster near Hyderabad found ciprofloxacin and other fluoroquinolones in treated effluent at concentrations higher than those in patients' blood. Such pollution drives **antimicrobial resistance** in environmental bacteria.
+          - **Vultures and diclofenac**: India's vulture populations collapsed by over 95% in the 1990s–2000s after vultures ate carcasses of cattle treated with diclofenac, which caused kidney failure in the birds. Veterinary diclofenac was banned in 2006.
+          - **Hormones in rivers**: ethinylestradiol from contraceptives, excreted in urine, feminises male fish at very low concentrations.
+      roleplay:
+        title: Inspection at a bulk-drug unit
+        body: |
+          Role-play a State Pollution Control Board inspection: the inspector, the plant's environment, health and safety (EHS) head, and a production chemist.
+
+          Sources to discuss: solvent emissions from reactors and dryers, mother liquors (spent reaction liquids), wash water from equipment cleaning, spent carbon and filter aids, off-specification batches, dust from milling and packaging. Which are **solid, liquid or gaseous** wastes, and how is each controlled?
+      apply-tool:
+        title: How residues reach the environment
+        body: |
+          Routes for active pharmaceutical ingredients (APIs):
+
+          1. **Manufacturing** effluent and emissions.
+          2. **Excretion** by patients and animals (most drugs are partly excreted unchanged).
+          3. **Disposal** of unused medicines in bins or drains.
+          4. **Hospital** effluent.
+          5. **Veterinary and aquaculture** use.
+
+          Environmental risk depends on **persistence** (does it break down?), **bioaccumulation** (does it build up in organisms?) and **toxicity**. Regulators in some regions require an **environmental risk assessment** before a new medicine is approved.
+      reflect:
+        title: One Health
+        body: |
+          Human health, animal health and environmental health are connected (**One Health**). Antibiotic residues in rivers can create resistant bacteria that later infect people.
+
+          Write a short paragraph on how a pharmacist working in industry, a hospital, or a community pharmacy could each reduce drug residues in the environment.
+    build:
+      title: Residue route map
+      brief: Draw a map of how one antibiotic and one hormone reach rivers from factory, hospital, home and farm, marking the points where pharmacists can reduce the load.
+    misconceptions:
+      - Treated effluent never contains active drugs
+      - Drug residues in water are too low to matter
+    evidence:
+      look_for: [names residue routes, explains AMR link, describes control points]
+
+- n: 4
+  title: Sustainability in the pharmaceutical sector
+  hours: 3
+  topics:
+  - title: Sustainable development, green pharmacy and resource optimisation
+    type: [T4, T11]
+    learn:
+      patient-need:
+        title: Medicines without costing the earth
+        body: |
+          **Sustainable development** meets today's needs without harming future generations' ability to meet theirs. For pharmacy this means making and using medicines with less waste, less energy, less water and safer chemicals, while keeping quality.
+
+          Pharmaceutical manufacturing is waste-heavy: the **E-factor** (kg of waste per kg of product) is often **25 to over 100** for APIs, mostly solvents.
+      design-with-reasons:
+        title: Green chemistry principles in practice
+        body: |
+          Selected principles of **green chemistry** (Anastas and Warner):
+
+          - **Prevent waste** rather than treat it.
+          - **Atom economy**: design reactions so most atoms end up in the product.
+          - **Safer solvents**: prefer water, ethanol, ethyl acetate over chlorinated solvents and benzene.
+          - **Catalysis** over excess reagents.
+          - **Energy efficiency**: room-temperature reactions where possible.
+          - **Renewable feedstocks**.
+          - **Design for degradation**: products that break down after use.
+
+          Example: the BHC ibuprofen route (BP204T) cut steps from six to three with high atom economy.
+      make:
+        title: Calculate atom economy
+        body: |
+          **Atom economy** = (molecular weight of desired product ÷ total molecular weight of all reactants) × 100.
+
+          Example: aspirin from salicylic acid (138) + acetic anhydride (102) → aspirin (180) + acetic acid (60).
+          Atom economy = 180 ÷ 240 × 100 = **75%**.
+
+          Calculate it for one synthesis you performed in BP209P or BP310P.
+      test:
+        title: Energy and resources in a plant
+        body: |
+          Biggest energy users in a pharmaceutical plant: **HVAC** for clean rooms, steam for heating and sterilisation, chilled water, compressed air. Measures:
+
+          - Variable-speed drives on fans and pumps.
+          - Heat recovery from exhaust air and condensate.
+          - Fixing compressed-air leaks.
+          - Solar power on rooftops.
+          - Solvent recovery by distillation and reuse.
+          - **Continuous manufacturing** instead of batch, reducing equipment size and waste.
+      fix:
+        title: Green pharmacy in daily practice
+        body: |
+          - **Prescribing and dispensing**: avoid unnecessary prescriptions, dispense only what is needed, prefer lower-impact options where clinically equal (for example, dry powder inhalers have a far smaller carbon footprint than propellant-driven metered-dose inhalers).
+          - **Packaging**: right-sized packs, recyclable materials.
+          - **Patients**: take-back of unused medicines.
+
+          Choose one practice in your college lab that wastes resources and propose a fix with a measurable target.
+    build:
+      title: Green lab proposal
+      brief: Calculate atom economy for one lab synthesis, identify the most wasteful step, and write a one-page proposal to make one college practical greener with measurable targets.
+    misconceptions:
+      - Green chemistry means lower quality medicines
+      - Waste can only be reduced by better treatment at the end
+    evidence:
+      look_for: [calculates atom economy, applies green principles, proposes measurable change]
+
+- n: 5
+  title: Government policies, compliance and practical exposure
+  hours: 3
+  topics:
+  - title: Environmental laws, NGT, CPCB and SPCB, and ISO 14000
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: The legal framework
+        body: |
+          | Law or body | Purpose |
+          |---|---|
+          | **Water (Prevention and Control of Pollution) Act, 1974** | Controls discharge into water; created CPCB and SPCBs |
+          | **Air (Prevention and Control of Pollution) Act, 1981** | Controls air emissions |
+          | **Environment (Protection) Act, 1986** | Umbrella law; lets the central government set standards and issue rules (Hazardous Waste Rules, BMW Rules) |
+          | **National Green Tribunal (NGT) Act, 2010** | Special court for fast hearing of environmental cases |
+          | **CPCB** | Central standards, guidelines, monitoring |
+          | **SPCB / PCC** | State-level consents, inspections, enforcement |
+
+          A pharmaceutical plant needs **Consent to Establish** before construction and **Consent to Operate** (renewed periodically) from the SPCB, with conditions on effluent and emissions.
+      scenario-judgement:
+        title: What happens next?
+        body: |
+          1. Villagers notice coloured, foul-smelling water in a stream near a drug plant. Who can they approach? (SPCB, district administration, and petition the **NGT**.)
+          2. A plant's Consent to Operate expired last month but production continues. Is this allowed? (No: it must stop or renew; penalties apply.)
+          3. A hospital pays a non-authorised private vendor to take biomedical waste. Who is liable? (The hospital as the **occupier** remains responsible.)
+
+          Discuss each and write the legal basis.
+      mock-audit:
+        title: ISO 14001 in a plant
+        body: |
+          **ISO 14001** (part of the **ISO 14000** family) sets requirements for an **environmental management system** using **Plan-Do-Check-Act**:
+
+          - **Plan**: environmental policy, aspects and impacts, legal requirements, objectives.
+          - **Do**: training, operational controls, emergency preparedness.
+          - **Check**: monitoring, internal audits, compliance evaluation.
+          - **Act**: management review, continual improvement.
+
+          In groups, run a mock audit of a fictional plant's documents: find two non-conformities (for example, no record of solvent spill training; effluent results not reviewed) and write corrective actions.
+    build:
+      title: Compliance map for a pharma plant
+      brief: Create a one-page compliance map for a fictional pharmaceutical plant listing each environmental law or rule that applies, the permit or record required, the authority, and the renewal or reporting frequency.
+    misconceptions:
+      - Environmental laws apply only to large factories
+      - ISO 14001 certification is a legal requirement
+    evidence:
+      look_for: [matches law to purpose, identifies liability, applies PDCA]
+
+  - title: Government environmental initiatives - Swachh Bharat, Namami Gange and Jal Jeevan Mission
+    type: [T8, null]
+    learn:
+      case:
+        title: Three national missions
+        body: |
+          | Mission | Started | Aim |
+          |---|---|---|
+          | **Swachh Bharat Abhiyan** | 2014 | End open defecation, improve sanitation and solid waste management |
+          | **Namami Gange** | 2014 | Clean and rejuvenate the Ganga: sewage treatment, industrial effluent control, river-front and biodiversity work |
+          | **Jal Jeevan Mission** ("Har Ghar Jal") | 2019 | Safe tap water to every rural household |
+
+          Each links directly to health: sanitation and safe water reduce diarrhoea, typhoid, cholera and hepatitis A and E, which drive much medicine use.
+      roleplay:
+        title: A health camp
+        body: |
+          Plan a pharmacy-student awareness stall at a village health camp. Roles: student pharmacist, village panchayat member, ASHA worker, and a mother of a toddler with frequent diarrhoea.
+
+          Topics: hand-washing with soap, safe storage of drinking water, using toilets, ORS and zinc for diarrhoea, and safe disposal of medicines and sanitary waste.
+      apply-tool:
+        title: Measure the change
+        body: |
+          Pick one indicator per mission and find recent data:
+
+          - Swachh Bharat: households with toilets, ODF Plus villages.
+          - Namami Gange: sewage treatment capacity created, river water quality (dissolved oxygen, BOD, faecal coliforms).
+          - Jal Jeevan Mission: share of rural households with tap connections in Tamil Nadu.
+
+          Use official dashboards and note the date of each figure, since they change often.
+      reflect:
+        title: Pharmacists and public health
+        body: |
+          Sanitation and clean water prevent more illness than many medicines treat. Write a short reflection: how can a pharmacist in a small town support these missions through counselling, health camps, and responsible disposal of medicines and packaging?
+    build:
+      title: Village health stall plan
+      brief: Design an awareness stall for a village health camp linking one national mission to three common illnesses, with key messages in Tamil and English and a simple feedback form.
+    misconceptions:
+      - Clean water and sanitation are not a pharmacist's concern
+      - National missions have already solved these problems everywhere
+    evidence:
+      look_for: [links missions to disease prevention, uses dated data, plans practical messages]

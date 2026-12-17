@@ -1,0 +1,526 @@
+# BP803T Industrial Pharmacy and Facility Design (PCI 2026, Sem VIII). DRAFT for faculty review.
+# Guideline limits (cleanroom grades, water specifications, SUPAC levels) follow current versions at writing; check Revised Schedule M, EU GMP Annex 1, WHO and ISO 14644.
+code: BP803T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Regulatory guidelines and industrial aspects of product development
+  hours: 12
+  topics:
+  - title: ICH Q8, Quality by Design and optimisation in formulation development
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Building quality in from the start
+        body: |
+          Patients need every tablet to work the same way for its whole shelf life. Traditional development fixed a process and tested the product; **Quality by Design (QbD)** (ICH **Q8(R2)**, with **Q9** risk management and **Q10** quality system) designs quality into the product by understanding how materials and process affect it.
+      design-with-reasons:
+        title: QbD terminology
+        body: |
+          - **QTPP** (Quality Target Product Profile): what the product must achieve (dose, route, release, stability).
+          - **CQA** (Critical Quality Attribute): property that must be controlled (assay, content uniformity, dissolution, impurities).
+          - **CMA** (Critical Material Attribute) and **CPP** (Critical Process Parameter): inputs that affect CQAs (API particle size, granulation water, compression force).
+          - **Design space**: proven multidimensional combination of inputs giving acceptable quality; moving within it is not a change requiring approval.
+          - **Control strategy**: planned controls (specifications, in-process checks, PAT).
+          - **Lifecycle management** and continual improvement.
+      make:
+        title: The QbD process
+        body: |
+          1. Define the QTPP.
+          2. Identify CQAs.
+          3. **Risk assessment** (Ishikawa, FMEA) to link CMAs and CPPs to CQAs.
+          4. **Design of experiments** (screening then optimisation: factorial, Box–Behnken, CCD; BP701T) to quantify effects.
+          5. Establish the design space.
+          6. Define the control strategy (including **PAT**: NIR for blend uniformity, in-line particle size).
+          7. Verify at scale and monitor through the lifecycle.
+      test:
+        title: Evidence of a good design
+        body: |
+          A strong QbD submission shows: risk assessment updated after experiments, statistically significant models with confirmation runs, a design space with clear boundaries, and a control strategy linked to each CQA. Batch data should fall within predicted ranges.
+      fix:
+        title: Common pitfalls
+        body: |
+          - Too many factors studied with too few runs → unreliable models.
+          - Design space based only on lab scale → may not transfer to production (scale-dependent parameters).
+          - Ignoring raw material variability (different API suppliers).
+          - Treating QbD as paperwork: the value comes from understanding, not documents.
+    build:
+      title: QbD development outline
+      brief: Prepare a QbD outline for a tablet with QTPP, CQAs, risk assessment, a designed experiment, proposed design space and control strategy.
+    misconceptions:
+      - Quality by Design means no final product testing
+      - A design space found at lab scale always applies at production scale
+    evidence:
+      look_for: [defines QbD terms, sequences QbD steps, links controls to CQAs]
+
+  - title: ICH stability testing guidelines
+    type: [T9, T5]
+    learn:
+      rule-and-reason:
+        title: Proving shelf life
+        body: |
+          Stability studies show how quality changes over time under temperature, humidity and light, to set **shelf life** and **storage conditions**.
+
+          ICH guidelines:
+          - **Q1A(R2)**: core stability testing of new drug substances and products.
+          - **Q1B**: photostability.
+          - **Q1C**: new dosage forms.
+          - **Q1D**: bracketing and matrixing (reduced designs).
+          - **Q1E**: evaluation of stability data (regression, extrapolation, BP604T).
+          - **Q5C**: biotechnological products.
+          (ICH is consolidating these into a revised Q1 guideline; check current status.)
+
+          **Climatic zones**: I (temperate), II (subtropical), III (hot dry), **IVa** (hot humid: 30 °C/65% RH), **IVb** (hot, very humid: **30 °C/75% RH**, applies to India).
+      scenario-judgement:
+        title: Designing a stability protocol
+        body: |
+          For a new tablet for India and other Zone IVb countries:
+          - **Long-term**: 30 °C ± 2 °C / 75% ± 5% RH; testing at 0, 3, 6, 9, 12, 18, 24, 36 months.
+          - **Accelerated**: 40 °C ± 2 °C / 75% ± 5% RH; 0, 3, 6 months.
+          - **Intermediate** (30 °C/65% RH) if significant change at accelerated when long-term is 25 °C.
+          - At least **3 primary batches** (pilot scale minimum) in the proposed container closure.
+          - Tests: appearance, assay, degradation products, dissolution, water content, microbial limits where relevant.
+          - **Significant change** at accelerated (e.g. 5% assay loss, impurity above limit, dissolution failure) changes what can be claimed.
+      mock-audit:
+        title: Stability report review
+        body: |
+          Audit a dummy stability report: protocol approved, chambers qualified and mapped, conditions recorded (excursions investigated), batches representative, all time points tested, out-of-specification and out-of-trend results investigated, statistical evaluation per Q1E, proposed shelf life justified, photostability done, commitment to continue long-term studies. Record gaps.
+    build:
+      title: Stability protocol
+      brief: Write a stability protocol for a new tablet intended for Zone IVb markets, with conditions, time points, tests, batches and evaluation approach.
+    misconceptions:
+      - Accelerated stability data alone can set the final shelf life
+      - The same stability conditions apply to all countries
+    evidence:
+      look_for: [selects zone-appropriate conditions, lists time points and tests, audits report quality]
+
+  - title: Pilot plant and scale-up of solids, liquid orals and semisolids, with documentation
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: From kilograms to tonnes
+        body: |
+          A formula that works in a 1 kg lab batch may fail in a 300 kg production batch: different mixing, heat transfer, drying rates and compression speeds. The **pilot plant** is an intermediate scale (often about 10% of production) where the process is tested, adjusted and documented before full production.
+      design-with-reasons:
+        title: General considerations
+        body: |
+          - **Personnel**: formulators, engineers and production staff who understand both science and equipment.
+          - **Space**: production-like layout, storage, QC support, offices; flexible design for many products.
+          - **Raw materials**: same grades and suppliers as production; verify variability.
+          - **Equipment**: geometrically similar to production equipment where possible.
+          - **Documentation**: master formula, batch records, process flow, critical parameters, deviations, scale-up report, technology transfer documents.
+      make:
+        title: Scale-up by dosage form
+        body: |
+          - **Tablets/capsules**: blending (time, fill level, blender type), granulation (impeller speed, binder addition rate, end point by power consumption), drying (fluid bed inlet temperature, airflow, LOD), milling, lubrication (over-blending reduces dissolution), compression (speed, dwell time), coating (spray rate, pan speed, temperature).
+          - **Liquid orals**: mixing and dissolution time, order of addition, heating/cooling rates, filtration, preservative distribution, foaming, filling accuracy.
+          - **Semisolids**: heating/cooling rates, homogeniser speed, shear, vacuum de-aeration, transfer and filling at controlled temperature.
+      test:
+        title: Proving the scaled process
+        body: |
+          Compare pilot batches with lab and target: blend uniformity, granule size and flow, tablet weight variation, hardness, friability, disintegration, **dissolution profiles (f2)**, content uniformity, viscosity, droplet size, stability. Use scale-independent parameters (e.g. Froude number for mixers, tip speed for impellers) to plan scale-up.
+      fix:
+        title: Common scale-up problems
+        body: |
+          - Segregation in large blenders → granulation or better particle size matching.
+          - Over-wet granules in larger granulators → adjust binder addition rate and end point.
+          - Capping/lamination at high press speed → pre-compression, slower speed, formulation change.
+          - Emulsion instability at larger volume → homogeniser scale-up by shear rate.
+          - Record every change in the scale-up report for regulators.
+    build:
+      title: Scale-up plan
+      brief: Prepare a scale-up plan from 1 kg to 100 kg for a wet-granulated tablet, listing critical parameters, scaling rules, tests and documentation.
+    misconceptions:
+      - A lab formula can be multiplied directly to production scale
+      - Pilot plants are only for making clinical samples
+    evidence:
+      look_for: [identifies scale-dependent parameters, plans comparative testing, documents changes]
+
+  - title: SUPAC guidelines and platform technology
+    type: [T9, T4]
+    learn:
+      rule-and-reason:
+        title: Changing an approved product
+        body: |
+          After approval, companies change components, sites, batch sizes, equipment and processes. FDA's **SUPAC** (Scale-Up and Post-Approval Changes) guidances define **levels of change** and the data and filing needed:
+          - **SUPAC-IR** (immediate-release solid oral), **SUPAC-MR** (modified-release), **SUPAC-SS** (semisolids).
+          - **Level 1**: unlikely to affect quality (minor excipient change within small %); annual report.
+          - **Level 2**: could affect quality; dissolution profile comparisons, stability; CBE supplement.
+          - **Level 3**: likely to affect quality; may need bioequivalence study; prior approval supplement.
+
+          Categories: components and composition, site, batch size (scale-up/down), manufacturing equipment, manufacturing process.
+      scenario-judgement:
+        title: Classify the change
+        body: |
+          1. Increasing batch size tenfold with the same equipment design → batch size change (often Level 1–2 depending on factor).
+          2. Changing from a V-blender to a high-shear mixer (different principle) → equipment change, likely Level 2+.
+          3. Moving production to a new site with different equipment → site change, possibly Level 3.
+          4. Changing the amount of disintegrant by 1% of total weight in an IR tablet → component change level depends on percentage thresholds.
+
+          Check the actual guidance tables; India, EU and others have their own variation rules.
+      mock-audit:
+        title: Platform technology review
+        body: |
+          A **platform technology** is a well-characterised formulation or process approach reused across many products (e.g. a matrix sustained-release system, a lipid nanoparticle platform, a single-pot granulation process). Benefits: faster development, prior knowledge, simpler scale-up and regulatory review. Audit a dummy company proposal to use one platform for five drugs: are drug properties compatible, is prior data relevant, what must be re-validated?
+    build:
+      title: Change classification table
+      brief: Classify eight post-approval changes using SUPAC-IR/MR/SS levels with required tests and filings, and evaluate a platform technology proposal.
+    misconceptions:
+      - Any manufacturing change can be made without regulatory notification
+      - Platform technology removes the need for product-specific testing
+    evidence:
+      look_for: [assigns SUPAC levels, lists required data, evaluates platform suitability]
+
+- n: 2
+  title: Technology development and transfer
+  hours: 9
+  topics:
+  - title: WHO guidelines on technology transfer - protocol, risk management, process, packaging, cleaning and analytical method transfer
+    type: [T9, T7]
+    learn:
+      rule-and-reason:
+        title: Moving knowledge reliably
+        body: |
+          **Technology transfer (TT)**: a logical procedure that controls the transfer of a process and its documentation and professional expertise from development to manufacture, or between sites (WHO guidelines on transfer of technology in pharmaceutical manufacturing).
+
+          Key elements:
+          - **Sending unit (SU)** and **receiving unit (RU)** with defined responsibilities.
+          - **TT protocol**: scope, objectives, responsibilities, materials, methods, acceptance criteria, timelines.
+          - **Quality risk management** (ICH Q9) throughout.
+          - **Granularity**: API, excipients, finished product process, **packaging**, **cleaning** procedures.
+          - **Documentation**: development report, master batch records, specifications, validation reports, TT report.
+          - **Premises and equipment** comparison (gap analysis), **qualification and validation**.
+          - **Analytical method transfer**: comparative testing, co-validation or revalidation.
+      scenario-judgement:
+        title: Is the transfer complete?
+        body: |
+          1. The RU produced three batches that met specifications, but dissolution is consistently lower than at the SU. (Investigate equipment differences; not complete until understood.)
+          2. The analytical method was transferred without comparative testing. (Incomplete: method transfer must show equivalent results, e.g. assay difference within ±2%.)
+          3. Cleaning procedures were not transferred because "the RU has its own". (Risk: cleaning validation for the new product and equipment is required.)
+      mock-audit:
+        title: Technology transfer audit
+        body: |
+          Audit a dummy TT file: protocol signed by SU and RU, risk assessment, gap analysis of equipment, raw material sourcing confirmed, training records, demonstration batches, process validation, cleaning validation, analytical method transfer report with acceptance criteria, stability commitment, change control, final TT report with conclusion. Classify gaps and corrective actions.
+    build:
+      title: Technology transfer protocol
+      brief: Draft a technology transfer protocol from R and D to production for a tablet, including responsibilities, risk assessment, equipment gap analysis, analytical method transfer and acceptance criteria.
+    misconceptions:
+      - Technology transfer is complete when one batch passes
+      - Analytical methods work the same in every laboratory without testing
+    evidence:
+      look_for: [defines SU and RU roles, includes all transfer elements, sets acceptance criteria]
+
+  - title: Technology transfer agencies in India and TT documentation - confidentiality, licensing, MoUs and legal issues
+    type: [T9, T11]
+    learn:
+      rule-and-reason:
+        title: Indian support for technology commercialisation
+        body: |
+          Agencies that help move technologies from labs to industry (verify current roles, as some have been restructured):
+          - **APCTD** (Asian and Pacific Centre for Transfer of Technology, UN-ESCAP, New Delhi): regional technology transfer support.
+          - **NRDC** (National Research Development Corporation): licenses technologies from public R&D institutions to industry.
+          - **TIFAC** (Technology Information, Forecasting and Assessment Council, DST): technology forecasting and support.
+          - **BCIL** (Biotech Consortium India Limited, DBT): biotech TT, IP and licensing support.
+          - **TBSE / SIDBI**: technology bureau and financing support for small enterprises (SIDBI provides funding to MSMEs).
+          University TTOs and incubators also play key roles (BP503T).
+      scenario-judgement:
+        title: Which document when?
+        body: |
+          - Before sharing a formulation with a potential partner → **Confidentiality / Non-Disclosure Agreement (CDA/NDA)**.
+          - To set out shared intentions for collaboration (non-binding mostly) → **Memorandum of Understanding (MoU)**.
+          - To allow a company to use patented technology for payment → **Licence agreement** (scope, exclusivity, royalties; BP603T).
+          - To transfer ownership → **Assignment**.
+
+          Legal issues: IP ownership of improvements, territory, warranties, confidentiality duration, dispute resolution (jurisdiction, arbitration), regulatory responsibilities, termination and return of know-how.
+      mock-audit:
+        title: Agreement checklist
+        body: |
+          Review a dummy licence agreement between a university and an Indian pharma company for a nanoformulation: parties, definitions, licensed IP and know-how, field and territory, exclusivity, payments (upfront, milestones, royalties), diligence obligations, improvements, publications, confidentiality, liability, regulatory duties, term and termination, governing law. List missing or unclear clauses.
+    build:
+      title: TT documentation pack
+      brief: Prepare a confidentiality agreement outline, an MoU outline and a licence term sheet for a university-to-industry technology transfer, and identify the Indian agency that could support it.
+    misconceptions:
+      - An MoU legally obliges both parties like a contract in every case
+      - Sharing a formulation informally without an agreement is safe
+    evidence:
+      look_for: [names Indian TT agencies, matches document to purpose, identifies legal clauses]
+
+- n: 3
+  title: Facility considerations - non-sterile
+  hours: 9
+  topics:
+  - title: Facility design and layout for non-sterile dosage forms per Schedule M
+    type: [T4, T9]
+    learn:
+      patient-need:
+        title: The building protects the product
+        body: |
+          A well-designed plant prevents **mix-ups**, **cross-contamination** and **contamination**, and supports efficient work. Revised **Schedule M** (Drugs Rules) and WHO-GMP set requirements for premises, HVAC, utilities and layout for tablets, capsules, liquids, semisolids and other forms.
+      design-with-reasons:
+        title: Layout principles
+        body: |
+          - **Unidirectional flow** of materials: receipt → quarantine → sampling → approved storage → dispensing → manufacturing → packing → finished goods quarantine → dispatch.
+          - **Separate personnel flow** with change rooms (gowning).
+          - **Pressure differentials** and **airlocks**: dust-generating rooms (granulation, compression) at negative pressure relative to corridors (or with airlocks) to contain powder.
+          - Separate dedicated areas for **penicillins, cephalosporins, cytotoxics, hormones** as required.
+          - Smooth, cleanable surfaces; minimal ledges; services in technical areas; adequate lighting.
+          - Defined **grade D** or controlled non-classified areas for oral solids (as per local rules).
+      make:
+        title: Process flow for a tablet block
+        body: |
+          Draw: raw material store → dispensing booth (downflow, LAF) → granulation (RMG, FBD) → milling and blending → compression → coating → inspection → primary packing (blister) → secondary packing → finished goods store. Add in-process QC points, washing area for equipment, clean equipment hold area, and waste exit. For liquids: manufacturing tank area, filling and sealing, labelling. For semisolids: manufacturing vessel area, tube filling.
+      test:
+        title: Checking the design
+        body: |
+          Check with: material and personnel flow diagrams, pressure cascade drawings, HVAC zoning, room data sheets (temperature, humidity, air changes), risk assessment for cross-contamination, and **qualification** (DQ, IQ, OQ, PQ) of facility and HVAC. Inspectors compare the actual site with the **site master file**.
+      fix:
+        title: Common design faults
+        body: |
+          - Crossing flows of clean and dirty equipment → reroute or schedule.
+          - Shared AHU between penicillin and general areas → dedicated systems.
+          - Dust migration from compression to packing → correct pressure cascade, airlocks.
+          - Insufficient storage space → materials in corridors (GMP risk).
+          - No space for future expansion → modular planning.
+    build:
+      title: Non-sterile plant layout
+      brief: Design a layout for an oral solid dosage block with material and personnel flows, pressure cascade, dedicated areas and QC points, and list Schedule M points it satisfies.
+    misconceptions:
+      - Non-sterile plants do not need air pressure control
+      - One layout suits every dosage form
+    evidence:
+      look_for: [applies unidirectional flow, uses pressure cascade, meets Schedule M]
+
+  - title: Utilities - water purification and validation, clean steam, compressed air, vacuum, CIP and effluent testing
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Utilities touch the product
+        body: |
+          **Water**, **steam**, **compressed air** and cleaning systems contact products or equipment. A contaminated utility can contaminate every batch. Utilities must be designed, qualified, monitored and maintained like equipment.
+      design-with-reasons:
+        title: Design of utilities
+        body: |
+          - **Water**: potable → purified water (RO-EDI) → WFI (distillation or validated membrane methods); storage in 316L stainless steel, **continuous circulation**, sanitisation (hot at about 80 °C or ozone/UV), no dead legs, sloped lines, sanitary fittings (BP504T).
+          - **Steam**: **plant steam** (heating) vs **clean steam** (generated from purified water, used for sterilisation and humidification where it contacts product; condensate meets WFI quality).
+          - **Compressed air/gases**: oil-free compressors, dryers, filters (0.2 μm at point of use for product contact), tested for oil, water, particles and microbes (ISO 8573).
+          - **Vacuum** systems: for transfers and dust collection with filters and backflow protection.
+          - **CIP (cleaning in place)**: automated cleaning of tanks and lines with set sequences (pre-rinse, detergent, rinse, final rinse) with validated time, temperature, concentration and flow.
+      make:
+        title: Validating a water system
+        body: |
+          Three-phase approach:
+          - **Phase 1** (2–4 weeks): intensive daily sampling of all points; develop SOPs.
+          - **Phase 2** (2–4 weeks): continue intensive sampling with SOPs in use; show consistency.
+          - **Phase 3** (1 year): routine monitoring to cover seasonal variation.
+
+          Tests: conductivity, TOC, microbial counts, endotoxins (WFI), nitrates, heavy metals as required.
+      test:
+        title: Monitoring and effluent testing
+        body: |
+          Set **alert and action limits** for microbial counts and trend data. Compressed air tested periodically. CIP verified by rinse samples (conductivity, TOC, residue).
+
+          **Effluent testing facility**: pharma plants treat effluent in **ETPs** and must monitor parameters (pH, BOD, COD, TSS, oil and grease, specific APIs/solvents) as per the State Pollution Control Board consent; antibiotic residues in effluent drive antimicrobial resistance (BP302T).
+      fix:
+        title: Troubleshooting
+        body: |
+          - Rising microbial counts at one outlet → dead leg, poor sanitisation, biofilm; investigate and sanitise.
+          - TOC spikes → carbon filter or RO failure.
+          - Clean steam condensate fails endotoxin → generator feed water problem.
+          - Oil in compressed air → compressor or filter failure.
+          - Effluent COD above limit → ETP overload; review solvent recovery and waste segregation.
+    build:
+      title: Utility validation plan
+      brief: Prepare a three-phase validation plan for a purified water system with sampling points and limits, and a monitoring plan for clean steam, compressed air and effluent.
+    misconceptions:
+      - Plant steam can be used for sterilising product-contact surfaces
+      - A water system validated once needs no further monitoring
+    evidence:
+      look_for: [distinguishes utility grades, describes three-phase validation, sets monitoring limits]
+
+  - title: Cleaning and disinfection protocols, cleaning types and cleaning validation
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: Is the equipment really clean?
+        body: |
+          Residues of one product can contaminate the next (**cross-contamination**). Cleaning must remove product residues, cleaning agents and microbes to safe levels, every time.
+
+          **Cleaning types** (commonly used classification):
+          - **Type A**: minor cleaning between batches of the **same product** (e.g. remove loose powder).
+          - **Type B**: full cleaning at product **changeover** or after a set number of batches/time (campaign end).
+          - **Type C** (where used): major/full cleaning with dismantling after maintenance or long idle periods.
+          (Some companies use different labels; definitions must be in SOPs.)
+
+          Limit: visual cleanliness alone cannot show safe residue levels.
+      choose-method:
+        title: Sampling and analytical methods
+        body: |
+          - **Swab sampling**: direct sampling of defined areas (e.g. 25 cm²), especially hard-to-clean spots.
+          - **Rinse sampling**: final rinse water analysed; covers large or inaccessible surfaces.
+          - **Visual inspection**.
+          - Analysis: specific methods (HPLC, UV) for API residues; **TOC** (non-specific); detergent tests (conductivity, pH); microbial counts; endotoxins where relevant.
+          - Disinfectants for rooms rotated (e.g. 70% IPA, quaternary ammonium, sporicidal agents) with validated contact times.
+      replicate:
+        title: Acceptance criteria
+        body: |
+          Modern approach (EMA, PIC/S): **health-based exposure limits (PDE/ADE)**:
+          MACO (maximum allowable carryover) = PDE × smallest batch size of next product / maximum daily dose of next product.
+
+          Traditional criteria: not more than **10 ppm** of previous product in next product, or **1/1000** of minimum therapeutic dose, and **visually clean**. The most stringent applicable limit is used. **Worst-case** product selection (least soluble, most toxic, hardest to clean) can represent a product group.
+      interpret:
+        title: Worked MACO example
+        body: |
+          Previous product PDE = 0.05 mg/day; next product batch size = 200 kg (200,000,000 mg); next product maximum daily dose = 1000 mg.
+          MACO = 0.05 × 200,000,000 / 1000 = **10,000 mg (10 g)** for the whole shared equipment surface.
+          Shared surface area = 500,000 cm² → limit per cm² = 10,000/500,000 = **0.02 mg/cm² (20 μg/cm²)**; swab of 25 cm² limit = **500 μg** (before applying the recovery factor). Compare with the 10 ppm criterion and choose the stricter.
+      judge-and-investigate:
+        title: When cleaning validation fails
+        body: |
+          Validation needs typically **three consecutive successful** cleaning runs. If one swab fails: check sampling technique and **recovery** (swab recovery studies, e.g. 70–90%), method sensitivity (LOQ below limit), hard-to-clean locations, **dirty hold time** (time before cleaning) and **clean hold time**. Improve the procedure rather than retesting until it passes. Re-validate after changes in product, equipment or cleaning agent.
+    build:
+      title: Cleaning validation protocol
+      brief: Write a cleaning validation protocol for shared granulation equipment with worst-case selection, sampling plan, MACO and 10 ppm calculations, recovery studies and acceptance criteria.
+    misconceptions:
+      - Visually clean equipment is always safe for the next product
+      - A failed swab can simply be retested until it passes
+    evidence:
+      look_for: [distinguishes cleaning types, calculates MACO, plans investigation of failures]
+
+- n: 4
+  title: Facility considerations - sterile
+  hours: 9
+  topics:
+  - title: Sterile manufacturing facility layout, cleanroom concept, zoning, flows and cleanroom classifications
+    type: [T4, T9]
+    learn:
+      patient-need:
+        title: Injections bypass the body's defences
+        body: |
+          Parenteral and ophthalmic products enter the body directly, so even a few microbes or particles can cause infection or harm. Sterile facilities control **contamination** at every step: air, surfaces, people, materials and processes.
+      design-with-reasons:
+        title: Cleanroom grades and standards
+        body: |
+          **EU GMP Annex 1 / WHO / Revised Schedule M grades** (particles ≥ 0.5 μm per m³):
+          - **Grade A**: critical zone (filling, open sterile product), at rest and in operation ≤ 3,520 (≈ ISO 5); unidirectional airflow.
+          - **Grade B**: background for Grade A in aseptic processing; at rest ≤ 3,520 (ISO 5), in operation ≤ 352,000 (ISO 7).
+          - **Grade C**: at rest ≤ 352,000 (ISO 7), in operation ≤ 3,520,000 (ISO 8).
+          - **Grade D**: at rest ≤ 3,520,000 (ISO 8); in operation not predetermined.
+
+          **ISO 14644-1** classes (ISO 5, 7, 8) and **FDA** aseptic processing guidance (ISO 5 critical areas, ISO 7 supporting) are used alongside. Microbial limits apply too (e.g. Grade A: no growth expected).
+      make:
+        title: Layout, zoning and flows
+        body: |
+          - **Zoning** from Grade D (preparation of components) → Grade C (solution preparation for terminally sterilised products) → Grade B background with **Grade A** filling (aseptic).
+          - **Personnel flow** through graded change rooms with increasing gowning; separate exit route.
+          - **Material flow** through **pass boxes** and **airlocks**; sterilised items via double-door autoclaves or depyrogenation tunnels.
+          - **Pressure cascade**: higher pressure in cleaner rooms (typically 10–15 Pa between grades).
+          - **SIP** (sterilisation in place) for tanks and lines using clean steam.
+          - **Segregation** of product types and of clean and dirty items.
+      test:
+        title: Proving the cleanroom
+        body: |
+          Classification and qualification: particle counts at defined locations, airflow velocity and pattern (smoke studies), air changes, pressure differentials, HEPA integrity, recovery time, temperature and humidity. **Environmental monitoring**: viable (settle plates, contact plates, active air sampling, glove prints) and non-viable particles. **Media fills** (process simulation) prove aseptic process capability.
+      fix:
+        title: Sources of contamination and fixes
+        body: |
+          People are the largest source of contamination. Fixes: training, gowning qualification, minimal staff in Grade A/B, slow movements, restricted interventions. Other fixes: correct pressure cascades, door interlocks, validated disinfectant rotation (including sporicides), maintenance without breaking cleanroom integrity, and investigation of every excursion.
+    build:
+      title: Sterile suite design
+      brief: Design an aseptic filling suite showing grades, pressure cascade, personnel and material flows, pass boxes and SIP points, and state the particle limits for each grade.
+    misconceptions:
+      - Grade B is the critical zone for aseptic filling
+      - Equipment is the main source of contamination in cleanrooms
+    evidence:
+      look_for: [applies grade limits, designs flows and cascade, plans environmental monitoring]
+
+  - title: HVAC systems, HEPA testing, and qualification and routine monitoring of clean areas
+    type: [T7, T4]
+    learn:
+      question-and-limit:
+        title: Air is a product contact surface
+        body: |
+          **HVAC** (heating, ventilation and air conditioning) controls **air cleanliness**, **temperature**, **humidity**, **pressure differentials** and **airflow patterns**. In sterile and many non-sterile areas, HVAC is a critical GMP system.
+
+          Components: fresh air intake, **pre-filters** (G4), **fine filters** (F7–F9), **AHU** with cooling/heating coils, humidifier/dehumidifier, fan, ducts, dampers, terminal **HEPA filters** (H13/H14, ≥ 99.95–99.995% efficient at the most penetrating particle size), return air risers, controls and BMS (building management system).
+      choose-method:
+        title: Tests for HVAC and HEPA
+        body: |
+          - **HEPA filter integrity (leak) test**: challenge aerosol (PAO/DOP) upstream, scan downstream face with photometer; leakage must not exceed 0.01% of upstream concentration.
+          - **Airflow velocity** (e.g. Grade A unidirectional flow about 0.36–0.54 m/s at working height as guidance) and **air changes per hour**.
+          - **Airflow pattern** visualisation (smoke studies).
+          - **Pressure differential** across rooms.
+          - **Particle count** classification.
+          - **Recovery test** (time to return to cleanliness after challenge).
+          - **Temperature, humidity**, filter pressure drop.
+      replicate:
+        title: Qualification and routine monitoring
+        body: |
+          **DQ** (design meets URS), **IQ** (installed correctly), **OQ** (operates within ranges: airflow, pressures, controls), **PQ** (performs in use: classification in operation, environmental monitoring over time).
+
+          Routine: continuous pressure and temperature/RH monitoring with alarms; periodic HEPA integrity (e.g. every 6–12 months for critical areas), particle counts (continuous in Grade A), viable monitoring each session in aseptic areas; requalification at defined intervals or after changes.
+      interpret:
+        title: Reading monitoring data
+        body: |
+          A Grade B room shows pressure dropping from 15 Pa to 4 Pa during filling for 10 minutes, with a rise in particle counts. Interpretation: door left open or AHU fault → contamination risk for batches filled in that period. Investigate, assess product impact, possibly reject batch, and fix (door interlocks, alarm response).
+      judge-and-investigate:
+        title: Excursions and trends
+        body: |
+          Use **alert** and **action** levels. Single excursions need investigation; repeated alert-level results signal a trend. Identify organisms recovered (skin flora suggests personnel issues; spore-formers suggest disinfection or material issues). Document root cause and CAPA; check whether media fills need repeating.
+    build:
+      title: HVAC qualification summary
+      brief: Draw an AHU schematic for a sterile area, list qualification tests with acceptance criteria, and investigate a pressure and particle excursion with impact assessment.
+    misconceptions:
+      - HEPA filters never need testing once installed
+      - Short pressure drops in a cleanroom never affect product quality
+    evidence:
+      look_for: [names HVAC components, lists HEPA and airflow tests, investigates excursions]
+
+- n: 5
+  title: Advances in facility design
+  hours: 6
+  topics:
+  - title: Modular facilities, pass-through chambers, isolators, modular cleanrooms, and automation and robotics
+    type: [T4, T11]
+    learn:
+      patient-need:
+        title: Faster, safer, flexible manufacturing
+        body: |
+          Traditional plants take years to build and are hard to change. Pandemics (vaccines), personalised medicines and small-batch products need **flexible**, quickly built, highly controlled facilities. Advances reduce human contamination and speed up construction.
+      design-with-reasons:
+        title: New concepts
+        body: |
+          - **Modular facilities**: prefabricated modules (pods) built off-site and assembled; faster construction, easier expansion, consistent quality (e.g. vaccine and biologics plants, portable continuous manufacturing units).
+          - **Modular cleanrooms**: wall and ceiling panels with integrated services that can be reconfigured.
+          - **Pass-through chambers (pass boxes)**: static or dynamic (with HEPA airflow) interlocked chambers for material transfer between grades.
+          - **Isolators**: sealed enclosures with glove ports, decontaminated by **vaporised hydrogen peroxide (VHP)**; Grade A inside, located in a Grade D or C background; strongly reduce contamination from people.
+          - **RABS** (restricted access barrier systems): between open cleanrooms and isolators.
+          - **Single-use systems**: disposable bags and tubing reduce cleaning validation.
+      make:
+        title: Automation and robotics
+        body: |
+          - **Robotic filling** inside isolators (gloveless or reduced-glove).
+          - **Automated material handling** (AGVs, automated warehouses).
+          - **Continuous manufacturing** with in-line **PAT** sensors (NIR, Raman) and real-time release.
+          - **Automated visual inspection** of vials with cameras and AI.
+          - **Electronic batch records** and MES (manufacturing execution systems).
+          - Robotic IV compounding in hospitals (BP801T).
+      test:
+        title: Validating advanced systems
+        body: |
+          Isolators: leak testing, glove integrity testing, VHP cycle validation (biological indicators showing 6-log reduction), environmental monitoring. Automation: computer system validation (GAMP 5), data integrity (21 CFR Part 11 / Annex 11), robot performance qualification. Modular units: same GMP qualification as conventional facilities, plus transport and assembly checks.
+      fix:
+        title: Challenges
+        body: |
+          - High initial cost and specialised skills → phased adoption, training.
+          - Glove breaches in isolators → regular glove testing and replacement.
+          - VHP residues harming sensitive products → aeration validation.
+          - Cybersecurity risks in automated plants → network segregation, access control.
+          - Regulatory familiarity → early dialogue with regulators (CDSCO, FDA's emerging technology programme).
+    build:
+      title: Advanced facility proposal
+      brief: Propose an upgrade of a conventional aseptic filling line to an isolator-based or modular robotic line, with benefits, validation needs, costs and risks.
+    misconceptions:
+      - Isolators must be placed in Grade B rooms like open filling lines
+      - Automation removes the need for validation
+    evidence:
+      look_for: [explains isolators and modular concepts, plans validation, weighs costs and risks]

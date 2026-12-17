@@ -1,0 +1,379 @@
+# BP604T AI Applications in Pharmaceutical Sciences (PCI 2026, Sem VI). DRAFT for faculty review.
+# Examples use free tools (spreadsheets, Python/Colab, Orange, KNIME); any datasets used must be dummy or public.
+code: BP604T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: AI in natural products and pharmacognostic data modelling
+  hours: 6
+  topics:
+  - title: Representing crude drug data and classification models for authentication
+    type: [T10, T6]
+    learn:
+      run:
+        title: Turning a herb into numbers
+        body: |
+          Machine learning (ML) needs data as a **table**: rows = samples, columns = **features**, plus a **label** to predict. For crude drugs, features can be:
+
+          - **Morphological**: length, colour (RGB values), fracture type (coded 0/1).
+          - **Microscopic**: presence of calcium oxalate crystals, stomata type, trichome counts.
+          - **Phytochemical**: ash values, extractive values, marker content.
+          - **Chromatographic**: HPTLC peak areas at set Rf values, HPLC fingerprints.
+
+          Label: "authentic" or "adulterated". Run a simple **classifier** (decision tree, logistic regression, k-nearest neighbours) in Orange or Python on a dummy dataset of 60 turmeric samples.
+      modify:
+        title: Change one thing
+        body: |
+          Modify one element and record the change in accuracy:
+          - Remove the chromatographic features and keep only morphology.
+          - Change the classifier (decision tree → random forest).
+          - **Scale** the features (standardise to mean 0, SD 1).
+          - Change the train/test split (70/30 vs 80/20).
+
+          Always evaluate on **test data** the model never saw during training.
+      own-data:
+        title: Build your own small dataset
+        body: |
+          Collect your own measurements in the pharmacognosy lab for 20–30 samples of one drug and a known adulterant (e.g. *Cinnamomum verum* vs *C. cassia* bark): thickness, colour, ash value, a TLC band intensity. Structure them in a spreadsheet with consistent units and no missing values. Train a classifier and report a **confusion matrix** (true positives, false positives, true negatives, false negatives).
+      interpret:
+        title: Reading the results honestly
+        body: |
+          Accuracy alone can mislead: if 90% of samples are authentic, a model that always says "authentic" scores 90%. Look at **sensitivity** (catches adulterated samples) and **specificity**. With small datasets, models **overfit** (memorise training data). A model trained on one supplier's samples may fail on another region's. ML supports, but does not replace, pharmacopoeial identity tests.
+    build:
+      title: Crude drug authentication model
+      brief: Build a structured dataset for authentic and adulterated samples of one crude drug, train two classifiers, report confusion matrices and explain which features mattered most.
+    misconceptions:
+      - High accuracy always means a good model
+      - Machine learning can authenticate herbs without laboratory measurements
+    evidence:
+      look_for: [structures features and labels, evaluates on test data, interprets confusion matrix]
+
+  - title: Regression for metabolite yield, AI-assisted phytochemical screening and herb-drug interaction prediction
+    type: [T10, T5]
+    learn:
+      run:
+        title: Predicting a number
+        body: |
+          **Regression** predicts a continuous value. Example: predict **curcumin yield (%)** from harvest month, rainfall, soil pH, drying temperature and rhizome age. Run a **linear regression** in a spreadsheet or Python and read the coefficients: which factors raise or lower yield?
+
+          AI also helps **prioritise** which plants or extracts to screen first (from literature mining and activity predictions), and **predict herb–drug interactions** using databases (e.g. known CYP3A4 or P-gp inhibitors such as St John's wort, grapefruit, piperine).
+      modify:
+        title: Improve the model
+        body: |
+          - Add an interaction term (temperature × drying time).
+          - Try a non-linear model (random forest regression).
+          - Remove an irrelevant feature and see if the **test error** (RMSE) falls.
+
+          Use **cross-validation** (e.g. 5-fold) to get a stable estimate of performance.
+      own-data:
+        title: A herb-drug interaction screen
+        body: |
+          Build a table of 15 common herbs used in India (ashwagandha, turmeric, garlic, guggul, ginkgo, St John's wort, liquorice, etc.) with known effects on CYP enzymes and P-gp from databases (e.g. Natural Medicines, published reviews). Create a simple rule-based or ML flag: "high interaction risk with warfarin / tacrolimus / oral contraceptives". Compare your flags with published case reports.
+      interpret:
+        title: Limitations in natural products
+        body: |
+          Natural product data are **noisy and variable**: the same species varies by region, season, processing and analyst. Databases are biased toward well-studied plants. Regression may find a **correlation** (rainfall and yield) that is not causal. Interaction predictions from in-vitro enzyme data may not occur at normal herbal doses. State these limits whenever you report predictions.
+    build:
+      title: Yield prediction and interaction flag sheet
+      brief: Fit a regression model to a dummy cultivation dataset to predict marker yield with cross-validated error, and build a herb-drug interaction risk table for ten herbs with sources.
+    misconceptions:
+      - A strong correlation in the model proves cause and effect
+      - All predicted herb-drug interactions happen in patients
+    evidence:
+      look_for: [fits and validates regression, uses database evidence, states natural product limitations]
+
+- n: 2
+  title: AI in medicinal and pharmaceutical chemistry
+  hours: 6
+  topics:
+  - title: Molecular descriptors, structured chemical datasets and QSAR modelling
+    type: [T10, T1]
+    learn:
+      run:
+        title: Molecules as numbers
+        body: |
+          To model molecules, convert structures (drawn or as **SMILES** strings, e.g. aspirin: CC(=O)Oc1ccccc1C(=O)O) into **descriptors**:
+
+          - Molecular weight (MW), **log P**, hydrogen-bond donors (**HBD**) and acceptors (**HBA**), **TPSA** (topological polar surface area), rotatable bonds, aromatic rings.
+          - **Fingerprints**: binary bit-strings showing presence of substructures (e.g. Morgan/ECFP).
+
+          Run: use **RDKit** in Google Colab or SwissADME to compute descriptors for 30 drugs. Save as a table with one row per molecule.
+      modify:
+        title: Build a QSAR model
+        body: |
+          **QSAR** relates descriptors to activity. Take a public dataset of, say, 100 compounds with measured **pIC₅₀** (−log IC₅₀) against one target (from ChEMBL). Fit a model (multiple linear regression, then random forest). Modify: change descriptor sets (only physicochemical vs fingerprints), remove outliers, and compare **R²** and **RMSE** on a held-out test set.
+      own-data:
+        title: Curate before modelling
+        body: |
+          Clean your dataset: remove duplicates, standardise structures (salts, charges), keep one assay type, convert units consistently (nM to M before taking −log), flag activity cliffs (very similar structures with very different activity). Document every step. Data curation often matters more than the choice of algorithm.
+      interpret:
+        title: Is the model trustworthy?
+        body: |
+          A good QSAR model follows **OECD principles**: defined endpoint, unambiguous algorithm, defined **applicability domain**, appropriate measures of goodness of fit and predictivity (external test set, q²), and a mechanistic interpretation if possible. Predictions for molecules unlike the training set are unreliable. Always ask whether the descriptors make chemical sense (e.g. higher log P increasing membrane activity).
+    build:
+      title: Mini QSAR study
+      brief: Compute descriptors for a public compound series, curate the data, build and validate a QSAR model on a held-out test set, and define its applicability domain.
+    misconceptions:
+      - More descriptors always give a better QSAR model
+      - A QSAR model can predict any new molecule reliably
+    evidence:
+      look_for: [computes descriptors, curates data, validates externally and defines domain]
+
+  - title: Predicting activity, ADMET and toxicity, virtual screening and lead optimisation
+    type: [T10, T1]
+    learn:
+      run:
+        title: Classification and regression for drug properties
+        body: |
+          ML predicts:
+          - **Activity** (active/inactive classification, or IC₅₀ regression).
+          - **Solubility** and **permeability**.
+          - **ADMET**: absorption, CYP inhibition, hERG cardiotoxicity, Ames mutagenicity, hepatotoxicity.
+
+          Run free tools: **SwissADME**, **pkCSM**, **ADMETlab**, **ProTox**. Input SMILES for five drugs and five failed drug candidates; compare predictions with known facts (e.g. terfenadine's hERG liability).
+      modify:
+        title: Virtual screening and optimisation
+        body: |
+          **Virtual screening**: filter a large library (e.g. 10,000 molecules) by drug-likeness, then an ML activity model, then docking, keeping the top 1%.
+
+          **Lead optimisation**: change one group on a lead (add F, swap phenyl for pyridyl) and check how predicted potency, solubility and hERG risk move. Modify the threshold for "active" and see how many hits survive.
+      own-data:
+        title: Your optimisation table
+        body: |
+          For one lead compound, design five analogues by single changes. Record for each: predicted log P, TPSA, solubility class, CYP3A4 inhibition, hERG flag, Ames flag, and your chemical reasoning for the change (from BP402T/BP501T SAR). Rank them, balancing potency and safety (multi-parameter optimisation).
+      interpret:
+        title: Chemical reasoning still matters
+        body: |
+          ML predictions have errors; different tools may disagree. A "non-toxic" prediction is not a safety guarantee; a "toxic" flag needs lab confirmation. Use AI to **prioritise** experiments, not replace them. If a prediction contradicts well-known chemistry (e.g. a quaternary amine predicted to cross the blood–brain barrier), trust the chemistry and check the model.
+    build:
+      title: AI-assisted lead optimisation report
+      brief: Design five analogues of a lead compound, predict ADMET and toxicity with two tools, compare disagreements, and rank candidates with chemical justification.
+    misconceptions:
+      - A toxicity prediction tool can replace animal or cell testing
+      - All ADMET tools give the same answers
+    evidence:
+      look_for: [uses multiple predictors, compares disagreements, applies chemical reasoning]
+
+- n: 3
+  title: AI in drug product design and performance prediction
+  hours: 6
+  topics:
+  - title: Machine learning in formulation optimisation, excipient selection and drug release modelling
+    type: [T10, T4]
+    learn:
+      run:
+        title: Formulation variables as data
+        body: |
+          Formulation has many variables: drug load, binder %, disintegrant %, lubricant %, compression force, granulation water, coating thickness. Responses (outputs): hardness, disintegration time, dissolution at 30 min, release profile.
+
+          Run: fit a regression or **artificial neural network** (ANN) on a dummy design-of-experiments dataset (e.g. 20 tablet batches) to predict % dissolved at 30 min from formulation variables. Use the model to find variable settings predicted to give ≥ 85% release.
+      modify:
+        title: Release profile modelling
+        body: |
+          Fit drug release data to kinetic models: **zero-order** (Q = k₀t), **first-order** (ln(100 − Q) = −k₁t), **Higuchi** (Q = kH√t), **Korsmeyer–Peppas** (Mt/M∞ = k·tⁿ; n ≈ 0.45 Fickian diffusion, 0.45–0.89 anomalous, ≈ 0.89 case II for cylinders). Compare R² across models.
+
+          ML can also predict **solubility enhancement** (e.g. which polymer for a solid dispersion) from drug and polymer descriptors.
+      own-data:
+        title: Your release dataset
+        body: |
+          Use dissolution data from your BP504T or BP608P practicals. Fit all four kinetic models in a spreadsheet, report R² and n value. Then train a simple model on pooled class data to predict the effect of polymer concentration on release at 8 hours. Keep the units and time points consistent across batches.
+      interpret:
+        title: Limits of extrapolation
+        body: |
+          A model trained on batches with 2–8% disintegrant cannot reliably predict 15%. Data from small lab batches may not hold at production scale (different equipment). A high R² for Higuchi does not prove diffusion mechanism alone. Use models inside the studied **design space** and confirm predictions with a new batch.
+    build:
+      title: Formulation prediction exercise
+      brief: Fit kinetic models to dissolution data, train a regression model on a dummy formulation dataset to predict release, test one prediction experimentally and explain extrapolation limits.
+    misconceptions:
+      - AI can design a formulation without any experimental data
+      - The model with the highest R-squared always shows the true release mechanism
+    evidence:
+      look_for: [fits release kinetics, trains and checks model, respects design space]
+
+  - title: Stability study design, degradation trend modelling and shelf-life estimation
+    type: [T10, T5]
+    learn:
+      run:
+        title: Regression on stability data
+        body: |
+          Stability studies (ICH Q1A) store batches at long-term (e.g. 30 °C/75% RH for India's Zone IVb) and accelerated (40 °C/75% RH) conditions and test assay, impurities and dissolution at set times (0, 3, 6, 9, 12, 18, 24 months).
+
+          Run: plot assay (% label claim) against time for three batches; fit **linear regression**; find where the **lower 95% confidence limit** of the mean line crosses the specification (e.g. 90%). That time is the estimated **shelf life** (ICH Q1E approach).
+      modify:
+        title: Change the model
+        body: |
+          - Pool batches only if slopes and intercepts are statistically similar (test poolability, p > 0.25).
+          - Try first-order kinetics (ln assay vs time) if degradation curves.
+          - Use the **Arrhenius equation** (ln k vs 1/T) from several temperatures to predict the rate at storage temperature.
+
+          Note how each change alters the predicted shelf life.
+      own-data:
+        title: Your stability worksheet
+        body: |
+          Using dummy data (assay at 0, 3, 6, 9, 12 months: 100.2, 99.1, 98.3, 97.0, 96.2%), fit a line: slope ≈ −0.34% per month. Compute where the lower confidence bound reaches 90% (the point estimate alone would give about 30 months). Report the proposed shelf life limited to the extrapolation rules (generally not more than twice the real-time data, up to 12 months beyond, per ICH Q1E).
+      interpret:
+        title: Practical limits of extrapolation
+        body: |
+          Accelerated data predict real-time stability only if the same degradation mechanism operates at both temperatures. New degradants, moisture effects or packaging changes break the model. Regulators allow limited extrapolation; the label shelf life must be confirmed by ongoing real-time studies. AI tools can flag unusual trends early, but decisions follow ICH rules.
+    build:
+      title: Shelf-life estimation report
+      brief: Fit regression to dummy stability data for three batches, test poolability, estimate shelf life using the 95% confidence limit and explain the ICH extrapolation limits.
+    misconceptions:
+      - Shelf life is where the average line crosses the limit
+      - Accelerated data alone can set a final shelf life
+    evidence:
+      look_for: [fits regression with confidence limits, applies poolability, respects extrapolation rules]
+
+- n: 4
+  title: AI in process monitoring and production systems
+  hours: 6
+  topics:
+  - title: Digital data acquisition, CQAs and CPPs, correlation analysis and pass/fail prediction
+    type: [T10, T7]
+    learn:
+      run:
+        title: Data from the shop floor
+        body: |
+          Modern plants collect data automatically: **SCADA**, **PLC** logs, sensors (temperature, pressure, power consumption, NIR for blend uniformity), electronic batch records (eBMR), LIMS for lab results.
+
+          **CQAs** (critical quality attributes): assay, content uniformity, dissolution, hardness.
+          **CPPs** (critical process parameters): granulation time, inlet air temperature, compression force, blending time.
+
+          Run: compute a **correlation matrix** between CPPs and CQAs for 50 dummy tablet batches; find which parameters vary together with dissolution.
+      modify:
+        title: Logistic regression for pass/fail
+        body: |
+          **Logistic regression** predicts the probability that a batch passes (1) or fails (0) from CPPs. Fit the model, then modify: add or remove a CPP, change the decision threshold (0.5 vs 0.3), balance the classes (few fails). Compare **sensitivity** for detecting failing batches.
+
+          **Feature importance** (coefficients, random forest importance) shows which CPPs most affect outcome.
+      own-data:
+        title: Predictive maintenance idea
+        body: |
+          Sensor trends (vibration, motor current, punch force) can predict **equipment failure** before it happens (**predictive maintenance**). With a dummy tablet press dataset (punch force variation over weeks), plot the trend, set an alert threshold, and estimate when maintenance should be planned. Record how you chose the threshold.
+      interpret:
+        title: Correlation is not control
+        body: |
+          A CPP correlated with dissolution may not cause it (both might depend on raw material lot). Confirm with designed experiments. Rare failure events make prediction hard: a model may look accurate yet miss most failures. Data integrity (ALCOA+, BP505T) applies to all AI inputs and outputs; poor data gives misleading predictions.
+    build:
+      title: Batch outcome prediction study
+      brief: Analyse a dummy dataset of 50 batches, identify CPP-CQA correlations, build a logistic regression pass/fail model with feature importance, and discuss false negatives.
+    misconceptions:
+      - A correlated process parameter is always the cause of failure
+      - A model with high overall accuracy will catch failing batches
+    evidence:
+      look_for: [links CPPs to CQAs, evaluates sensitivity for failures, cautions on causality]
+
+  - title: Ethical and regulatory considerations in automated decision-making and limits of predictive models in manufacturing
+    type: [T9, T10]
+    learn:
+      rule-and-reason:
+        title: Who is responsible when AI decides?
+        body: |
+          In GMP, a **qualified person** is responsible for releasing batches; AI can assist but not remove accountability. Regulations and guidance relevant to AI:
+          - **Computerised system validation** (GAMP 5 approach; data integrity rules).
+          - **21 CFR Part 11** (USA) and **EU Annex 11** for electronic records and signatures; Indian Schedule M expectations on data integrity.
+          - Regulators (FDA, EMA, CDSCO) have discussion papers and draft guidance on AI in drug development and manufacturing; models must be validated, monitored and explainable to the extent needed.
+          - India's **DPDP Act 2023** for any personal data used.
+      scenario-judgement:
+        title: Ethical cases
+        body: |
+          1. An AI model recommends releasing a batch that has one borderline dissolution result. QA releases it without review. (Unacceptable: human review and investigation required.)
+          2. A model was trained two years ago and process equipment has since changed. (Model drift; re-validate before use.)
+          3. A vendor refuses to explain how its "black-box" model makes decisions. (Risk for GMP; require documentation, validation evidence, change control.)
+          4. Operator data from wearable sensors is used to monitor productivity without consent. (Privacy and ethics issue.)
+      mock-audit:
+        title: AI system audit checklist
+        body: |
+          Audit a dummy AI-based process monitoring tool: intended use defined; training data source and quality documented; validation results (accuracy, sensitivity) on independent data; performance monitoring and drift alerts; change control for retraining; audit trail of predictions and human decisions; access control; SOP stating human oversight; risk assessment (ICH Q9). Record gaps and corrective actions.
+    build:
+      title: AI governance SOP outline
+      brief: Draft an SOP outline for using an AI pass/fail prediction tool in a GMP plant, covering validation, human oversight, drift monitoring, data integrity and privacy.
+    misconceptions:
+      - Once validated, an AI model never needs checking again
+      - AI decisions remove the responsibility of the qualified person
+    evidence:
+      look_for: [names regulatory expectations, judges oversight cases, audits model lifecycle]
+
+- n: 5
+  title: AI in pharmaceutical analysis and chemometrics
+  hours: 6
+  topics:
+  - title: Chemometrics - multivariate analysis, spectroscopic modelling and regression in quantitative analysis
+    type: [T10, T7]
+    learn:
+      run:
+        title: Many wavelengths, one answer
+        body: |
+          **Chemometrics** applies statistics to chemical data. A UV or NIR spectrum has hundreds of absorbance values: too many correlated variables for simple regression.
+
+          - **PCA** (principal component analysis): reduces many variables to a few components that capture most variation; used to see groupings and outliers.
+          - **PLS regression** (partial least squares): predicts concentration from whole spectra.
+          - **PCR** (principal component regression).
+
+          Run: load a dummy NIR dataset of 40 paracetamol blends with known content; build a PLS model; report **RMSEP** (root mean square error of prediction) on a test set.
+      modify:
+        title: Pre-processing and component choice
+        body: |
+          Modify the model:
+          - **Pre-processing**: mean centring, standard normal variate (SNV), first/second derivative, Savitzky–Golay smoothing.
+          - **Number of PLS components**: too few → underfitting; too many → overfitting (fits noise).
+          - **Wavelength selection**: remove noisy regions.
+
+          Use cross-validation to pick the number of components where error is lowest.
+      own-data:
+        title: Your multicomponent UV analysis
+        body: |
+          In BP609P-6 you estimate two drugs simultaneously by UV (e.g. paracetamol and ibuprofen). Record full spectra (220–320 nm) for 15 mixtures of known concentration. Build a PLS model for each drug and compare its accuracy with the classical simultaneous equations (Vierordt's) method. IR spectra from BP609P-7 can be explored with PCA.
+      interpret:
+        title: Reading PCA and PLS outputs
+        body: |
+          In a PCA **scores plot**, samples close together are similar; an isolated point may be an outlier (wrong sample, instrument fault). The **loadings plot** shows which wavelengths drive the separation; check they match known absorption bands. A PLS model with low RMSEP but loadings at irrelevant wavelengths may be using noise or a correlated impurity.
+    build:
+      title: PLS calibration model
+      brief: Build and cross-validate a PLS model from UV or NIR spectra of known mixtures, compare it with the classical simultaneous equation method, and interpret loadings.
+    misconceptions:
+      - Using every wavelength always improves a calibration
+      - PCA predicts concentrations directly
+    evidence:
+      lab: [BP609P-6, BP609P-7]
+      look_for: [applies pre-processing, selects components by validation, interprets loadings]
+
+  - title: Chromatographic peak modelling, genuine versus counterfeit classification, noise handling and limits of AI in analysis
+    type: [T10, T7]
+    learn:
+      run:
+        title: AI on chromatograms
+        body: |
+          Chromatographic data can be modelled to:
+          - **Deconvolute overlapping peaks** (fitting Gaussian or exponentially modified Gaussian shapes).
+          - **Integrate** peaks consistently (automated baseline correction).
+          - **Classify samples** as genuine or counterfeit from fingerprints or spectra.
+
+          Run: with a dummy dataset of HPLC fingerprints (peak areas at 12 retention times) from 30 genuine and 20 counterfeit tablets, train a classifier (PLS-DA or random forest) and report the confusion matrix.
+      modify:
+        title: Handling noise and variability
+        body: |
+          Real data have noise, baseline drift and **retention time shifts**. Modify the workflow:
+          - Smooth signals (moving average, Savitzky–Golay).
+          - Align peaks (correlation optimised warping).
+          - Normalise to total area or internal standard.
+          - Remove outliers only with a documented reason.
+
+          Compare classification accuracy before and after each step.
+      own-data:
+        title: Your HPLC and TLC data
+        body: |
+          Use chromatograms from BP609P-14 (TLC) and BP609P-16 (HPLC). Export peak tables, check retention time variation across runs, and calculate **system suitability** (resolution, tailing, plates). Build a simple rule or model to flag "suspicious" samples whose fingerprint differs from reference by more than a set similarity threshold (e.g. correlation < 0.95).
+      interpret:
+        title: Limits of AI in analytical decisions
+        body: |
+          A counterfeit classifier trained on one kind of fake may miss a new type. False negatives (fakes classified genuine) are dangerous; tune for high sensitivity. Analytical decisions in QC must use **validated methods** (ICH Q2); an AI model used for release would itself need validation. Keep human review for out-of-trend results and investigate rather than trusting the model blindly.
+    build:
+      title: Counterfeit detection model
+      brief: Pre-process a dummy chromatographic fingerprint dataset, train a genuine-versus-counterfeit classifier, report sensitivity and specificity, and explain how a new counterfeit type could be missed.
+    misconceptions:
+      - Smoothing data can never hide a real peak
+      - A counterfeit detection model works on all future fakes
+    evidence:
+      lab: [BP609P-14, BP609P-16]
+      look_for: [handles noise and alignment, reports sensitivity, explains validation needs]

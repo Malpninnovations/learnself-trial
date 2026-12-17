@@ -1,0 +1,809 @@
+# BP306T Pharmaceutical Dosage Forms I (PCI 2026, Sem III). DRAFT for faculty review.
+# Pharmacopoeial limits quoted are typical IP values for teaching; always use the current edition of the Indian Pharmacopoeia.
+code: BP306T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Fundamentals of dosage form development
+  hours: 7
+  topics:
+  - title: Preformulation studies - concept, need and parameters
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Know the drug before you design the medicine
+        body: |
+          **Preformulation** is the study of a drug substance's physical and chemical properties **before** a dosage form is designed. It prevents expensive failures later (a tablet that will not dissolve, a powder that will not flow, a drug that degrades in the bottle).
+
+          For a patient, preformulation decides whether the medicine works the same in every tablet, every batch and until the expiry date.
+      design-with-reasons:
+        title: The key parameters
+        body: |
+          | Parameter | Why it matters |
+          |---|---|
+          | **Solubility** and **pKa** | Dissolution and absorption; salt selection (BP206T) |
+          | **Partition coefficient (log P)** | Membrane permeation |
+          | **Physical form: crystalline or amorphous** | Amorphous dissolves faster but is less stable |
+          | **Polymorphism** | Different crystal forms differ in solubility, stability and processing |
+          | **Particle size and shape** | Dissolution rate, content uniformity, flow |
+          | **Powder flow** (Carr's index, Hausner ratio, angle of repose) | Die filling, weight uniformity |
+          | **Hygroscopicity**, melting point | Handling, storage, choice of process |
+          | **Stability** (solid and solution) | Process and packaging choices |
+
+          Tools: DSC, X-ray powder diffraction (XRPD), FTIR, microscopy, HPLC.
+      make:
+        title: A preformulation workup
+        body: |
+          In BP311P-1 you study a drug as per the pharmacopoeia: description, solubility in water and buffers, melting point, loss on drying, particle size, bulk and tapped density, and flow.
+
+          Record each result with units and compare with the monograph. Then write one design decision each result supports (for example, poor flow → granulation needed).
+      test:
+        title: The polymorph warning
+        body: |
+          In 1998 a new, less soluble crystal form of the HIV drug **ritonavir** appeared in production. Capsules failed dissolution, and the product had to be withdrawn and reformulated.
+
+          Lesson: screen for polymorphs early, identify the most stable form, and control the form in every batch (XRPD, DSC). Check yourself: if two batches of the same drug have different melting points, what would you suspect first?
+      fix:
+        title: Turning findings into fixes
+        body: |
+          - Poorly soluble drug → smaller particle size (micronisation), salt form, solid dispersion, surfactant.
+          - Hygroscopic drug → low-humidity manufacture, moisture-protective packaging.
+          - Poor flow → granulation or glidant (BP206T).
+          - Light-sensitive drug → amber or opaque packaging, coating with an opacifier.
+
+          Write one preformulation finding and its fix for a drug of your choice.
+    build:
+      title: Preformulation report
+      brief: Prepare a preformulation report for one drug covering solubility, pKa, solid form, particle size, flow and stability, and list the dosage form design decisions each result supports.
+    misconceptions:
+      - Preformulation is only paperwork before real formulation
+      - All crystals of a drug behave the same
+    evidence:
+      lab: [BP311P-1, BP311P-2]
+      look_for: [links each parameter to a design decision, recognises polymorphism risk]
+
+  - title: Drug-excipient compatibility studies
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Excipients are not always inert
+        body: |
+          Excipients make up most of a tablet's weight. Usually they are harmless, but some react with the drug, reducing potency, forming impurities, changing colour or slowing dissolution. Patients then receive less drug, or unknown degradation products.
+      design-with-reasons:
+        title: Known incompatibilities
+        body: |
+          | Excipient | Problem | Example drugs |
+          |---|---|---|
+          | **Lactose** (reducing sugar) | **Maillard reaction** with primary and secondary amines → browning | Many amine drugs |
+          | **Magnesium stearate** (alkaline) | Hydrolysis of base-sensitive drugs | Aspirin |
+          | **Povidone, crospovidone, polysorbates** | Trace **peroxides** oxidise drugs | Oxidation-prone drugs |
+          | **Dicalcium phosphate** | Alkaline surface; reduces absorption of tetracyclines | Tetracyclines |
+          | **Moisture** from starch or MCC | Hydrolysis | Esters, β-lactams |
+      make:
+        title: Setting up a compatibility study
+        body: |
+          1. Mix the drug with each excipient (often **1:1**, or at the expected ratio), plus a drug-only control.
+          2. Store some samples dry and some with a little added water, at **40 °C / 75% RH** (or 50 °C) for 2–4 weeks.
+          3. Analyse at the start and the end: **appearance**, **DSC** (new or shifted peaks), **FTIR** (new or lost bands), and **HPLC** (assay and new impurities).
+      test:
+        title: Interpreting the results
+        body: |
+          A drug with 2% loss alone but 12% loss with lactose, plus a brown colour, indicates incompatibility with lactose. DSC alone can mislead (peaks often shift just from mixing), so confirm with HPLC.
+
+          Report each pair as compatible, incompatible or needs further study.
+      fix:
+        title: Working around incompatibility
+        body: |
+          - Replace lactose with **mannitol** or **microcrystalline cellulose** for amine drugs.
+          - Use **low-peroxide** grades of povidone, or add an antioxidant.
+          - Keep moisture low: dry granulation or direct compression, protective packaging.
+          - Physically separate reactive components (bilayer tablets, coated granules).
+    build:
+      title: Compatibility matrix
+      brief: Design a compatibility study for one drug with six excipients, predict likely interactions from structures, and present expected results and replacement excipients in a matrix.
+    misconceptions:
+      - Excipients never react with drugs
+      - A DSC peak shift alone proves incompatibility
+    evidence:
+      look_for: [names classic incompatibilities, uses HPLC to confirm, proposes replacements]
+
+  - title: Packaging selection and drug product-container closure interactions
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Packaging protects the medicine and the patient
+        body: |
+          Packaging must protect against **moisture, oxygen, light, contamination and breakage**, identify the product clearly, and help the patient use it correctly (blister calendars, child-resistant caps, measuring cups).
+
+          **Primary** packaging touches the product (blister, bottle, ampoule); **secondary** holds primary packs (carton with leaflet); **tertiary** is for transport (shipper boxes, pallets).
+      design-with-reasons:
+        title: Choosing materials
+        body: |
+          | Material | Properties | Typical use |
+          |---|---|---|
+          | **Type I glass** (borosilicate) | Most resistant | Injections, especially pH-sensitive |
+          | **Type II** (treated soda-lime) | Treated surface | Many aqueous injections |
+          | **Type III** (soda-lime) | Least resistant | Oral liquids, dry powders |
+          | **Amber glass** | Blocks UV light | Light-sensitive drugs |
+          | **HDPE** bottles | Good moisture barrier | Tablets, capsules |
+          | **PVC blister** | Poor moisture barrier, cheap | Stable drugs |
+          | **PVC/PVDC blister** | Better barrier | Moderately sensitive drugs |
+          | **Alu-Alu (cold-form) blister** | Near-complete barrier | Very moisture- or light-sensitive drugs |
+      make:
+        title: Evaluate packaging materials
+        body: |
+          In BP311P-12 you evaluate primary and secondary packaging: dimensions, weight, leak test of blisters (vacuum and dye), **moisture permeation** (store desiccant in the pack at high humidity and weigh), light transmission for amber glass, compatibility with the product, and print and carton strength.
+
+          Record each test against its acceptance limit.
+      test:
+        title: Container-closure interactions
+        body: |
+          - **Leaching**: substances move from packaging into the product (plasticisers such as DEHP from PVC).
+          - **Sorption**: drug moves into the packaging (nitroglycerin, insulin and diazepam adsorb onto PVC tubing and bags).
+          - **Permeation**: moisture or oxygen passes through plastic walls.
+          - **Glass delamination**: flakes from inner glass surfaces in some injections.
+          - **Extractables** (what can come out under harsh conditions) and **leachables** (what actually does under normal storage) are studied for parenterals and inhalers.
+      fix:
+        title: Fixing packaging problems
+        body: |
+          - Moisture uptake in blisters during Indian monsoon conditions → move from PVC to PVC/PVDC or Alu-Alu, or add a desiccant.
+          - Drug loss to PVC infusion sets → use glass or polyolefin containers and non-PVC sets.
+          - Children opening bottles of iron tablets → child-resistant closures.
+
+          Choose packaging using stability data at the **climatic zone** where the product will be sold (Unit I, next topic).
+    build:
+      title: Packaging selection sheet
+      brief: For four products (moisture-sensitive tablet, light-sensitive injection, oral syrup for children, insulin), choose primary and secondary packaging, justify each choice, and list one container-closure risk to test.
+    misconceptions:
+      - All plastic packaging gives the same protection
+      - Packaging never interacts with the medicine
+    evidence:
+      lab: [BP311P-12]
+      look_for: [matches material to protection need, names leaching and sorption]
+
+  - title: Stability guidelines for drug substances and products (ICH Q1)
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: What stability testing answers
+        body: |
+          Stability studies show how a product's quality changes over time under temperature, humidity and light, so that a **shelf life** and **storage conditions** can be set.
+
+          The ICH **Q1** guidelines (Q1A–Q1E, now being consolidated into one revised Q1) cover: Q1A stability testing, **Q1B photostability**, Q1C new dosage forms, Q1D bracketing and matrixing, Q1E evaluation of data.
+      choose-method:
+        title: Storage conditions by climate
+        body: |
+          | Study | Condition | Minimum duration at submission |
+          |---|---|---|
+          | **Long-term** | 25 °C/60% RH or **30 °C/65% RH**; **30 °C/75% RH** for **Zone IVb** (hot and very humid) | 12 months |
+          | **Intermediate** | 30 °C/65% RH | 6 months |
+          | **Accelerated** | **40 °C/75% RH** | 6 months |
+
+          **India falls in Zone IVb**, so long-term studies for the Indian market use **30 °C/75% RH**.
+      replicate:
+        title: Running the study
+        body: |
+          - Use at least **three primary batches** in the proposed packaging.
+          - Test at set intervals (0, 3, 6, 9, 12, 18, 24 months long-term; 0, 3, 6 months accelerated).
+          - Tests: appearance, assay, degradation products, dissolution, water content, microbial limits as relevant.
+          - **Photostability**: expose to defined light, with dark controls wrapped in foil.
+      interpret:
+        title: Significant change and shelf life
+        body: |
+          A **significant change** at accelerated conditions includes: about **5% change in assay**, any degradation product above its limit, failure of appearance or physical tests, or failure of dissolution. Then intermediate data are needed.
+
+          Shelf life is set from long-term data, usually where the **95% confidence limit** of the assay trend meets the specification limit. Limited extrapolation beyond the real-time data is allowed only when supported.
+      judge-and-investigate:
+        title: An out-of-trend result
+        body: |
+          At 9 months, one batch shows a sudden rise in an impurity while the other two are steady. Investigate: analytical error (check the standard, system suitability), sample mix-up, packaging defect in those units (leaking blister), or a real difference in that batch (raw material lot).
+
+          Document the investigation and its conclusion; never discard a result without justification.
+    build:
+      title: Stability protocol
+      brief: Write a stability protocol for a new tablet for the Indian market, specifying batches, packaging, storage conditions, time points, tests and acceptance criteria, and how shelf life will be set.
+    misconceptions:
+      - Accelerated testing alone sets the shelf life
+      - The same storage conditions apply worldwide
+    evidence:
+      look_for: [chooses Zone IVb conditions, defines significant change, investigates OOT result]
+
+- n: 2
+  title: Compressed solids - tablets and tablet coating
+  hours: 12
+  topics:
+  - title: Tablet excipients and tooling
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Why a tablet needs more than the drug
+        body: |
+          A 5 mg drug cannot be compressed alone into a tablet a patient can handle, and even a 500 mg drug rarely flows, compresses and disintegrates properly by itself. **Excipients** give the tablet size, strength, flow, and the ability to break apart and release the drug.
+      design-with-reasons:
+        title: Excipient roles
+        body: |
+          | Role | Examples |
+          |---|---|
+          | **Diluent (filler)** | Lactose, microcrystalline cellulose (MCC), dicalcium phosphate, mannitol, starch |
+          | **Binder** | Povidone (PVP), starch paste, HPMC, gelatin |
+          | **Disintegrant** | Starch; **superdisintegrants**: croscarmellose sodium, crospovidone, sodium starch glycolate |
+          | **Lubricant** | **Magnesium stearate** (about 0.25–1%), stearic acid, sodium stearyl fumarate |
+          | **Glidant** | Colloidal silicon dioxide, talc |
+          | **Antiadherent** | Talc, colloidal silica |
+          | **Others** | Colours, flavours, sweeteners, wetting agents (sodium lauryl sulphate) |
+      make:
+        title: Tooling
+        body: |
+          Tablets are formed between an **upper punch**, a **lower punch** and a **die** in a rotary press. Standard tooling types include **B** and **D** types (D for larger tablets and higher forces), defined by standards such as TSM and EU.
+
+          Punch tip designs: flat-faced, bevelled edge, shallow, standard or deep concave, with **embossing** (logos, break lines). Tooling must be inspected for wear, chipped edges and pitting, as these cause defects.
+      test:
+        title: Lubricant level matters
+        body: |
+          In BP311P-3 you test the effect of lubricant on flow and on tablet properties. Too little magnesium stearate → sticking and high ejection force. Too much or mixed too long → it coats particles with a water-repellent film: **softer tablets** and **slower disintegration and dissolution**.
+
+          Blend lubricant last, for a short, fixed time (often 2–5 minutes).
+      fix:
+        title: Choose excipients to solve problems
+        body: |
+          - Low-dose drug, uniformity risk → fine diluent and geometric mixing, or wet granulation.
+          - Slow disintegration → add or change to a superdisintegrant (intra- and extragranular).
+          - Amine drug browning → avoid lactose (BP306T compatibility topic).
+          - Children's chewable tablet → mannitol (cool, sweet, non-hygroscopic) with sweetener and flavour.
+    build:
+      title: Excipient formula card
+      brief: Write a complete formula for a 500 mg paracetamol tablet with each excipient's role, quantity per tablet and percentage, and justify the lubricant level and mixing time.
+    misconceptions:
+      - Excipients have no effect on how the drug works
+      - More lubricant always makes manufacturing better
+    evidence:
+      lab: [BP311P-3]
+      look_for: [assigns roles correctly, explains over-lubrication]
+
+  - title: Tablet manufacturing methods and equipment
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Uniform tablets every time
+        body: |
+          Each tablet must contain the right dose (content uniformity), break up as intended, and be strong enough to survive packing and transport. The manufacturing method is chosen to achieve this for the specific drug.
+      design-with-reasons:
+        title: Three methods
+        body: |
+          | Method | Steps | Best for |
+          |---|---|---|
+          | **Wet granulation** | Sift → dry mix → add binder solution (wet massing) → wet screen → dry → dry screen → lubricate → compress | Poorly flowing or compressing drugs; low-dose uniformity |
+          | **Dry granulation** (slugging or **roller compaction**) | Compact powder into slugs or ribbons → mill to granules → lubricate → compress | Moisture- or heat-sensitive drugs |
+          | **Direct compression** | Blend drug with directly compressible excipients → lubricate → compress | Drugs that flow and compress well; fewest steps |
+      make:
+        title: The equipment line
+        body: |
+          - **Sifter** (vibratory) to deagglomerate.
+          - **Rapid mixer granulator** (impeller and chopper) for mixing and wet massing.
+          - **Fluid bed dryer** (or tray dryer); fluid bed granulators can granulate and dry in one unit.
+          - **Multimill / cone mill** for sizing.
+          - **Blenders**: octagonal, V-blender, bin blender for lubrication.
+          - **Rotary tablet press** with force feeders, controlled by compression force.
+
+          In BP311P-4, 5 and 6 you make tablets by all three methods: compare effort, time and tablet quality.
+      test:
+        title: Check granules before compression
+        body: |
+          Granule quality predicts tablet quality: measure **loss on drying** (moisture, often 1–3%), particle size distribution, bulk and tapped density, **Carr's index**, angle of repose. Over-wet granulation gives hard granules and slow disintegration; under-wet gives fines and capping.
+      fix:
+        title: Choosing and adjusting the method
+        body: |
+          - Moisture-sensitive drug failing stability with wet granulation → switch to roller compaction.
+          - Direct compression blend segregating (fine drug separating from coarse filler) → match particle sizes or granulate.
+          - Granules too hard → reduce binder or granulating fluid, shorten wet massing.
+
+          Record the process parameters (fluid volume, impeller speed, drying temperature) that you changed and why.
+    build:
+      title: Three-method comparison
+      brief: Prepare tablets of the same drug by direct compression, dry granulation and wet granulation, compare process time, granule properties and tablet test results, and recommend one method with reasons.
+    misconceptions:
+      - Wet granulation is always the best method
+      - Direct compression works for any drug
+    evidence:
+      lab: [BP311P-4, BP311P-5, BP311P-6]
+      look_for: [matches method to drug properties, tests granules before compression]
+
+  - title: Tablet defects and remedies
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: A defective tablet is a quality failure
+        body: |
+          Broken, chipped or split tablets may contain the wrong dose, look unacceptable to patients, and can signal a process out of control. Each defect has typical causes, so it can be prevented.
+      design-with-reasons:
+        title: Common defects
+        body: |
+          | Defect | What it looks like | Typical causes |
+          |---|---|---|
+          | **Capping** | Top separates as a cap | Trapped air, too many fines, too-dry granules, high speed, worn tooling |
+          | **Lamination** | Splits into layers | Similar to capping; excessive force |
+          | **Picking / sticking** | Material stuck to punch faces, especially in embossing | Moisture, too little lubricant, fine embossing |
+          | **Chipping / cracking** | Broken edges, cracks | Brittle tablets, damaged tooling, rough handling |
+          | **Mottling** | Uneven colour | Dye migration during drying |
+          | **Weight variation** | Variable tablet weight | Poor flow, segregation, feeder problems |
+          | **Double impression** | Two images of an embossing | Punch movement after first compression |
+      make:
+        title: Troubleshoot at the press
+        body: |
+          During BP311P compression, record any defect you see, the press settings (speed, force, fill depth), and your change.
+
+          Example: capping at high speed → reduce speed, add **pre-compression**, increase binder slightly, or ensure granules have enough moisture.
+      test:
+        title: Root cause, not just symptom
+        body: |
+          Use a simple **fishbone (cause-and-effect) diagram** with branches: material, method, machine, man, measurement, environment. For sticking: material (moisture, low melting drug), machine (worn or scratched punches), environment (high humidity in the compression room), method (inadequate lubricant blending).
+      fix:
+        title: Remedies table
+        body: |
+          - **Capping**: pre-compression, slower speed, less fines, more binder, check tooling.
+          - **Sticking**: dry granules properly, adequate lubricant, chrome-plated or polished punches, control room humidity, less fine embossing.
+          - **Weight variation**: improve flow (glidant, granule size), check force feeder and hopper level.
+          - **Mottling**: add colour to the dry blend instead of the binder solution, or use lakes (insoluble pigments).
+    build:
+      title: Defect troubleshooting guide
+      brief: Create an illustrated troubleshooting guide for six tablet defects with causes grouped by fishbone categories and the first two remedies to try for each.
+    misconceptions:
+      - Capping is always caused by the machine
+      - A tablet defect only affects appearance
+    evidence:
+      look_for: [links defect to root causes, proposes ordered remedies]
+
+  - title: In-process quality control, finished product tests and packaging of tablets
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: Testing during and after manufacture
+        body: |
+          **In-process quality control (IPQC)** checks the process while it runs so problems are corrected immediately. **Finished-product tests** confirm the batch meets its specification before release.
+
+          | IPQC | Finished product |
+          |---|---|
+          | Weight variation, thickness, hardness, friability, disintegration, appearance | Assay, **uniformity of dosage units**, dissolution, disintegration, related substances, microbial limits where relevant |
+      choose-method:
+        title: Typical IP limits
+        body: |
+          | Test | Typical limit |
+          |---|---|
+          | **Uniformity of weight** (20 tablets) | ≤ 80 mg: ±10%; 80–250 mg: ±7.5%; > 250 mg: ±5% (not more than 2 outside, none at twice the limit) |
+          | **Friability** | Weight loss not more than **1%** |
+          | **Disintegration** | Uncoated: within **15 min**; film-coated: within **30 min** |
+          | **Enteric-coated** | No disintegration in 0.1 M HCl for **2 h**; then disintegrate in phosphate buffer pH 6.8 within **60 min** |
+          | **Dissolution** | Usually Q (often 75–80%) dissolved within the stated time |
+      replicate:
+        title: Test marketed tablets
+        body: |
+          In BP311P-7 you test immediate-release, coated and enteric-coated marketed tablets: weight uniformity, hardness, friability, disintegration and dissolution. In BP311P-9 you compare dissolution profiles of two brands.
+
+          Run each test with the required sample numbers and record every individual value, not just averages.
+      interpret:
+        title: Comparing profiles
+        body: |
+          Two dissolution profiles are compared with the **similarity factor f₂**: values from **50 to 100** suggest similar profiles. Use at least three time points (only one after 85% dissolved) and 12 units each.
+
+          A tablet can pass a single-point test yet have a different profile from another brand, which can matter for patients switching between brands.
+      judge-and-investigate:
+        title: Out-of-specification result
+        body: |
+          A batch fails friability (1.6%). Before concluding, check: was the friabilator rotating at 25 rpm for 100 revolutions? Were tablets de-dusted before weighing? Then investigate the process: low hardness, too little binder, capping tendency.
+
+          Record the investigation; a failing batch is rejected or reprocessed only under approved procedures.
+    build:
+      title: Brand comparison report
+      brief: Test two brands of the same tablet for weight uniformity, hardness, friability, disintegration and dissolution profile, calculate f2, and write a conclusion on interchangeability.
+    misconceptions:
+      - Passing disintegration guarantees good dissolution
+      - Average weight within limits is enough for weight uniformity
+    evidence:
+      lab: [BP311P-7, BP311P-9]
+      look_for: [applies IP limits, calculates f2, investigates OOS properly]
+
+  - title: Tablet coating - types, polymers, process and equipment
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Why coat a tablet?
+        body: |
+          Coating can **mask a bitter taste** or odour, make swallowing easier, **protect** the drug from moisture, light or stomach acid, **protect the stomach** from the drug (enteric coating of diclofenac), **control release**, and help identification by colour.
+      design-with-reasons:
+        title: Types of coating
+        body: |
+          | Type | Description | Notes |
+          |---|---|---|
+          | **Sugar coating** | Sealing → subcoating → smoothing (syrup) → colouring → polishing | Elegant but heavy (can double weight), slow, skilled |
+          | **Film coating** | Thin polymer film, typically 2–4% weight gain | Fast, now standard; HPMC, PVA, ethylcellulose with plasticisers (PEG, triethyl citrate) |
+          | **Compression coating** | A coat compressed around a core | Separates incompatible drugs; specialist presses |
+          | **Enteric coating** | Polymer insoluble in acid, soluble above about pH 5.5–7 | Cellulose acetate phthalate, HPMC phthalate, **methacrylic acid copolymers** |
+      make:
+        title: Coating equipment and process
+        body: |
+          - **Conventional pan** (traditional sugar coating).
+          - **Perforated pan** (side-vented): hot air passes through the tablet bed; the standard for film coating.
+          - **Fluid bed (Wurster)**: for coating small particles and pellets.
+
+          Key parameters: spray rate, atomising air pressure, inlet air temperature, **bed temperature**, pan speed, gun-to-bed distance. In BP311P-8 and BP311P-14 you coat tablets and record these parameters.
+      test:
+        title: Testing coated tablets
+        body: |
+          - **Weight gain** (coating level).
+          - **Appearance**: uniform colour, no defects.
+          - **Disintegration**: film-coated within 30 minutes; enteric: 2 hours in acid without disintegration, then within 60 minutes in pH 6.8 buffer.
+          - **Dissolution**, including acid stage for enteric products.
+          - Hardness and friability.
+      fix:
+        title: Choose the coating for the problem
+        body: |
+          - Bitter antibiotic → taste-masking film (HPMC with sweetener-flavour) or a reverse-enteric polymer that dissolves in acid but not in the mouth.
+          - Moisture-sensitive core → PVA-based moisture-barrier film.
+          - Drug irritates the stomach or is destroyed by acid (pantoprazole) → enteric coating.
+
+          Warn patients: **enteric-coated and modified-release tablets must not be crushed or chewed**.
+    build:
+      title: Coating design brief
+      brief: For three drugs with different problems (bitterness, acid instability, moisture sensitivity), choose the coating type and polymer, specify key process parameters, and list the tests to confirm success.
+    misconceptions:
+      - All coatings change how the drug is released
+      - Enteric-coated tablets can be crushed for easier swallowing
+    evidence:
+      lab: [BP311P-8, BP311P-14]
+      look_for: [matches coating to purpose, names enteric polymers, sets process parameters]
+
+  - title: Coating defects and quality control of coated tablets
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Defects can change performance
+        body: |
+          A cracked enteric coat lets acid reach the drug; a thin or uneven film may fail to mask taste or protect from moisture. Coating defects are therefore quality failures, not just cosmetic problems.
+      design-with-reasons:
+        title: Common coating defects
+        body: |
+          | Defect | Appearance | Usual cause |
+          |---|---|---|
+          | **Picking / sticking** | Film torn where tablets stuck together or to the pan | Over-wetting (spray too fast, bed too cool) |
+          | **Orange peel** | Rough, dimpled surface | Spray droplets drying before spreading; viscous solution |
+          | **Twinning** | Two tablets stuck together | Flat surfaces, over-wetting |
+          | **Bridging** | Film covers the logo or break line | Poor film adhesion; low plasticiser |
+          | **Blistering** | Bubbles under the film | Too-rapid drying, high temperature |
+          | **Cracking** | Splits in the film | Low plasticiser, internal stress, core expansion |
+          | **Colour variation** | Uneven colour | Poor mixing in pan, uneven spray |
+          | **Edge erosion / chipping** | Worn edges | Weak core, excessive pan speed |
+      make:
+        title: Observe and record
+        body: |
+          During your coating practical, sample tablets every 10–15 minutes and examine them with a magnifying lens. Record the time a defect first appears and the process conditions at that moment.
+
+          Photograph examples of each defect you produce, deliberately if needed (for example, raising the spray rate briefly), to build a class defect library.
+      test:
+        title: Quality control of coated tablets
+        body: |
+          - Visual inspection (AQL sampling of defects).
+          - Coating thickness (micrometer or weight gain).
+          - Disintegration and dissolution (with acid stage for enteric).
+          - **Adhesion and mechanical strength**: friability, crushing strength.
+          - Moisture uptake for barrier films.
+          - Stability under ICH conditions.
+      fix:
+        title: Remedies
+        body: |
+          - Picking, twinning → lower spray rate, raise bed temperature, use tablets with curved surfaces.
+          - Orange peel → reduce viscosity, increase atomising air pressure, adjust gun distance.
+          - Bridging, cracking → increase plasticiser, improve adhesion, modify logo depth.
+          - Blistering → reduce drying temperature.
+          - Edge erosion → harder cores, reduce pan speed.
+    build:
+      title: Coating defect library
+      brief: Build a photo library of coating defects from your practical with the process condition that caused each, the remedy you applied, and the result.
+    misconceptions:
+      - Coating defects never affect drug release
+      - Higher drying temperature always prevents defects
+    evidence:
+      lab: [BP311P-8]
+      look_for: [links defect to process cause, applies remedy]
+
+- n: 3
+  title: Finely divided and filled solids - powders, granules and capsules
+  hours: 12
+  topics:
+  - title: Medicated powders and granules
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: When a powder is better than a tablet
+        body: |
+          Powders and granules suit large doses, children and people who cannot swallow tablets, rapid action, and drugs used on the skin. Examples: **ORS powder**, **dusting powders**, **effervescent granules**, antacid powders, sachets of granules to mix with water.
+      design-with-reasons:
+        title: Formulation considerations
+        body: |
+          - **Uniform mixing**: for potent, low-dose drugs, use **geometric dilution** (mix the drug with an equal amount of diluent, then double each time).
+          - **Particle size**: fine for dusting powders (cover skin smoothly, less grittiness); granular for better flow and less dust.
+          - **Moisture protection**: hygroscopic and effervescent products need very low humidity.
+          - **Effervescent granules**: an acid (citric, tartaric) + sodium bicarbonate react in water, releasing CO₂ and masking taste. Made by fusion or wet methods with non-aqueous fluids, then dried thoroughly.
+          - **Dusting powders for open wounds** must be **sterile**.
+      make:
+        title: Mixing and granulating
+        body: |
+          Mixing equipment: mortar and pestle (small scale), **double-cone**, **V** and **octagonal** blenders (tumbling), ribbon blenders (convective). Granules are made by wet granulation, roller compaction, or melt methods (effervescents).
+
+          Calculate the quantity for 10 sachets of ORS from the WHO formula (per litre: sodium chloride 2.6 g, glucose anhydrous 13.5 g, potassium chloride 1.5 g, trisodium citrate dihydrate 2.9 g) and check your arithmetic.
+      test:
+        title: Quality control
+        body: |
+          - **Uniformity of weight** and **uniformity of content** for single-dose powders.
+          - **Loss on drying / water content**.
+          - **Particle size** (sieves) and **flow** properties.
+          - **Effervescence time** and pH of the solution.
+          - Microbial limits; sterility for wound powders.
+      fix:
+        title: Problems and packaging
+        body: |
+          - Effervescent granules reacting in the pack → reduce moisture, use foil sachets or tubes with desiccant caps.
+          - Powder caking → control moisture, add an anticaking glidant.
+          - Content variation in sachets → improve mixing time and order, granulate.
+
+          Package in **moisture-proof laminated sachets** or tightly closed containers, and label clearly how to reconstitute (for ORS: dissolve the whole sachet in the stated volume of clean water).
+    build:
+      title: Sachet product design
+      brief: Design an ORS or effervescent granule sachet product with formula, mixing order, process steps, QC tests, and moisture-proof packaging and label instructions.
+    misconceptions:
+      - Mixing a powder longer always makes it more uniform
+      - All dusting powders can be used on open wounds
+    evidence:
+      look_for: [applies geometric dilution, calculates formula quantities, chooses moisture-proof pack]
+
+  - title: Gelatin and non-gelatin capsule shells - composition, manufacture, quality control and sizes
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: A tasteless, easy-to-swallow container
+        body: |
+          Capsules hide unpleasant tastes, are easy to swallow, and let formulators fill powders, pellets or liquids with few excipients. Some patients need **non-gelatin** (vegetarian) capsules for religious, cultural or dietary reasons.
+      design-with-reasons:
+        title: What shells are made of
+        body: |
+          - **Gelatin shells**: gelatin (Type A from acid-treated pork skin, Type B from alkali-treated bones and hides), **water (about 13–16%)**, colourants, opacifier, sometimes preservatives. Gelatin strength is measured as **Bloom strength**.
+          - **HPMC shells**: plant-derived, **low moisture (about 4–6%)**, suitable for hygroscopic or moisture-sensitive fills, vegetarian.
+          - **Pullulan** and **starch** capsules are other non-gelatin options.
+
+          Shell moisture matters: below about 10% gelatin shells become brittle; above about 16% they soften and stick.
+      make:
+        title: How empty shells are made
+        body: |
+          **Dip moulding**: stainless-steel **pins** are dipped into warm gelatin (or HPMC) solution, rotated to spread the film evenly, dried with controlled air, **stripped** off, **trimmed** to length, and the caps and bodies **joined**. Modern shells have **locking rings** so they do not separate during transport.
+
+          In BP311P-11 you watch a virtual demonstration of hard-shell and soft-gel manufacture.
+      test:
+        title: Sizes and shell QC
+        body: |
+          | Size | Approx. volume (mL) |
+          |---|---|
+          | 000 | 1.37 |
+          | 00 | 0.95 |
+          | 0 | 0.68 |
+          | 1 | 0.50 |
+          | 2 | 0.37 |
+          | 3 | 0.30 |
+          | 4 | 0.21 |
+          | 5 | 0.13 |
+
+          Shell tests: dimensions and weight, **moisture content**, disintegration, odour, brittleness and appearance.
+      fix:
+        title: Shell problems
+        body: |
+          - Brittle shells in air-conditioned dry storage, or with a hygroscopic fill pulling water from the shell → switch to **HPMC** shells.
+          - Shells softening in humid storage → better packaging (blisters with good barrier).
+          - **Cross-linking** of gelatin (from aldehydes, high heat and humidity) slows dissolution → avoid aldehyde-containing excipients; enzymes in dissolution media are allowed by pharmacopoeias to test this.
+    build:
+      title: Shell selection guide
+      brief: Make a guide for choosing between gelatin and HPMC shells and selecting a capsule size from fill weight and tapped density, with three worked examples.
+    misconceptions:
+      - All capsules are made of animal gelatin
+      - Drier storage is always better for gelatin capsules
+    evidence:
+      look_for: [selects shell type by fill and patient need, calculates size from volume]
+
+  - title: Hard gelatin capsules - formulation, filling, IPQC and finished product tests
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: The right dose in every capsule
+        body: |
+          A hard capsule must contain the stated dose, release it quickly (unless designed otherwise), and stay stable until expiry. Most of this depends on a well-designed fill formulation and accurate filling.
+      design-with-reasons:
+        title: Fill formulation
+        body: |
+          A capsule fill typically includes: drug, **diluent** (lactose, MCC, starch), **glidant** (colloidal silica), **lubricant** (magnesium stearate), sometimes a **disintegrant** and a **wetting agent** (sodium lauryl sulphate) for poorly soluble drugs.
+
+          Fills may also be pellets, granules, tablets (mini-tablets) or semi-solids.
+      make:
+        title: Filling methods and fill weight
+        body: |
+          - **Manual**: hand-operated capsule-filling boards (for example 100 or 300 holes): used in your practical.
+          - **Semi-automatic**: rotating ring machines.
+          - **Automatic**: **dosator** (a tube dips into the powder bed and compresses a plug) or **dosing disc / tamping** machines.
+
+          **Fill weight estimate** = capsule volume × tapped density of the blend. Size 0 (0.68 mL) with a blend of tapped density 0.6 g/mL holds about **0.41 g**.
+      test:
+        title: IPQC and finished-product tests
+        body: |
+          - **Uniformity of weight** (IP, 20 capsules): less than 300 mg: ±10%; 300 mg or more: ±7.5%.
+          - Locking and appearance (dents, splits, empty capsules).
+          - **Disintegration**: typically within 30 minutes.
+          - **Dissolution** and **uniformity of content** (for low-dose drugs), assay, moisture.
+
+          In BP311P-10 you prepare capsules and test fill weight and disintegration.
+      fix:
+        title: Troubleshooting
+        body: |
+          - High weight variation → improve blend flow (glidant), check bed height in automatic filling.
+          - Slow dissolution of a hydrophobic drug → add wetting agent, reduce lubricant, avoid over-compressing plugs.
+          - Capsules splitting → check shell moisture and machine settings.
+          - Powder leaking at the joint → correct locking, size selection.
+    build:
+      title: Capsule batch record
+      brief: Formulate and fill 100 capsules of a dummy drug, calculate fill weight from tapped density, record IPQC results, and perform weight uniformity and disintegration tests against IP limits.
+    misconceptions:
+      - Capsule fills need no excipients
+      - Any capsule size can hold any dose
+    evidence:
+      lab: [BP311P-10]
+      look_for: [calculates fill weight, applies capsule weight limits]
+
+  - title: Soft gelatin capsules - shell, fill, manufacture, defects and quality control
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Liquids in a solid dose
+        body: |
+          **Soft gelatin capsules (softgels)** enclose liquids or semi-solids in a single flexible, sealed shell. They suit oily drugs (vitamin D, vitamin E, omega-3), poorly soluble drugs that can be dissolved in a lipid vehicle (improving absorption), and low-dose drugs needing high uniformity (a liquid fill is easy to dose accurately).
+      design-with-reasons:
+        title: Shell and fill
+        body: |
+          - **Shell**: gelatin + **plasticiser** (glycerin, sorbitol) + water (+ colour, opacifier). The plasticiser keeps the shell flexible.
+          - **Fill**: oils, non-aqueous solutions (PEG 400), suspensions, self-emulsifying systems.
+          - Fill restrictions: **water content must be low** (typically not more than about 5%), pH roughly 2.5–7.5, no aldehydes (cause cross-linking), and no strongly volatile or emulsifying solvents that dissolve the shell.
+      make:
+        title: Manufacturing methods
+        body: |
+          - **Rotary die process** (most common): two gelatin ribbons pass between two rotating dies; fill is injected as the halves form and seal, all in one continuous step.
+          - Other methods: **plate process** (older), **reciprocating die**, and **seamless / bubble method** (concentric nozzles drop fill and shell into cooling oil, forming seamless spheres).
+
+          After forming, softgels are **tumble-dried** and then tray-dried to the target shell moisture.
+      test:
+        title: Defects and QC
+        body: |
+          **Defects**: **leakers** (poor seal), air bubbles, misshapen capsules, fill weight variation, sticking together, cross-linking.
+
+          **QC**: weight variation (gross and net fill), seal thickness, **rupture or disintegration** test, dissolution (with enzymes if cross-linking is suspected), shell moisture, assay and content uniformity, microbial limits.
+      fix:
+        title: Fixing softgel problems
+        body: |
+          - Leakers → adjust ribbon thickness, die alignment and sealing temperature.
+          - Slow dissolution on stability → look for aldehydes in excipients or packaging, control storage humidity and temperature.
+          - Shells too soft in humid climates → adjust plasticiser and moisture, choose high-barrier packaging.
+    build:
+      title: Softgel product sheet
+      brief: Design a vitamin D softgel with shell formula, fill composition, manufacturing method, defect checks and QC tests, explaining each fill restriction.
+    misconceptions:
+      - Any liquid can be filled into a softgel
+      - Softgels are made by filling empty soft shells
+    evidence:
+      look_for: [names plasticiser role, states fill restrictions, describes rotary die]
+
+- n: 4
+  title: Modified-release solids
+  hours: 7
+  topics:
+  - title: Sustained and controlled release tablets - design, mechanisms, polymers and evaluation
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Fewer doses, steadier levels
+        body: |
+          Selvam takes several medicines a day for his heart and blood pressure and often forgets the evening doses. A **modified-release (MR)** tablet that releases drug slowly allows **once- or twice-daily** dosing, keeps plasma levels steadier (fewer peaks causing side effects and troughs losing effect), and improves adherence.
+
+          - **Sustained release (SR)**: release spread over time, not necessarily at a constant rate.
+          - **Controlled release (CR)**: release at a predictable, often **constant (zero-order)** rate.
+      design-with-reasons:
+        title: Mechanisms and polymers
+        body: |
+          | Mechanism | How it works | Typical materials |
+          |---|---|---|
+          | **Hydrophilic matrix** | Polymer swells into a gel; drug diffuses out and the gel erodes | HPMC (high viscosity grades), polyethylene oxide, xanthan |
+          | **Insoluble matrix** | Drug diffuses through pores | Ethylcellulose, waxes, ammonio methacrylate copolymers |
+          | **Reservoir (membrane-coated)** | Coat controls diffusion | Ethylcellulose, Eudragit RS/RL films on pellets or tablets |
+          | **Osmotic pump** | Water enters through a semipermeable membrane and pushes drug out of a laser-drilled hole | Cellulose acetate membrane; near **zero-order** |
+          | **Ion exchange** | Drug bound to resin, released by ions | Ion-exchange resins |
+
+          Suitable drugs: half-life roughly 2–8 hours, good absorption along the gut, not too large a dose. Unsuitable: very long half-life, narrow absorption window, large doses.
+      make:
+        title: Make an HPMC matrix tablet
+        body: |
+          In BP311P-13 you prepare an SR matrix tablet with HPMC at two levels (for example 20% and 40%) and compare release.
+
+          Keep everything else the same (drug, filler, compression force). Predict which will release more slowly before you test.
+      test:
+        title: Evaluation
+        body: |
+          - **Dissolution profile** at several time points (for example 1, 2, 4, 8, 12 hours), not one point.
+          - Fit release models: **zero-order** (constant amount per hour), **first-order**, **Higuchi** (Q ∝ √t: if 20% is released at 1 h, about 40% at 4 h), **Korsmeyer-Peppas** (the exponent n indicates diffusion or erosion).
+          - **Dose-dumping** checks (for example with alcohol in the medium), swelling and erosion, hardness and friability.
+          - Compare products with **f₂**.
+      fix:
+        title: Risks and counselling
+        body: |
+          - **Dose dumping**: rapid release of the whole dose if the system fails (crushing, chewing, alcohol for some products) → overdose risk. Counsel: **swallow whole; do not crush or chew**.
+          - **Disadvantages**: harder to stop quickly if side effects occur, more expensive, variable with food for some products, "ghost" tablets (empty matrix shells) may appear in stool, which patients should know is normal.
+          - Release too fast → increase polymer level or viscosity grade; too slow → add soluble filler or channelling agents.
+    build:
+      title: SR tablet study
+      brief: Prepare HPMC matrix tablets at two polymer levels, run multi-point dissolution, fit zero-order and Higuchi models, and write patient counselling points for an SR product.
+    misconceptions:
+      - Sustained and controlled release mean exactly the same
+      - Modified-release tablets can be split or crushed like ordinary tablets
+    evidence:
+      lab: [BP311P-13]
+      look_for: [matches mechanism to polymer, fits release models, counsels on dose dumping]
+
+- n: 5
+  title: Microencapsulation
+  hours: 7
+  topics:
+  - title: Microencapsulation - concept, methods and evaluation
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Tiny packages for drugs
+        body: |
+          **Microencapsulation** coats small particles or droplets of a drug (the **core**) with a **wall** material, forming **microcapsules** (core-shell) or **microspheres** (drug dispersed in a matrix), usually about 1–1000 µm.
+
+          **Why**: mask bitter taste (paediatric suspensions), protect from moisture, oxygen or acid, convert liquids into free-flowing powders (vitamin A, flavours), give sustained release, reduce stomach irritation (aspirin, potassium chloride), and separate incompatible ingredients.
+
+          **Limitations**: extra cost and steps, possible incomplete coverage, solvent residues for some methods, and batch-to-batch variability.
+      design-with-reasons:
+        title: Methods
+        body: |
+          | Method | Principle | Typical use |
+          |---|---|---|
+          | **Spray drying** | Drug in polymer solution atomised into hot air; solvent evaporates | Heat-tolerant drugs, flavours |
+          | **Spray congealing** | Drug in **molten** wax or fat sprayed into cool air; solidifies | Taste masking, sustained release |
+          | **Extrusion-spheronisation** | Wet mass extruded into strands, rounded into **pellets** on a spinning plate | Pellets for capsules |
+          | **Fluidised bed (Wurster) coating** | Particles circulated in air while coating is sprayed | Precise coating of pellets and granules |
+          | **Phase separation (coacervation)** | Polymer separates from solution and deposits around droplets; e.g. **gelatin-acacia complex coacervation** at a pH where they carry opposite charges | Oils, flavours |
+      make:
+        title: Gelatin-acacia coacervation in brief
+        body: |
+          1. Emulsify the oil (core) in a warm gelatin solution.
+          2. Add acacia solution.
+          3. Adjust pH to about 4–4.5: gelatin becomes positively charged, acacia negative; they form a **coacervate** that deposits around oil droplets.
+          4. Cool to gel the wall; harden (cross-link) it; wash and dry.
+
+          Record the pH, temperature and stirring speed, as each changes capsule size and wall quality.
+      test:
+        title: Evaluating microcapsules
+        body: |
+          - **Particle size and distribution** (microscopy, sieving, laser diffraction).
+          - **Morphology** (optical microscopy, SEM).
+          - **Drug loading** and **encapsulation efficiency** = (actual drug content ÷ theoretical drug content) × 100.
+          - **Yield**, **flow** properties.
+          - **Release profile** (dissolution).
+          - Moisture content and stability.
+      fix:
+        title: Common problems
+        body: |
+          - Capsules clumping → adjust stirring and hardening steps, add anti-agglomerating agents.
+          - Low encapsulation efficiency → optimise core-to-wall ratio, pH and polymer concentration.
+          - Burst release (large early release) → drug on the surface; wash better or add a second coat.
+          - Very wide size range → control stirring speed and atomiser settings.
+    build:
+      title: Microencapsulation design brief
+      brief: Choose a microencapsulation method for a bitter paediatric antibiotic, justify it, outline the process, and list the evaluation tests with how you would calculate encapsulation efficiency.
+    misconceptions:
+      - Microcapsules and microspheres are the same structure
+      - Microencapsulation always gives sustained release
+    evidence:
+      look_for: [matches method to need, calculates encapsulation efficiency, troubleshoots burst release]

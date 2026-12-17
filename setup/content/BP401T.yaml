@@ -1,0 +1,750 @@
+# BP401T Herbal Drug Technology (PCI 2026, Sem IV). DRAFT for faculty review.
+# Regulatory details change; always check current Drugs Rules, Ministry of Ayush and PCIM&H notifications.
+code: BP401T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Plant tissue culture and standardised extracts
+  hours: 10
+  topics:
+  - title: Plant tissue culture - history, types, nutrition, callus and suspension cultures
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Medicines without harvesting wild plants
+        body: |
+          Many medicinal plants are slow-growing, endangered or variable in quality (*Rauvolfia*, *Taxus*, *Commiphora*). **Plant tissue culture** grows plant cells, tissues or organs on sterile nutrient media, giving a controlled, year-round source of plant material and secondary metabolites, independent of season, soil and climate.
+
+          History in brief: Haberlandt proposed **totipotency** (a single plant cell can regenerate a whole plant) in 1902; White grew roots in culture in the 1930s; **Murashige and Skoog (MS) medium** (1962) became the standard medium.
+      design-with-reasons:
+        title: Types of culture and what they need
+        body: |
+          **Types**: **callus** (unorganised cell mass), **cell suspension** (cells in liquid medium), **organ cultures** (root, shoot), **hairy root**, **protoplast**, **anther/pollen**, **embryo** and **meristem** cultures (meristem culture gives virus-free plants).
+
+          **Medium**: macronutrients (N, P, K, Ca, Mg, S), micronutrients (Fe, Mn, Zn, B, Cu, Mo), **sucrose** (2–3%) as carbon source, vitamins (thiamine, myo-inositol), **plant growth regulators**, agar (about 0.6–0.8%) for solid media, pH about 5.7–5.8.
+
+          **Growth regulators decide what forms**: high **auxin** (2,4-D, NAA, IAA) to **cytokinin** (kinetin, BAP) → roots and callus; high cytokinin → shoots; balanced → callus growth.
+      make:
+        title: Starting and keeping a culture
+        body: |
+          1. Select a healthy **explant** (leaf, stem node, seed).
+          2. **Surface-sterilise** (70% ethanol briefly, then dilute sodium hypochlorite or mercuric chloride as per SOP; rinse with sterile water).
+          3. Place on sterile medium in a laminar airflow cabinet.
+          4. Incubate at about 25 ± 2 °C with a set light cycle.
+          5. **Subculture** callus every 3–4 weeks; transfer friable callus into liquid medium on a shaker for **suspension culture**.
+
+          In BP406P-1 you germinate seeds aseptically and establish a culture of a medicinal plant.
+      test:
+        title: Measuring growth
+        body: |
+          Follow growth by **fresh and dry weight**, **packed cell volume**, cell counts and **viability** (fluorescein diacetate or trypan blue staining). Plot a growth curve: lag, exponential, stationary and decline phases, much like microbial cultures (BP308T).
+
+          Secondary metabolite content is assayed by TLC or HPLC: often highest in the **stationary phase**, when growth slows.
+      fix:
+        title: Common problems
+        body: |
+          - **Contamination** (fungal or bacterial growth on the medium) → better explant sterilisation and aseptic technique.
+          - **Browning** of explants from oxidised phenolics → add antioxidants (ascorbic acid), activated charcoal, frequent subculture.
+          - Slow or no callus → adjust auxin and cytokinin levels.
+          - Low metabolite yield in fast-growing callus → the next topic covers ways to raise production.
+    build:
+      title: Culture establishment record
+      brief: Establish aseptic seed germination and callus of a medicinal plant, record medium composition, growth regulator ratio, contamination rate and growth over four weeks, and explain your adjustments.
+    misconceptions:
+      - Tissue culture cells always produce the same compounds as the whole plant
+      - Any sterile medium supports any plant culture
+    evidence:
+      lab: [BP406P-1]
+      look_for: [explains auxin-cytokinin balance, follows aseptic steps, tracks growth curve]
+
+  - title: Raising secondary metabolites - elicitation, genetic transformation, biotransformation, precursor feeding and somaclonal variation
+    type: [T4, T1]
+    learn:
+      patient-need:
+        title: Cultures often make too little
+        body: |
+          Undifferentiated cells usually make far less of a valuable metabolite than the specialised tissues of the whole plant. To make tissue culture worthwhile, yields must be raised.
+      design-with-reasons:
+        title: Five strategies
+        body: |
+          | Strategy | How it works | Example |
+          |---|---|---|
+          | **Elicitation** | Add stress signals that switch on defence pathways | Biotic (fungal extracts, yeast extract, chitosan) or abiotic (**methyl jasmonate**, salicylic acid, UV, metal ions) |
+          | **Genetic transformation** | Insert genes; ***Agrobacterium rhizogenes*** creates fast-growing **hairy roots** that are genetically stable and productive | Hairy roots of *Withania*, *Catharanthus* |
+          | **Biotransformation** | Cells convert an added compound into a more valuable one | *Digitalis lanata* cells convert **digitoxin → digoxin** (12β-hydroxylation) |
+          | **Precursor feeding** | Supply an early pathway compound | Phenylalanine for phenylpropanoids; tryptophan for indole alkaloids |
+          | **Somaclonal variation** | Genetic variation arising in culture; select high-producing lines | Screening cell lines for high yield |
+      make:
+        title: Design an elicitation trial
+        body: |
+          For a callus or suspension culture, add methyl jasmonate at three concentrations (for example 0, 50 and 100 µM) at the start of the stationary phase. Harvest at 24, 48 and 72 hours, and assay the target metabolite.
+
+          Keep all other conditions the same and include a solvent-only control (methyl jasmonate is dissolved in ethanol).
+      test:
+        title: Interpreting results
+        body: |
+          Elicitation usually raises metabolite levels for a short time, then cells may die from stress. Report both **metabolite content** (mg/g dry weight) and **biomass**; the best treatment maximises total yield per flask, not just concentration.
+
+          Link back to BP205T: the pathways you studied (shikimate, mevalonate, amino acid) are the ones these strategies switch on.
+      fix:
+        title: Trade-offs
+        body: |
+          - Strong elicitation kills cells → lower dose, later timing.
+          - Somaclonal variation is useful for selection but harmful when **clonal fidelity** is needed (micropropagated plants must match the parent) → check with molecular markers.
+          - Transformed hairy roots raise biosafety and regulatory questions → contained facilities.
+    build:
+      title: Yield-raising experiment plan
+      brief: Design an experiment combining elicitation and precursor feeding for one plant metabolite, with treatments, controls, harvest times and the assay, and predict the expected trade-off with biomass.
+    misconceptions:
+      - Elicitors are nutrients that feed the cells
+      - Somaclonal variation is always undesirable
+    evidence:
+      look_for: [matches strategy to mechanism, designs controls, reports total yield]
+
+  - title: Biomanufacturing and plant factories - shikonin, paclitaxel and oral vaccines
+    type: [T4, T11]
+    learn:
+      patient-need:
+        title: Plants as production platforms
+        body: |
+          **Medicinal plant-based biomanufacturing** uses plant cells, organs or whole plants grown in controlled systems (**bioreactors**, vertical farms, greenhouse "plant factories") to produce ingredients for medicines, foods and cosmetics with consistent quality and without wild harvesting.
+      design-with-reasons:
+        title: Two landmark products
+        body: |
+          - **Shikonin**: a red naphthoquinone pigment from roots of *Lithospermum erythrorhizon*. Produced commercially by **plant cell suspension culture** in Japan from 1983, the first industrial plant cell culture product; used in cosmetics and for its anti-inflammatory and wound-healing activity.
+          - **Paclitaxel (Taxol)**: anticancer drug originally from the bark of the slow-growing Pacific yew (*Taxus brevifolia*); harvesting killed trees. It is now produced by **plant cell fermentation** of *Taxus* cells in large bioreactors, as well as semi-synthesis from yew needles.
+      make:
+        title: Oral (edible) vaccines and plant-made biologics
+        body: |
+          Genetically engineered plants (potato, tomato, banana, lettuce) can produce vaccine antigens such as hepatitis B surface antigen or cholera toxin B subunit. Eating the plant tissue could immunise through the gut lining, with no needles or cold chain.
+
+          Challenges: controlling the **dose**, antigen stability, risk of **oral tolerance**, and biosafety. More successful so far: **plant-made biologics** purified from plant cells, such as an enzyme replacement therapy produced in carrot cells.
+      test:
+        title: Comparing production options
+        body: |
+          Compare wild harvest, cultivation, cell culture and chemical synthesis for one compound on: yield, cost, consistency, scale-up time, environmental impact and regulatory acceptance.
+
+          Cell culture wins when the plant is rare or slow-growing and the molecule is too complex to synthesise economically.
+      fix:
+        title: Barriers to scale
+        body: |
+          - Plant cells grow slowly and are sensitive to shear in stirred bioreactors → airlift or wave bioreactors, gentle impellers.
+          - Yields fall over many generations → cryopreserve high-producing cell lines.
+          - Market price too low to justify investment → focus on high-value molecules (anticancer drugs, cosmetic actives).
+    build:
+      title: Plant factory pitch
+      brief: Prepare a one-page pitch for producing one high-value plant metabolite by plant cell culture in India, covering the source plant problem, process, scale-up challenges, cost drivers and target market.
+    misconceptions:
+      - Paclitaxel can only be obtained by cutting yew trees
+      - Edible vaccines are already routine in national programmes
+    evidence:
+      look_for: [explains shikonin and paclitaxel cases, weighs production options]
+
+  - title: Optimising standardised extracts - ashwagandha, shatavari, liquorice, neem and haritaki
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: What "standardised" means
+        body: |
+          A **standardised extract** has a defined content of one or more **marker compounds**, achieved by controlling the raw material, extraction process and, where allowed, adjusting the final extract. It aims for **batch-to-batch consistency** so that patients receive the same product each time.
+
+          Terms: **drug-extract ratio (DER)** (for example 10:1 = 10 kg herb gives 1 kg extract), **native extract**, **standardised (adjusted) extract**, **quantified extract**, and **enriched fraction**.
+      choose-method:
+        title: Extracts and their markers
+        body: |
+          | Herb | Part | Typical markers |
+          |---|---|---|
+          | **Ashwagandha** (*Withania somnifera*) | Root | Withanolides (withaferin A, withanolide A) |
+          | **Shatavari** (*Asparagus racemosus*) | Root | Steroidal saponins (shatavarins) |
+          | **Liquorice** (*Glycyrrhiza glabra*) | Root, stolon | Glycyrrhizin |
+          | **Neem** (*Azadirachta indica*) | Leaf | Azadirachtin, nimbin, flavonoids |
+          | **Haritaki** (*Terminalia chebula*) | Fruit | Chebulinic acid, gallic acid, tannins |
+
+          **Aqueous** extracts mirror traditional decoctions (polar compounds: saponins, tannins); **hydro-alcoholic** extracts (for example 50–70% ethanol) capture a wider range, including less polar withanolides.
+      replicate:
+        title: Optimising the extraction
+        body: |
+          Vary one factor at a time (or use a simple experimental design): solvent composition, drug-to-solvent ratio, temperature, time, particle size and number of extractions.
+
+          For each run record: **extractive yield (%)**, marker content (HPTLC or HPLC), and **TLC fingerprint** against the reference. In BP406P-3 you prepare aqueous and hydro-alcoholic extracts of ashwagandha or haritaki by the IP procedure.
+      interpret:
+        title: Choosing the best extract
+        body: |
+          The best extract is not simply the one with the highest yield: compare **marker content per gram of extract**, **total marker recovered from the herb**, and fingerprint similarity to the reference.
+
+          Example: 70% ethanol may give a lower yield than water but a much higher withanolide content, so it suits a product standardised on withanolides.
+      judge-and-investigate:
+        title: Batch out of range
+        body: |
+          An ashwagandha batch has half the usual withanolide content. Check: correct plant part (root, not stem, which is a common substitute), species identity (macroscopy, microscopy, DNA), age and storage of the raw material, extraction parameters, and the analytical method (standard, system suitability).
+
+          Do not "fix" low markers by adding pure marker compound to a weak extract: that is adulteration unless it is the declared process for an adjusted extract.
+    build:
+      title: Extract optimisation report
+      brief: Optimise aqueous and hydro-alcoholic extraction of one herb, report yield, marker content and TLC fingerprint for each condition, and justify the chosen process.
+    misconceptions:
+      - Higher extract yield always means a better extract
+      - Standardisation means adding pure marker to any extract
+    evidence:
+      lab: [BP406P-3]
+      look_for: [defines DER and marker, compares yield with marker content, investigates low batch]
+
+  - title: Enriched fractions - sweet lime, bacopa, green tea, tribulus and vasaka
+    type: [T7, T1]
+    learn:
+      question-and-limit:
+        title: Concentrating one class of compounds
+        body: |
+          An **enriched fraction** concentrates one chemical class from a crude extract, using solvent partitioning, precipitation or adsorbent resins. It gives a smaller dose with more consistent activity, but loses other constituents that may contribute to the traditional effect.
+      choose-method:
+        title: Five fractions
+        body: |
+          | Fraction | Source | Main constituents | Typical enrichment approach |
+          |---|---|---|---|
+          | **Flavonoid-rich** | Sweet lime peel (*Citrus limetta*) | **Hesperidin**, naringin | Alkaline extraction then acid precipitation |
+          | **Terpenoid-rich** | *Bacopa monnieri* | **Bacosides** (triterpenoid saponins) | Alcoholic extract, defatting, n-butanol partition |
+          | **Phenol-rich** | Green tea (*Camellia sinensis*) | **Catechins (EGCG)** | Hot water extract, ethyl acetate partition |
+          | **Steroid-rich** | *Tribulus terrestris* fruit | **Steroidal saponins** (protodioscin) | Alcoholic extract, butanol partition |
+          | **Alkaloid-rich** | Vasaka (*Justicia adhatoda*) leaf | **Vasicine**, vasicinone | **Acid-base extraction** |
+      replicate:
+        title: Acid-base extraction of vasaka alkaloids
+        body: |
+          1. Extract leaf powder with acidified water (alkaloids form water-soluble salts).
+          2. Wash the acidic solution with a non-polar solvent to remove fats and chlorophyll.
+          3. **Basify** (ammonia, pH about 9–10) to free the alkaloid bases.
+          4. Extract the bases into chloroform or ethyl acetate.
+          5. Evaporate, weigh, and check by TLC with Dragendorff's reagent against vasicine.
+
+          In BP406P-2, 4, 5, 6 and 7 you prepare and standardise each of these fractions.
+      interpret:
+        title: Measuring enrichment
+        body: |
+          **Enrichment factor** = marker % in fraction ÷ marker % in crude extract. Also calculate **recovery** (% of the marker in the crude extract that ended up in the fraction).
+
+          A fraction that is 40% vasicine but recovers only 20% of the original vasicine is very wasteful; aim for both high purity and good recovery.
+      judge-and-investigate:
+        title: Why the fraction failed
+        body: |
+          - Emulsion during partitioning → add brine, centrifuge, or gently swirl instead of shaking.
+          - Low hesperidin precipitate → wrong pH for precipitation, too dilute.
+          - Saponin fraction foams and is hard to dry → freeze-dry or spray-dry.
+
+          Record the problem and the change in your practical book.
+
+          Interesting link: **vasicine** was the lead for the synthetic mucolytics **bromhexine** and **ambroxol**.
+    build:
+      title: Fraction comparison table
+      brief: Prepare one enriched fraction, report yield, marker content, enrichment factor and recovery against the crude extract, and include TLC fingerprints of both.
+    misconceptions:
+      - An enriched fraction has the same effect as the whole herb
+      - Enrichment without measuring recovery shows a good process
+    evidence:
+      lab: [BP406P-2, BP406P-4, BP406P-5, BP406P-6, BP406P-7]
+      look_for: [chooses enrichment method by chemistry, calculates enrichment and recovery]
+
+- n: 2
+  title: Herbal formulations, excipients and cosmetics
+  hours: 10
+  topics:
+  - title: Conventional herbal formulations
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Turning extracts into medicines
+        body: |
+          Herbal extracts are often sticky, hygroscopic, dark, bitter and variable. A good herbal dosage form must deliver a **consistent dose of marker compounds**, stay stable in Indian heat and humidity, and be acceptable to patients.
+
+          Conventional forms: **syrups** and **mixtures**, **powders** (churna), **capsules**, **tablets**, **creams** and **ointments**.
+      design-with-reasons:
+        title: Formulation challenges and solutions
+        body: |
+          | Form | Challenge | Approach |
+          |---|---|---|
+          | **Syrup / mixture** | Microbial growth, sedimentation, taste | High sugar or sugar-free base with preservative; suspending agent; flavours |
+          | **Powder / capsule** | Hygroscopic extract cakes | Adsorbents (colloidal silica, MCC), low-humidity filling, moisture-proof packs |
+          | **Tablet** | Poor compressibility, sticking, slow disintegration | Granulate with binder, add superdisintegrant, film-coat for taste and moisture |
+          | **Cream / ointment** | Colour, odour, stability of actives | Antioxidants, suitable emulsifier, opaque tubes |
+
+          Use **standardised extracts** (previous topics) so each dose has a known marker content.
+      make:
+        title: Make herbal syrup and tablets
+        body: |
+          In BP406P-11 you develop a herbal syrup or mixture with a standardised extract; in BP406P-12 you make herbal tablets.
+
+          For tablets: calculate extract per tablet from the label claim and marker content. Example: label claim 25 mg withanolides per tablet from an extract containing 2.5% withanolides → **1000 mg extract**, which is too much for one tablet: use a stronger extract or split the dose.
+      test:
+        title: Evaluate as per pharmacopoeia
+        body: |
+          - **Syrups**: pH, viscosity, specific gravity, marker assay, microbial limits, preservative content.
+          - **Tablets**: weight variation, hardness, friability, disintegration, **marker content per tablet**, dissolution of marker where possible.
+          - **All**: TLC fingerprint, heavy metals, microbial limits, stability.
+      fix:
+        title: Fixing herbal formulation problems
+        body: |
+          - Tablets soften on storage → extract absorbing moisture: use a drier extract (spray-dried), adsorbent, Alu-Alu blister.
+          - Syrup ferments → raise sugar concentration or preservative, check water quality.
+          - Dark spots in tablets → poor mixing of coloured extract: granulate.
+          - Marker content falling over time → antioxidants, light-protective packaging, lower storage temperature.
+    build:
+      title: Herbal tablet development record
+      brief: Develop a herbal tablet from a standardised extract, calculate extract per tablet from the label claim, record formula and process, and evaluate it against pharmacopoeial tests including marker content.
+    misconceptions:
+      - Herbal formulations need no quality testing
+      - Any amount of extract can fit into one tablet
+    evidence:
+      lab: [BP406P-11, BP406P-12]
+      look_for: [calculates extract per dose, addresses hygroscopicity, tests marker content]
+
+  - title: Novel herbal dosage forms - phytosomes, liposomes and nanoformulations
+    type: [T4, T1]
+    learn:
+      patient-need:
+        title: Good molecules, poor absorption
+        body: |
+          Many plant polyphenols and terpenoids (curcumin, silybin, quercetin, boswellic acids) are active in the lab but poorly absorbed: they are either too water-soluble and large to cross membranes, or too insoluble to dissolve. **Novel delivery systems** aim to improve absorption, stability and targeting.
+      design-with-reasons:
+        title: Three approaches
+        body: |
+          - **Phytosomes (phytophospholipid complexes)**: the plant compound is complexed with **phosphatidylcholine** in a fixed ratio, forming a lipid-compatible complex that crosses membranes more easily. Examples: silybin-phosphatidylcholine, curcumin phytosome.
+          - **Liposomes**: phospholipid bilayer vesicles that carry water-soluble actives in the core and lipid-soluble ones in the bilayer.
+          - **Nanoformulations**: **nanoemulsions**, **solid lipid nanoparticles**, **polymeric nanoparticles**, nanocrystals: tiny particle size increases dissolution and surface area.
+      make:
+        title: Preparing a phytosome
+        body: |
+          In BP406P-13: dissolve the plant compound (or standardised extract) and phosphatidylcholine (often a 1:1 or 1:2 molar ratio) in a suitable solvent (such as acetone or ethanol), reflux or stir, concentrate, and precipitate or dry the complex.
+
+          Record the ratio, solvent, temperature and time; these decide whether a true complex forms.
+      test:
+        title: Characterisation
+        body: |
+          - **Complex formation**: FTIR (shifted bands), DSC (changed melting events), XRPD (loss of crystallinity), NMR.
+          - **Particle size**, **polydispersity index**, **zeta potential** (BP206T).
+          - **Entrapment or complexation efficiency** and drug loading.
+          - **Solubility** and **partition coefficient** compared with the free compound.
+          - **In vitro release** and, in research, absorption studies.
+      fix:
+        title: Problems and limits
+        body: |
+          - Physical mixture instead of complex (no FTIR or DSC change) → change solvent, ratio or process.
+          - Liposomes leak or aggregate → add cholesterol, optimise zeta potential, store cold.
+          - Nanoparticles grow on storage → stabilisers, freeze-drying with cryoprotectants.
+          - Claims of "nano" must be supported by data; regulatory expectations for nanomedicines are stricter.
+    build:
+      title: Phytosome characterisation report
+      brief: Prepare a phytosome of a plant polyphenol, compare it with the physical mixture using FTIR or DSC, solubility and partition data, and explain whether a true complex formed.
+    misconceptions:
+      - Phytosomes are simple mixtures of extract and lecithin
+      - Smaller particle size always improves a herbal product
+    evidence:
+      lab: [BP406P-13]
+      look_for: [explains phospholipid complex, uses characterisation to prove complex]
+
+  - title: Herbal cosmetics for skin care - sunscreens, serums and face packs
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: What customers want, and what is safe to claim
+        body: |
+          Herbal cosmetics are a large and growing Indian market. Customers expect natural ingredients, but products must still be **safe, stable, effective for their claim**, and comply with the **Cosmetics Rules, 2020** under the Drugs and Cosmetics Act.
+
+          A cosmetic cleanses, beautifies or alters appearance; it must not claim to treat disease.
+      design-with-reasons:
+        title: Herbal actives for skin
+        body: |
+          | Product | Herbal actives (examples) | Role |
+          |---|---|---|
+          | **Sunscreen lotion or gel** | Green tea, aloe, *Pongamia* oil | Antioxidant, soothing; **herbals alone give low SPF**, so mineral filters (zinc oxide, titanium dioxide) are usually needed |
+          | **Face serum** | Liquorice (glabridin), *Centella asiatica*, turmeric, saffron | Brightening, soothing, antioxidant |
+          | **Face pack** | Fuller's earth (*multani mitti*), sandalwood, turmeric, rose water, neem | Oil absorption, cooling, antimicrobial |
+          | **Creams and gels** | Aloe vera, almond oil, cocoa butter | Moisturising |
+      make:
+        title: Develop a herbal gel
+        body: |
+          In BP406P-9 you prepare a gel, cream or lotion with a standardised herbal extract. A simple gel: carbomer (or sodium alginate) dispersed in water, extract dissolved or dispersed, glycerin as humectant, preservative, neutralised to pH about 5.5–6.5 (close to skin pH).
+
+          Record extract percentage, base, pH, and appearance.
+      test:
+        title: Evaluate the cosmetic
+        body: |
+          - pH, viscosity, **spreadability**, homogeneity, colour and odour.
+          - **Stability**: heating-cooling cycles, centrifugation, 40 °C storage.
+          - Microbial limits and preservative efficacy.
+          - Marker content of the extract.
+          - **SPF** for sunscreens (in vitro spectrophotometric methods, confirmed by standard methods for any label claim).
+          - **Patch test** on volunteers only under ethical approval; never apply untested products to classmates' faces.
+      fix:
+        title: Common problems
+        body: |
+          - Gel loses viscosity → extract electrolytes or acidity weakening carbomer; use salt-tolerant thickeners.
+          - Colour change from extract oxidation → antioxidant, opaque pack.
+          - Low SPF despite "herbal sunscreen" claim → add approved mineral filters; never claim an SPF that has not been measured.
+          - Skin irritation → reduce extract level, avoid known sensitisers (some essential oils).
+    build:
+      title: Herbal gel product file
+      brief: Formulate a herbal face gel with a standardised extract, evaluate pH, viscosity, spreadability and stability, and write label claims that are truthful and comply with cosmetic rules.
+    misconceptions:
+      - Natural ingredients are always safe on skin
+      - Herbal extracts alone provide strong sun protection
+    evidence:
+      lab: [BP406P-9, BP406P-15]
+      look_for: [matches herbal active to function, evaluates stability, writes compliant claims]
+
+  - title: Herbal hair care and oral hygiene products
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Everyday herbal products
+        body: |
+          Indian households have long used herbal hair oils, soapnut and shikakai washes, henna dyes, neem twigs and clove for teeth. Modern products standardise these traditions with consistent quality, safety and stability.
+      design-with-reasons:
+        title: Herbal ingredients and roles
+        body: |
+          | Product | Herbal ingredients | Role |
+          |---|---|---|
+          | **Hair oil** | Amla (*Phyllanthus emblica*), bhringraj (*Eclipta alba*), hibiscus, coconut or sesame oil | Conditioning, traditional hair growth use |
+          | **Shampoo** | Reetha (*Sapindus mukorossi*), shikakai (*Acacia concinna*) | **Natural saponins** for cleansing and foam |
+          | **Herbal hair dye** | Henna (*Lawsonia inermis*, **lawsone**), indigo (*Indigofera tinctoria*) | Red-brown (henna); dark shades with indigo |
+          | **Mouthwash / gargle** | Neem, clove (**eugenol**), *Triphala*, turmeric, thymol | Antimicrobial, soothing |
+          | **Chewing gum / candy** | Liquorice, cardamom, mint, xylitol | Breath freshening; xylitol reduces cavity risk |
+          | **Tooth cleaning** | Miswak (*Salvadora persica*), neem | Mechanical cleaning, antimicrobial |
+      make:
+        title: Make a herbal shampoo
+        body: |
+          In BP406P-10: prepare a reetha-shikakai decoction or standardised extract, combine with a mild synthetic or natural surfactant if needed, add thickener (guar gum), conditioning agent, preservative, and adjust pH to about 5.5–7.
+
+          Note: plant saponins alone foam less than commercial detergents; a blend often gives acceptable performance.
+      test:
+        title: Evaluate the shampoo
+        body: |
+          - pH, viscosity, % solids.
+          - **Foaming ability** (cylinder shake test: foam height and stability over 5 minutes).
+          - **Dirt dispersion** (ink in a test tube) and wetting time.
+          - Surface tension (BP206T).
+          - Microbial limits; eye irritation risk (avoid harsh surfactants).
+
+          In BP406P-15 you also survey marketed herbal cosmetics and compare claims with labelled ingredients.
+      fix:
+        title: Safety points
+        body: |
+          - **"Black henna"** products may contain **p-phenylenediamine (PPD)**, which causes severe allergic reactions; pure henna is orange-red.
+          - Undiluted essential oils (clove, tea tree) can burn the mouth or skin.
+          - Products with claims to "cure" hair fall or gum disease cross into drug territory and need appropriate licensing.
+    build:
+      title: Herbal shampoo evaluation
+      brief: Formulate a herbal shampoo, evaluate pH, viscosity, foam, dirt dispersion and wetting time against a marketed product, and list two safety warnings for herbal hair and oral products.
+    misconceptions:
+      - Black henna is pure natural henna
+      - Herbal shampoos need no preservatives
+    evidence:
+      lab: [BP406P-10, BP406P-15]
+      look_for: [names saponin sources, evaluates foam and cleaning, flags PPD risk]
+
+  - title: Excipients of natural origin
+    type: [T6, T4]
+    learn:
+      observe-describe:
+        title: Nature's excipient shelf
+        body: |
+          | Function | Natural excipients |
+          |---|---|
+          | **Colourants** | Turmeric (curcumin), annatto, beetroot (betanin), chlorophyll, caramel, carmine |
+          | **Sweeteners** | Sucrose, honey, liquorice, **stevia** (steviol glycosides) |
+          | **Binders** | Acacia, tragacanth, starch paste, gelatin |
+          | **Diluents** | Starches, lactose, microcrystalline cellulose (from wood pulp) |
+          | **Viscosity builders** | Xanthan gum, guar gum, sodium alginate, pectin, carrageenan |
+          | **Disintegrants** | Starches, alginic acid |
+          | **Flavours, perfumes** | Peppermint, lemon, rose and vanilla oils |
+          | **Protective agents, waxes** | Beeswax, **carnauba wax** (tablet polishing), **shellac** (coating) |
+          | **Bleaching / skin-lightening agents** | Liquorice extract, arbutin, kojic acid (fungal) |
+          | **Antioxidants** | Tocopherols, ascorbic acid, rosemary extract |
+      compare-lookalikes:
+        title: Similar functions, different behaviour
+        body: |
+          Guar gum and xanthan gum both thicken water, but xanthan is far more stable to pH, salts and temperature, and is pseudoplastic (BP206T). Natural colours fade faster than synthetic dyes in light and heat; turmeric changes colour with pH (yellow in acid, red-brown in alkali).
+
+          Choose by performance, not origin alone.
+      identify-by-key:
+        title: Evaluating natural excipients
+        body: |
+          In BP406P-8 you evaluate natural excipients: identity (macroscopy, chemical tests from BP205T), **moisture/loss on drying**, **ash values**, **swelling index**, **viscosity** of a standard solution, pH, **microbial load**, and functional tests (binding strength, disintegration time).
+
+          Compare results with the pharmacopoeial monograph where one exists.
+      confirm-test:
+        title: Benefits and risks
+        body: |
+          **Benefits**: biocompatible, biodegradable, usually cheap and locally available, consumer appeal.
+
+          **Risks**: **batch variability** (season, source), **high microbial load** (gums, starches), possible **allergens** (carmine, some gums), interactions with drugs, and supply problems. Animal-origin excipients (gelatin, carmine, lactose, beeswax) matter for vegetarian and vegan patients.
+    build:
+      title: Natural excipient monographs
+      brief: Evaluate three natural excipients for identity, moisture, ash, swelling or viscosity and microbial load, compare with monograph limits, and recommend one for a herbal tablet with reasons.
+    misconceptions:
+      - Natural excipients are always better than synthetic ones
+      - All natural excipients are vegetarian
+    evidence:
+      lab: [BP406P-8]
+      look_for: [matches excipient to function, evaluates variability and microbial load]
+
+- n: 3
+  title: Quality control and standardisation of herbal medicines
+  hours: 7
+  topics:
+  - title: WHO, AYUSH and EU guidelines on quality control, stability and shelf life
+    type: [T7, T9]
+    learn:
+      question-and-limit:
+        title: Why herbal QC is harder
+        body: |
+          A herbal medicine is a **complex mixture** whose composition depends on species, plant part, geography, season, harvest, drying, storage and processing. Often the active constituents are not fully known. QC must therefore combine **identity, purity, content and consistency** checks, from raw material to finished product.
+
+          Key references: **WHO** guidelines (quality control methods for herbal materials, good agricultural and collection practices, stability testing of herbal products), **Ayurvedic Pharmacopoeia of India** and other AYUSH pharmacopoeias published by **PCIM&H**, the **Indian Pharmacopoeia** herbal monographs, and **EU** guidance (EMA Committee on Herbal Medicinal Products, European Pharmacopoeia monographs).
+      choose-method:
+        title: The standard test set
+        body: |
+          | Category | Tests |
+          |---|---|
+          | **Identity** | Macroscopy, microscopy, TLC/HPTLC fingerprint, DNA markers (next topic) |
+          | **Purity** | **Foreign matter**, **total ash** and **acid-insoluble ash** (soil, sand), **loss on drying**, **extractive values** (water and alcohol soluble) |
+          | **Contaminants** | **Heavy metals** (Pb, Cd, As, Hg), **pesticide residues**, **aflatoxins**, **microbial limits** |
+          | **Content** | Assay of marker compounds (HPLC, HPTLC, UV) |
+          | **Finished product** | Dosage form tests (BP306T) plus fingerprint and marker content |
+      replicate:
+        title: Market sample evaluation
+        body: |
+          In BP406P-14 you collect herbal formulations or extracts from the market and evaluate them against pharmacopoeial standards. Use duplicate determinations for ash and extractive values, and a reference sample for fingerprints.
+
+          Compare the label claim (for example "standardised to 2.5% withanolides") with your measured content.
+      interpret:
+        title: Stability and shelf life
+        body: |
+          Stability studies for herbal products follow similar conditions to ICH (BP306T), but judge **marker content**, **fingerprint profile**, physical properties and microbial quality over time. Because many constituents change together, a stable single marker does not prove the whole product is unchanged.
+
+          For many classical Ayurvedic, Siddha and Unani dosage forms, the **Drugs Rules** set default shelf lives; proprietary products need stability data.
+      judge-and-investigate:
+        title: A failed heavy metal test
+        body: |
+          A churna exceeds the lead limit. Investigate: raw materials grown in contaminated soil or near roads, mineral ingredients, grinding equipment, adulteration with lead-containing colours.
+
+          Reject the batch, test raw material lots, and qualify suppliers with GACP (good agricultural and collection practices) audits. Heavy metal contamination in some imported and local herbal products has caused real poisoning cases.
+    build:
+      title: Herbal QC specification
+      brief: Write a complete QC specification for one herbal raw material and its capsule product, with identity, purity, contaminant and assay tests, limits, and the reference standard for each.
+    misconceptions:
+      - Herbal products cannot be quality-controlled because they are mixtures
+      - A single stable marker proves the whole product is stable
+    evidence:
+      lab: [BP406P-14, BP406P-16]
+      look_for: [lists identity, purity and contaminant tests, compares label claim, investigates failure]
+
+  - title: DNA fingerprinting, molecular markers and forensic pharmacognosy
+    type: [T6, T7]
+    learn:
+      observe-describe:
+        title: Identity at the DNA level
+        body: |
+          Chemistry and microscopy can fail when material is powdered or when a substitute looks and tastes similar. **DNA-based methods** identify the species from its genetic sequence.
+
+          - **DNA barcoding**: sequence short standard regions and compare with reference databases. Core plant barcodes: **rbcL** (ribulose bisphosphate carboxylase large subunit) and **matK** (maturase K), both from chloroplast DNA; **ITS2** (nuclear) is also widely used.
+          - **SCAR markers** (Sequence Characterised Amplified Regions): species-specific PCR primers developed from RAPD bands; a simple yes/no PCR test for a particular species or adulterant.
+      compare-lookalikes:
+        title: Where DNA helps and where it does not
+        body: |
+          DNA methods detect **substitution** (one species replaced by another) and **adulteration** (filler plants mixed in), even in powders.
+
+          But DNA does **not** tell you the **chemical quality** (a correctly identified but old, poorly stored herb may have little active compound), and DNA is often **degraded or removed** in processed extracts, oils and heated formulations. Combine DNA with chemical fingerprints.
+      identify-by-key:
+        title: Workflow
+        body: |
+          1. Extract DNA from the sample (CTAB method for plant material).
+          2. Amplify the barcode region by **PCR** (BP403T).
+          3. Check the product on an agarose gel.
+          4. Sequence, then compare with databases (BOLD, GenBank), or run a SCAR PCR for a specific species.
+          5. Report the match with its percentage identity.
+      confirm-test:
+        title: Forensic pharmacognosy
+        body: |
+          **Forensic pharmacognosy** applies identification methods to legal cases: seized narcotics, poisonings, adulterated products.
+
+          - **Cannabis**: leaves with **cystolithic trichomes** (hairs with calcium carbonate at the base) under the microscope; **Duquenois-Levine test** (purple colour transferring to the chloroform layer); confirmation of **THC** by GC-MS.
+          - **Opium** and poppy straw: **meconic acid test** (BP205T), morphine by TLC or GC-MS.
+
+          These are controlled under the **NDPS Act, 1985**; chain-of-custody documentation is essential for evidence.
+    build:
+      title: Identity decision guide
+      brief: Write a guide for when to use macroscopy, microscopy, chemical fingerprinting and DNA barcoding to identify herbal materials, with one worked forensic example for cannabis or opium.
+    misconceptions:
+      - DNA barcoding proves a herbal product is of good quality
+      - Colour tests alone are enough evidence in a narcotics case
+    evidence:
+      look_for: [names rbcL and matK, states DNA limits, applies forensic tests with confirmation]
+
+- n: 4
+  title: Herb-drug, herb-food and herb-herb interactions
+  hours: 10
+  topics:
+  - title: Herb-drug interactions - ADME, cytochrome P450 and P-glycoprotein
+    type: [T3, T8]
+    learn:
+      physiology-backlink:
+        title: Herbs use the same pathways as drugs
+        body: |
+          Herbal constituents are absorbed, distributed, metabolised and excreted by the same systems as conventional drugs (BP304T). Many affect **cytochrome P450** enzymes and the efflux pump **P-glycoprotein (P-gp)**, or act on the same body systems, so interactions are common.
+
+          Most patients do not tell their doctor about herbal use unless asked. The pharmacist's question "Are you taking any herbal, Ayurvedic or home remedies?" can prevent harm.
+      mechanism-chain:
+        title: Mechanisms
+        body: |
+          - **Induction** of CYP3A4, CYP2C9 and P-gp → lower levels of other drugs → treatment failure.
+          - **Inhibition** of CYP enzymes → higher levels → toxicity.
+          - **Pharmacodynamic** additive or opposing effects (bleeding, sedation, blood pressure, blood glucose).
+          - **Absorption** effects (binding by fibre and tannins; changes in gut transit).
+      prototype:
+        title: St John's wort with warfarin
+        body: |
+          **St John's wort** (*Hypericum perforatum*, used for low mood) contains **hyperforin**, which activates the **pregnane X receptor (PXR)** and induces **CYP3A4, CYP2C9 and P-gp**. Warfarin is metabolised faster, the **INR falls**, and the patient is at risk of clots.
+
+          The same mechanism reduces levels of oral contraceptives (unplanned pregnancy), ciclosporin (transplant rejection) and some antiretrovirals. Stopping St John's wort suddenly can then raise warfarin levels: changes must be monitored.
+      class-differences:
+        title: Ginkgo with aspirin
+        body: |
+          **Ginkgo biloba** contains ginkgolides that inhibit platelet-activating factor. With **aspirin** (which blocks platelet thromboxane), the effects on platelets may add up, raising the risk of bleeding; case reports include serious bleeds, though controlled studies give mixed results.
+
+          This is a **pharmacodynamic** interaction: neither drug's level changes, but their effects combine. Patients on antiplatelets or anticoagulants should avoid ginkgo, and stop it before surgery.
+      dose-response:
+        title: Grading the risk
+        body: |
+          Interaction risk depends on the **dose** and **preparation** of the herb (extract strength, hyperforin content), the **therapeutic index** of the drug (warfarin, ciclosporin, digoxin, antiepileptics are high-risk), and duration of use.
+
+          Plot INR over weeks for a patient starting and then stopping St John's wort: INR falls over 1–2 weeks as enzymes are induced, then rises again after stopping as induction wears off.
+    build:
+      title: Herb-drug interaction screening card
+      brief: Create a pharmacy screening card listing ten herbs common in India, the interacting drug classes, mechanism (induction, inhibition or pharmacodynamic) and the counselling action.
+    misconceptions:
+      - Herbal remedies cannot interact with prescription medicines
+      - Stopping a herb always ends the interaction immediately
+    evidence:
+      look_for: [explains PXR induction, separates PK and PD interactions, prioritises narrow TI drugs]
+
+  - title: Herb-food and herb-herb interactions and adverse reactions to plants and foods
+    type: [T8, T3]
+    learn:
+      case:
+        title: Interactions on the dining table
+        body: |
+          - **Liquorice with salty foods**: glycyrrhizin inhibits the kidney enzyme 11β-HSD2, letting cortisol act on mineralocorticoid receptors → sodium and water retention, potassium loss. With a high-salt diet, blood pressure and oedema worsen.
+          - **Turmeric with fats**: curcumin is poorly absorbed; taking it with fat (and piperine from black pepper) increases absorption: a **helpful** interaction used traditionally in cooking.
+          - **Green tea with iron-rich foods**: catechins and tannins bind non-haem iron and reduce its absorption.
+      roleplay:
+        title: Counselling Lakshmi again
+        body: |
+          Lakshmi, 19, on iron tablets for anaemia, now drinks several cups of green tea a day "for weight loss". Role-play the conversation.
+
+          Key points: take iron tablets on an empty stomach or with vitamin C (orange juice), keep tea and coffee at least 1–2 hours away from iron and iron-rich meals, and continue the iron course for the full duration.
+      apply-tool:
+        title: Herb-herb interactions
+        body: |
+          - **Ephedra with ginseng**: both stimulate; ephedra (ephedrine alkaloids) raises heart rate and blood pressure; ginseng may add stimulation → palpitations, insomnia, hypertension, possible arrhythmias. Ephedra supplements have been banned in some countries after deaths.
+          - **Chamomile with valerian**: both have sedative effects → **additive drowsiness**, especially with alcohol, benzodiazepines or antihistamines; warn about driving.
+
+          Use a simple table: herb A, herb B, mechanism, risk, advice.
+      reflect:
+        title: Allergy, intolerance and toxicity
+        body: |
+          Plants and foods can harm without interacting:
+
+          - **Allergy**: immune reactions, from rashes to anaphylaxis (peanut; chamomile and other Asteraceae in people with ragweed allergy).
+          - **Intolerance**: non-immune reactions (lactose intolerance).
+          - **Toxicity**: aristolochic acids (kidney failure, cancer), pyrrolizidine alkaloids (liver damage), aconite (heart arrhythmias), heavy metal contamination, overdose of "natural" stimulants.
+
+          Reflect on why "natural" does not mean "safe", and how you would report a suspected herbal adverse reaction to the Pharmacovigilance Programme (Ayush has its own pharmacovigilance network as well).
+    build:
+      title: Diet and herb counselling leaflet
+      brief: Write a counselling leaflet covering three herb-food and two herb-herb interactions with simple advice, plus a section on recognising and reporting adverse reactions to herbal products.
+    misconceptions:
+      - All interactions are harmful
+      - Allergy and intolerance are the same thing
+    evidence:
+      look_for: [explains mechanism of each interaction, gives practical timing advice, separates allergy from toxicity]
+
+- n: 5
+  title: Regulatory requirements of herbal drugs and botanicals
+  hours: 8
+  topics:
+  - title: Regulatory framework for ASU medicines in India - bodies, ASU DTAB, ASU DCC and Drugs and Cosmetics Act provisions
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Who regulates what
+        body: |
+          **Ayurveda, Siddha and Unani (ASU) drugs** are regulated under **Chapter IVA** of the **Drugs and Cosmetics Act, 1940** and the corresponding parts of the **Drugs Rules, 1945**.
+
+          | Body | Role |
+          |---|---|
+          | **Ministry of Ayush** | Policy, development and regulation of AYUSH systems |
+          | **PCIM&H** (Pharmacopoeia Commission for Indian Medicine and Homoeopathy) | Pharmacopoeias and quality standards |
+          | **ASU DTAB** (Ayurveda, Siddha and Unani Drugs Technical Advisory Board) | Advises central and state governments on **technical** matters under the Act |
+          | **ASU DCC** (Drugs Consultative Committee for ASU drugs) | Advises on **uniform administration** of the Act across states |
+          | **State Licensing Authorities** | Grant manufacturing and sale licences for ASU drugs |
+          | **CDSCO** | Regulates phytopharmaceuticals and modern drugs |
+
+          Reason: separate expert boards ensure that traditional medicine systems are regulated by people who understand them, while following the same law.
+      scenario-judgement:
+        title: Classical or proprietary?
+        body: |
+          - A **classical** ASU medicine is made exactly as described in the authoritative books listed in the Act (for example, Triphala churna from a classical text).
+          - A **patent or proprietary** ASU medicine contains ingredients from those books but in a new combination or form; it needs evidence of safety and effectiveness for its licence.
+
+          Decide which applies:
+          1. A company makes Dashamoola arishta following the classical text.
+          2. A company makes a new capsule combining ashwagandha, shatavari and a mineral ingredient for "energy".
+          3. A company adds a modern drug (paracetamol) to an Ayurvedic tablet. (Not allowed: mixing allopathic drugs into ASU products is adulteration.)
+      mock-audit:
+        title: Registration, trade and export
+        body: |
+          Audit a fictional company's documents for:
+
+          - **Manufacturing licence** from the State Licensing Authority for each product.
+          - **Labelling**: name, ingredients with parts used and quantities, batch number, manufacturing and expiry dates, licence number, and required cautions.
+          - **Advertising**: the Drugs and Magic Remedies (Objectionable Advertisements) Act prohibits claims to cure listed diseases.
+          - **Export**: certificates such as Free Sale Certificate, **WHO-GMP** or **COPP** (Certificate of Pharmaceutical Product), and compliance with the importing country's rules (EU and US treat these as food supplements or traditional herbal medicines with their own requirements).
+
+          List each gap and the rule it breaks.
+    build:
+      title: ASU regulatory map
+      brief: Draw a regulatory map for an ASU medicine from manufacturing licence to sale and export, naming the body responsible at each step and the key documents required.
+    misconceptions:
+      - Ayurvedic medicines need no licence to manufacture
+      - Adding a modern drug to an Ayurvedic product is acceptable if it improves effect
+    evidence:
+      look_for: [distinguishes DTAB from DCC, separates classical from proprietary, audits labelling and export]
+
+  - title: Schedule T, Schedule E1, phytopharmaceuticals and Ayush Aahara
+    type: [T9, T7]
+    learn:
+      rule-and-reason:
+        title: Two schedules every ASU manufacturer must know
+        body: |
+          - **Schedule T**: **Good Manufacturing Practices** for ASU drugs: premises (separate areas for raw material, processing, packing, quality control), hygiene, water, equipment, raw material identification, documentation and batch records, quality control laboratory, and storage. Compliance is required for the manufacturing licence.
+          - **Schedule E1**: list of **poisonous substances** used in ASU medicines (for example *Vatsanabha* (*Aconitum*), *Kupilu* (*Strychnos nux-vomica*), *Dhattura*, *Bhallataka*, *Ahiphena* (opium), *Gunja* (*Abrus*), and some mineral substances such as mercury and arsenic compounds). Products containing them must carry a caution that they are to be taken **under medical supervision**, and the ingredients must be properly purified (*shodhana*) as described in classical texts.
+      scenario-judgement:
+        title: Phytopharmaceuticals
+        body: |
+          A **phytopharmaceutical drug** (defined in the Drugs Rules since 2015) is a **purified and standardised fraction** of an extract of a medicinal plant or its part, with a **defined minimum of four bioactive or phytochemical compounds** assessed qualitatively and quantitatively, for internal or external use.
+
+          Phytopharmaceuticals are regulated by **CDSCO** as new drugs, with requirements for safety, efficacy (clinical trials) and quality, unlike classical ASU drugs. They bridge traditional knowledge and modern evidence.
+
+          Decide: is an alcoholic extract of a single herb sold as a traditional churna a phytopharmaceutical? (No: it is not a standardised fraction with four defined compounds and modern clinical data.)
+      mock-audit:
+        title: Ayush Aahara
+        body: |
+          **Ayush Aahara** is a category of food under **FSSAI** regulations (2022) for foods prepared according to recipes and ingredients in authoritative Ayurvedic texts, carrying a specific logo. They are **foods**, not medicines: they cannot claim to treat or cure disease, and cannot be sold for children under two.
+
+          Audit three product labels (a herbal tea, an Ayurvedic tablet and a "health mix"): which law applies to each, are the claims allowed, and is the right logo or licence shown? Record your findings with the rule for each.
+    build:
+      title: Product classification exercise
+      brief: Classify ten herbal products as classical ASU, proprietary ASU, phytopharmaceutical, cosmetic, Ayush Aahara or food supplement, stating the law, regulator, GMP requirement and allowed claims for each.
+    misconceptions:
+      - Schedule E1 ingredients are banned in Ayurvedic medicines
+      - Ayush Aahara products can claim to cure diseases
+    evidence:
+      look_for: [states Schedule T and E1 purposes, defines phytopharmaceutical, classifies products correctly]

@@ -1,0 +1,3149 @@
+{
+ "_note": "B.Pharm, PCI syllabus 2026 (NEP 2020), effective 2026-27. Semester I has units, topics and practicals; later semesters list subjects and hidden topic tags only (units added in later phases). Topic splits under each unit follow the unit's listed contents; check against the official university syllabus text before a live pilot. Tags (T1-T11) are internal and never shown to users.",
+ "programme": {
+  "code": "BPHARM",
+  "name": "Bachelor of Pharmacy",
+  "duration_semesters": 8
+ },
+ "syllabus": {
+  "code": "PCI-2026",
+  "name": "PCI B.Pharm Syllabus 2026 (NEP 2020)",
+  "effective_from": "2026-27"
+ },
+ "subjects": [
+  {
+   "code": "BP101T",
+   "name": "Basics of Python Programming for Pharmaceutical Sciences",
+   "semester": 1,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T10",
+    "T5"
+   ],
+   "units": [
+    {
+     "n": 1,
+     "title": "Introduction to Python programming",
+     "hours": 6,
+     "topics": [
+      "IDEs and running Python",
+      "Variables, data types and type casting",
+      "Operators and string operations",
+      "Using libraries"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Control structures and functions",
+     "hours": 6,
+     "topics": [
+      "Conditionals",
+      "Loops, break and continue",
+      "Functions",
+      "Dosage and BMI programs"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Data structures and file handling",
+     "hours": 6,
+     "topics": [
+      "Lists, tuples and dictionaries",
+      "NumPy arrays",
+      "Reading and writing CSV files"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Data handling with Pandas",
+     "hours": 6,
+     "topics": [
+      "Series and DataFrame",
+      "Reading CSV and Excel data",
+      "Cleaning and filtering data",
+      "Grouping and summarising"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Data visualization with Matplotlib",
+     "hours": 6,
+     "topics": [
+      "Line, histogram, scatter and box plots",
+      "Plotting pharmacokinetic curves",
+      "Plotting dissolution profiles"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BP102T",
+   "name": "General Pharmacy",
+   "semester": 1,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T4",
+    "T5"
+   ],
+   "units": [
+    {
+     "n": 1,
+     "title": "Introduction to the profession of pharmacy",
+     "hours": 9,
+     "topics": [
+      "History and scope of pharmacy",
+      "Pharmacopoeias",
+      "Prescriptions"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Introduction to pharmaceutical calculations and dosage forms",
+     "hours": 9,
+     "topics": [
+      "Metric system and calculations",
+      "Posology",
+      "APIs and excipients"
+     ],
+     "tags": {
+      "1": [
+       "T5",
+       "T4"
+      ],
+      "2": [
+       "T5",
+       "T3"
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "title": "Solid dosage forms",
+     "hours": 9,
+     "topics": [
+      "Powders",
+      "Tablets",
+      "Capsules"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Monophasic and biphasic liquids",
+     "hours": 9,
+     "topics": [
+      "Aromatic waters and syrups",
+      "Suspensions",
+      "Emulsions"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Semisolid dosage forms",
+     "hours": 9,
+     "topics": [
+      "Ointments and creams",
+      "Gels",
+      "Suppositories"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BP103T",
+   "name": "Healthcare Psychology and Communication Skills",
+   "semester": 1,
+   "kind": "theory",
+   "credits": 1,
+   "tag": [
+    "T8",
+    "T9"
+   ],
+   "units": [
+    {
+     "n": 1,
+     "title": "Introduction to psychology in healthcare",
+     "hours": 3,
+     "topics": [
+      "Scope and branches of psychology",
+      "Sensation and perception",
+      "Learning and memory",
+      "Emotion and motivation"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Developmental and behavioural psychology",
+     "hours": 3,
+     "topics": [
+      "Developmental stages and personality",
+      "Illness perception",
+      "Anxiety, depression and somatization",
+      "Coping"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Foundations of health communication",
+     "hours": 3,
+     "topics": [
+      "Communication models and types",
+      "Barriers to communication",
+      "Active listening and inclusive communication"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Professional communication in healthcare settings",
+     "hours": 3,
+     "topics": [
+      "Patient and team communication",
+      "Breaking difficult news",
+      "Legal and ethical issues, records and digital tools"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Health psychology and behavioural interventions",
+     "hours": 3,
+     "topics": [
+      "Health belief models",
+      "Psychosomatic illness",
+      "CBT and the transtheoretical model",
+      "Psychological first aid and stigma reduction"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BP104T",
+   "name": "Human Anatomy, Physiology and Pathophysiology I",
+   "semester": 1,
+   "kind": "theory",
+   "credits": 4,
+   "tag": [
+    "T2",
+    "T6"
+   ],
+   "units": [
+    {
+     "n": 1,
+     "title": "Introduction to the human body",
+     "hours": 12,
+     "topics": [
+      "Basic terminology and levels of organisation",
+      "Homeostasis",
+      "Cell structure and membrane transport",
+      "Cell communication",
+      "Tissue types",
+      "Cell injury and adaptation"
+     ],
+     "tags": {
+      "5": [
+       "T6",
+       "T2"
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "title": "Integumentary system, skeletal system and joints",
+     "hours": 12,
+     "topics": [
+      "Integumentary system and wound healing",
+      "Skeletal system and joints",
+      "Diseases of bones and joints"
+     ],
+     "tags": {
+      "2": [
+       "T6",
+       "T2"
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "title": "Blood, lymph, inflammation and haematological diseases",
+     "hours": 12,
+     "topics": [
+      "Body fluids and blood",
+      "Lymphatic system",
+      "Basic mechanism of inflammation and repair",
+      "Haematological diseases"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Peripheral nervous system and special senses",
+     "hours": 12,
+     "topics": [
+      "Sympathetic and parasympathetic systems",
+      "Spinal and cranial nerves",
+      "Special senses: eye, ear, nose and tongue",
+      "Disorders of special senses"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Cardiovascular system",
+     "hours": 12,
+     "topics": [
+      "Heart anatomy and circulation",
+      "Conduction system and cardiac cycle",
+      "Blood pressure and ECG",
+      "Hypertension, arrhythmias, heart failure and ischaemic heart disease"
+     ],
+     "tags": {
+      "3": [
+       "T2",
+       "T5"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "code": "BP105T",
+   "name": "Introduction to Pharmacognosy",
+   "semester": 1,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T6",
+    "T7"
+   ],
+   "units": [
+    {
+     "n": 1,
+     "title": "Fundamentals of pharmacognosy",
+     "hours": 10,
+     "topics": [
+      "Definition and scope",
+      "Sources of drugs",
+      "Classification of crude drugs"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Cultivation, collection, processing and storage of drugs of natural origin",
+     "hours": 8,
+     "topics": [
+      "Good agricultural and collection practices",
+      "Processing and storage",
+      "Conservation of medicinal plants"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Quality control of drugs of natural origin (WHO guidelines)",
+     "hours": 8,
+     "topics": [
+      "Adulteration",
+      "Evaluation of crude drugs",
+      "DNA barcoding"
+     ],
+     "tags": {
+      "2": [
+       "T7",
+       "T6"
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "title": "Introduction to metabolites of plant origin",
+     "hours": 12,
+     "topics": [
+      "Primary metabolites",
+      "Secondary metabolites",
+      "Traditional systems of medicine"
+     ],
+     "tags": {
+      "1": [
+       "T6",
+       "T1"
+      ],
+      "2": [
+       "T6",
+       "T1"
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "title": "Phyto-therapeutic agents",
+     "hours": 7,
+     "topics": [
+      "Biological sources and constituents",
+      "Therapeutic uses"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BP106T",
+   "name": "Pharmaceutical Inorganic and Analytical Chemistry",
+   "semester": 1,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T7",
+    "T1"
+   ],
+   "units": [
+    {
+     "n": 1,
+     "title": "Introduction to pharmaceutical analysis",
+     "hours": 7,
+     "topics": [
+      "Analytical techniques",
+      "Primary and secondary standards",
+      "Errors in analysis",
+      "Impurities and limit tests"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Acid-base chemistry and buffer systems in pharmacy",
+     "hours": 8,
+     "topics": [
+      "pH and the buffer equation",
+      "Isotonicity",
+      "Major electrolytes"
+     ],
+     "tags": {
+      "1": [
+       "T5",
+       "T7"
+      ],
+      "2": [
+       "T5",
+       "T4"
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "title": "Acid-base, non-aqueous, precipitation, complexometric and redox titrations",
+     "hours": 14,
+     "topics": [
+      "Indicators and standardization",
+      "Acid-base and non-aqueous titrations",
+      "Precipitation titrations and gravimetry",
+      "Complexometric (EDTA) titrations",
+      "Redox titrations"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Gastrointestinal agents",
+     "hours": 10,
+     "topics": [
+      "Acidifiers and antacids",
+      "Agents acting on the bowel",
+      "Inorganic antimicrobials",
+      "Radiopharmaceuticals"
+     ],
+     "tags": {
+      "1": [
+       "T1",
+       "T3"
+      ],
+      "2": [
+       "T1",
+       "T3"
+      ],
+      "3": [
+       "T1",
+       "T3"
+      ],
+      "4": [
+       "T1",
+       "T7"
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "title": "Miscellaneous compounds",
+     "hours": 6,
+     "topics": [
+      "Expectorants and emetics",
+      "Haematinics",
+      "Poisons and antidotes"
+     ],
+     "tags": {
+      "1": [
+       "T1",
+       "T3"
+      ],
+      "2": [
+       "T1",
+       "T3"
+      ],
+      "3": [
+       "T1",
+       "T8"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "code": "BP107P",
+   "name": "General Pharmacy (Practical)",
+   "semester": 1,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP102T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Pharmaceutical calculations: solutions by alligation and dilution",
+     "unit": 2
+    },
+    {
+     "n": 2,
+     "title": "Solutions: strong ammonium acetate solution (IP), cresol with soap solution (IP), Lugol's solution (BPC)",
+     "unit": 4
+    },
+    {
+     "n": 3,
+     "title": "Syrups: simple syrup (IP)",
+     "unit": 4
+    },
+    {
+     "n": 4,
+     "title": "Powders and granules: ORS powder (WHO), effervescent granules (IP), dusting powder (IP), divided powders (IP)",
+     "unit": 3
+    },
+    {
+     "n": 5,
+     "title": "Suppositories: glycerogelatin (BPC), cocoa butter (IP), zinc oxide (IP)",
+     "unit": 5
+    },
+    {
+     "n": 6,
+     "title": "Semisolids: sulphur ointment (IP), non-staining iodine ointment with methyl salicylate (BPC)",
+     "unit": 5
+    },
+    {
+     "n": 7,
+     "title": "Gargles and mouthwashes: iodine gargle (BPC), chlorhexidine mouthwash (IP)",
+     "unit": 4
+    }
+   ]
+  },
+  {
+   "code": "BP108P",
+   "name": "Healthcare Psychology and Communication Skills (Practical)",
+   "semester": 1,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP103T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Role play: counselling a patient with chronic illness",
+     "unit": 4
+    },
+    {
+     "n": 2,
+     "title": "Role play: breaking bad news in a clinical setting",
+     "unit": 4
+    },
+    {
+     "n": 3,
+     "title": "Role play: empathetic listening in crisis response",
+     "unit": 3
+    },
+    {
+     "n": 4,
+     "title": "Case discussion: mental health cases in primary care",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "Case discussion: impact of miscommunication in healthcare errors",
+     "unit": 4
+    },
+    {
+     "n": 6,
+     "title": "Peer practice: reflective listening and paraphrasing",
+     "unit": 3
+    },
+    {
+     "n": 7,
+     "title": "Peer practice: team communication and decision-making",
+     "unit": 4
+    },
+    {
+     "n": 8,
+     "title": "Community task: designing IEC materials for public health awareness",
+     "unit": 5
+    },
+    {
+     "n": 9,
+     "title": "Community task: mock health education session",
+     "unit": 5
+    },
+    {
+     "n": 10,
+     "title": "Weekly reflection journal",
+     "unit": 5
+    }
+   ]
+  },
+  {
+   "code": "BP109P",
+   "name": "Human Anatomy, Physiology and Pathophysiology I (Practical)",
+   "semester": 1,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP104T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Study of compound microscope",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Microscopic study of epithelial and connective tissue",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Microscopic study of muscular and nervous tissue",
+     "unit": 1
+    },
+    {
+     "n": 4,
+     "title": "Identification of axial bones",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "Identification of appendicular bones",
+     "unit": 2
+    },
+    {
+     "n": 6,
+     "title": "Introduction to haemocytometry",
+     "unit": 3
+    },
+    {
+     "n": 7,
+     "title": "Demonstration of total blood count by cell analyser",
+     "unit": 3
+    },
+    {
+     "n": 8,
+     "title": "Enumeration and interpretation of WBC count and differential count",
+     "unit": 3
+    },
+    {
+     "n": 9,
+     "title": "Enumeration and interpretation of total RBC count",
+     "unit": 3
+    },
+    {
+     "n": 10,
+     "title": "Determination of bleeding time and clotting time",
+     "unit": 3
+    },
+    {
+     "n": 11,
+     "title": "Estimation and interpretation of haemoglobin content",
+     "unit": 3
+    },
+    {
+     "n": 12,
+     "title": "Determination of blood group",
+     "unit": 3
+    },
+    {
+     "n": 13,
+     "title": "Determination and interpretation of ESR",
+     "unit": 3
+    },
+    {
+     "n": 14,
+     "title": "Determination of pulse rate, heart rate and blood pressure",
+     "unit": 5
+    },
+    {
+     "n": 15,
+     "title": "Recording and interpretation of ECG",
+     "unit": 5
+    },
+    {
+     "n": 16,
+     "title": "Study of the cardiovascular and integumentary systems",
+     "unit": 5
+    },
+    {
+     "n": 17,
+     "title": "Patient case files: anaemia, thalassaemia, haemophilia, leprosy, gout, hypertension, ischaemic heart disease",
+     "unit": 3
+    }
+   ]
+  },
+  {
+   "code": "BP110P",
+   "name": "Introduction to Pharmacognosy (Practical)",
+   "semester": 1,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP105T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Morphological study of medicinal plants",
+     "unit": 5
+    },
+    {
+     "n": 2,
+     "title": "Organoleptic evaluation and powder microscopy: Tulsi and Ashwagandha",
+     "unit": 3
+    },
+    {
+     "n": 3,
+     "title": "Organoleptic evaluation and powder microscopy: Amla and Arjuna",
+     "unit": 3
+    },
+    {
+     "n": 4,
+     "title": "Organoleptic evaluation and powder microscopy: Turmeric and Psyllium husk",
+     "unit": 3
+    },
+    {
+     "n": 5,
+     "title": "Organoleptic evaluation and powder microscopy: Brahmi and Fenugreek",
+     "unit": 3
+    },
+    {
+     "n": 6,
+     "title": "Determination of moisture content of crude drugs",
+     "unit": 3
+    },
+    {
+     "n": 7,
+     "title": "Determination of swelling index and foaming index",
+     "unit": 3
+    },
+    {
+     "n": 8,
+     "title": "Determination of stomatal number and stomatal index",
+     "unit": 3
+    },
+    {
+     "n": 9,
+     "title": "Determination of vein islet and vein termination number",
+     "unit": 3
+    },
+    {
+     "n": 10,
+     "title": "Determination of ash value and extractive values",
+     "unit": 3
+    },
+    {
+     "n": 11,
+     "title": "Determination of foreign organic matter",
+     "unit": 3
+    },
+    {
+     "n": 12,
+     "title": "Eyepiece micrometry: calcium oxalate crystals and phloem fibres",
+     "unit": 3
+    },
+    {
+     "n": 13,
+     "title": "Percentage purity of powder drug by lycopodium spore method",
+     "unit": 3
+    },
+    {
+     "n": 14,
+     "title": "Field work: collection, identification and voucher specimens; medicinal plant garden visit",
+     "unit": 2
+    }
+   ]
+  },
+  {
+   "code": "BP111P",
+   "name": "Pharmaceutical Inorganic and Analytical Chemistry (Practical)",
+   "semester": 1,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP106T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Limit tests (any 4): chloride and modified chloride, sulphate and modified sulphate, iron, lead, arsenic (IP)",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Preparation of inorganic pharmaceuticals (any 3): aluminium hydroxide, potash alum, ferrous sulphate, magnesium sulphate",
+     "unit": 4
+    },
+    {
+     "n": 3,
+     "title": "Tests for purity (any 2): swelling power of bentonite, acid-neutralising capacity of aluminium hydroxide gel, potassium iodate and iodine in potassium iodide",
+     "unit": 4
+    },
+    {
+     "n": 4,
+     "title": "Assays with standardisation of titrant (any 5): ammonium chloride (acid-base), ferrous sulphate (cerimetry), copper sulphate (iodometry), calcium gluconate (complexometry), hydrogen peroxide (permanganometry), sodium benzoate (non-aqueous), sodium chloride (modified Volhard)",
+     "unit": 3
+    }
+   ]
+  },
+  {
+   "code": "BP201T",
+   "name": "Applied Biostatistics and Data Analytics",
+   "semester": 2,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T10",
+    "T5"
+   ]
+  },
+  {
+   "code": "BP202T",
+   "name": "Biochemistry",
+   "semester": 2,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "code": "BP203T",
+   "name": "Human Anatomy, Physiology and Pathophysiology II",
+   "semester": 2,
+   "kind": "theory",
+   "credits": 4,
+   "tag": [
+    "T2",
+    "T6"
+   ]
+  },
+  {
+   "code": "BP204T",
+   "name": "Pharmaceutical Organic Chemistry",
+   "semester": 2,
+   "kind": "theory",
+   "credits": 4,
+   "tag": [
+    "T1",
+    null
+   ]
+  },
+  {
+   "code": "BP205T",
+   "name": "Pharmacognosy and Phytochemistry",
+   "semester": 2,
+   "kind": "theory",
+   "credits": 4,
+   "tag": [
+    "T6",
+    "T1"
+   ]
+  },
+  {
+   "code": "BP206T",
+   "name": "Physical Pharmaceutics",
+   "semester": 2,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T5",
+    "T4"
+   ]
+  },
+  {
+   "code": "BP207P",
+   "name": "Biochemistry (Practical)",
+   "semester": 2,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP202T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Identification tests for proteins (albumin and casein)",
+     "unit": 4
+    },
+    {
+     "n": 2,
+     "title": "Qualitative analysis of carbohydrates (glucose, fructose, lactose, sucrose, starch)",
+     "unit": 2
+    },
+    {
+     "n": 3,
+     "title": "Qualitative analysis of urine for normal and abnormal constituents",
+     "unit": 1
+    },
+    {
+     "n": 4,
+     "title": "Estimation of blood glucose",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "Estimation of total cholesterol and HDL cholesterol",
+     "unit": 3
+    },
+    {
+     "n": 6,
+     "title": "Estimation of urea, creatinine and uric acid in serum",
+     "unit": 1
+    },
+    {
+     "n": 7,
+     "title": "Estimation of serum total protein and albumin",
+     "unit": 4
+    },
+    {
+     "n": 8,
+     "title": "Study of enzymatic hydrolysis of starch",
+     "unit": 1
+    },
+    {
+     "n": 9,
+     "title": "Effect of temperature on salivary amylase activity",
+     "unit": 1
+    },
+    {
+     "n": 10,
+     "title": "Effect of substrate concentration on salivary amylase activity",
+     "unit": 1
+    },
+    {
+     "n": 11,
+     "title": "Estimation of haemoglobin by Sahli's or cyanmethaemoglobin method",
+     "unit": 4
+    },
+    {
+     "n": 12,
+     "title": "Estimation of serum bilirubin (total and direct)",
+     "unit": 4
+    },
+    {
+     "n": 13,
+     "title": "Estimation of glycogen content",
+     "unit": 2
+    },
+    {
+     "n": 14,
+     "title": "Estimation of SGOT and SGPT",
+     "unit": 1
+    }
+   ]
+  },
+  {
+   "code": "BP208P",
+   "name": "Human Anatomy, Physiology and Pathophysiology II (Practical)",
+   "semester": 2,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP203T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Study of nervous system using specimens and models",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Study of respiratory system using models",
+     "unit": 3
+    },
+    {
+     "n": 3,
+     "title": "Study of gastrointestinal system using models",
+     "unit": 2
+    },
+    {
+     "n": 4,
+     "title": "Study of reproductive system using models",
+     "unit": 5
+    },
+    {
+     "n": 5,
+     "title": "Demonstration of general neurological examination",
+     "unit": 1
+    },
+    {
+     "n": 6,
+     "title": "Demonstration of function of olfactory nerve",
+     "unit": 1
+    },
+    {
+     "n": 7,
+     "title": "Examination of different types of taste",
+     "unit": 1
+    },
+    {
+     "n": 8,
+     "title": "Demonstration of visual acuity",
+     "unit": 1
+    },
+    {
+     "n": 9,
+     "title": "Demonstration of reflex activity",
+     "unit": 1
+    },
+    {
+     "n": 10,
+     "title": "Recording of body temperature",
+     "unit": 4
+    },
+    {
+     "n": 11,
+     "title": "Determination of tidal volume and vital capacity",
+     "unit": 3
+    },
+    {
+     "n": 12,
+     "title": "Recording of body mass index (BMI)",
+     "unit": 4
+    },
+    {
+     "n": 13,
+     "title": "Study of family planning devices and pregnancy diagnosis tests",
+     "unit": 5
+    },
+    {
+     "n": 14,
+     "title": "Case files: IBD, peptic ulcer, jaundice, hepatitis, typhoid, asthma, tuberculosis, diabetes, thyroid disorders",
+     "unit": 2
+    },
+    {
+     "n": 15,
+     "title": "Hands-on training in cardiopulmonary resuscitation (CPR)",
+     "unit": 3
+    }
+   ]
+  },
+  {
+   "code": "BP209P",
+   "name": "Pharmaceutical Organic Chemistry (Practical)",
+   "semester": 2,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP204T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Systematic qualitative analysis of water-insoluble or immiscible unknown organic compounds: preliminary tests, Lassaigne's test, functional groups, derivatives and melting/boiling point",
+     "unit": 4
+    },
+    {
+     "n": 2,
+     "title": "Building molecular models with ball-and-stick kits",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Purification of organic compounds by crystallisation",
+     "unit": 5
+    }
+   ]
+  },
+  {
+   "code": "BP210P",
+   "name": "Pharmacognosy and Phytochemistry (Practical)",
+   "semester": 2,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP205T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Chemical tests for agar, acacia, tragacanth and honey",
+     "unit": 2
+    },
+    {
+     "n": 2,
+     "title": "Chemical tests for castor oil, olive oil, wool fat and beeswax",
+     "unit": 2
+    },
+    {
+     "n": 3,
+     "title": "Chemical tests for asafoetida, catechu and aloe",
+     "unit": 3
+    },
+    {
+     "n": 4,
+     "title": "Transverse section and powder microscopy of vinca leaf",
+     "unit": 3
+    },
+    {
+     "n": 5,
+     "title": "Transverse section and powder microscopy of cinnamon bark",
+     "unit": 3
+    },
+    {
+     "n": 6,
+     "title": "Transverse section and powder microscopy of fennel fruit",
+     "unit": 3
+    },
+    {
+     "n": 7,
+     "title": "Transverse section and powder microscopy of clove flower bud",
+     "unit": 3
+    },
+    {
+     "n": 8,
+     "title": "Transverse section and powder microscopy of Tulsi stem",
+     "unit": 5
+    },
+    {
+     "n": 9,
+     "title": "Transverse section and powder microscopy of liquorice root",
+     "unit": 3
+    },
+    {
+     "n": 10,
+     "title": "Effect of extraction technique on yield of crude extract (maceration, decoction, Soxhlet)",
+     "unit": 4
+    },
+    {
+     "n": 11,
+     "title": "Isolation of volatile oil and its TLC",
+     "unit": 5
+    },
+    {
+     "n": 12,
+     "title": "Isolation of caffeine from tea",
+     "unit": 5
+    },
+    {
+     "n": 13,
+     "title": "Isolation of hesperidin from lemon peel",
+     "unit": 5
+    },
+    {
+     "n": 14,
+     "title": "Isolation of glycyrrhizin from liquorice root",
+     "unit": 5
+    },
+    {
+     "n": 15,
+     "title": "Isolation of pectin from orange peel",
+     "unit": 5
+    },
+    {
+     "n": 16,
+     "title": "Evaluation of field or market herbal raw materials against pharmacopoeial standards",
+     "unit": 5
+    }
+   ]
+  },
+  {
+   "code": "BP211P",
+   "name": "Physical Pharmaceutics (Practical)",
+   "semester": 2,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP206T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Surface tension by drop count and drop weight methods",
+     "unit": 2
+    },
+    {
+     "n": 2,
+     "title": "Critical micellar concentration (CMC) of surfactants",
+     "unit": 2
+    },
+    {
+     "n": 3,
+     "title": "Viscosity by Ostwald's and Brookfield viscometers",
+     "unit": 4
+    },
+    {
+     "n": 4,
+     "title": "HLB value of a surfactant",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "Isotonicity calculation by the sodium chloride equivalent method",
+     "unit": 1
+    },
+    {
+     "n": 6,
+     "title": "Particle size distribution by sieving",
+     "unit": 5
+    },
+    {
+     "n": 7,
+     "title": "Particle size distribution by microscopy",
+     "unit": 5
+    },
+    {
+     "n": 8,
+     "title": "Bulk and tapped density, Hausner ratio, Carr's index, true density and porosity",
+     "unit": 5
+    },
+    {
+     "n": 9,
+     "title": "Angle of repose and influence of glidants",
+     "unit": 5
+    },
+    {
+     "n": 10,
+     "title": "Solubility of a drug at different pH/buffer systems",
+     "unit": 1
+    },
+    {
+     "n": 11,
+     "title": "Partition coefficient in n-octanol and water",
+     "unit": 1
+    },
+    {
+     "n": 12,
+     "title": "Partition coefficient in benzene and water",
+     "unit": 1
+    },
+    {
+     "n": 13,
+     "title": "Critical solution temperature of the phenol-water system",
+     "unit": 1
+    },
+    {
+     "n": 14,
+     "title": "Specific surface area of charcoal by adsorption of acetic acid",
+     "unit": 2
+    },
+    {
+     "n": 15,
+     "title": "Buffer capacity during titration of a weak acid with strong base, and pKa",
+     "unit": 1
+    }
+   ]
+  },
+  {
+   "code": "BP301T",
+   "name": "Introduction to Machine Learning in Pharmaceutical Sciences",
+   "semester": 3,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T10",
+    null
+   ]
+  },
+  {
+   "code": "BP302T",
+   "name": "Environmental Sciences",
+   "semester": 3,
+   "kind": "theory",
+   "credits": 1,
+   "tag": [
+    "T8",
+    "T9"
+   ]
+  },
+  {
+   "code": "BP303T",
+   "name": "Ethics and Universal Human Values",
+   "semester": 3,
+   "kind": "theory",
+   "credits": 1,
+   "tag": [
+    "T9",
+    null
+   ]
+  },
+  {
+   "code": "BP304T",
+   "name": "General Pharmacology",
+   "semester": 3,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T3",
+    "T2"
+   ]
+  },
+  {
+   "code": "BP305T",
+   "name": "Heterocyclic Compounds and Stereochemistry",
+   "semester": 3,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T1",
+    null
+   ]
+  },
+  {
+   "code": "BP306T",
+   "name": "Pharmaceutical Dosage Forms I",
+   "semester": 3,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T4",
+    "T5"
+   ]
+  },
+  {
+   "code": "BP307T",
+   "name": "Pharmaceutical Engineering",
+   "semester": 3,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T4",
+    "T5"
+   ]
+  },
+  {
+   "code": "BP308T",
+   "name": "Pharmaceutical Microbiology",
+   "semester": 3,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T6",
+    "T7"
+   ]
+  },
+  {
+   "code": "BP309P",
+   "name": "General Pharmacology (Practical)",
+   "semester": 3,
+   "kind": "practical",
+   "credits": 2,
+   "theory": "BP304T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Contributions of Nobel laureates to pharmacology",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Laboratory safety, hazards, hygiene and instruments in experimental pharmacology",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Common and transgenic experimental animals and their applications",
+     "unit": 4
+    },
+    {
+     "n": 4,
+     "title": "The 6Rs and maintenance and experimentation on laboratory animals as per CCSEA guidelines",
+     "unit": 4
+    },
+    {
+     "n": 5,
+     "title": "Collection and isolation of DNA and RNA (simulation and audiovisual aids)",
+     "unit": 4
+    },
+    {
+     "n": 6,
+     "title": "Anaesthetics and euthanasia procedures for experimental animals",
+     "unit": 4
+    },
+    {
+     "n": 7,
+     "title": "Routes of drug administration and maximum administrable volumes (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 8,
+     "title": "Physiological salt solutions and cell culture media",
+     "unit": 3
+    },
+    {
+     "n": 9,
+     "title": "Instrumentation for isolated tissue experiments (organ bath)",
+     "unit": 3
+    },
+    {
+     "n": 10,
+     "title": "Dose-response curves of two agonists on isolated tissue (simulation)",
+     "unit": 3
+    },
+    {
+     "n": 11,
+     "title": "Potentiating effect of physostigmine on the acetylcholine DRC (simulation)",
+     "unit": 3
+    },
+    {
+     "n": 12,
+     "title": "Antagonism by d-tubocurarine of the acetylcholine DRC (simulation)",
+     "unit": 3
+    },
+    {
+     "n": 13,
+     "title": "Determination of pD2 of agonists (simulation)",
+     "unit": 3
+    },
+    {
+     "n": 14,
+     "title": "Pharmacokinetic parameters (Cmax, Tmax, Ke, t1/2, Vd, CL, AUC, AUMC) from hypothetical data",
+     "unit": 2
+    },
+    {
+     "n": 15,
+     "title": "LD50 estimation by OECD 425 up-and-down procedure (software)",
+     "unit": 5
+    },
+    {
+     "n": 16,
+     "title": "Software-based micronucleus and chromosomal aberration tests",
+     "unit": 5
+    },
+    {
+     "n": 17,
+     "title": "Software-based prediction of teratogenicity",
+     "unit": 5
+    },
+    {
+     "n": 18,
+     "title": "UV spectrophotometry for drug-protein interactions",
+     "unit": 2
+    }
+   ]
+  },
+  {
+   "code": "BP310P",
+   "name": "Heterocyclic Compounds and Stereochemistry (Practical)",
+   "semester": 3,
+   "kind": "practical",
+   "credits": 2,
+   "theory": "BP305T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Acetylation or acylation: acetanilide, benzanilide or phenyl benzoate",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Bromination: 2,4,6-tribromoaniline or p-bromoacetanilide",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Nitration: 5-nitrosalicylic acid or m-dinitrobenzene",
+     "unit": 1
+    },
+    {
+     "n": 4,
+     "title": "Hydrolysis: benzoic acid or salicylic acid from their esters",
+     "unit": 1
+    },
+    {
+     "n": 5,
+     "title": "Diazotisation and coupling: 1-phenylazo-2-naphthol",
+     "unit": 1
+    },
+    {
+     "n": 6,
+     "title": "Nitration: 2,4,6-trinitrophenol",
+     "unit": 1
+    },
+    {
+     "n": 7,
+     "title": "Synthesis of 3,5-dimethylpyrazole from acetylacetone",
+     "unit": 5
+    },
+    {
+     "n": 8,
+     "title": "Synthesis of benzimidazole from o-phenylenediamine",
+     "unit": 5
+    },
+    {
+     "n": 9,
+     "title": "Preparation of benzophenone oxime",
+     "unit": 3
+    },
+    {
+     "n": 10,
+     "title": "Qualitative analysis of binary mixtures of organic compounds",
+     "unit": 1
+    },
+    {
+     "n": 11,
+     "title": "Drawing 3D structures, calculating molecular properties and drawing reactions with software",
+     "unit": 2
+    }
+   ]
+  },
+  {
+   "code": "BP311P",
+   "name": "Pharmaceutical Dosage Forms I (Practical)",
+   "semester": 3,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP306T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Preformulation study of a drug or excipient as per pharmacopoeia",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Powder flow properties of tablet blends",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Effect of lubricants on powder flow properties",
+     "unit": 2
+    },
+    {
+     "n": 4,
+     "title": "Tablets by direct compression",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "Tablets by dry granulation",
+     "unit": 2
+    },
+    {
+     "n": 6,
+     "title": "Tablets by wet granulation",
+     "unit": 2
+    },
+    {
+     "n": 7,
+     "title": "Quality control of marketed tablets (IR, coated, enteric-coated)",
+     "unit": 2
+    },
+    {
+     "n": 8,
+     "title": "Preparation and evaluation of coated tablets",
+     "unit": 2
+    },
+    {
+     "n": 9,
+     "title": "Comparison of dissolution profiles of marketed preparations",
+     "unit": 2
+    },
+    {
+     "n": 10,
+     "title": "Hard and non-gelatin capsules: fill weight and disintegration",
+     "unit": 3
+    },
+    {
+     "n": 11,
+     "title": "Virtual demonstration of hard-shell and soft-gel manufacture",
+     "unit": 3
+    },
+    {
+     "n": 12,
+     "title": "Evaluation of primary, secondary and tertiary packaging materials",
+     "unit": 1
+    },
+    {
+     "n": 13,
+     "title": "Preparation and evaluation of sustained-release tablets",
+     "unit": 4
+    },
+    {
+     "n": 14,
+     "title": "Preparation and evaluation of enteric-coated tablets",
+     "unit": 2
+    }
+   ]
+  },
+  {
+   "code": "BP401T",
+   "name": "Herbal Drug Technology",
+   "semester": 4,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T4",
+    "T6"
+   ]
+  },
+  {
+   "code": "BP402T",
+   "name": "Medicinal Chemistry",
+   "semester": 4,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T1",
+    "T3"
+   ]
+  },
+  {
+   "code": "BP403T",
+   "name": "Pharmaceutical Biotechnology",
+   "semester": 4,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T4",
+    "T6"
+   ]
+  },
+  {
+   "code": "BP404T",
+   "name": "Social Pharmacy and Public Health",
+   "semester": 4,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T8",
+    null
+   ]
+  },
+  {
+   "code": "BP405T",
+   "name": "Systemic Pharmacology I",
+   "semester": 4,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T3",
+    "T2"
+   ]
+  },
+  {
+   "code": "BP406P",
+   "name": "Herbal Drug Technology (Practical)",
+   "semester": 4,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP401T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Seed germination and plant tissue culture of a medicinal plant",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Phenol-rich fraction of green tea: preparation and standardisation",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Aqueous and hydro-alcoholic extracts of ashwagandha or haritaki (IP procedure)",
+     "unit": 1
+    },
+    {
+     "n": 4,
+     "title": "Flavonoid-enriched fraction of sweet lime peel",
+     "unit": 1
+    },
+    {
+     "n": 5,
+     "title": "Terpenoid-rich fraction of bacopa",
+     "unit": 1
+    },
+    {
+     "n": 6,
+     "title": "Steroid-rich fraction of tribulus",
+     "unit": 1
+    },
+    {
+     "n": 7,
+     "title": "Alkaloid-rich fraction of vasaka",
+     "unit": 1
+    },
+    {
+     "n": 8,
+     "title": "Evaluation of excipients of natural origin",
+     "unit": 2
+    },
+    {
+     "n": 9,
+     "title": "Herbal cosmetic gel, cream or lotion with standardised extract",
+     "unit": 2
+    },
+    {
+     "n": 10,
+     "title": "Herbal shampoo with standardised extract",
+     "unit": 2
+    },
+    {
+     "n": 11,
+     "title": "Herbal syrups and mixtures with standardised extract",
+     "unit": 2
+    },
+    {
+     "n": 12,
+     "title": "Herbal tablets with standardised extract",
+     "unit": 2
+    },
+    {
+     "n": 13,
+     "title": "Phytosome preparation",
+     "unit": 2
+    },
+    {
+     "n": 14,
+     "title": "Quality evaluation of market herbal formulations and extracts",
+     "unit": 3
+    },
+    {
+     "n": 15,
+     "title": "Survey of marketed herbal cosmetics",
+     "unit": 2
+    },
+    {
+     "n": 16,
+     "title": "Survey of marketed herbal medicines",
+     "unit": 3
+    }
+   ]
+  },
+  {
+   "code": "BP407P",
+   "name": "Medicinal Chemistry (Practical)",
+   "semester": 4,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP402T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Preparation of aspirin",
+     "unit": 5
+    },
+    {
+     "n": 2,
+     "title": "Preparation of benzotriazole",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Preparation of benzocaine",
+     "unit": 2
+    },
+    {
+     "n": 4,
+     "title": "Preparation of phenytoin",
+     "unit": 1
+    },
+    {
+     "n": 5,
+     "title": "Preparation of dibenzalacetone",
+     "unit": 1
+    },
+    {
+     "n": 6,
+     "title": "Preparation of paracetamol",
+     "unit": 5
+    },
+    {
+     "n": 7,
+     "title": "Assay of aspirin",
+     "unit": 5
+    },
+    {
+     "n": 8,
+     "title": "Assay of ibuprofen",
+     "unit": 5
+    },
+    {
+     "n": 9,
+     "title": "Assay of furosemide",
+     "unit": 4
+    },
+    {
+     "n": 10,
+     "title": "Assay of paracetamol",
+     "unit": 5
+    },
+    {
+     "n": 11,
+     "title": "Monograph analysis of paracetamol",
+     "unit": 5
+    },
+    {
+     "n": 12,
+     "title": "Monograph analysis of aspirin",
+     "unit": 5
+    },
+    {
+     "n": 13,
+     "title": "Monograph analysis of phenobarbital",
+     "unit": 1
+    },
+    {
+     "n": 14,
+     "title": "Monograph analysis of diclofenac",
+     "unit": 5
+    },
+    {
+     "n": 15,
+     "title": "Monograph analysis of phenytoin",
+     "unit": 1
+    }
+   ]
+  },
+  {
+   "code": "BP408P",
+   "name": "Pharmaceutical Biotechnology (Practical)",
+   "semester": 4,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP403T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Good microbiological laboratory practice, aseptic handling, isolation, staining and equipment",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Biological spill handling, decontamination and disposal",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Sterilisation and evaluation of glassware with hot air oven",
+     "unit": 3
+    },
+    {
+     "n": 4,
+     "title": "Preparation and sterilisation of culture media",
+     "unit": 3
+    },
+    {
+     "n": 5,
+     "title": "Disinfectant efficacy and preservative efficacy testing",
+     "unit": 3
+    },
+    {
+     "n": 6,
+     "title": "Sterility testing of a marketed ophthalmic or parenteral product (IP)",
+     "unit": 3
+    },
+    {
+     "n": 7,
+     "title": "UV-Vis and FTIR analysis of proteins and nucleic acids",
+     "unit": 1
+    },
+    {
+     "n": 8,
+     "title": "Alcohol production by fermentation",
+     "unit": 3
+    },
+    {
+     "n": 9,
+     "title": "Whole-cell immobilisation",
+     "unit": 1
+    },
+    {
+     "n": 10,
+     "title": "Enzyme immobilisation and its kinetics",
+     "unit": 1
+    },
+    {
+     "n": 11,
+     "title": "Isolation and estimation of DNA and RNA",
+     "unit": 2
+    },
+    {
+     "n": 12,
+     "title": "Plasmid isolation and protein expression",
+     "unit": 2
+    },
+    {
+     "n": 13,
+     "title": "Agarose gel electrophoresis of DNA/RNA",
+     "unit": 2
+    },
+    {
+     "n": 14,
+     "title": "SDS-PAGE of proteins",
+     "unit": 1
+    },
+    {
+     "n": 15,
+     "title": "Microbiological assay of antibiotics",
+     "unit": 3
+    }
+   ]
+  },
+  {
+   "code": "BP409P",
+   "name": "Social Pharmacy and Public Health (Practical)",
+   "semester": 4,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP404T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Health screening: BP, BMI, glucose, pulse, respiratory rate, temperature, SpO2, haemoglobin",
+     "unit": 3
+    },
+    {
+     "n": 2,
+     "title": "Health promotion material for communicable disease prevention",
+     "unit": 3
+    },
+    {
+     "n": 3,
+     "title": "Role play using mental health screening scales",
+     "unit": 4
+    },
+    {
+     "n": 4,
+     "title": "Case study: prevalence, incidence, odds ratio and relative risk",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "Preventive strategies for major communicable diseases (group activity)",
+     "unit": 3
+    },
+    {
+     "n": 6,
+     "title": "Cost-benefit analysis case study",
+     "unit": 5
+    },
+    {
+     "n": 7,
+     "title": "Cost-effectiveness analysis of health interventions",
+     "unit": 5
+    },
+    {
+     "n": 8,
+     "title": "Cost-utility analysis of a health programme",
+     "unit": 5
+    },
+    {
+     "n": 9,
+     "title": "Basic first aid techniques",
+     "unit": 5
+    },
+    {
+     "n": 10,
+     "title": "Lifestyle modification leaflet for disease prevention",
+     "unit": 4
+    },
+    {
+     "n": 11,
+     "title": "Identifying irrational drug use with a real example",
+     "unit": 5
+    },
+    {
+     "n": 12,
+     "title": "Immunisation chart, schedule interpretation and vaccination counselling",
+     "unit": 3
+    },
+    {
+     "n": 13,
+     "title": "Hand washing and hand sanitising techniques",
+     "unit": 3
+    },
+    {
+     "n": 14,
+     "title": "Wound dressing in first aid and basic suturing",
+     "unit": 5
+    },
+    {
+     "n": 15,
+     "title": "Routes of administration: oral and non-parenteral",
+     "unit": 5
+    },
+    {
+     "n": 16,
+     "title": "Routes of administration: parenteral",
+     "unit": 5
+    },
+    {
+     "n": 17,
+     "title": "Basic life support (BLS)",
+     "unit": 5
+    }
+   ]
+  },
+  {
+   "code": "BP410P",
+   "name": "Systemic Pharmacology I (Practical)",
+   "semester": 4,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP405T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Langendorff heart assembly (demonstration)",
+     "unit": 2
+    },
+    {
+     "n": 2,
+     "title": "Electrolytes, agonists and antagonists on perfused frog heart (simulation)",
+     "unit": 2
+    },
+    {
+     "n": 3,
+     "title": "Drugs on blood pressure and heart rate in anaesthetised dog (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 4,
+     "title": "Intraocular pressure by Schiotz and non-contact tonometers",
+     "unit": 1
+    },
+    {
+     "n": 5,
+     "title": "Muscle relaxant activity on rota-rod (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 6,
+     "title": "Spasmogens and spasmolytics on rabbit jejunum (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 7,
+     "title": "pA2 of atropine by Schild plot (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 8,
+     "title": "pA2 of prazosin by Schild plot (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 9,
+     "title": "Mast cell degranulation assay (simulation)",
+     "unit": 4
+    },
+    {
+     "n": 10,
+     "title": "Diuretic activity in rats and urinary electrolytes by flame photometry",
+     "unit": 3
+    },
+    {
+     "n": 11,
+     "title": "Antihistamines on histamine-induced bronchospasm (simulation)",
+     "unit": 4
+    },
+    {
+     "n": 12,
+     "title": "Drug interactions and rational asthma management case study",
+     "unit": 5
+    },
+    {
+     "n": 13,
+     "title": "Clinical pharmacology of plasma volume expanders",
+     "unit": 3
+    },
+    {
+     "n": 14,
+     "title": "Anti-inflammatory activity in paw oedema model (simulation)",
+     "unit": 4
+    },
+    {
+     "n": 15,
+     "title": "Concept of biobanking in drug screening",
+     "unit": 1
+    },
+    {
+     "n": 16,
+     "title": "Polymorphonuclear cell isolation and NBT oxidative stress assay",
+     "unit": 5
+    },
+    {
+     "n": 17,
+     "title": "Cell viability by trypan blue exclusion",
+     "unit": 5
+    },
+    {
+     "n": 18,
+     "title": "In vitro anti-inflammatory activity by RBC membrane stabilisation",
+     "unit": 4
+    },
+    {
+     "n": 19,
+     "title": "Protein estimation by Bradford method with BSA standard curve",
+     "unit": 3
+    },
+    {
+     "n": 20,
+     "title": "Anticholinesterase activity by Ellman's method",
+     "unit": 1
+    },
+    {
+     "n": 21,
+     "title": "Standard curves for LPO, nitric oxide and GSH",
+     "unit": 4
+    }
+   ]
+  },
+  {
+   "code": "BP411I",
+   "name": "Mandatory Internship I",
+   "semester": 4,
+   "kind": "internship",
+   "credits": 4
+  },
+  {
+   "code": "BP501T",
+   "name": "Biomedicinal Chemistry",
+   "semester": 5,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T1",
+    "T3"
+   ]
+  },
+  {
+   "code": "BP502T",
+   "name": "Industrial Pharmacognosy",
+   "semester": 5,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T6",
+    "T4"
+   ]
+  },
+  {
+   "code": "BP503T",
+   "name": "Innovation and Startup Ecosystem",
+   "semester": 5,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T11",
+    null
+   ]
+  },
+  {
+   "code": "BP504T",
+   "name": "Pharmaceutical Dosage Forms II",
+   "semester": 5,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T4",
+    "T5"
+   ]
+  },
+  {
+   "code": "BP505T",
+   "name": "Pharmaceutical Quality Assurance",
+   "semester": 5,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T7",
+    "T9"
+   ]
+  },
+  {
+   "code": "BP506T",
+   "name": "Systemic Pharmacology II",
+   "semester": 5,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T3",
+    "T2"
+   ]
+  },
+  {
+   "code": "BP507P",
+   "name": "Biomedicinal Chemistry (Practical)",
+   "semester": 5,
+   "kind": "practical",
+   "credits": 2,
+   "theory": "BP501T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Synthesis of 7-hydroxy-4-methyl coumarin (Pechmann reaction)",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Synthesis of thiobarbituric acid",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Synthesis of 2,3-diphenylquinoxaline",
+     "unit": 2
+    },
+    {
+     "n": 4,
+     "title": "Synthesis of sulphanilamide",
+     "unit": 3
+    },
+    {
+     "n": 5,
+     "title": "Synthesis of 2,4,5-triphenyl imidazole",
+     "unit": 2
+    },
+    {
+     "n": 6,
+     "title": "Microwave-assisted or green synthesis of an intermediate or drug",
+     "unit": 1
+    },
+    {
+     "n": 7,
+     "title": "Assay of a sulpha drug (diazotisation titration)",
+     "unit": 3
+    },
+    {
+     "n": 8,
+     "title": "Assay of metronidazole (non-aqueous titration)",
+     "unit": 2
+    },
+    {
+     "n": 9,
+     "title": "Assay of isoniazid (bromatometry)",
+     "unit": 2
+    },
+    {
+     "n": 10,
+     "title": "Assay of phenobarbitone",
+     "unit": 1
+    },
+    {
+     "n": 11,
+     "title": "Assay of benzyl penicillin",
+     "unit": 3
+    },
+    {
+     "n": 12,
+     "title": "Assay of chloroquine phosphate (non-aqueous titration)",
+     "unit": 2
+    },
+    {
+     "n": 13,
+     "title": "Physicochemical and ADME prediction with SwissADME",
+     "unit": 1
+    },
+    {
+     "n": 14,
+     "title": "Basic molecular docking with an open-source tool",
+     "unit": 4
+    }
+   ]
+  },
+  {
+   "code": "BP508P",
+   "name": "Industrial Pharmacognosy (Practical)",
+   "semester": 5,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP502T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Column chromatography for isolation of phytochemicals",
+     "unit": 3
+    },
+    {
+     "n": 2,
+     "title": "Preparative TLC of curcuminoids",
+     "unit": 3
+    },
+    {
+     "n": 3,
+     "title": "Isolation and identification of piperine",
+     "unit": 4
+    },
+    {
+     "n": 4,
+     "title": "Isolation and identification of sennosides",
+     "unit": 4
+    },
+    {
+     "n": 5,
+     "title": "Isolation and identification of withanolides",
+     "unit": 4
+    },
+    {
+     "n": 6,
+     "title": "Isolation and identification of lycopene",
+     "unit": 4
+    },
+    {
+     "n": 7,
+     "title": "Acid-base purification for separation of alkaloids",
+     "unit": 4
+    },
+    {
+     "n": 8,
+     "title": "Chemoprofiling of a purified alkaloidal fraction",
+     "unit": 3
+    },
+    {
+     "n": 9,
+     "title": "Paper chromatography of amino acids",
+     "unit": 3
+    },
+    {
+     "n": 10,
+     "title": "TLC, HPTLC or HPLC fingerprint of a herbal extract",
+     "unit": 3
+    },
+    {
+     "n": 11,
+     "title": "Isolation and total aldehyde content of a volatile oil",
+     "unit": 2
+    },
+    {
+     "n": 12,
+     "title": "Preparing a herbal drug monograph (IP, API, IHP)",
+     "unit": 5
+    },
+    {
+     "n": 13,
+     "title": "Alcohol content of an asava or arishta",
+     "unit": 2
+    },
+    {
+     "n": 14,
+     "title": "Standardisation of two Ayurvedic formulations by UV spectroscopy",
+     "unit": 3
+    },
+    {
+     "n": 15,
+     "title": "Preparation and evaluation of an Ayurvedic churna",
+     "unit": 2
+    },
+    {
+     "n": 16,
+     "title": "Preparing a regional traditional formulation for community use",
+     "unit": 1
+    },
+    {
+     "n": 17,
+     "title": "Community survey of traditional formulation use",
+     "unit": 5
+    }
+   ]
+  },
+  {
+   "code": "BP509P",
+   "name": "Pharmaceutical Dosage Forms II (Practical)",
+   "semester": 5,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP504T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Solubility enhancement of a BCS Class II drug by solid dispersion",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Solubility enhancement of a BCS Class II drug by cyclodextrin complexation",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Medicated syrups with simple and artificial syrup bases",
+     "unit": 1
+    },
+    {
+     "n": 4,
+     "title": "Preparation and evaluation of different types of emulsions",
+     "unit": 3
+    },
+    {
+     "n": 5,
+     "title": "Emulsion of a small-dose oily active (calciferol)",
+     "unit": 3
+    },
+    {
+     "n": 6,
+     "title": "Preparation and evaluation of an oral suspension",
+     "unit": 2
+    },
+    {
+     "n": 7,
+     "title": "Effect of suspending agents on sedimentation volume",
+     "unit": 2
+    },
+    {
+     "n": 8,
+     "title": "Dry powder for reconstitution as a suspension",
+     "unit": 2
+    },
+    {
+     "n": 9,
+     "title": "Preparation and evaluation of creams",
+     "unit": 5
+    },
+    {
+     "n": 10,
+     "title": "Preparation and evaluation of gels",
+     "unit": 5
+    },
+    {
+     "n": 11,
+     "title": "Effect of gelling agents on gel viscosity",
+     "unit": 5
+    },
+    {
+     "n": 12,
+     "title": "Preparation and evaluation of medicated suppositories",
+     "unit": 5
+    },
+    {
+     "n": 13,
+     "title": "Preparation and evaluation of medicated pessaries",
+     "unit": 5
+    },
+    {
+     "n": 14,
+     "title": "Preparation and evaluation of in-situ gels",
+     "unit": 5
+    },
+    {
+     "n": 15,
+     "title": "Preparation and evaluation of emulgels",
+     "unit": 5
+    }
+   ]
+  },
+  {
+   "code": "BP510P",
+   "name": "Systemic Pharmacology II (Practical)",
+   "semester": 5,
+   "kind": "practical",
+   "credits": 2,
+   "theory": "BP506T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Analgesic activity: hot plate, tail-flick, tail immersion and writhing (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Antiepileptic activity: maximal electroshock seizures (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Antiepileptic activity: pentylenetetrazol seizures (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 4,
+     "title": "Antidepressant activity: tail suspension test (simulation)",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "Locomotor activity with an actophotometer (simulation)",
+     "unit": 2
+    },
+    {
+     "n": 6,
+     "title": "Anxiolytic activity: elevated plus maze or zero maze (simulation)",
+     "unit": 2
+    },
+    {
+     "n": 7,
+     "title": "Antipsychotic activity: conditioned response on Cook's pole climbing (simulation)",
+     "unit": 2
+    },
+    {
+     "n": 8,
+     "title": "Learning and memory: Morris water maze (simulation)",
+     "unit": 1
+    },
+    {
+     "n": 9,
+     "title": "Antiulcer activity: indomethacin or pylorus ligation model",
+     "unit": 5
+    },
+    {
+     "n": 10,
+     "title": "Oxytocin estimation on isolated rat uterus (simulation)",
+     "unit": 4
+    },
+    {
+     "n": 11,
+     "title": "Three-point or four-point bioassay (simulation)",
+     "unit": 4
+    },
+    {
+     "n": 12,
+     "title": "Histamine bioassay by matching, bracketing or interpolation (simulation)",
+     "unit": 5
+    },
+    {
+     "n": 13,
+     "title": "Cell culture techniques, media and equipment",
+     "unit": 3
+    },
+    {
+     "n": 14,
+     "title": "Antibacterial sensitivity of a urine culture by disc diffusion (case study)",
+     "unit": 3
+    },
+    {
+     "n": 15,
+     "title": "Databases for predicting activity, ADME and toxicity",
+     "unit": 3
+    },
+    {
+     "n": 16,
+     "title": "Electrophoresis of protein and DNA and gel visualisation",
+     "unit": 3
+    },
+    {
+     "n": 17,
+     "title": "Building a drug-target-disease network",
+     "unit": 3
+    }
+   ]
+  },
+  {
+   "code": "BP601T",
+   "name": "Advanced Pharmacognosy",
+   "semester": 6,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T6",
+    "T1"
+   ]
+  },
+  {
+   "code": "BP602T",
+   "name": "Biopharmaceutics and Pharmacokinetics",
+   "semester": 6,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T5",
+    "T3"
+   ]
+  },
+  {
+   "code": "BP603T",
+   "name": "Intellectual Property Rights",
+   "semester": 6,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T9",
+    "T11"
+   ]
+  },
+  {
+   "code": "BP604T",
+   "name": "AI Applications in Pharmaceutical Sciences",
+   "semester": 6,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T10",
+    null
+   ]
+  },
+  {
+   "code": "BP605T",
+   "name": "Pharmaceutical Analysis",
+   "semester": 6,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T7",
+    "T5"
+   ]
+  },
+  {
+   "code": "BP606T",
+   "name": "Pharmaceutical Jurisprudence",
+   "semester": 6,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T9",
+    null
+   ]
+  },
+  {
+   "code": "BP608P",
+   "name": "Biopharmaceutics and Pharmacokinetics (Practical)",
+   "semester": 6,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP602T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Calculating mean residence time (MRT) from given data",
+     "unit": 3
+    },
+    {
+     "n": 2,
+     "title": "Effect of protein binding on a drug",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Relative bioavailability from urinary excretion data",
+     "unit": 2
+    },
+    {
+     "n": 4,
+     "title": "Relative bioavailability from plasma data",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "Establishing an in vitro-in vivo correlation (IVIVC)",
+     "unit": 2
+    },
+    {
+     "n": 6,
+     "title": "Pharmacokinetic parameters from plasma level data",
+     "unit": 3
+    },
+    {
+     "n": 7,
+     "title": "Bioequivalence from urinary excretion data",
+     "unit": 2
+    },
+    {
+     "n": 8,
+     "title": "Absorption and elimination rate constants by the sigma-minus method",
+     "unit": 3
+    },
+    {
+     "n": 9,
+     "title": "Elimination parameters after IV bolus (one-compartment model)",
+     "unit": 3
+    },
+    {
+     "n": 10,
+     "title": "Absorption rate constant by curve fitting (method of residuals)",
+     "unit": 3
+    },
+    {
+     "n": 11,
+     "title": "Pharmacokinetic parameters with in silico software",
+     "unit": 5
+    }
+   ]
+  },
+  {
+   "code": "BP609P",
+   "name": "Pharmaceutical Analysis (Practical)",
+   "semester": 6,
+   "kind": "practical",
+   "credits": 2,
+   "theory": "BP605T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Potentiometric end point of an acid-base titration",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Conductometric end point of acid-base titrations",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Absorption maxima and solvent effects on organic compounds",
+     "unit": 2
+    },
+    {
+     "n": 4,
+     "title": "Colorimetric assay of an API",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "UV assay of a single-component formulation",
+     "unit": 2
+    },
+    {
+     "n": 6,
+     "title": "Simultaneous UV estimation of a multicomponent formulation",
+     "unit": 2
+    },
+    {
+     "n": 7,
+     "title": "Identifying functional groups in official compounds by FTIR",
+     "unit": 2
+    },
+    {
+     "n": 8,
+     "title": "Fluorimetric assay of quinine sulphate",
+     "unit": 3
+    },
+    {
+     "n": 9,
+     "title": "Quenching effect in fluorimetry",
+     "unit": 3
+    },
+    {
+     "n": 10,
+     "title": "Assay of sodium chloride by flame photometry",
+     "unit": 3
+    },
+    {
+     "n": 11,
+     "title": "Assay of potassium chloride by flame photometry",
+     "unit": 3
+    },
+    {
+     "n": 12,
+     "title": "Chlorides and sulphates by nephelo-turbidimetry",
+     "unit": 3
+    },
+    {
+     "n": 13,
+     "title": "Separation of amino acids by paper chromatography",
+     "unit": 4
+    },
+    {
+     "n": 14,
+     "title": "Separation of a mixture by thin layer chromatography",
+     "unit": 4
+    },
+    {
+     "n": 15,
+     "title": "Demonstration of gas chromatography",
+     "unit": 5
+    },
+    {
+     "n": 16,
+     "title": "HPLC determination of an official compound",
+     "unit": 5
+    },
+    {
+     "n": 17,
+     "title": "Demonstration of HPTLC",
+     "unit": 5
+    }
+   ]
+  },
+  {
+   "code": "BP612I",
+   "name": "Mandatory Internship II",
+   "semester": 6,
+   "kind": "internship",
+   "credits": 4
+  },
+  {
+   "code": "BP701T",
+   "name": "Biostatistics and Research Methodology",
+   "semester": 7,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T10",
+    "T5"
+   ]
+  },
+  {
+   "code": "BP702T",
+   "name": "Cosmetics and Cosmeceuticals",
+   "semester": 7,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T4",
+    "T11"
+   ]
+  },
+  {
+   "code": "BP703T",
+   "name": "AI in Clinical Applications",
+   "semester": 7,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T10",
+    "T8"
+   ]
+  },
+  {
+   "code": "BP704T",
+   "name": "Modern Analytical Techniques",
+   "semester": 7,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T7",
+    null
+   ]
+  },
+  {
+   "code": "BP705T",
+   "name": "Pharmacovigilance",
+   "semester": 7,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T8",
+    "T3"
+   ]
+  },
+  {
+   "code": "BP706T",
+   "name": "Pharmacy Practice",
+   "semester": 7,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T8",
+    null
+   ]
+  },
+  {
+   "code": "BP707T",
+   "name": "Regulatory Affairs",
+   "semester": 7,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T9",
+    null
+   ]
+  },
+  {
+   "code": "BP709P",
+   "name": "Modern Analytical Techniques (Practical)",
+   "semester": 7,
+   "kind": "practical",
+   "credits": 1,
+   "theory": "BP704T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Interpreting proton NMR spectra of known compounds",
+     "unit": 1
+    },
+    {
+     "n": 2,
+     "title": "Interpreting carbon-13 NMR spectra of known compounds",
+     "unit": 1
+    },
+    {
+     "n": 3,
+     "title": "Interpreting mass spectra of known compounds",
+     "unit": 1
+    },
+    {
+     "n": 4,
+     "title": "Interpreting an X-ray powder diffraction pattern",
+     "unit": 2
+    },
+    {
+     "n": 5,
+     "title": "Interpreting a DSC thermogram",
+     "unit": 2
+    },
+    {
+     "n": 6,
+     "title": "Preparation and evaluation of green analytical solvents",
+     "unit": 4
+    },
+    {
+     "n": 7,
+     "title": "Analytical method development using green chemistry",
+     "unit": 4
+    },
+    {
+     "n": 8,
+     "title": "Drug quantification in biological fluid by solid phase extraction",
+     "unit": 4
+    },
+    {
+     "n": 9,
+     "title": "Drug quantification in biological matrix by protein precipitation",
+     "unit": 4
+    },
+    {
+     "n": 10,
+     "title": "Drug quantification in biological matrix by liquid-liquid extraction",
+     "unit": 4
+    },
+    {
+     "n": 11,
+     "title": "Demonstration of MTT cell viability assay",
+     "unit": 4
+    },
+    {
+     "n": 12,
+     "title": "Demonstration of residual solvent analysis by GC",
+     "unit": 3
+    },
+    {
+     "n": 13,
+     "title": "HPLC assay of drugs",
+     "unit": 3
+    },
+    {
+     "n": 14,
+     "title": "Analysis of a drug from biological fluid by HPLC or UV",
+     "unit": 4
+    }
+   ]
+  },
+  {
+   "code": "BP710RP",
+   "name": "Research Project I",
+   "semester": 7,
+   "kind": "project",
+   "credits": 6
+  },
+  {
+   "code": "BP801T",
+   "name": "Ethics and Translational Applications of AI in Pharmacy",
+   "semester": 8,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T9",
+    "T10"
+   ]
+  },
+  {
+   "code": "BP802T",
+   "name": "Clinical Pharmacotherapeutics",
+   "semester": 8,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T8",
+    "T3"
+   ]
+  },
+  {
+   "code": "BP803T",
+   "name": "Industrial Pharmacy and Facility Design",
+   "semester": 8,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T4",
+    "T7"
+   ]
+  },
+  {
+   "code": "BP804T",
+   "name": "Pharmaceutical Management",
+   "semester": 8,
+   "kind": "theory",
+   "credits": 2,
+   "tag": [
+    "T11",
+    null
+   ]
+  },
+  {
+   "code": "BP805T",
+   "name": "Sterile Dosage Forms and Novel Drug Delivery Systems",
+   "semester": 8,
+   "kind": "theory",
+   "credits": 3,
+   "tag": [
+    "T4",
+    "T5"
+   ]
+  },
+  {
+   "code": "BP807P",
+   "name": "Pharmaceutical Marketing Skills (Practical)",
+   "semester": 8,
+   "kind": "practical",
+   "credits": 1,
+   "tag": [
+    "T11",
+    null
+   ],
+   "theory": "BP804T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Comparing Indian and global pharmaceutical marketing approaches",
+     "unit": 2
+    },
+    {
+     "n": 2,
+     "title": "Classifying pharmaceutical marketing communication styles",
+     "unit": 2
+    },
+    {
+     "n": 3,
+     "title": "Primary market research on a prescription product",
+     "unit": 3
+    },
+    {
+     "n": 4,
+     "title": "Primary market research on an OTC product",
+     "unit": 3
+    },
+    {
+     "n": 5,
+     "title": "Product detailing presentation for healthcare professionals",
+     "unit": 2
+    },
+    {
+     "n": 6,
+     "title": "Patient education programme for a pharmaceutical product",
+     "unit": 3
+    },
+    {
+     "n": 7,
+     "title": "Communication strategy for an OTC product to professionals and consumers",
+     "unit": 2
+    },
+    {
+     "n": 8,
+     "title": "Product promotion scheme and brand strategy",
+     "unit": 3
+    },
+    {
+     "n": 9,
+     "title": "Sales strategy with distribution channels and retailer promotion",
+     "unit": 2
+    },
+    {
+     "n": 10,
+     "title": "Prototype of a pharmacy e-commerce website",
+     "unit": 2
+    },
+    {
+     "n": 11,
+     "title": "Digital marketing campaign using social media, email and SEO",
+     "unit": 2
+    },
+    {
+     "n": 12,
+     "title": "Positioning statement and USP for a new product",
+     "unit": 3
+    }
+   ]
+  },
+  {
+   "code": "BP808P",
+   "name": "Sterile Dosage Forms and Novel Drug Delivery Systems (Practical)",
+   "semester": 8,
+   "kind": "practical",
+   "credits": 2,
+   "theory": "BP805T",
+   "practicals": [
+    {
+     "n": 1,
+     "title": "Preparation and evaluation of orodispersible tablets",
+     "unit": 2
+    },
+    {
+     "n": 2,
+     "title": "Preparation and evaluation of fast dissolving tablets",
+     "unit": 2
+    },
+    {
+     "n": 3,
+     "title": "Preparation and evaluation of bilayer tablets",
+     "unit": 1
+    },
+    {
+     "n": 4,
+     "title": "Preparation and evaluation of osmotic tablets",
+     "unit": 1
+    },
+    {
+     "n": 5,
+     "title": "Preparation and evaluation of microspheres by coacervation phase separation",
+     "unit": 3
+    },
+    {
+     "n": 6,
+     "title": "Preparation and evaluation of microcapsules",
+     "unit": 1
+    },
+    {
+     "n": 7,
+     "title": "Preparation and evaluation of bioadhesive buccal patches",
+     "unit": 2
+    },
+    {
+     "n": 8,
+     "title": "Preparation and evaluation of sublingual tablets",
+     "unit": 2
+    },
+    {
+     "n": 9,
+     "title": "Preparation and evaluation of buccal tablets",
+     "unit": 2
+    },
+    {
+     "n": 10,
+     "title": "Preparation and evaluation of transdermal patches",
+     "unit": 3
+    },
+    {
+     "n": 11,
+     "title": "Preparation and evaluation of floating tablets",
+     "unit": 2
+    },
+    {
+     "n": 12,
+     "title": "Preparation and evaluation of gastro-retentive drug delivery system",
+     "unit": 2
+    },
+    {
+     "n": 13,
+     "title": "Preparation and evaluation of liposomes",
+     "unit": 4
+    },
+    {
+     "n": 14,
+     "title": "Preparation and evaluation of niosomes",
+     "unit": 4
+    },
+    {
+     "n": 15,
+     "title": "Preparation and evaluation of nasal spray",
+     "unit": 2
+    },
+    {
+     "n": 16,
+     "title": "Preparation and evaluation of a parenteral preparation",
+     "unit": 5
+    },
+    {
+     "n": 17,
+     "title": "Evaluation of purified and distilled water and review of WFI specifications",
+     "unit": 5
+    }
+   ]
+  },
+  {
+   "code": "BP810RP",
+   "name": "Research Project II",
+   "semester": 8,
+   "kind": "project",
+   "credits": 6
+  }
+ ]
+}

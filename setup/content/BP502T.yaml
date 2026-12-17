@@ -1,0 +1,603 @@
+# BP502T Industrial Pharmacognosy (PCI 2026, Sem V). DRAFT for faculty review.
+# Trade figures and regulations change; check current NMPB, Ministry of Ayush, CDSCO and pharmacopoeia sources before teaching numbers.
+code: BP502T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Herbal industries, institutions and trade
+  hours: 8
+  topics:
+  - title: Medicinal plant trade, bioeconomy, biodiversity hotspots and research institutions
+    type: [T8, null]
+    learn:
+      case:
+        title: From a farm in Madhya Pradesh to a capsule abroad
+        body: |
+          A farmer in Neemuch, Madhya Pradesh grows **ashwagandha** roots. They pass through a local mandi to a trader, then an extract maker who standardises withanolides, then a brand that sells capsules in India and abroad. At each step value rises many times, but quality, traceability and fair price are at risk.
+
+          India is one of the world's main sources of medicinal and aromatic plants (MAPs). Much of the trade is in raw drugs and extracts of **ashwagandha, turmeric, amla, senna, isabgol** and essential oils (mint, lemongrass, eucalyptus). **Ginseng** is mainly traded by Korea and China, but it shows how one standardised herb can build a national industry.
+      roleplay:
+        title: Who holds which piece?
+        body: |
+          Play the roles in a value chain meeting: **farmer** (price, buy-back), **collector** of wild plants (sustainability, permits), **trader** (moisture, adulteration), **extract manufacturer** (marker content, GMP), **exporter** (pesticide and heavy metal limits, certificates).
+
+          Each person names their biggest risk. Then the pharmacist asks: where can quality be lost, and who is responsible for testing at that point?
+      apply-tool:
+        title: Map the ecosystem
+        body: |
+          **Biodiversity hotspots** in India: the **Western Ghats**, the **Himalaya**, the **Indo-Burma** region (north-east) and **Sundaland** (Nicobar Islands). Many medicinal plants are collected wild here, and over-harvest threatens species such as *Nardostachys*, *Saussurea* and *Taxus*.
+
+          Institutions: **National Medicinal Plants Board** (NMPB, Ministry of Ayush), **CSIR-CIMAP** (Lucknow), **CSIR-IIIM** (Jammu), **CSIR-NBRI**, **ICAR-DMAPR** (Anand), **CCRAS**, **PCIM&H**, **AIIA** and state medicinal plant boards. Use the NMPB list of prioritised species to choose one plant and trace its value chain.
+      reflect:
+        title: Bioeconomy and fairness
+        body: |
+          **Bioeconomy** means using biological resources to make products in a sustainable way. The **Biological Diversity Act** and **Nagoya Protocol** require **access and benefit sharing**: companies using bio-resources and traditional knowledge share benefits with local communities.
+
+          Reflect: if a company builds a big brand on a forest herb, what does the tribal collector receive? What could a pharmacist in industry do to make sourcing sustainable (cultivation, GACP, buy-back contracts, traceability)?
+    build:
+      title: Value-chain map of one herb
+      brief: Choose one commercially important plant and map its trade from farm or forest to finished product, marking quality risks, institutions involved and an access-and-benefit-sharing point.
+    misconceptions:
+      - Herbal trade is small compared with modern pharmaceuticals
+      - Wild collection is always more sustainable than cultivation
+    evidence:
+      lab: [BP508P-17]
+      look_for: [maps value chain roles, names institutions, explains benefit sharing]
+
+  - title: Emerging herbal medicinal products - composition and rationale
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: What patients are buying
+        body: |
+          Herbal products sell strongly in categories where patients want long-term, "natural" support: **aphrodisiacs**, **antistress/adaptogens**, **antidiabetics**, **antihyperlipidaemics**, **immunomodulators**, **hepatoprotectives** and **kidney** products. Patients often take them alongside modern medicines, so the pharmacist must understand what is inside and why.
+      design-with-reasons:
+        title: Composition with rationale
+        body: |
+          - **Antistress**: ashwagandha (withanolides), brahmi (*Bacopa*, bacosides), tulsi.
+          - **Aphrodisiac**: ashwagandha, *Mucuna pruriens* (L-DOPA), shilajit, safed musli.
+          - **Antidiabetic**: *Gymnema* (gymnemic acids), bitter gourd, jamun seed, fenugreek, BGR-34 type polyherbal mixes.
+          - **Antihyperlipidaemic**: guggul (guggulsterones), garlic, arjuna (cardiac support).
+          - **Immunomodulator**: guduchi (*Tinospora*), amla, tulsi, ashwagandha.
+          - **Hepatoprotective**: kalmegh (andrographolide), *Phyllanthus*, silymarin, bhumi amla.
+          - **Kidney**: punarnava, *Crataeva* (varuna), gokshura, pashanbheda (stone support).
+      make:
+        title: Building a rational polyherbal
+        body: |
+          A rational product states: the **plant part**, **extract type and ratio** (e.g. 10:1 hydroalcoholic), **marker content** (e.g. withanolides ≥ 2.5%), dose per unit, and the evidence for each ingredient.
+
+          Steps: choose actives with complementary actions → avoid overlapping toxicity → standardise each extract → select excipients and dosage form (capsule, tablet, syrup) → set stability and label claims within the law (Ayurvedic proprietary medicine licence, no misleading disease claims under the Drugs and Magic Remedies Act).
+      test:
+        title: Checking the product
+        body: |
+          Check: identity (TLC/HPTLC fingerprint), marker assay (HPLC), heavy metals (lead, arsenic, mercury, cadmium by AAS), pesticide residues, aflatoxins and microbial limits, as per API or IP monographs.
+
+          Review clinical evidence: Is there at least one controlled trial for the combination or main ingredient? Does the dose match the trial dose?
+      fix:
+        title: Common problems
+        body: |
+          - **Interaction risk**: guggul and garlic with warfarin; *Gymnema* plus sulfonylureas (hypoglycaemia). Fix: label warnings and pharmacist counselling.
+          - **Too many ingredients** at sub-therapeutic doses ("pixie-dusting"). Fix: fewer actives at proven doses.
+          - **Variable quality** between batches. Fix: standardised extracts and supplier qualification.
+          - **Exaggerated claims**. Fix: claims supported by evidence and allowed by regulation.
+    build:
+      title: Herbal product rationale sheet
+      brief: Pick one marketed polyherbal product in a category, list each ingredient with part, extract type, marker and rationale, rate the evidence and write two interaction warnings.
+    misconceptions:
+      - More ingredients make a herbal product more effective
+      - Herbal products cannot interact with modern medicines
+    evidence:
+      lab: [BP508P-12]
+      look_for: [gives rationale per ingredient, names markers, flags interactions]
+
+  - title: Herbal cosmeceuticals and nutricosmetics
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Skin problems people want fixed
+        body: |
+          Customers ask for products that slow **ageing**, lighten **pigmentation**, clear **acne**, protect from **sun**, "detox" skin and calm **irritation**. **Cosmeceuticals** are cosmetic products with active ingredients claimed to have a biological effect; **nutricosmetics** are oral supplements for skin, hair and nails. In India, cosmetics are regulated under the **Cosmetics Rules, 2020**, and they cannot claim to treat disease.
+      design-with-reasons:
+        title: Herbal actives and their reasons
+        body: |
+          - **Anti-ageing**: green tea polyphenols (antioxidant), *Centella* (collagen), bakuchiol (retinol-like, from *Psoralea*).
+          - **Depigmenting**: liquorice (glabridin, tyrosinase inhibition), kojic acid (fungal), arbutin (bearberry), niacinamide.
+          - **Anti-acne**: neem, tea tree oil (terpinen-4-ol), turmeric.
+          - **Sunscreen support**: aloe, green tea, *Pongamia* oil (UV absorbing); herbal actives alone do not replace tested UV filters.
+          - **Detoxifying**: clays, charcoal (adsorption, mainly cleansing).
+          - **Anti-irritant**: aloe vera, chamomile (bisabolol), oat.
+          - **Nutricosmetics**: collagen peptides, biotin, astaxanthin, amla vitamin C.
+      make:
+        title: Formulating a herbal cream
+        body: |
+          1. Choose the base (o/w cream for daytime, BP504T).
+          2. Add the active at its effective concentration (e.g. 1–2% liquorice extract standardised to glabridin).
+          3. Add antioxidant and chelating agent (to protect polyphenols).
+          4. Preserve the product (herbal extracts raise microbial load).
+          5. Fill into opaque, airless containers for light-sensitive actives.
+      test:
+        title: Evaluating claims
+        body: |
+          Physical tests: pH (about 4.5–6.5 for skin), viscosity, spreadability, stability at 40 °C/75% RH. Safety: **patch test** for irritation. Efficacy: instrumental tests such as colorimeter for pigmentation, corneometer for moisture, SPF tested by approved methods. Marker assays confirm the active is still present at the end of shelf life.
+      fix:
+        title: Problems and fixes
+        body: |
+          - **Colour change** (polyphenol oxidation) → antioxidants, opaque packs, lower pH.
+          - **Microbial growth** → validated preservative system, challenge test.
+          - **Irritation** from essential oils → lower concentration, patch-test, label warnings.
+          - **Illegal additives** (steroids, mercury, hydroquinone in "herbal" fairness creams) → buy from licensed makers and report suspicious products to CDSCO.
+    build:
+      title: Herbal cosmeceutical prototype
+      brief: Design a herbal anti-acne or depigmenting cream with ingredient reasons, a test plan for stability and patch safety, and a label that stays within cosmetic claims.
+    misconceptions:
+      - Herbal fairness creams are always safe because they are natural
+      - Plant extracts alone can replace a tested sunscreen
+    evidence:
+      lab: [BP508P-15]
+      look_for: [links actives to mechanism, plans patch and stability tests, keeps claims legal]
+
+- n: 2
+  title: Commercial production and standardisation of botanicals
+  hours: 10
+  topics:
+  - title: AYUSH, WHO-GMP, GLP and USFDA-compliant facilities for herbal products
+    type: [T9, T4]
+    learn:
+      rule-and-reason:
+        title: Why herbal factories need GMP too
+        body: |
+          Herbal raw materials carry soil, microbes, pests, pesticides and heavy metals, and they vary in strength. **Good Manufacturing Practice** makes every batch traceable and consistent.
+
+          - **Schedule T** (Drugs Rules) sets GMP for Ayurveda, Siddha and Unani manufacturing in India.
+          - **AYUSH Premium Mark** and **WHO-GMP certification** (via CDSCO and state licensing authority) support export.
+          - **WHO GACP** covers cultivation and collection.
+          - **GLP** governs testing laboratories (BP505T).
+          - **USFDA** treats most herbal products as **dietary supplements** under 21 CFR 111 (cGMP for supplements).
+      scenario-judgement:
+        title: What would you do?
+        body: |
+          1. A raw-material store keeps fresh senna leaves next to dried, stored drug on the floor. What is wrong?
+          2. The extraction plant uses the same tank for ashwagandha and a ginger extract without a cleaning record. What risk follows?
+          3. An export order needs a certificate of analysis for heavy metals but your lab has no AAS. What are your options?
+
+          Answers: (1) segregation, pallets, pest control and status labels; (2) cross-contamination, so add cleaning validation and records; (3) use an accredited (NABL) outside lab under a contract, never issue a CoA without real testing.
+      mock-audit:
+        title: Mini-audit of a herbal unit
+        body: |
+          Walk through a herbal unit with this checklist: supplier qualification and GACP documents; incoming raw drug identity (macroscopy, TLC); moisture and storage; separate areas for raw, in-process and finished goods; equipment cleaning logs; batch manufacturing record; in-process checks; QC release with marker assay and contaminant tests; retained samples; complaint and recall procedure.
+
+          Mark each item as compliant, minor gap or major gap, and suggest one corrective action for every gap.
+    build:
+      title: Herbal GMP checklist
+      brief: Prepare a one-page audit checklist for a herbal extract unit covering raw material to release, and fill it in from a factory visit or video.
+    misconceptions:
+      - GMP rules do not apply to Ayurvedic manufacturers
+      - A certificate of analysis can be issued from supplier data alone
+    evidence:
+      look_for: [names Schedule T and GACP, judges cross-contamination risk, writes corrective actions]
+
+  - title: Commercial production of standardised extracts - coleus, amla, turmeric, ashwagandha and senna
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Same dose, every batch
+        body: |
+          A patient taking a turmeric capsule should get the same amount of **curcuminoids** each time. **Standardised extracts** are adjusted to a set content of a marker or active compound, so dose and effect stay consistent.
+
+          Typical targets: **Coleus forskohlii** root (forskolin 10–20%), **amla** fruit (tannins or vitamin C), **turmeric** rhizome (curcuminoids 95%), **ashwagandha** root (withanolides 2.5–5%), **senna** leaf/pod (sennosides 20%).
+      design-with-reasons:
+        title: Choosing the process
+        body: |
+          - **Coleus**: forskolin is lipophilic → hexane/ethanol extraction, column purification, crystallisation.
+          - **Amla**: vitamin C and tannins are water-soluble and heat-sensitive → cold aqueous extraction, spray-drying at controlled temperature.
+          - **Turmeric**: curcuminoids → acetone or ethanol extraction after removing oleoresin oil, crystallisation to 95%.
+          - **Ashwagandha**: withanolides → hydroalcoholic extraction (root only, as leaf has different constituents).
+          - **Senna**: sennosides → aqueous-alcoholic extraction, precipitation as **calcium sennosides**.
+      make:
+        title: Plant-scale steps
+        body: |
+          1. Raw drug receipt, identity, cleaning and size reduction.
+          2. Extraction: percolation or counter-current extraction in stainless steel extractors.
+          3. Filtration and **concentration** under vacuum (rising/falling film evaporators) to protect heat-sensitive actives.
+          4. Purification: liquid–liquid partition, resin columns or precipitation.
+          5. Drying: spray-drying or vacuum drying; blending with carrier (maltodextrin) to reach the label standard.
+          6. Packing in moisture-proof containers with desiccant.
+      test:
+        title: Standardisation tests
+        body: |
+          - Identity: HPTLC fingerprint against reference extract.
+          - Assay: HPLC for forskolin, curcuminoids, withanolides; UV or HPLC for sennosides (BP508P-4); titration or HPLC for vitamin C.
+          - Physical: loss on drying, solubility, particle size, bulk density.
+          - Safety: residual solvents (ICH Q3C), heavy metals, pesticides, microbial limits, aflatoxins.
+      fix:
+        title: When batches fail
+        body: |
+          - **Marker too low** → check raw drug quality (season, plant part, storage), extraction time and solvent ratio.
+          - **Marker too high** (often from spiking with synthetic curcumin or pure compounds) → fingerprint the whole extract, not just one marker.
+          - **Degradation** (sennosides, vitamin C) → lower drying temperature, protect from moisture and light.
+          - **Solvent residue** above limit → improve desolventisation.
+    build:
+      title: Extract process flowchart
+      brief: Draw a process flowchart for one standardised extract with critical process parameters, in-process checks and release tests, and explain how you would detect adulteration.
+    misconceptions:
+      - Standardising one marker guarantees the whole extract is authentic
+      - Higher extraction temperature always gives a better yield
+    evidence:
+      lab: [BP508P-4, BP508P-5]
+      look_for: [matches process to compound polarity, sets release tests, recognises spiking]
+
+  - title: Commercial production and standardisation of volatile oils - eucalyptus, lavender, peppermint and rosemary
+    type: [T6, T4]
+    learn:
+      observe-describe:
+        title: What a volatile oil is
+        body: |
+          **Volatile (essential) oils** are mixtures of terpenes and phenylpropanoids that evaporate at room temperature and give plants their smell. Observe four oils: **eucalyptus** (camphor-like, cineole-rich), **peppermint** (cooling, menthol), **lavender** (floral, linalool and linalyl acetate), **rosemary** (herbal, 1,8-cineole, camphor, α-pinene). Note colour, odour, refractive index and optical rotation.
+      compare-lookalikes:
+        title: Similar oils, different chemistry
+        body: |
+          - **Eucalyptus oil (medicinal)** must be rich in **1,8-cineole** (often ≥ 70%); some species give oils rich in phellandrene or citronellal that are not suitable.
+          - **Peppermint** (*Mentha × piperita*) versus **cornmint** (*Mentha arvensis*, used for menthol crystals): cornmint oil has more menthol but different minor components (lower menthofuran).
+          - **True lavender** (*Lavandula angustifolia*) versus **lavandin** (hybrid, more camphor, cheaper, sometimes passed off as lavender).
+      identify-by-key:
+        title: Production and standards
+        body: |
+          **Production**: **steam distillation** (eucalyptus, peppermint, rosemary, lavender) in field or factory stills; **hydrodistillation** in the lab (Clevenger apparatus, BP508P-11). Peppermint is often **dementholised** by freezing menthol crystals out.
+
+          **Standardise** by: odour, specific gravity, refractive index, optical rotation, solubility in alcohol, **GC/GC-MS** profile (marker content: cineole, menthol, linalool), ester value (lavender), aldehyde content, and test for adulterants (fatty oils, synthetic linalyl acetate).
+      confirm-test:
+        title: Confirm the identity
+        body: |
+          Confirm a sample of eucalyptus oil:
+
+          1. Refractive index and optical rotation within IP limits.
+          2. **Cineole content** by GC (or the o-cresol freezing point method).
+          3. Spot on filter paper: a fatty oil leaves a permanent greasy stain; pure essential oil evaporates.
+          4. GC fingerprint compared with a reference standard.
+
+          Record each result against the monograph limit and decide pass or fail.
+    build:
+      title: Volatile oil quality report
+      brief: Distil or obtain one essential oil, record physical constants, run a TLC or GC profile, and write a pass/fail report against the IP monograph with an adulteration check.
+    misconceptions:
+      - All eucalyptus oils have the same composition
+      - Steam distillation can't change any constituent
+    evidence:
+      lab: [BP508P-11]
+      look_for: [names marker compounds, distinguishes lookalike oils, applies monograph limits]
+
+  - title: Preparation and standardisation of Ayush formulations - asava, arishta, gutika, churna, arq, sharbat, tincture and bhasma
+    type: [T4, T6]
+    learn:
+      patient-need:
+        title: Traditional dosage forms still in use
+        body: |
+          Millions in India use classical **Ayurvedic** and **Unani** formulations. Each form solves a practical need:
+
+          - **Asava/Arishta**: self-fermented liquids with natural alcohol that extracts and preserves.
+          - **Gutika/Habb**: pills for accurate dosing.
+          - **Churna/Safoof**: fine powders.
+          - **Arq**: distilled aqueous extract.
+          - **Sharbat**: sugar syrup.
+          - **Tincture**: alcoholic extract.
+          - **Bhasma**: calcined metal or mineral ash.
+      design-with-reasons:
+        title: Why each method works
+        body: |
+          - **Asava** uses unboiled herbs, **arishta** uses a decoction; both add jaggery/sugar and **dhataki** flowers (natural yeast) and ferment 1–2 months, producing about 5–10% self-generated alcohol (Drugs Rules limit: up to 12% v/v).
+          - **Churna** passes through a fine sieve (about 80 mesh) for uniform dosing.
+          - **Bhasma** undergoes **shodhana** (purification) and **marana** (repeated calcination) to convert metals into fine oxides or sulfides believed to reduce toxicity.
+      make:
+        title: Making Dashamoolarishta (outline)
+        body: |
+          1. Prepare a decoction of the ten roots (dashamoola) and other herbs.
+          2. Filter, cool, add jaggery and honey.
+          3. Add **dhataki** flowers and prakshepa dravya (spices).
+          4. Ferment in a closed vessel for about 30 days until fermentation stops.
+          5. Filter, allow sediment to settle, bottle.
+
+          For churna: dry, powder each herb, sieve, mix by geometric dilution, pack in airtight containers.
+      test:
+        title: Standardising traditional products
+        body: |
+          - Asava/arishta: **alcohol content** (BP508P-13), pH, total solids, specific gravity, reducing sugar, methanol absence.
+          - Churna: organoleptic, particle size, loss on drying, ash values, extractive values, TLC fingerprint, microbial limits.
+          - Bhasma: classical tests (**rekhapurnatva**: fills finger lines; **varitara**: floats on water; nishchandratva: no metallic lustre) plus modern XRD, SEM and AAS for metal content.
+          - All: heavy metals as per API limits.
+      fix:
+        title: Common problems
+        body: |
+          - Fermentation stops early or turns sour → check temperature, sugar content and hygiene.
+          - Churna absorbs moisture and cakes → dry well, use moisture-proof packaging.
+          - Bhasma with free metal → incomplete marana; reject batch.
+          - Heavy metal concern in exports → full analytical testing and label disclosure as required by the importing country.
+    build:
+      title: Traditional formulation file
+      brief: Prepare one churna or check one marketed arishta, record the classical method, run modern quality tests and compare results with Ayurvedic Pharmacopoeia limits.
+    misconceptions:
+      - Asava and arishta contain no alcohol
+      - Traditional methods need no modern quality testing
+    evidence:
+      lab: [BP508P-13, BP508P-15, BP508P-16]
+      look_for: [explains self-generated alcohol, links method to purpose, applies classical and modern tests]
+
+- n: 3
+  title: Modern methods of analysis of plants and plant-based products
+  hours: 12
+  topics:
+  - title: Spectroscopic methods for botanicals - UV-visible, IR, NMR, mass and AAS
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: What question does each method answer?
+        body: |
+          - **UV-visible**: how much of a chromophore-containing compound (total flavonoids, curcuminoids, sennosides after reaction)? Limit: many compounds absorb at similar wavelengths.
+          - **IR**: which functional groups and does the fingerprint match a reference?
+          - **NMR**: what is the exact structure of an isolated compound?
+          - **Mass spectrometry**: what is the molecular mass and fragments? Coupled with LC or GC for mixtures.
+          - **AAS**: how much lead, cadmium, arsenic or mercury is present?
+      choose-method:
+        title: Match the method to the task
+        body: |
+          1. Routine assay of total curcuminoids in a capsule → **UV at about 425 nm**.
+          2. Confirm an isolated piperine crystal is piperine → **IR + melting point**, then **NMR/MS** for full proof.
+          3. Detect an unknown adulterant in a "herbal" diabetes capsule → **LC-MS**.
+          4. Check lead in a bhasma → **AAS** (or ICP-MS).
+          5. Quick identity of incoming raw powder → **FT-IR** or **NIR** fingerprint.
+      replicate:
+        title: Running a UV assay well
+        body: |
+          For a UV assay of a herbal formulation (BP508P-14): prepare a **calibration curve** with a reference standard (5–6 concentrations), check linearity (r² ≥ 0.999), run samples in triplicate, read within the linear range, and include a blank of the matrix without the analyte.
+
+          Record absorbance, dilution factors and calculations so another analyst could repeat the work.
+      interpret:
+        title: Reading the results
+        body: |
+          A churna claims to contain 10 mg curcuminoids per g. Your three UV readings give 6.1, 6.4 and 6.0 mg/g. The mean (6.2 mg/g) is about 62% of the claim, with low variation, so the method is precise and the product is low in content, not an analysis error. Check: was the reference standard correct? Did other ingredients interfere (run the matrix blank)? Then compare with HPLC.
+      judge-and-investigate:
+        title: Limits of spectroscopy
+        body: |
+          UV cannot tell curcuminoids from a cheap yellow dye like **metanil yellow** if both absorb near 425 nm. A suspicious result needs a separation method (TLC/HPLC). AAS needs proper **acid digestion**; incomplete digestion underestimates metals. NMR and MS give strong identity proof but need pure compounds or coupling with chromatography.
+    build:
+      title: Analytical method choice table
+      brief: For six real quality questions on herbal products, choose the spectroscopic method, justify it, state its main limitation and the confirmatory method.
+    misconceptions:
+      - A UV assay alone proves the identity of a compound
+      - Heavy metal testing is only needed for bhasmas
+    evidence:
+      lab: [BP508P-14]
+      look_for: [matches method to question, builds calibration correctly, recognises interference]
+
+  - title: Chromatographic methods - HPTLC, HPLC, UPLC and GC fingerprinting
+    type: [T7, T6]
+    learn:
+      question-and-limit:
+        title: Fingerprints, not just numbers
+        body: |
+          Herbal products are mixtures, so **chromatography** separates them before measuring. A **fingerprint** (the full pattern of peaks or bands) shows identity and consistency; a **marker assay** measures one compound.
+
+          - **HPTLC**: many samples side by side, quick, visual fingerprint, densitometric assay.
+          - **HPLC**: precise assay of non-volatile markers.
+          - **UPLC**: sub-2 µm particles, high pressure, faster and sharper peaks.
+          - **GC**: volatile oils, residual solvents, pesticides.
+      choose-method:
+        title: Choose the right tool
+        body: |
+          - Compare 20 batches of brahmi powder for consistency → **HPTLC** fingerprint.
+          - Assay withanolide A in a capsule → **HPLC**-UV (or LC-MS).
+          - Check menthol and menthone in peppermint oil → **GC-FID**.
+          - Screen a large number of samples fast for an export lab → **UPLC**.
+          - Separate curcuminoids for a reference standard → **preparative TLC** (BP508P-2) or column chromatography (BP508P-1).
+      replicate:
+        title: A reproducible HPTLC run
+        body: |
+          1. Activate pre-coated silica gel 60 F254 plates.
+          2. Apply bands with an automatic applicator (same volume, same band width).
+          3. Develop in a **saturated chamber** with fixed mobile phase (e.g. toluene : ethyl acetate : formic acid).
+          4. Dry, derivatise if needed (anisaldehyde-sulfuric acid), scan at a fixed wavelength.
+          5. Record Rf values and peak areas, run reference alongside.
+
+          Keep temperature, humidity and saturation time constant; these change Rf values.
+      interpret:
+        title: Reading fingerprints
+        body: |
+          A sample of "ashwagandha extract" shows the withaferin A band but is missing several bands seen in the reference root extract, while a strong unknown band appears. Interpretation: possible substitution (leaf or another plant) or spiking with pure compound. Next: compare with authenticated leaf extract, run LC-MS on the unknown band.
+      judge-and-investigate:
+        title: Judging chromatographic data
+        body: |
+          Check **system suitability** before trusting results: resolution between critical peaks, tailing factor, theoretical plates, repeatability of standard injections (BP505T). If peak areas drift during a run, check column temperature, mobile phase evaporation and detector lamp. A fingerprint that "looks similar" should be compared with similarity software or overlay against an accepted range from many authentic batches.
+    build:
+      title: Batch fingerprint comparison
+      brief: Run HPTLC of three batches of one herbal extract with a reference, overlay the fingerprints, calculate Rf and marker content, and judge batch consistency.
+    misconceptions:
+      - One marker peak is enough to confirm authenticity
+      - HPTLC is only qualitative
+    evidence:
+      lab: [BP508P-1, BP508P-2, BP508P-8, BP508P-9, BP508P-10]
+      look_for: [chooses suitable chromatographic method, controls variables, interprets missing or extra bands]
+
+- n: 4
+  title: Isolation, characterisation and commercial production of bioactive phytoconstituents
+  hours: 8
+  topics:
+  - title: Artemisinin, sennosides and withanolides - isolation, characterisation and production
+    type: [T6, T4]
+    learn:
+      observe-describe:
+        title: Three compounds, three chemistries
+        body: |
+          - **Artemisinin**: sesquiterpene lactone with an **endoperoxide** bridge, from leaves of *Artemisia annua*; colourless crystals; lipophilic; heat-sensitive.
+          - **Sennosides A and B**: **dianthrone glycosides** from senna leaves and pods; brownish; water-soluble as salts; stimulant laxatives.
+          - **Withanolides** (withaferin A, withanolide A): **C28 steroidal lactones** from ashwagandha root and leaf; moderately polar.
+      compare-lookalikes:
+        title: Similar sources, different products
+        body: |
+          - *Artemisia annua* versus other *Artemisia* species (e.g. *A. vulgaris*): little or no artemisinin; identity must be confirmed.
+          - Senna **leaf** versus **pod**: pods usually have higher sennoside content; *Cassia angustifolia* (Tinnevelly senna, Tamil Nadu) versus *Cassia acutifolia* (Alexandrian).
+          - Ashwagandha **root** (withanolide A, traditional use) versus **leaf** (more withaferin A); regulators and many buyers accept root only.
+      identify-by-key:
+        title: Isolation routes
+        body: |
+          - **Artemisinin**: hexane or petroleum ether extraction of dried leaves (low temperature) → concentrate → column chromatography or crystallisation. Yield about 0.1–1% of dry leaf. Semi-synthetic production from **artemisinic acid** made by engineered yeast.
+          - **Sennosides**: extract with 70% methanol, remove chlorophyll with chloroform, concentrate, precipitate as **calcium sennosides** with calcium chloride (BP508P-4).
+          - **Withanolides**: hydroalcoholic extraction of root → defatting → chloroform or ethyl acetate partition → column chromatography (BP508P-5).
+      confirm-test:
+        title: Confirming identity
+        body: |
+          - Artemisinin: TLC (anisaldehyde reagent), HPLC with ELSD or after derivatisation (weak UV), IR (peroxide and lactone bands), melting point about 156 °C.
+          - Sennosides: **Borntrager's test** after hydrolysis (pink-red anthraquinone), HPLC assay against reference.
+          - Withanolides: TLC with Dragendorff's or vanillin-sulfuric acid, HPLC at about 227 nm, MS for confirmation.
+    build:
+      title: Isolation protocol card
+      brief: Write a step-by-step isolation protocol for one of the three compounds with polarity reasoning at each step, expected yield and identity tests, then compare with your lab result.
+    misconceptions:
+      - Any Artemisia species can be used to make artemisinin
+      - Ashwagandha leaf and root extracts are interchangeable
+    evidence:
+      lab: [BP508P-4, BP508P-5]
+      look_for: [links extraction solvent to polarity, names confirmatory tests, distinguishes plant parts]
+
+  - title: Boswellic acids, atropine and lycopene - isolation, characterisation and production
+    type: [T6, T4]
+    learn:
+      observe-describe:
+        title: Three more compounds
+        body: |
+          - **Boswellic acids** (including AKBA, 3-O-acetyl-11-keto-β-boswellic acid): pentacyclic triterpenoid acids from the gum resin of *Boswellia serrata* (salai guggul); anti-inflammatory.
+          - **Atropine**: tropane alkaloid (racemic hyoscyamine) from *Atropa belladonna*, *Datura*, *Hyoscyamus*; colourless, basic, bitter.
+          - **Lycopene**: red **carotenoid** (open-chain tetraterpene with 11 conjugated double bonds) from tomato; very lipophilic, light- and oxygen-sensitive.
+      compare-lookalikes:
+        title: Telling them apart
+        body: |
+          - Boswellia gum versus guggul (*Commiphora*) gum: both oleo-gum-resins, different marker profiles (boswellic acids versus guggulsterones).
+          - **Atropine versus hyoscine** (scopolamine): both tropane esters; hyoscine has an epoxide and more central effects. **Hyoscyamine** racemises to atropine during extraction.
+          - **Lycopene versus β-carotene**: both red-orange, but lycopene has no ring at the ends (no vitamin A activity).
+      identify-by-key:
+        title: Isolation routes
+        body: |
+          - **Boswellic acids**: methanol extraction of gum resin → alkaline extraction (acids form salts) → acidify to precipitate total boswellic acids → enrich AKBA by chromatography (commercial 30–65% boswellic acids or AKBA-enriched).
+          - **Atropine**: classic **acid–base extraction** (BP508P-7): moisten powder with alkali, extract free base into organic solvent, shake into dilute acid, re-basify and back-extract, crystallise as sulfate.
+          - **Lycopene**: extract tomato paste with acetone/hexane in dim light → crystallise; commercial production also by fermentation (*Blakeslea trispora*) (BP508P-6).
+      confirm-test:
+        title: Confirming identity
+        body: |
+          - Boswellic acids: HPLC at 210 nm (most) and 250 nm (keto acids like AKBA).
+          - Atropine: **Vitali-Morin test** (fuming nitric acid, then alcoholic KOH → violet), melting point, TLC with Dragendorff's reagent, optical rotation near zero (racemic).
+          - Lycopene: UV-visible spectrum with three peaks around 444, 470 and 502 nm in hexane; TLC; HPLC.
+    build:
+      title: Purification decision tree
+      brief: Draw a decision tree that chooses acid-base, solvent partition or crystallisation for alkaloids, acids and carotenoids, and apply it to isolate one compound in the lab.
+    misconceptions:
+      - Atropine and hyoscyamine are entirely different compounds
+      - Lycopene is a vitamin A precursor like β-carotene
+    evidence:
+      lab: [BP508P-3, BP508P-6, BP508P-7]
+      look_for: [applies acid-base logic, protects light-sensitive compounds, uses specific identity tests]
+
+- n: 5
+  title: International regulatory perspectives
+  hours: 7
+  topics:
+  - title: Global regulation of herbal products - WHO, USFDA DSHEA, EMA, TGA and Canada
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Different countries, different categories
+        body: |
+          - **India**: Ayurvedic, Siddha, Unani and Homoeopathic drugs under the Drugs and Cosmetics Act (Ministry of Ayush; licences by state authorities); nutraceuticals under **FSSAI**.
+          - **USA**: most herbals are **dietary supplements** under **DSHEA 1994**: no pre-market approval, but cGMP (21 CFR 111) and no disease-treatment claims, only "structure/function" claims with a disclaimer.
+          - **EU (EMA)**: **traditional herbal registration** (30 years of use, 15 in the EU) or full marketing authorisation; HMPC monographs.
+          - **Australia (TGA)**: **listed** (AUST L, low-risk, permitted ingredients) or **registered** (AUST R) complementary medicines under the ARGCM.
+          - **Canada**: **Natural Health Products** with a product licence (NPN).
+          - **WHO** guidelines support national regulation.
+      scenario-judgement:
+        title: Can you export it?
+        body: |
+          An Indian company wants to export an ashwagandha capsule labelled "cures anxiety" to the USA, EU and Australia.
+
+          - USA: "cures anxiety" is a **disease claim**, which is not allowed for a supplement; "supports a healthy stress response" with the FDA disclaimer may be allowed.
+          - EU: needs traditional-use evidence; some EU countries have restricted ashwagandha products, so check the country's current position.
+          - Australia: ashwagandha is a permitted ingredient for listed medicines with approved indications only.
+
+          Discuss how one formula needs three labels.
+      mock-audit:
+        title: Label audit
+        body: |
+          Audit three herbal product labels (Indian, US and EU) for: product category, Latin name and plant part, extract ratio and marker content, dose, claims, warnings, batch number and expiry, manufacturer licence number, and regulatory disclaimer. Flag illegal or misleading claims and suggest compliant wording.
+    build:
+      title: Export label pack
+      brief: Write compliant labels for one Indian herbal product for India, the USA and Australia, explaining each difference with the rule behind it.
+    misconceptions:
+      - A herbal product approved in India can be sold unchanged in any country
+      - FDA approves dietary supplements before they are sold
+    evidence:
+      look_for: [compares regulatory categories, distinguishes disease and structure-function claims, audits labels]
+
+  - title: Harmonisation, mutual recognition, safety, efficacy and herbal pharmacovigilance
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Why harmonisation is hard
+        body: |
+          Traditional systems use different concepts (dosha, mizaj), whole-plant formulas and centuries of use rather than trials. Countries differ on what counts as evidence, which plant parts are allowed, and contaminant limits. **WHO** and regional bodies promote common quality standards, and India signs **MoUs** with other countries to recognise Ayush systems, but full mutual recognition is rare.
+
+          Safety and efficacy still matter: "traditional use" supports plausibility, but serious claims need clinical evidence.
+      scenario-judgement:
+        title: A patient with jaundice
+        body: |
+          A 45-year-old patient develops jaundice after taking a "liver detox" herbal powder bought online for two months. What should the pharmacist do?
+
+          - Stop the product and refer the patient to a doctor.
+          - Keep the product and packaging (batch number) for testing.
+          - Report the suspected reaction through India's **Ayush pharmacovigilance programme** (via a peripheral pharmacovigilance centre) or the **PvPI** form.
+          - Check known hepatotoxic herbs (e.g. some *Tinospora* reports, *Polygonum*, kava, green tea extract at high doses) and possible adulterants.
+      mock-audit:
+        title: Pharmacovigilance case review
+        body: |
+          Review a suspected adverse drug reaction report for an herbal product. Check completeness: patient details (age, sex), product name, batch, dose, duration, other medicines, reaction description, onset, dechallenge and rechallenge result, outcome, reporter. Score causality with the **WHO-UMC** scale (certain, probable, possible, unlikely). Note what extra information would strengthen the assessment.
+    build:
+      title: Herbal ADR report
+      brief: Complete an ADR form for a case scenario of a suspected herbal reaction, assess causality using WHO-UMC criteria and list the follow-up steps.
+    misconceptions:
+      - Traditional use proves a herbal product is safe
+      - Adverse reactions to Ayush products need not be reported
+    evidence:
+      lab: [BP508P-17]
+      look_for: [explains harmonisation barriers, follows reporting steps, applies causality scale]
+
+  - title: Pharmacopoeial monographs on herbal drugs - IP, USP, API and UPI
+    type: [T6, T9]
+    learn:
+      observe-describe:
+        title: What a monograph contains
+        body: |
+          A **monograph** is the official standard for a drug. A herbal monograph usually includes: title (Latin name and part), definition, **macroscopic and microscopic** description, **identification** (TLC/HPTLC, chemical tests), **tests** (foreign matter, loss on drying, total ash, acid-insoluble ash, extractive values, heavy metals, microbial limits, pesticides, aflatoxins), **assay** (marker content), storage and labelling.
+
+          Sources: **Indian Pharmacopoeia** (herbs and herbal products section), **USP** (Herbal Medicines Compendium and Dietary Supplements monographs), **Ayurvedic Pharmacopoeia of India (API)**, **Unani Pharmacopoeia of India (UPI)**, **Indian Herbal Pharmacopoeia (IHP)**.
+      compare-lookalikes:
+        title: Same herb, different monographs
+        body: |
+          Compare the turmeric monograph in API, IP and USP:
+
+          - API emphasises classical properties (rasa, guna, virya), macroscopy, microscopy, TLC and constituent values.
+          - IP and USP specify assay of curcuminoids (by HPLC or UV) and tighter contaminant limits.
+          - USP has separate monographs for powder, extract and capsules.
+
+          Notice which tests are common (ash, extractives) and which differ (assay method, limits).
+      identify-by-key:
+        title: Using a monograph to identify
+        body: |
+          Follow the monograph like a key: macroscopy (shape, size, colour, odour, taste) → microscopy (characteristic cells, e.g. starch grains and oleoresin cells in turmeric) → chemical test (boric acid test for curcumin: red-brown) → TLC with reference standard → assay. A sample must pass every test, not just one, to comply.
+      confirm-test:
+        title: Preparing your own monograph
+        body: |
+          In BP508P-12 you build a monograph for one herb by gathering limits from IP, API and IHP and testing a sample. Record the result for each test next to the limit. If your sample fails one test (e.g. high acid-insoluble ash from sand), the whole sample fails, and you should state the likely cause.
+    build:
+      title: Comparative monograph table
+      brief: Compare one herb's monographs in IP, API and USP side by side, test a market sample against all three, and decide whether it complies with each.
+    misconceptions:
+      - Passing the assay alone means a herbal drug meets its monograph
+      - All pharmacopoeias have identical herbal monographs
+    evidence:
+      lab: [BP508P-12]
+      look_for: [lists monograph sections, compares standards, applies every test to decide compliance]

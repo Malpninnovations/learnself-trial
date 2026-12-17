@@ -1,0 +1,626 @@
+# BP606T Pharmaceutical Jurisprudence (PCI 2026, Sem VI). DRAFT for faculty review.
+# Laws, schedules, forms, fees and penalties are amended often; always check the latest bare Act, Gazette notifications and CDSCO website.
+code: BP606T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Drugs and Cosmetics Act 1940 and Rules 1945 - definitions, import, export and manufacture
+  hours: 10
+  topics:
+  - title: Objectives, definitions and the schedules to the Drugs and Cosmetics Act and Rules
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Why the Act exists
+        body: |
+          The **Drugs and Cosmetics Act, 1940** and **Rules, 1945** regulate the **import, manufacture, distribution and sale** of drugs and cosmetics in India so that they are safe, effective and of standard quality. (Ayurvedic, Siddha, Unani and Homoeopathic drugs are also covered under specific chapters.)
+
+          Key definitions:
+          - **Drug**: medicines for internal or external use, diagnosis, treatment, prevention of disease; also devices notified as drugs.
+          - **Cosmetic**: articles for cleansing, beautifying, promoting attractiveness or altering appearance.
+          - **Misbranded**, **adulterated** and **spurious** drugs (Sections 17, 17A, 17B).
+          - **Patent or proprietary medicine**, **new drug**.
+
+          **Schedules to the Act** (First: authoritative Ayurvedic books; Second: standards, e.g. IP). **Schedules to the Rules** (A to Y) contain forms, lists and requirements.
+      scenario-judgement:
+        title: Misbranded, adulterated or spurious?
+        body: |
+          1. A tablet strip labelled "paracetamol 500 mg" contains only starch. (**Spurious**: pretends to be another drug.)
+          2. A syrup contains a toxic colour not permitted. (**Adulterated**.)
+          3. A product's label omits the batch number. (**Misbranded**.)
+          4. A cough syrup contaminated with diethylene glycol. (**Adulterated** and may be **not of standard quality**; serious safety risk, as in real tragedies linked to DEG-contaminated syrups.)
+      mock-audit:
+        title: Schedule quick-reference
+        body: |
+          Make a table of the main schedules to the Rules with one line each: A (forms), B (fees), C and C1 (biological and special products), D (exemption from import provisions), E1 (poisonous substances in Ayurvedic, Siddha, Unani drugs), F (vaccines, sera, blood products), F1 to F3, G, H, H1, J (diseases a drug may not claim to cure), K (exemptions), M (GMP), N (pharmacy equipment), P (life period), Q (permitted colours), R (condoms), S (cosmetic standards), T (Ayush GMP), U (manufacturing records), V (standards for patent medicines), X (psychotropic drugs), Y (clinical trials; largely replaced by NDCT Rules 2019). Mark which ones affect a community pharmacy.
+    build:
+      title: Definitions and schedules chart
+      brief: Classify ten product defect cases as misbranded, adulterated or spurious with section numbers, and prepare a one-page schedule reference chart for a pharmacy.
+    misconceptions:
+      - The Drugs and Cosmetics Act covers only allopathic medicines
+      - Misbranded and spurious mean the same thing
+    evidence:
+      look_for: [defines key terms, classifies defects correctly, summarises schedules]
+
+  - title: Import and export of drugs and cosmetics - CDSCO requirements
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Controlling what crosses the border
+        body: |
+          **Import** (Chapter III of the Act, Part IV of Rules): drugs may be imported only with a **registration certificate** for the manufacturer and product (registered with CDSCO) and an **import licence**. Prohibited: substandard, misbranded, adulterated, spurious drugs; drugs claiming to cure diseases in Schedule J; drugs whose manufacture or sale is prohibited in the country of origin (with exceptions). Small quantities may be imported for **test, examination and analysis**, for **personal use** (with conditions), or for clinical trials with permission.
+
+          **Export**: needs a manufacturing licence; exporters often need **WHO-GMP certificates**, **Certificate of Pharmaceutical Product (CoPP)** and **No Objection Certificates** from CDSCO for unapproved drugs made only for export.
+      scenario-judgement:
+        title: Is the import allowed?
+        body: |
+          1. A hospital wants to import a cancer drug not approved in India for one named patient. (Possible under special provisions for personal or named-patient use with CDSCO permission.)
+          2. A trader imports a cosmetic without registration. (Not allowed; cosmetics need import registration under Cosmetics Rules 2020.)
+          3. A company wants to export a fixed-dose combination not approved in India to a country that has approved it. (May need CDSCO NOC for export-only manufacture.)
+      mock-audit:
+        title: Import file check
+        body: |
+          Audit a dummy import consignment file: registration certificate valid, import licence valid, product and manufacturer match, CoA for the batch, shelf life remaining meets rules, labelling (importer name and licence number), port of entry approved, port office clearance. List any missing document and its consequence (detention, rejection).
+    build:
+      title: Import-export compliance checklist
+      brief: Prepare a document checklist for importing and exporting a finished drug product, and decide on three import requests with reasons under the Act and Rules.
+    misconceptions:
+      - Any drug approved abroad can be imported freely into India
+      - Exported drugs need no Indian licence
+    evidence:
+      look_for: [lists import requirements, applies export documents, decides cases correctly]
+
+  - title: Manufacture of drugs - prohibitions, conditions for grant of licences and licence conditions
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Licensing manufacture
+        body: |
+          No one may manufacture drugs for sale or distribution without a **licence** from the State Licensing Authority (and for some categories such as vaccines, large volume parenterals and blood products, approval by the Central Licence Approving Authority, the DCGI).
+
+          **Prohibitions (Section 18)**: manufacture or sale of drugs that are not of standard quality, misbranded, adulterated, spurious, claim to cure diseases in Schedule J, or are prohibited by Section 26A notification (e.g. banned irrational fixed-dose combinations).
+
+          **Conditions for grant**: suitable premises and equipment (**Schedule M**), competent technical staff (qualified pharmacists or chemists with experience), testing facilities, compliance with GMP inspection.
+      scenario-judgement:
+        title: Licence conditions in practice
+        body: |
+          After grant, the licensee must: follow GMP; keep records (Schedule U); test each batch before release; allow inspections; report changes in premises, products, or technical staff; recall defective batches; maintain reference samples; keep the licence valid (retention fee paid).
+
+          Case: A licensee starts making a new product not endorsed on the licence. What is the problem? (Manufacturing without product permission is an offence; must get the product added first.)
+      mock-audit:
+        title: Pre-licence inspection simulation
+        body: |
+          Role-play a pre-licence inspection of a tablet unit: check site master file, layout and HVAC, water system, equipment list, QC laboratory instruments, technical staff qualifications and approvals, SOPs, documentation system, stability chamber, warehouse. Write an inspection report with observations classified as critical, major or minor.
+    build:
+      title: Manufacturing licence application checklist
+      brief: Draft the list of documents and facility requirements for a new tablet manufacturing licence and write a short inspection report from a simulated visit.
+    misconceptions:
+      - A manufacturing licence covers any product made in the factory
+      - Banned fixed-dose combinations can still be made for domestic sale
+    evidence:
+      look_for: [states prohibitions, lists grant conditions, writes inspection observations]
+
+  - title: Manufacture for test and analysis, new drugs, loan licences and repacking licences
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Special types of manufacturing permission
+        body: |
+          - **Manufacture for test, examination and analysis**: small quantities of drugs (including new drugs) for research, trials or analysis need a test licence; products cannot be sold.
+          - **New drug**: a drug not used significantly in India before, or a new combination, new indication, new dosage form, or new route; needs CDSCO approval under the **New Drugs and Clinical Trials Rules, 2019** before manufacture for sale.
+          - **Loan licence**: allows a company without its own factory to get products made in another licensed manufacturer's facility using that facility's equipment and staff, under its own brand; the loan licensee is also responsible for quality.
+          - **Repacking licence**: for breaking bulk drugs into smaller packs (e.g. certain tablets, powders) with proper labelling; specific conditions on premises and supervision.
+      scenario-judgement:
+        title: Which licence is needed?
+        body: |
+          1. A start-up wants to sell its brand of cough syrup made at a contract manufacturer. (Loan licence, or contract manufacturing under the manufacturer's licence as permitted.)
+          2. A research lab makes 500 g of a new molecule for animal studies. (Test licence.)
+          3. A pharmacy wants to repack bulk paracetamol into strips for sale. (Repacking licence required; not allowed under a retail licence.)
+          4. A company launches an approved drug in a new sustained-release form. (New drug approval needed.)
+      mock-audit:
+        title: Loan licence responsibility audit
+        body: |
+          Review a dummy loan-licence arrangement: quality agreement between parties, who approves raw materials, who releases batches, who handles complaints and recalls, label details (both names), technical staff of loan licensee, inspection access. Identify any responsibility gap that could lead to a quality failure going unnoticed.
+    build:
+      title: Licence decision guide
+      brief: Create a decision guide that selects the correct type of manufacturing permission for eight situations, with the reason and key conditions for each.
+    misconceptions:
+      - A new dosage form of an approved drug needs no new approval
+      - Loan licensees have no responsibility for product quality
+    evidence:
+      look_for: [distinguishes licence types, applies new drug definition, assigns responsibilities]
+
+- n: 2
+  title: Drugs and Cosmetics Rules - schedules, sale, labelling and administration
+  hours: 10
+  topics:
+  - title: Prescription control schedules - G, H, H1 and X
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Four levels of control at the counter
+        body: |
+          - **Schedule G**: sold by retail with label "Caution: It is dangerous to take this preparation except under medical supervision" (e.g. some antihistamines, hypoglycaemics as listed).
+          - **Schedule H**: **prescription-only**; label "Rx" and warning "Schedule H drug: Warning: to be sold by retail on the prescription of a Registered Medical Practitioner only".
+          - **Schedule H1** (added 2013–14): selected antibiotics (e.g. 3rd/4th generation cephalosporins, carbapenems), anti-TB drugs and habit-forming drugs. Label "Rx" in **red** with boxed warning. Pharmacist must keep a **separate register** (patient and prescriber name, drug, quantity) for **3 years**.
+          - **Schedule X**: narcotic and psychotropic drugs (e.g. some barbiturates, certain stimulants as listed). "XRx" label; prescription in **duplicate**, one copy retained by pharmacist; separate records kept for **2 years**; stored under lock.
+      scenario-judgement:
+        title: At the counter
+        body: |
+          1. A customer asks for cefixime (H1) without prescription. (Refuse; explain why; suggest seeing a doctor.)
+          2. A doctor's prescription for alprazolam (H) with no date or signature. (Not valid; contact prescriber.)
+          3. A repeat request for a Schedule X drug on the same old prescription. (Not allowed unless the prescription specifies repeats as per rules.)
+          4. Antibiotic sold with prescription: what must be recorded? (H1 register entry.)
+      mock-audit:
+        title: H1 register audit
+        body: |
+          Audit a dummy pharmacy's H1 register and Schedule X records: entries complete (date, patient name and address, prescriber name and address, drug name, quantity), matched to stock movement, retained for required period, Schedule X prescriptions retained, Schedule X drugs stored securely, invoices cross-checked. Note discrepancies and corrective actions. Remember the **Red Line** campaign on antibiotics.
+    build:
+      title: Counter compliance card
+      brief: Make a quick-reference card for pharmacy staff showing label symbols, prescription rules, record-keeping and retention periods for Schedules G, H, H1 and X.
+    misconceptions:
+      - Schedule H1 drugs can be sold without a prescription in emergencies
+      - Prescription records need not be kept for antibiotics
+    evidence:
+      look_for: [distinguishes schedules, applies record rules, handles counter cases]
+
+  - title: Schedules M, N, P, T, U, V, Y, F and Part XII B
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Quality, premises and records schedules
+        body: |
+          - **Schedule M**: **Good Manufacturing Practices** and requirements of premises, plant and equipment for pharmaceutical products (Revised Schedule M, aligned with WHO-GMP, enforced in phases from 2024–25).
+          - **Schedule N**: minimum equipment and premises for the efficient running of a **pharmacy** (dispensing area, apparatus, reference books).
+          - **Schedule P**: life period (shelf life) and storage conditions of drugs (as specified; now often governed by stability data and labels); P1 covers pack sizes.
+          - **Schedule T**: GMP for Ayurvedic, Siddha and Unani medicines.
+          - **Schedule U**: particulars to be shown in manufacturing and analytical records.
+          - **Schedule V**: standards for patent or proprietary medicines (e.g. vitamin contents).
+          - **Schedule Y**: requirements for clinical trials (largely superseded by NDCT Rules 2019).
+          - **Schedule F**: requirements for blood banks, vaccines and sera; **Part XII B**: licensing and operation of **blood centres** and blood components.
+      scenario-judgement:
+        title: Which schedule applies?
+        body: |
+          1. An inspector checks a community pharmacy's dispensing balance and reference books. (**Schedule N**.)
+          2. An Ayurvedic factory's premises are inspected. (**Schedule T**.)
+          3. A tablet unit's HVAC and cleaning validation are inspected. (**Schedule M**.)
+          4. A blood centre's donor screening and storage. (**Part XII B / Schedule F**.)
+          5. A manufacturer is asked to show batch records with specific details. (**Schedule U**.)
+      mock-audit:
+        title: Schedule N audit of a pharmacy
+        body: |
+          Using a dummy pharmacy or your college model pharmacy, audit Schedule N items: separate dispensing area, adequate space and lighting, refrigerator, dispensing balance and weights, measures, mortars and pestles, reference books (IP, NFI), cleanliness, storage under prescribed conditions. Record gaps and suggest corrections.
+    build:
+      title: Schedule matching exercise
+      brief: Match fifteen situations to the correct schedule and conduct a Schedule N audit of a pharmacy with a corrective action list.
+    misconceptions:
+      - Schedule M applies to community pharmacies
+      - Schedule Y still governs all clinical trials
+    evidence:
+      look_for: [identifies purpose of each schedule, matches situations, audits pharmacy requirements]
+
+  - title: Sale of drugs - wholesale, retail and restricted licences
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Who can sell drugs
+        body: |
+          Sale of drugs needs a licence from the State Licensing Authority:
+          - **Retail licence**: for sale to patients; sale must be under the personal supervision of a **registered pharmacist**.
+          - **Wholesale licence**: for sale to retailers, hospitals and institutions; needs a registered pharmacist or a competent person with prescribed qualification and experience.
+          - **Restricted licence**: for dealers in areas without pharmacies or for specific drugs (e.g. general stores selling certain household remedies), with conditions.
+
+          Separate licences exist for drugs in Schedule C and C1 (biologicals) and other drugs. Conditions: proper storage, records of purchase and sale, prescription rules, display of licence, no sale of expired drugs.
+      scenario-judgement:
+        title: Is this sale legal?
+        body: |
+          1. A pharmacy owner without pharmacy registration sells Schedule H drugs while the pharmacist is on leave. (Not allowed.)
+          2. A wholesaler sells directly to a patient. (Not allowed under wholesale licence.)
+          3. A pharmacy stores insulin outside the refrigerator. (Violation of storage conditions.)
+          4. Online sale of medicines. (Governed by evolving e-pharmacy rules and court orders; check the current legal position.)
+      mock-audit:
+        title: Retail pharmacy inspection
+        body: |
+          Simulate a Drugs Inspector's visit: licence displayed and valid; registered pharmacist present; purchase invoices from licensed sources; sale bills; prescription records and H1 register; expired drug segregation; cold chain logs; Schedule X storage. Write the inspection memo and the pharmacy's reply plan.
+    build:
+      title: Pharmacy licence and inspection kit
+      brief: Prepare a guide to retail, wholesale and restricted licences with their conditions, and a self-inspection checklist a pharmacy can use monthly.
+    misconceptions:
+      - Any shop owner can sell prescription drugs if a pharmacist is registered on paper
+      - Wholesale licence holders can sell to the public
+    evidence:
+      look_for: [distinguishes licence types, applies pharmacist supervision rule, conducts inspection]
+
+  - title: Labelling and packing of drugs, permitted colours, and offences and penalties
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: What every label must show
+        body: |
+          General labelling (Rule 96 and related rules): **name of drug** (proper/generic name prominently, then brand), **content** (net quantity), **active ingredients and quantity per unit**, **manufacturer name and address**, **manufacturing licence number**, **batch number**, **date of manufacture** and **expiry**, storage conditions, schedule warnings (H, H1, X), "For external use only" where applicable, and other specified warnings (e.g. paediatric, veterinary). **Schedule Q** lists permitted colours.
+
+          Cosmetic labels follow the **Cosmetics Rules, 2020**.
+
+          **Offences and penalties (Section 27 etc.)**: manufacturing or selling **spurious or adulterated drugs** that cause death or grievous hurt is punishable with imprisonment of **not less than 10 years, extendable to life**, and a heavy fine (at least ₹10 lakh or three times the value of drugs confiscated, whichever is more). Lesser offences (not of standard quality, licence violations) carry lower penalties. Special courts try serious offences.
+      scenario-judgement:
+        title: Spot the labelling errors
+        body: |
+          A specimen label: "COLDFREE syrup, 100 mL, Mfd by ABC Pharma, Batch 23, Exp. 2027." What is missing? (Generic names and quantities of each active, licence number, manufacturing date, full address, storage, any schedule warning.)
+
+          A tablet is coloured with a dye not in Schedule Q. What is the status? (Adulterated.)
+      mock-audit:
+        title: Label review exercise
+        body: |
+          Collect five real drug labels (OTC, Schedule H, H1, an ointment, a syrup). Check each against labelling requirements: all mandatory particulars, correct warnings, legible and in English (regional language optional in addition), Braille not mandatory but useful, QR code (required on some APIs and top brands as per notified rules). Report compliance and any errors.
+    build:
+      title: Specimen label set
+      brief: Design compliant specimen labels for a Schedule H tablet, a Schedule H1 antibiotic and an external-use ointment, and match five offences with their penalty sections.
+    misconceptions:
+      - A brand name alone is enough on a drug label
+      - Selling a spurious drug is only a minor licence offence
+    evidence:
+      look_for: [lists mandatory particulars, identifies label errors, states penalty severity]
+
+  - title: Administration of the Act - DTAB, CDL, DCC, Government Analysts, licensing authorities and Drugs Inspectors
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Who enforces the law
+        body: |
+          - **Drugs Technical Advisory Board (DTAB)**: advises central and state governments on technical matters (e.g. new rules, bans).
+          - **Drugs Consultative Committee (DCC)**: ensures uniform implementation across states; members from centre and states.
+          - **Central Drugs Laboratory (CDL), Kolkata**: national statutory laboratory for testing samples and appellate analysis; other central labs for specific products (CDL Kasauli for vaccines and sera).
+          - **Government Analysts**: test samples sent by inspectors; their report is evidence in court.
+          - **Licensing authorities**: State Drugs Controllers (state); **DCGI** heads **CDSCO** (central: new drugs, imports, clinical trials, certain licences).
+          - **Drugs Inspectors**: inspect premises, take samples, seize illegal stock, investigate complaints, launch prosecutions.
+      scenario-judgement:
+        title: Following a sample
+        body: |
+          A Drugs Inspector takes a sample of a suspected substandard tablet from a pharmacy.
+
+          Steps: pay fair price, divide into **four portions** (sealed): one to the Government Analyst, one to the person from whom taken, one to the court, one to the manufacturer (as per rules). Analyst reports; if declared not of standard quality, the manufacturer may challenge and the court can send the sample to the CDL.
+
+          Judge: What should the pharmacy do with the remaining stock while waiting? (Quarantine if instructed; follow inspector's written orders.)
+      mock-audit:
+        title: Organisation chart
+        body: |
+          Draw an organisation chart linking Ministry of Health → CDSCO (DCGI) → zonal offices, port offices → central labs; and state government → State Drugs Controller → Drugs Inspectors → state labs. Add DTAB and DCC as advisory bodies. Mark which authority you would contact for: a new drug approval, a retail licence, a complaint about a spurious medicine, an import licence.
+    build:
+      title: Enforcement map
+      brief: Draw the central and state enforcement structure with functions, and describe the sampling and testing pathway from inspector to court.
+    misconceptions:
+      - CDSCO issues all retail pharmacy licences
+      - Drugs Inspectors can take samples without following any procedure
+    evidence:
+      look_for: [assigns functions correctly, describes sampling procedure, directs queries to right authority]
+
+- n: 3
+  title: Pharmacy Act, Medicinal and Toilet Preparations Act, and NDPS Act
+  hours: 8
+  topics:
+  - title: Pharmacy Act 1948 - PCI, state councils, education regulations, registration, offences and penalties
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Regulating the profession
+        body: |
+          The **Pharmacy Act, 1948** regulates the **profession and practice of pharmacy**.
+
+          - **Pharmacy Council of India (PCI)**: central body; prescribes minimum standards of education (**Education Regulations**, e.g. ER-2020 for the Diploma in Pharmacy), approves courses and institutions for registration purposes, inspects institutions, maintains a central register.
+          - **State Pharmacy Councils** (and **Joint State Councils** for two or more states): maintain **state registers of pharmacists**, register qualified persons, remove names for misconduct.
+          - Only **registered pharmacists** may compound, prepare, mix or dispense medicines on a prescription.
+          - **Offences**: falsely claiming to be registered, dispensing by an unregistered person, failure to surrender certificate after removal; penalties include fines and imprisonment.
+      scenario-judgement:
+        title: Professional cases
+        body: |
+          1. A B.Pharm graduate starts dispensing before registration. (Not allowed; register first with the state council.)
+          2. A pharmacist moves from Tamil Nadu to Karnataka. (Must register in the new state or follow transfer rules.)
+          3. A registered pharmacist lends his certificate to a shop where he never works. (Misconduct; name may be removed; offence for the shop.)
+      mock-audit:
+        title: Registration process check
+        body: |
+          List the steps to register with your State Pharmacy Council: approved qualification, application form, documents (degree, marks, identity, photos), fee, verification, entry in register, certificate, periodic renewal and continuing education where required. Check the current procedure on the state council website (many now use online portals and PCI's digital register).
+    build:
+      title: Pharmacist registration guide
+      brief: Write a step-by-step registration guide for a new graduate in your state, and judge three professional misconduct cases under the Pharmacy Act.
+    misconceptions:
+      - A pharmacy degree alone allows a person to dispense medicines
+      - The Pharmacy Council of India registers individual pharmacists in each state
+    evidence:
+      look_for: [distinguishes PCI and state council roles, explains registration, judges misconduct]
+
+  - title: Medicinal and Toilet Preparations (Excise Duties) Act 1955
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Alcohol in medicines and taxes
+        body: |
+          The **Medicinal and Toilet Preparations (Excise Duties) Act, 1955** provided for the levy and collection of **excise duty** on medicinal and toilet preparations containing **alcohol, opium, Indian hemp or other narcotic drugs**, and controlled the use of duty-free alcohol in manufacture.
+
+          Key ideas: licences for manufacture; **manufacture in bond** (alcohol stored and used under excise supervision, duty paid on removal) and **outside bond** (duty-paid alcohol used); special rules for **export** of alcoholic preparations (duty rebate), restricted preparations capable of being consumed as ordinary alcoholic beverages, offences and penalties.
+
+          **Important update**: this Act was **repealed in 2017** when the **Goods and Services Tax (GST)** replaced it; alcoholic medicinal preparations are now taxed under GST, while state excise laws still regulate alcohol supply. Learn the old Act for its concepts and check current state rules.
+      scenario-judgement:
+        title: Applying the concepts
+        body: |
+          1. A company making an alcohol-containing tonic wants to use rectified spirit without paying duty upfront. Under the old Act, which arrangement applied? (Manufacture **in bond**.)
+          2. Why were some alcoholic "tonics" restricted? (They could be drunk as ordinary alcoholic beverages; risk of misuse.)
+          3. Today, which tax applies to an alcohol-containing cough syrup? (GST; state excise permits may still be needed for alcohol procurement.)
+      mock-audit:
+        title: Then and now table
+        body: |
+          Make a table comparing the 1955 Act regime and the present position on: tax type, authority, licence for alcohol use, export treatment, record-keeping. Note where state excise permits for alcohol procurement continue. Mark items your faculty should confirm against the latest notifications.
+    build:
+      title: Then-and-now comparison
+      brief: Prepare a comparison of the Medicinal and Toilet Preparations Act regime and the current GST-era position for alcohol-containing medicines, with bonded and non-bonded manufacture explained.
+    misconceptions:
+      - The Medicinal and Toilet Preparations Act is still the main tax law for alcoholic medicines
+      - Manufacture in bond means the product cannot contain alcohol
+    evidence:
+      look_for: [explains bonded manufacture, notes repeal under GST, compares regimes]
+
+  - title: Narcotic Drugs and Psychotropic Substances Act 1985 and Rules
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Controlling drugs of abuse
+        body: |
+          The **NDPS Act, 1985** controls narcotic drugs (opium, cannabis, coca and derivatives) and psychotropic substances, and fulfils India's international treaty obligations.
+
+          - **Authorities and officers**: Central Government, **Narcotics Commissioner** (opium cultivation and manufacture), **Narcotics Control Bureau (NCB)** for coordination and enforcement, state officers.
+          - **Narcotic Drugs and Psychotropic Substances Consultative Committee** advises government.
+          - **National Fund for Control of Drug Abuse** (Section 7A) funds prevention, treatment and rehabilitation.
+          - **Opium poppy** cultivation only under licence in notified areas; **poppy straw** production and sale controlled; manufacture of opium by government factories; export only as permitted.
+          - **2014 amendment**: **Essential Narcotic Drugs** (morphine, fentanyl, methadone) — uniform, simpler rules for medical use, improving pain relief access.
+          - **Offences**: penalties depend on **small, intermediate or commercial quantity**; commercial quantity attracts rigorous imprisonment of 10–20 years and fines; repeat offences harsher.
+      scenario-judgement:
+        title: Hospital and pharmacy cases
+        body: |
+          1. A palliative care unit wants to stock oral morphine. (Needs registration as a **Recognised Medical Institution** under the NDPS rules for essential narcotic drugs.)
+          2. A pharmacist sells codeine syrup in large quantities without prescriptions. (Possible NDPS offence plus D&C Act violation.)
+          3. A patient carries prescribed tramadol while travelling. (Should carry prescription; quantities must be for personal use.)
+      mock-audit:
+        title: Narcotic record audit
+        body: |
+          Audit a dummy hospital narcotic register: opening balance, receipts with invoices, issues per patient with prescriber signature, wastage witnessed and recorded, closing balance, double-lock storage, periodic returns to authorities. Reconcile physical stock with register and record any discrepancy as a serious incident.
+    build:
+      title: Narcotics compliance pack
+      brief: Prepare a compliance pack for a hospital pharmacy stocking essential narcotic drugs covering registration, storage, records and reconciliation, and classify three offence scenarios by quantity.
+    misconceptions:
+      - The NDPS Act prevents medical use of morphine
+      - Penalties under NDPS are the same regardless of quantity
+    evidence:
+      look_for: [names authorities and fund, explains essential narcotic drugs, audits records]
+
+- n: 4
+  title: Drugs and Magic Remedies Act, Prevention of Cruelty to Animals Act and drug price control
+  hours: 8
+  topics:
+  - title: Drugs and Magic Remedies (Objectionable Advertisements) Act 1954
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: No false cures in advertisements
+        body: |
+          The **Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954** prohibits advertisements of drugs for certain purposes and of "**magic remedies**".
+
+          - **Prohibited advertisements**: drugs claiming to procure miscarriage or prevent conception, improve sexual pleasure or capacity, correct menstrual disorders, or diagnose, cure, mitigate, treat or prevent diseases listed in the **Schedule** (e.g. cancer, diabetes, heart disease, obesity, epilepsy, blindness, and others listed).
+          - **Magic remedy**: talisman, mantra, amulet or similar claimed to have miraculous powers to cure.
+          - **Misleading advertisements**: false impressions or claims.
+          - **Exempted**: signboards of registered practitioners, material sent confidentially to doctors, medical books and journals, government notifications.
+          - **Penalties**: imprisonment and fine (higher for repeat offences).
+      scenario-judgement:
+        title: Judge these advertisements
+        body: |
+          1. A newspaper ad: "Herbal capsule cures diabetes permanently in 30 days." (Prohibited: Schedule disease cure claim.)
+          2. A leaflet sent only to registered doctors describing a new antihypertensive. (Exempted.)
+          3. A TV advertisement for a pain balm for headache. (Generally allowed if not misleading.)
+          4. An amulet sold online to "cure infertility". (Magic remedy: prohibited.)
+      mock-audit:
+        title: Advertisement monitoring
+        body: |
+          Collect five health product advertisements from newspapers, TV or social media. For each, check: product type, claims, disease named, Schedule match, misleading words ("guaranteed", "permanent cure"), exemption status. Write how you would report a violation (State Drugs Controller, Ministry of Ayush grievance portal for Ayush ads, Advertising Standards Council of India).
+    build:
+      title: Advertisement compliance review
+      brief: Review five real health advertisements against the DMR Act, classify each as allowed, prohibited or misleading with reasons, and draft one complaint.
+    misconceptions:
+      - Herbal products can advertise cures for any disease
+      - The DMR Act forbids all medicine advertising
+    evidence:
+      look_for: [applies Schedule diseases, identifies exemptions, drafts complaint]
+
+  - title: Prevention of Cruelty to Animals Act 1960 and CCSEA guidelines for animal experiments
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Ethics of animal research
+        body: |
+          The **Prevention of Cruelty to Animals Act, 1960** prevents unnecessary pain or suffering to animals. Chapter IV covers experiments on animals.
+
+          **CCSEA** (Committee for Control and Supervision of Experiments on Animals; formerly CPCSEA) registers institutions, sets guidelines for **breeding and stocking**, experimentation, housing, veterinary care, transfer and acquisition, record-keeping, and can **suspend or revoke registration**.
+
+          **Institutional Animal Ethics Committee (IAEC)**: approves each protocol; members include a biological scientist, scientists from different disciplines, a veterinarian, a scientist from outside the institute, a non-scientific socially aware member, and CCSEA's main nominee.
+
+          **3Rs**: **Replace**, **Reduce**, **Refine**. India has banned animal testing of cosmetics.
+      scenario-judgement:
+        title: Ethics committee decisions
+        body: |
+          1. A protocol uses 40 rats per group without sample size justification. (Reduce: ask for statistical justification.)
+          2. An analgesic test with no humane end point. (Refine: define end points and pain relief where possible.)
+          3. A practical class demonstration on frogs when validated simulations exist. (Replace: PCI now uses computer simulations, as in BP510P.)
+          4. Buying rats from an unregistered breeder. (Not allowed; source from CCSEA-registered breeders.)
+      mock-audit:
+        title: Animal facility audit
+        body: |
+          Audit a dummy animal house: CCSEA registration valid, IAEC approvals for each study, room temperature (22 ± 3 °C) and humidity logs, light–dark cycle, cage density, feed and water records, veterinary care records, animal procurement and transfer records, euthanasia methods as per guidelines, disposal of carcasses. List deviations and corrective actions.
+    build:
+      title: IAEC protocol review
+      brief: Review a dummy animal study protocol as an IAEC member applying the 3Rs and CCSEA guidelines, and write approval conditions or reasons for rejection.
+    misconceptions:
+      - Any researcher can use animals without committee approval
+      - The 3Rs ban all animal experiments
+    evidence:
+      look_for: [applies 3Rs, names IAEC composition, audits facility records]
+
+  - title: National Pharmaceutical Pricing Authority, DPCO 2013 and the National List of Essential Medicines
+    type: [T9, T5]
+    learn:
+      rule-and-reason:
+        title: Keeping essential medicines affordable
+        body: |
+          The **NPPA** (National Pharmaceutical Pricing Authority, 1997) fixes and revises prices, monitors prices and availability, and enforces the **Drugs (Prices Control) Order, 2013** (under the Essential Commodities Act).
+
+          DPCO 2013 key points:
+          - Covers **scheduled formulations**: medicines in the **NLEM** (National List of Essential Medicines; NLEM 2022 lists 384 medicines) in the specified strengths and dosage forms.
+          - **Ceiling price** = simple average of prices of all brands with at least **1% market share** (by turnover) of that formulation, plus **16% retailer margin**.
+          - Prices revised annually by the **Wholesale Price Index** change.
+          - Non-scheduled formulations: manufacturers may raise MRP by no more than **10%** per year.
+          - New drugs (new combinations, strengths) need retail price approval.
+          - Overcharging must be refunded with interest.
+      scenario-judgement:
+        title: Calculate and judge
+        body: |
+          Three brands of a scheduled tablet each have ≥ 1% share with PTR (price to retailer) per tablet ₹2.00, ₹2.40 and ₹2.60. Average = ₹2.33. Ceiling price = 2.33 × 1.16 = **₹2.71** per tablet (before GST adjustment).
+
+          A pharmacy sells it at ₹3.00 per tablet. (Overcharging: above ceiling price.) A non-scheduled brand raised its MRP from ₹100 to ₹115 in one year. (Over the 10% limit.)
+      mock-audit:
+        title: Price compliance check
+        body: |
+          Choose five NLEM medicines; look up current ceiling prices on the NPPA website (or Pharma Sahi Daam app) and compare with the MRP on packs in a local pharmacy. Record compliant or overpriced, and how a consumer can complain (NPPA helpline or portal). Also check the role of **Jan Aushadhi** stores in providing low-cost generics.
+    build:
+      title: Ceiling price calculation and compliance audit
+      brief: Calculate ceiling prices for two scheduled formulations from given brand data, audit five NLEM medicine prices in a pharmacy, and explain how overcharging is handled.
+    misconceptions:
+      - DPCO controls the price of every medicine sold in India
+      - Ceiling price is the cheapest brand's price
+    evidence:
+      look_for: [calculates ceiling price correctly, distinguishes scheduled and non-scheduled, checks real prices]
+
+- n: 5
+  title: Pharmaceutical legislations, ethics and newer regulations
+  hours: 9
+  topics:
+  - title: History of pharmaceutical legislation and the Code of Pharmaceutical Ethics
+    type: [T9, T8]
+    learn:
+      rule-and-reason:
+        title: Committees that shaped Indian pharmacy
+        body: |
+          - **Drugs Enquiry Committee** (Chopra Committee, 1930–31): found poor-quality and adulterated drugs; recommended a central law, central lab and regulated pharmacy profession → led to the **Drugs Act 1940** and **Pharmacy Act 1948**.
+          - **Health Survey and Development Committee** (**Bhore Committee**, 1943–46): blueprint for public health services, recommended training and regulation of pharmacists.
+          - **Mudaliar Committee** (Health Survey and Planning Committee, 1959–61): reviewed progress, recommended strengthening drug control and pharmacy education.
+          - **Hathi Committee** (1974–75): on the drugs and pharmaceutical industry; recommended self-reliance, essential drugs list, price control and nationalisation of multinational units; influenced drug policy.
+      scenario-judgement:
+        title: Applying the Code of Ethics
+        body: |
+          The **PCI Code of Pharmaceutical Ethics** describes the pharmacist's duties in relation to his **job** (dispense accurately, maintain records, keep premises proper), **trade** (fair pricing, no substituting without consent, no advertising that harms profession), **medical profession** (respect prescriptions, consult prescriber on errors, not to recommend doctors for commission), and **own profession** (professional conduct, continuing education, confidentiality).
+
+          Cases: A doctor offers a commission for sending patients to your pharmacy. A patient asks you to tell her husband's diagnosis. A customer wants a cheaper brand substituted without the doctor's consent. Decide and justify each.
+      mock-audit:
+        title: Ethics self-check
+        body: |
+          Write ten ethics statements for a community pharmacy (e.g. "We never sell H1 drugs without prescription", "We protect patient privacy at the counter"). For each, define what evidence would show compliance (records, staff training, layout). Compare with real practice you observe during internship.
+    build:
+      title: Legislation timeline and ethics cases
+      brief: Build a timeline of four committees with key recommendations and resulting laws, and resolve five ethical dilemmas using the Code of Pharmaceutical Ethics.
+    misconceptions:
+      - The Drugs and Cosmetics Act was written without any investigation of drug quality
+      - Patient confidentiality does not apply to pharmacists
+    evidence:
+      look_for: [links committees to laws, applies code clauses, justifies ethical decisions]
+
+  - title: Medical Termination of Pregnancy Act and the Right to Information Act
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Two laws pharmacists should know
+        body: |
+          **Medical Termination of Pregnancy (MTP) Act, 1971** (amended 2021): allows termination by a **registered medical practitioner** (RMP) in approved places:
+          - Up to **20 weeks**: opinion of **one** RMP.
+          - **20–24 weeks**: opinion of **two** RMPs, for specified categories (e.g. survivors of sexual assault, minors, change of marital status, disability).
+          - Beyond 24 weeks: only for substantial fetal abnormalities, decided by a **Medical Board**.
+          - Confidentiality of the woman's identity is protected. Medical abortion drugs (mifepristone + misoprostol) are prescription-only and dispensed for use under RMP supervision.
+
+          **Right to Information (RTI) Act, 2005**: any citizen may request information from public authorities; reply within **30 days** (48 hours if life or liberty is involved); Public Information Officers; exemptions (national security, personal information, trade secrets). Useful for accessing public drug regulation information.
+      scenario-judgement:
+        title: Cases
+        body: |
+          1. A customer asks for an MTP kit without prescription. (Refuse; explain the legal requirement and safety risks; guide to an approved facility.)
+          2. A woman at 22 weeks pregnancy after sexual assault seeks termination. (Permitted with two RMP opinions under the amended Act.)
+          3. A student wants to know how many drug samples were declared spurious in his state last year. (Can file an RTI application to the State Drugs Controller.)
+      mock-audit:
+        title: Write an RTI application
+        body: |
+          Draft an RTI application to a public authority (e.g. State Drugs Control Department) asking for non-personal information such as the number of drug samples tested and declared not of standard quality last year. Include: PIO address, applicant details, clear questions, fee payment, period. Check that it avoids exempt information.
+    build:
+      title: MTP and RTI quick guide
+      brief: Prepare a pharmacist's quick guide to MTP Act time limits and dispensing rules for abortion medicines, and draft a model RTI application on drug quality data.
+    misconceptions:
+      - Pharmacists can sell MTP pills over the counter
+      - RTI can be used to obtain any private company's trade secrets
+    evidence:
+      look_for: [states MTP time limits correctly, applies dispensing rules, drafts valid RTI]
+
+  - title: New Drugs and Clinical Trials Rules 2019 and regulatory guidelines on similar biologics
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Modern rules for new drugs and trials
+        body: |
+          **New Drugs and Clinical Trials Rules, 2019** (under the D&C Act) govern:
+          - Approval of **clinical trials**, bioavailability/bioequivalence studies, and new drugs.
+          - **Ethics committees**: must be registered with CDSCO (and with DHR for biomedical research).
+          - **Timelines**: e.g. decision on trial applications for drugs discovered or developed in India within **30 working days**; others generally within 90 working days.
+          - **Compensation** for trial-related injury or death; medical management free of cost.
+          - **Waiver of local trials** in some cases when the drug is approved in specified countries.
+          - Academic trials, compassionate use, orphan drugs provisions; amendments continue.
+
+          **Similar biologics** (biosimilars): guidelines by CDSCO and DBT (2016, with revisions under way) require stepwise comparability: quality (structure, purity), non-clinical, and clinical (PK/PD, confirmatory efficacy and immunogenicity) data against a reference biologic, plus pharmacovigilance.
+      scenario-judgement:
+        title: Applying the rules
+        body: |
+          1. An Indian start-up developed a new molecule and seeks Phase I approval. Expected timeline? (30 working days.)
+          2. A trial participant has a serious adverse event. (Report to CDSCO, ethics committee and sponsor within set timelines; provide free medical management; assess compensation.)
+          3. A company wants to market a biosimilar insulin using only a BE study like a generic. (Not enough; biologics need comparability exercises including immunogenicity.)
+      mock-audit:
+        title: Clinical trial site audit
+        body: |
+          Audit a dummy trial site file: CDSCO approval, ethics committee approval and registration, CTRI registration, signed informed consent forms (with audio-video consent where required), investigator CVs and GCP training, SAE reports with timelines, compensation records, drug accountability log. Mark deviations.
+    build:
+      title: Trial and biosimilar regulatory map
+      brief: Draw the approval pathway for a new drug trial under NDCT Rules 2019 with timelines and ethics steps, and compare generic and biosimilar approval requirements.
+    misconceptions:
+      - A biosimilar can be approved with the same data as a small-molecule generic
+      - Trial participants must pay for treating trial injuries
+    evidence:
+      look_for: [states timelines and ethics duties, explains SAE handling, compares biosimilar requirements]
+
+  - title: Cosmetics Rules 2020, medical device regulation, probiotics and FSSAI nutraceutical regulations
+    type: [T9, null]
+    learn:
+      rule-and-reason:
+        title: Products beyond medicines
+        body: |
+          - **Cosmetics Rules, 2020**: separate rules for cosmetics under the D&C Act: **import registration**, **manufacturing licence**, labelling (ingredients list, batch, expiry), standards (Schedule S / BIS), ban on animal testing, prohibited substances (e.g. mercury, hexachlorophene), test licences.
+          - **Medical Devices Rules, 2017**: risk-based classes **A (low) to D (high)**; licensing of manufacture and import; quality management system (ISO 13485); clinical investigation rules; all medical devices progressively regulated as drugs.
+          - **Probiotics**: ICMR–DBT guidelines on evaluation of probiotics in food (2011): strain identification, safety, efficacy evidence, labelling of strain and viable count.
+          - **FSSAI (Health Supplements, Nutraceuticals, Food for Special Dietary Use, Food for Special Medical Purpose, Functional Food and Novel Food) Regulations, 2016** (amended since): categories, permitted ingredients and limits, labelling ("not for medicinal use"), claims regulated, no disease treatment claims.
+      scenario-judgement:
+        title: Which law applies?
+        body: |
+          1. A vitamin D gummy sold as a health supplement. (FSSAI nutraceutical regulations; must not claim to treat disease.)
+          2. A glucometer. (Medical Devices Rules; class depends on risk, licensing required.)
+          3. An imported face cream. (Cosmetics Rules 2020 import registration.)
+          4. A probiotic capsule claiming to cure diarrhoea in children. (If marketed as a drug, D&C Act; as a food supplement, disease claims not allowed.)
+      mock-audit:
+        title: Product classification audit
+        body: |
+          Visit a pharmacy and pick ten non-medicine products (supplements, devices, cosmetics, probiotics). For each, record its regulatory category, licence or FSSAI number on the pack, claims made and whether they comply. Flag products whose claims cross into drug territory and note where you would report them.
+    build:
+      title: Regulatory category map
+      brief: Classify fifteen pharmacy products as drug, cosmetic, device, nutraceutical or probiotic food, cite the applicable rules, and audit their label claims for compliance.
+    misconceptions:
+      - Nutraceuticals can claim to cure diseases like medicines
+      - Medical devices are not regulated in India
+    evidence:
+      look_for: [assigns correct regulatory category, applies label rules, identifies non-compliant claims]

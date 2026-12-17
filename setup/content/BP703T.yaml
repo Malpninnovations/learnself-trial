@@ -1,0 +1,338 @@
+# BP703T AI in Clinical Applications (PCI 2026, Sem VII). DRAFT for faculty review.
+# Use only public or dummy datasets; never use identifiable patient data without ethics approval and DPDP Act compliance.
+code: BP703T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: AI in pharmacokinetics and dose optimisation
+  hours: 6
+  topics:
+  - title: Modelling concentration-time data and regression for dose adjustment
+    type: [T10, T5]
+    learn:
+      run:
+        title: PK data as a regression problem
+        body: |
+          Recall PK parameters: **Cmax**, **tmax**, **AUC**, **clearance (CL)**, half-life (BP602T). For a one-compartment IV drug, **ln C** falls linearly with time, so **linear regression** of ln C on t gives slope −k and intercept ln C₀.
+
+          Run: in a spreadsheet or Python, fit ln C vs t for a dummy dataset (C = 20, 14.1, 10, 7.07, 5 mg/L at 0, 2, 4, 6, 8 h). Slope ≈ −0.173 h⁻¹ → t½ ≈ 4 h.
+      modify:
+        title: Multiple regression for dose adjustment
+        body: |
+          Clearance varies between patients. Fit a **multiple regression**: CL = b₀ + b₁·(creatinine clearance) + b₂·(weight) + b₃·(age), using a dummy dataset of 100 patients on vancomycin or gentamicin.
+
+          Modify one thing at a time: remove age; log-transform CL; add an interaction (age × renal function). Compare **R²** and **RMSE** on a test set.
+      own-data:
+        title: Interpreting coefficients clinically
+        body: |
+          Suppose the fitted model is: CL (L/h) = 0.5 + 0.045 × CrCl (mL/min) + 0.01 × weight (kg).
+
+          For a 60 kg patient with CrCl 40 mL/min: CL = 0.5 + 1.8 + 0.6 = **2.9 L/h**. If the target AUC is 400 mg·h/L per day, daily dose = AUC × CL = 400 × 2.9 = **1160 mg/day** (round to a practical regimen). Interpretation: each 10 mL/min drop in CrCl lowers CL by 0.45 L/h, so doses must fall in renal impairment.
+      interpret:
+        title: Error metrics and limits
+        body: |
+          - **R²**: proportion of variation explained. **RMSE**: typical prediction error in the outcome's units (e.g. 0.6 L/h).
+          - A high R² on training data may still predict poorly for new patients (overfitting).
+          - **Nonlinear PK** (phenytoin, saturable metabolism) breaks linear models: doubling dose may more than double levels. Linear models also fail outside the range of patients used (children, dialysis). Clinical use needs validated tools and **therapeutic drug monitoring** to confirm.
+    build:
+      title: Dose prediction model
+      brief: Fit a multiple regression of drug clearance on patient covariates using a dummy dataset, report R squared and RMSE on test data, calculate a dose for two patients and state the model's limitations.
+    misconceptions:
+      - A regression model can replace drug level monitoring
+      - Linear models work for drugs with saturable metabolism
+    evidence:
+      look_for: [fits PK regression, interprets coefficients clinically, explains error metrics and limits]
+
+  - title: Limitations of linear modelling in nonlinear pharmacokinetics and model evaluation
+    type: [T10, T5]
+    learn:
+      run:
+        title: See the curve bend
+        body: |
+          Run a linear regression of steady-state phenytoin level on daily dose using dummy data from 30 patients. Plot residuals against dose: they will be negative in the middle and strongly positive at high doses, a sign the true relationship is **curved** (Michaelis–Menten, BP602T).
+      modify:
+        title: Try better models
+        body: |
+          Modify the approach:
+          - Fit the **Michaelis–Menten** equation directly (nonlinear regression).
+          - Transform variables (log-log).
+          - Try a flexible ML model (random forest, gradient boosting).
+
+          Compare RMSE on a held-out test set and, more importantly, check predictions at **high doses**, where toxicity occurs.
+      own-data:
+        title: Your evaluation table
+        body: |
+          Make a table for each model: R², RMSE, mean absolute error, number of predictions within ±20% of the observed level, and worst-case error. Mark which model you would trust for dose increases near the toxic range, and why.
+      interpret:
+        title: Choosing models responsibly
+        body: |
+          A complex model may have the lowest RMSE but behave unpredictably outside the data. A mechanistic model (Michaelis–Menten, population PK) is often safer to extrapolate because it follows known pharmacology. In clinical settings, **Bayesian dose-individualisation software** combines population models with a patient's measured levels. Always pair model outputs with clinical judgement and monitoring.
+    build:
+      title: Linear versus nonlinear PK model comparison
+      brief: Compare linear, Michaelis-Menten and one machine learning model on dummy phenytoin data using residual plots and error metrics, and recommend one with reasons.
+    misconceptions:
+      - The model with the lowest error on training data is always safest
+      - Residual plots are not needed if R squared is high
+    evidence:
+      look_for: [detects nonlinearity in residuals, compares models fairly, prefers safe extrapolation]
+
+- n: 2
+  title: AI in drug safety and pharmacovigilance
+  hours: 6
+  topics:
+  - title: Pharmacovigilance data systems, FAERS and EudraVigilance structure, frequency analysis and signal detection
+    type: [T10, T8]
+    learn:
+      run:
+        title: What safety databases contain
+        body: |
+          **Spontaneous reporting databases** collect **individual case safety reports (ICSRs)**: patient age/sex, suspect and concomitant drugs, reactions coded in **MedDRA**, outcome, reporter type, dates. Examples: **FAERS** (US FDA Adverse Event Reporting System; public quarterly data files), **EudraVigilance** (EMA), **VigiBase** (WHO, Uppsala Monitoring Centre), India's **PvPI** data via VigiFlow (BP705T).
+
+          Run: open a small extract of FAERS public data (or a dummy file) and count reports by drug and reaction.
+      modify:
+        title: Disproportionality analysis
+        body: |
+          **Signal detection** asks: is a reaction reported **more often than expected** for this drug? Build a 2 × 2 table:
+
+          | | Reaction of interest | Other reactions |
+          |---|---|---|
+          | Drug of interest | a | b |
+          | All other drugs | c | d |
+
+          **Reporting odds ratio** ROR = (a/b)/(c/d). **Proportional reporting ratio** PRR = [a/(a + b)]/[c/(c + d)].
+
+          Example: a = 30, b = 970, c = 300, d = 98,700. ROR = (30/970)/(300/98,700) ≈ 0.0309/0.00304 ≈ **10.2** → a possible signal.
+      own-data:
+        title: Your own signal screen
+        body: |
+          Using a public dataset extract, compute ROR with 95% confidence interval for three drug–event pairs (e.g. fluoroquinolones–tendon rupture, a statin–myopathy, a random pair as negative control). A common signal threshold: lower 95% CI of ROR > 1 with at least 3 cases. Record the counts and your calculations.
+      interpret:
+        title: A signal is not proof
+        body: |
+          Disproportionality shows **reporting** patterns, not true incidence. Biases: under-reporting, **stimulated reporting** after media news (notoriety bias), duplicates, missing data, confounding by indication (a drug used in very sick patients). A signal needs clinical review, case assessment and further studies before regulatory action.
+    build:
+      title: Disproportionality signal report
+      brief: Calculate ROR and PRR with confidence intervals for three drug-event pairs from a public or dummy safety dataset, and write a short signal assessment noting biases.
+    misconceptions:
+      - A high reporting odds ratio proves a drug causes the reaction
+      - Spontaneous report counts show how often a reaction occurs
+    evidence:
+      look_for: [builds 2 by 2 table, calculates ROR and PRR, discusses reporting biases]
+
+  - title: Logistic regression for ADR risk prediction, confusion matrix, clinical metrics, and bias and confounding
+    type: [T10, T5]
+    learn:
+      run:
+        title: Predicting yes or no
+        body: |
+          **Logistic regression** predicts the **probability** of a binary outcome (ADR yes/no) from predictors (age, dose, kidney function, number of drugs, interacting drugs). Output: log-odds = b₀ + b₁x₁ + …; probability = 1/(1 + e^(−log-odds)). Coefficients convert to **odds ratios** (OR = e^b).
+
+          Run: fit a logistic model on a dummy dataset of 500 patients predicting **acute kidney injury** with vancomycin (predictors: baseline creatinine, dose, concurrent piperacillin-tazobactam, age).
+      modify:
+        title: Confusion matrix and threshold
+        body: |
+          At a probability threshold of 0.5, compare predictions with outcomes:
+
+          - **Sensitivity (recall)** = TP/(TP + FN): proportion of real ADRs caught.
+          - **Specificity** = TN/(TN + FP).
+          - **Precision (PPV)** = TP/(TP + FP).
+          - **Accuracy** = (TP + TN)/total.
+          - **AUC-ROC**: overall discrimination (0.5 = chance, 1.0 = perfect).
+
+          Lower the threshold to 0.3: sensitivity rises, specificity falls. Decide which matters more clinically (missing an ADR vs extra monitoring).
+      own-data:
+        title: Worked metrics
+        body: |
+          Test set of 200 patients: TP = 24, FN = 6, FP = 30, TN = 140.
+          Sensitivity = 24/30 = **80%**; specificity = 140/170 = **82.4%**; precision = 24/54 = **44.4%**; accuracy = 164/200 = **82%**.
+
+          Interpretation: the model catches most at-risk patients, but more than half of alerts are false alarms (low precision because ADRs are uncommon). Consider alert fatigue.
+      interpret:
+        title: Bias and confounding in observational data
+        body: |
+          Observational datasets (hospital records) carry **selection bias** (only hospitalised patients), **information bias** (missing or wrongly coded data), and **confounding** (sicker patients receive certain drugs and also have more ADRs: confounding by indication). A predictor with a large OR may be a marker, not a cause. Models trained in one hospital may not transfer to another (different populations, practices). Validate externally and check fairness across age and sex groups.
+    build:
+      title: ADR risk model evaluation
+      brief: Fit a logistic regression for an ADR outcome on a dummy dataset, report odds ratios, build confusion matrices at two thresholds, calculate clinical metrics and discuss confounding.
+    misconceptions:
+      - Accuracy is the best single measure for rare adverse events
+      - A significant odds ratio in observational data proves causation
+    evidence:
+      look_for: [interprets odds ratios, calculates metrics from confusion matrix, identifies confounding]
+
+- n: 3
+  title: AI in personalised medicine and risk stratification
+  hours: 6
+  topics:
+  - title: Precision medicine, patient covariates and therapeutic response
+    type: [T10, T3]
+    learn:
+      run:
+        title: One drug, different responses
+        body: |
+          **Precision medicine** tailors treatment to individual characteristics: **genetics** (CYP2C19 for clopidogrel, HLA-B*1502 for carbamazepine, TPMT for azathioprine), **demographics** (age, sex, weight), **physiology** (kidney, liver function), **disease features** (tumour mutations: EGFR, HER2), **lifestyle** and co-medications.
+
+          Run: explore a dummy dataset of 300 hypertensive patients (age, BMI, baseline BP, salt intake, renin level, drug class) and plot BP response by drug class and covariate.
+      modify:
+        title: Covariates that change response
+        body: |
+          Fit regression models for BP reduction with covariates; add interaction terms (drug class × age; drug class × renin). Modify: include or exclude genotype data (dummy CYP2D6 status for metoprolol). Note which covariates change the predicted best drug for a patient.
+      own-data:
+        title: A personalised recommendation table
+        body: |
+          Using your fitted model, predict BP reduction with three drug classes for five dummy patients with different profiles. Mark the predicted best option and the uncertainty (prediction interval). Compare with standard guideline recommendations and note where they agree or differ.
+      interpret:
+        title: Promise and limits
+        body: |
+          Precision approaches can reduce trial-and-error and ADRs, but most models have modest accuracy, need high-quality data, and may not be validated in Indian populations (genetic variation differs). Genetic tests cost money and may not be available everywhere. Use models as decision **support**, with clinician and patient preferences.
+    build:
+      title: Personalised response analysis
+      brief: Analyse a dummy patient dataset to find covariates that change drug response, predict the best option for five patients with uncertainty, and compare with guidelines.
+    misconceptions:
+      - Precision medicine only means genetic testing
+      - A model's best prediction is certain for every patient
+    evidence:
+      look_for: [identifies covariate effects, uses interaction terms, reports uncertainty]
+
+  - title: Disease risk prediction, responder classification, healthcare evaluation metrics and ethics
+    type: [T10, T8]
+    learn:
+      run:
+        title: Classifying responders and risk
+        body: |
+          **Risk stratification** places patients into risk groups (low, medium, high) to target care. Examples: diabetes risk from age, BMI, waist, family history, fasting glucose (similar to the **Indian Diabetes Risk Score**); cardiovascular risk scores.
+
+          **Responder classification**: predict whether a patient will respond (e.g. ≥ 50% symptom reduction) to an antidepressant, or achieve HbA1c < 7% on a regimen.
+
+          Run: fit logistic regression for type 2 diabetes risk using a public dataset (e.g. the Pima Indians Diabetes dataset, widely used for teaching).
+      modify:
+        title: Evaluate the classifier properly
+        body: |
+          Report: AUC-ROC, sensitivity, specificity, PPV, NPV, **calibration** (do predicted risks match observed rates? Plot predicted vs observed in deciles), and performance by subgroup (men vs women, age groups).
+
+          Modify: compare logistic regression with a decision tree; change threshold for "high risk"; handle class imbalance.
+      own-data:
+        title: Fairness check
+        body: |
+          Split your test-set results by sex and age group. Record sensitivity in each. If sensitivity is 85% in men but 65% in women, the model may under-serve women. Note possible reasons (fewer women in training data, different risk factor patterns) and how to fix them (more representative data, recalibration).
+      interpret:
+        title: Ethical implications
+        body: |
+          Predictive models can **label** people (stigma), deny services (insurance), widen inequities if trained on biased data, and invade privacy. Ethical use requires: **consent and privacy** (DPDP Act 2023; ICMR guidelines for AI in biomedical research and healthcare, 2023), **transparency** (patients know AI is used), **accountability** (a clinician remains responsible), **fairness** checks, and the ability to contest decisions.
+    build:
+      title: Risk model with fairness audit
+      brief: Build a diabetes risk classifier on a public dataset, report discrimination, calibration and subgroup performance, and write an ethics note on its responsible use.
+    misconceptions:
+      - A model with high AUC is fair to every patient group
+      - Risk prediction has no ethical risks if it is accurate
+    evidence:
+      look_for: [reports calibration and subgroups, detects unfairness, discusses ethics guidelines]
+
+- n: 4
+  title: AI in clinical decision support and real-world data
+  hours: 6
+  topics:
+  - title: Electronic health records and clinical decision support systems
+    type: [T10, T8]
+    learn:
+      run:
+        title: What is in an EHR
+        body: |
+          **Electronic health records (EHR)** contain demographics, diagnoses (ICD codes), medications (orders, administration), lab results, vital signs, procedures, clinical notes (free text), imaging reports, discharge summaries. India's **Ayushman Bharat Digital Mission (ABDM)** creates health IDs (ABHA) and standards for linking records.
+
+          **Clinical decision support systems (CDSS)** use rules or models to help clinicians: drug–drug interaction alerts, dose checks in renal impairment, allergy alerts, sepsis early warning, antibiotic recommendations.
+
+          Run: examine a dummy EHR extract (tables for patients, admissions, drugs, labs) and link them by patient ID.
+      modify:
+        title: Rule-based versus model-based CDSS
+        body: |
+          - **Rule-based**: "IF CrCl < 30 AND drug = metformin THEN alert." Transparent, easy to validate, but rigid.
+          - **Model-based**: predicts risk (e.g. probability of AKI in 48 h) and alerts above a threshold. Flexible but needs validation and monitoring.
+
+          Modify a rule set for renal dosing alerts: change thresholds and count how many alerts fire in the dummy dataset. Too many alerts cause **alert fatigue** (clinicians override most alerts).
+      own-data:
+        title: Design a pharmacy CDSS rule
+        body: |
+          Write three CDSS rules for a hospital pharmacy (e.g. high-alert drug double-check for insulin and heparin; QT-prolonging drug combination; duplicate therapy). For each: trigger condition, data fields needed, alert text, suggested action, expected false-alert rate. Test them on the dummy dataset.
+      interpret:
+        title: Pitfalls in practice
+        body: |
+          EHR data are messy: missing values, copy-paste notes, coding errors, different units. CDSS can harm if rules are wrong, data are outdated, or alerts are ignored. Measure impact (errors prevented, override rates, patient outcomes), not just accuracy. Pharmacists are key in designing, reviewing and maintaining medication-related CDSS.
+    build:
+      title: Medication CDSS rule set
+      brief: Design three medication safety rules for a CDSS, test them on a dummy EHR dataset, report alert counts and false alerts, and propose changes to reduce alert fatigue.
+    misconceptions:
+      - More alerts always make prescribing safer
+      - EHR data are clean and ready for analysis
+    evidence:
+      look_for: [links EHR tables, designs testable rules, evaluates alert burden]
+
+  - title: Outcome prediction, risk scoring, real-world data analytics, limitations, accountability and interpretability
+    type: [T10, T9]
+    learn:
+      run:
+        title: Real-world data
+        body: |
+          **Real-world data (RWD)**: data from routine care (EHRs, claims, registries, pharmacy dispensing, wearables). **Real-world evidence (RWE)**: conclusions drawn from RWD about use, benefits and risks.
+
+          Run: with a dummy hospital dataset, fit (1) a **regression** model predicting length of stay and (2) a **classification** model predicting 30-day readmission. Build a simple **risk score** by converting logistic coefficients to points.
+      modify:
+        title: Make it interpretable
+        body: |
+          Compare a transparent model (logistic regression, decision tree, points score) with a complex model (gradient boosting). Use **interpretability tools**: coefficient tables, feature importance, **SHAP** values to show which features drove a prediction. Modify features and see if explanations stay clinically sensible.
+      own-data:
+        title: Readmission risk score
+        body: |
+          Create a points-based readmission score from your model (e.g. age > 65: 2 points; ≥ 5 medications: 2; previous admission in 6 months: 3; HbA1c > 9%: 1). Calculate scores for 10 dummy patients, assign risk groups, and compare predicted vs actual readmission rates in each group.
+      interpret:
+        title: Limits and accountability
+        body: |
+          AI in clinics can fail through **dataset shift** (new population or practice), hidden biases, poor data quality, and **automation bias** (trusting the machine over judgement). Accountability: the healthcare professional remains responsible; tools used for diagnosis or treatment decisions may be regulated as **medical device software** (CDSCO, FDA). Keep audit trails, monitor performance after deployment, and explain decisions to patients in plain language.
+    build:
+      title: Interpretable readmission score
+      brief: Build a readmission prediction model and points-based score from dummy data, explain predictions with feature importance, and list monitoring and accountability safeguards.
+    misconceptions:
+      - Complex models are always better than simple scores in practice
+      - Once deployed, a clinical AI model keeps working the same way
+    evidence:
+      look_for: [builds risk score, explains predictions, plans monitoring and accountability]
+
+- n: 5
+  title: Guided supervised learning project
+  hours: 6
+  topics:
+  - title: Guided supervised learning project on a pharmaceutical or clinical dataset
+    type: [T10, T11]
+    learn:
+      run:
+        title: Choose a problem and dataset
+        body: |
+          Work individually or in a group on one supervised learning project. Steps:
+
+          1. **Define the problem**: e.g. predict tablet dissolution from formulation variables, predict hospital readmission, classify ADR risk, predict diabetes from health markers, predict dose from PK covariates.
+          2. **Select a public dataset**: e.g. UCI Machine Learning Repository, Kaggle health datasets, FAERS extracts, MIMIC demo data (with access rules), or a dataset from your own lab practicals.
+          3. **Identify predictors and outcome**; state whether it is regression or classification.
+      modify:
+        title: Prepare and model
+        body: |
+          4. **Preprocess**: handle missing values, encode categories, scale features, split into training and test sets (e.g. 80/20), avoid **data leakage** (no test information in training).
+          5. **Model**: start simple (linear or logistic regression), then try one alternative (decision tree or random forest).
+          6. **Tune** only on training data (cross-validation). Keep a log of every choice.
+      own-data:
+        title: Evaluate and interpret
+        body: |
+          7. **Evaluate** on the test set: regression → R², RMSE, MAE; classification → accuracy, sensitivity, specificity, precision, recall, AUC-ROC, confusion matrix.
+          8. **Interpret** results in pharmaceutical or clinical terms: which predictors matter, does the direction make sense, how would a pharmacist or clinician use it?
+          9. **Limitations, bias and ethics**: dataset representativeness, missing data, fairness across groups, privacy, misuse risk.
+      interpret:
+        title: Present your findings
+        body: |
+          10. **Present** to faculty mentors or peers in about 10 minutes: problem, data, methods, results (with honest metrics), interpretation, limitations, next steps. Share your notebook or spreadsheet so others can reproduce the analysis. A well-explained modest model is better than an unexplained "perfect" one, which often signals leakage or overfitting.
+    build:
+      title: Supervised learning project report
+      brief: Complete a supervised learning project on a public pharmaceutical or clinical dataset, with problem definition, preprocessing, two models, test-set metrics, interpretation, limitations, ethics and a reproducible notebook.
+    misconceptions:
+      - Near-perfect accuracy on a project means the model is excellent
+      - It is fine to tune a model using the test set
+    evidence:
+      look_for: [defines problem and variables, avoids leakage, reports honest metrics and limitations]

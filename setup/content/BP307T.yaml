@@ -1,0 +1,703 @@
+# BP307T Pharmaceutical Engineering (PCI 2026, Sem III). DRAFT for faculty review.
+# Worked numbers are teaching examples; equipment operation must follow the manufacturer's SOP and plant safety rules.
+code: BP307T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Unit operations associated with solids
+  hours: 12
+  topics:
+  - title: Size reduction - principles, energy laws and equipment
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Why make particles smaller?
+        body: |
+          **Size reduction (milling, comminution)** increases surface area for faster dissolution and extraction, improves **content uniformity** in mixtures, helps suspensions settle more slowly, allows particles to reach the lungs in inhalers (about 1–5 µm), and prepares crude drugs for extraction.
+
+          Mechanisms: **impact**, **attrition** (rubbing), **compression** and **cutting (shear)**. Material properties (hardness, toughness, stickiness, moisture, heat sensitivity, flammability) decide which mechanism and mill to use.
+      design-with-reasons:
+        title: Choosing the mill
+        body: |
+          | Mill | Main mechanism | Best for |
+          |---|---|---|
+          | **Hammer mill** | Impact | Brittle crystalline drugs, dried herbs |
+          | **Ball mill** | Impact + attrition | Fine powders; wet or dry; sterile or toxic materials (closed) |
+          | **Fluid energy mill (micronizer)** | Particle-particle impact in high-speed air | Very fine (below about 5 µm), **heat-sensitive** drugs (expanding air cools) |
+          | **Cutter mill** | Cutting | Fibrous crude drugs (roots, barks, leaves) |
+          | **Roller mill** | Compression | Soft materials, flakes |
+          | **Colloid mill** | Shear between rotor and stator | Emulsions, suspensions |
+          | **Edge and end runner mills** | Crushing and shear | Traditional; small batches |
+      make:
+        title: Energy laws
+        body: |
+          Energy needed depends on the size change:
+
+          - **Rittinger's law** (fine grinding): E ∝ (1/d₂ − 1/d₁): energy proportional to new surface created.
+          - **Kick's law** (coarse crushing): E ∝ ln(d₁/d₂): energy proportional to the reduction ratio.
+          - **Bond's law** (intermediate): E ∝ (1/√d₂ − 1/√d₁).
+
+          Under Rittinger's law, grinding from 100 µm to 10 µm needs about **10 times** the energy of grinding from 1000 µm to 100 µm, though both are tenfold reductions. Fine milling is energy-hungry and generates heat.
+      test:
+        title: Ball mill critical speed
+        body: |
+          A ball mill must turn fast enough for balls to cascade but not so fast that they stick to the wall. **Critical speed** (rpm) ≈ 42.3 ÷ √(D − d), with mill diameter D and ball diameter d in metres.
+
+          For D = 0.60 m and d = 0.02 m: critical speed ≈ **55 rpm**. Mills are run at about **65–75%** of this. Check: at critical speed the balls do no grinding; too slow and they just slide.
+      fix:
+        title: Problems in milling
+        body: |
+          - Drug melts or degrades from heat → fluid energy mill, cryogenic milling, or shorter runs.
+          - **Polymorphic change** or amorphous content after milling → check by XRPD; use gentler milling.
+          - Sticky material clogs screens → dry it first, or choose a different mill.
+          - **Dust explosion** risk with fine organic powders → earthing, inerting, explosion venting, dust extraction.
+    build:
+      title: Mill selection chart
+      brief: For six materials (crystalline drug, fibrous root, heat-sensitive antibiotic, emulsion, toxic powder, inhalation drug), choose a mill, justify by mechanism and property, and estimate relative energy using Rittinger's law.
+    misconceptions:
+      - Any mill can produce any particle size
+      - Each tenfold size reduction costs the same energy
+    evidence:
+      look_for: [matches mill to material, applies energy laws, calculates critical speed]
+
+  - title: Size separation - sieves and equipment
+    type: [T4, T7]
+    learn:
+      patient-need:
+        title: Why separate by size?
+        body: |
+          After milling or granulation, particles range widely in size. **Size separation** (classification) gives the size range needed for uniform mixing, die filling, dissolution or inhalation, and removes oversize lumps and fine dust.
+      design-with-reasons:
+        title: Pharmacopoeial sieves and powder grades
+        body: |
+          Pharmacopoeial sieves are specified by **nominal aperture** (older IP practice also used sieve numbers). Powders are graded by the sieves they pass through, for example:
+
+          | Grade | Passes through (approx.) |
+          |---|---|
+          | Coarse | 1700 µm (sieve 10) |
+          | Moderately coarse | 710 µm (sieve 22) |
+          | Moderately fine | 355 µm (sieve 44) |
+          | Fine | 180 µm (sieve 85) |
+          | Very fine | 125 µm (sieve 120) |
+
+          A monograph might say "pass through sieve 355": that defines the particle size for the product.
+      make:
+        title: Separation equipment
+        body: |
+          - **Sieve shaker / vibratory sifter**: stacked sieves, mechanical shaking.
+          - **Cyclone separator**: gas-solid stream spins; centrifugal force throws particles to the wall; collects particles from dryer and mill exhausts.
+          - **Air separator**: rotating air flow classifies fine from coarse particles.
+          - **Bag filter**: fabric bags trap fine dust; cleaned by shaking or reverse air pulses.
+          - **Elutriation**: an upward fluid stream carries fine particles away while coarse ones settle.
+          - **Electrostatic precipitator**: charges and collects very fine particles.
+      test:
+        title: Sieve analysis
+        body: |
+          In BP211P-6 you sieved a powder. Repeat for a granulation: stack sieves, load a known weight (for example 100 g), shake for a set time (10 minutes), weigh each fraction, and calculate % retained and cumulative % undersize.
+
+          Check: fractions should add up to within about 1–2% of the starting weight; larger losses mean powder escaped or stuck to sieves.
+      fix:
+        title: Problems
+        body: |
+          - **Blinding**: particles block sieve openings → use brushes, ultrasonic sieves, or larger sieve area.
+          - **Over-sieving** breaks fragile granules, creating fines → shorter time, gentler amplitude.
+          - Static charge on fine powders → antistatic measures, grounding.
+          - **Sieve integrity**: torn sieves let oversize through; check before and after each batch (a GMP requirement).
+    build:
+      title: Granule sieve analysis
+      brief: Perform a sieve analysis on a tablet granulation, plot cumulative undersize, report the median size and fines percentage, and include a sieve integrity check record.
+    misconceptions:
+      - Longer sieving always gives a more accurate result
+      - A torn sieve only affects the yield
+    evidence:
+      lab: [BP211P-6]
+      look_for: [calculates retained and cumulative percent, checks mass balance and sieve integrity]
+
+  - title: Mixing - mechanisms and equipment for solids, liquids and semisolids
+    type: [T4, null]
+    learn:
+      patient-need:
+        title: Every dose the same
+        body: |
+          A tablet with 2 mg of a potent drug in a 200 mg blend depends entirely on mixing: one part in a hundred must be spread evenly through the whole batch. Poor mixing means some patients get too much and others too little.
+      design-with-reasons:
+        title: How mixing happens and fails
+        body: |
+          **Mechanisms**: **convection** (groups of particles moved from place to place), **shear** (slipping layers), **diffusion** (individual particles moving randomly).
+
+          **Segregation** (demixing) happens when particles differ in **size**, **density** or **shape**: fine particles sift through coarse ones (percolation), and vibration during transfer can unmix a good blend.
+
+          | Material | Equipment |
+          |---|---|
+          | Dry powders | Tumbling blenders (**V**, **double-cone**, **octagonal**, **bin**), ribbon blender |
+          | Wet masses | **Sigma-blade** mixer, planetary mixer, rapid mixer granulator |
+          | Liquids | Propeller, turbine, paddle agitators (with **baffles** to prevent vortexing) |
+          | Semisolids | Planetary mixers, **triple roller mill**, colloid mill |
+      make:
+        title: Geometric dilution and order of addition
+        body: |
+          For a low-dose drug: mix the drug with an equal volume of diluent, then add diluent equal to the mixture's volume, repeating until all is added. Add **lubricant last** and mix briefly (over-mixing magnesium stearate softens tablets).
+
+          Mix a coloured tracer (such as a small amount of dye-coated lactose) in a lab blender and sample from top, middle and bottom at 2, 5, 10 and 20 minutes.
+      test:
+        title: Blend uniformity
+        body: |
+          Take samples of about one dose weight from at least 10 locations and assay. Calculate the mean and **relative standard deviation (RSD)**. A typical internal acceptance is RSD **not more than about 5%** with all results close to the target.
+
+          Plot RSD against mixing time: it falls, levels off, and may rise again if the blend starts to segregate.
+      fix:
+        title: Fixing poor mixing
+        body: |
+          - Segregating blend → match particle sizes, granulate, reduce drop heights during transfer.
+          - Dead zones in a blender → do not overfill (usually 50–70% of volume), check the blender type.
+          - Vortex in liquid mixing → add baffles or mount the stirrer off-centre.
+          - Lumps in a cream → triple roller mill to smooth.
+    build:
+      title: Mixing time study
+      brief: Run a mixing study with a coloured tracer, sample from ten locations at four times, calculate RSD at each time, plot the curve, and recommend a mixing time with reasons.
+    misconceptions:
+      - Mixing longer always improves uniformity
+      - A blend that is uniform in the blender stays uniform afterwards
+    evidence:
+      look_for: [explains segregation causes, calculates RSD, chooses mixing endpoint]
+
+- n: 2
+  title: Unit operations associated with liquids
+  hours: 12
+  topics:
+  - title: Filtration - theory, filter media, filter aids and equipment
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Clear liquids and sterile products
+        body: |
+          **Filtration** separates solids from liquids (or gases) by passing the mixture through a porous medium. It clarifies syrups and tinctures, collects crystals, removes particles from injections, and **sterilises** heat-sensitive solutions (0.22 µm membranes).
+      design-with-reasons:
+        title: What controls filtration rate
+        body: |
+          **Darcy's law**: rate = K × A × ΔP ÷ (η × L)
+
+          - **A** (filter area) ↑ → faster
+          - **ΔP** (pressure difference) ↑ → faster (until a compressible cake packs tighter)
+          - **η** (viscosity) ↑ → slower (warm viscous syrups to filter them)
+          - **L** (cake thickness) ↑ → slower
+          - **K**: permeability of cake and medium
+
+          **Filter media**: paper, cloth, sintered glass or metal, **membranes** (cellulose esters, PVDF, PES). **Filter aids** (diatomaceous earth, perlite, cellulose) keep cakes porous, used as a **precoat** or added to the slurry (**body feed**).
+      make:
+        title: Equipment
+        body: |
+          | Filter | Features | Use |
+          |---|---|---|
+          | **Plate and frame press** | Alternate plates and frames with cloths; batch; cake can be washed | Clarifying, collecting precipitates |
+          | **Filter leaf** | Frame covered with cloth in a slurry | Small batches |
+          | **Rotary drum vacuum filter** | Continuous, large volumes | Fermentation broths, slurries |
+          | **Meta (edge) filter** | Stacked metal rings form the medium, often with filter aid | Syrups, solvent recovery |
+          | **Cartridge and membrane filters** | Disposable, precise pore sizes | Sterile filtration, final polishing |
+      test:
+        title: Testing filters
+        body: |
+          Sterilising-grade membranes are tested for integrity **before and after** use with the **bubble point** test (pressure at which gas first passes through the wetted membrane) or diffusion test. A failed integrity test means the batch may not be sterile.
+
+          For clarification, check the filtrate for clarity and particulate matter, and record the flow rate and pressure over time.
+      fix:
+        title: Filtration problems
+        body: |
+          - Rate falls quickly → cake compressing or medium blinding: add filter aid, reduce pressure, prefilter.
+          - Cloudy filtrate → wrong pore size, torn cloth, channelling; recirculate the first portion.
+          - Drug adsorbed onto the filter (proteins, preservatives) → choose low-binding membranes, flush and discard the first volume.
+    build:
+      title: Filter selection brief
+      brief: Choose filtration equipment and media for four jobs (clarifying a syrup, collecting crystals, sterilising an eye drop, processing a fermentation broth) and explain one integrity or quality check for each.
+    misconceptions:
+      - Higher pressure always speeds up filtration
+      - Any 0.22 micron filter can be assumed intact without testing
+    evidence:
+      look_for: [applies Darcy factors, matches equipment, describes bubble point]
+
+  - title: Crystallisation - theory and crystallisers
+    type: [T4, T1]
+    learn:
+      patient-need:
+        title: Pure, consistent crystals
+        body: |
+          Most drug substances are made as crystals. **Crystallisation** purifies the drug and fixes its **particle size**, **crystal habit** (shape) and **polymorphic form**, all of which affect filtration, flow, dissolution and stability (BP306T).
+      design-with-reasons:
+        title: Supersaturation is the driving force
+        body: |
+          Crystals form only from a **supersaturated** solution, created by:
+          - **cooling** (when solubility falls with temperature),
+          - **evaporating** solvent,
+          - adding an **antisolvent** (a liquid in which the drug is poorly soluble),
+          - **salting out** or chemical reaction.
+
+          **Miers' theory** describes zones: **stable** (undersaturated: no crystals), **metastable** (supersaturated: crystals grow on seeds but few new nuclei form), **labile** (highly supersaturated: spontaneous nucleation, many fine crystals).
+
+          Steps: **nucleation** then **crystal growth**. To get large, uniform crystals, stay in the metastable zone and **seed**.
+      make:
+        title: Crystallisers
+        body: |
+          - **Tank crystalliser**: simple, slow cooling, large irregular crystals.
+          - **Agitated batch crystalliser**: jacketed vessel with stirrer; controlled cooling; the usual pharmaceutical choice.
+          - **Swenson-Walker crystalliser**: continuous; long cooled trough with a slow spiral agitator.
+          - **Vacuum crystalliser**: evaporative cooling under vacuum; heat-sensitive materials.
+
+          In BP209P and BP310P you purified compounds by recrystallisation: the same principles at laboratory scale.
+      test:
+        title: Check the product
+        body: |
+          Measure: **yield**, purity (melting point, HPLC), **particle size** distribution, **crystal habit** (microscopy), **polymorphic form** (XRPD, DSC), residual solvent.
+
+          Yield (%) = (mass of dry crystals ÷ theoretical mass) × 100. A very high yield with low purity often means impurities co-crystallised.
+      fix:
+        title: Controlling the outcome
+        body: |
+          - Fine crystals that filter slowly → slower cooling, seeding, less agitation shock.
+          - Wrong polymorph → change solvent, temperature profile or seed with the desired form.
+          - Needle-shaped crystals that flow badly → change solvent or add habit modifiers.
+          - Oiling out instead of crystallising → lower supersaturation, change solvent.
+    build:
+      title: Crystallisation plan
+      brief: Design a cooling crystallisation for a drug using a solubility curve, mark the metastable zone, choose seeding temperature and cooling rate, and list product tests including polymorph identity.
+    misconceptions:
+      - Faster cooling gives better crystals
+      - Crystal shape and polymorph are the same thing
+    evidence:
+      look_for: [explains supersaturation zones, uses seeding, tests polymorph]
+
+  - title: Centrifugation - principles and equipment
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Faster separation than gravity
+        body: |
+          **Centrifugation** separates solids from liquids, or liquids of different densities, using **centrifugal force** many times stronger than gravity. It is used when gravity settling is too slow: separating crystals from mother liquor, clarifying liquids, separating blood plasma, harvesting cells, and testing emulsion stability.
+      design-with-reasons:
+        title: Relative centrifugal force
+        body: |
+          **RCF** (in multiples of g) = 1.118 × 10⁻⁵ × r × N², where r is the radius in **cm** and N is speed in **rpm**.
+
+          Example: r = 10 cm, N = 3000 rpm → RCF = 1.118 × 10⁻⁵ × 10 × 9 000 000 ≈ **1006 g**.
+
+          Doubling speed **quadruples** the force; doubling the radius doubles it. Stokes' law (BP206T) applies with g replaced by the centrifugal acceleration.
+      make:
+        title: Equipment
+        body: |
+          | Centrifuge | Principle | Use |
+          |---|---|---|
+          | **Perforated basket** | Centrifugal **filtration** through a cloth-lined perforated bowl | Separating crystals from mother liquor |
+          | **Non-perforated basket** | **Sedimentation**; solids collect on the wall | Clarifying liquids with small amounts of solid |
+          | **Semi-continuous (peeler, pusher)** | Solids removed by a knife or pusher while running | Large-scale crystal separation |
+          | **Super-centrifuge (tubular bowl)** | Very high speed, narrow bowl | Separating emulsions, fine particles |
+          | **Conical disc** | Stacked discs shorten settling distance | Cream separation, clarification |
+      test:
+        title: Using centrifugation in testing
+        body: |
+          Centrifuging an emulsion or suspension (for example 3000 rpm for 30 minutes) is an **accelerated stability test**: creaming or separation appears in minutes instead of months. Record the volume of separated phase.
+
+          Calculate the RCF for your laboratory centrifuge from its radius and rpm, and report results in g, not just rpm, so others can repeat them.
+      fix:
+        title: Safety and problems
+        body: |
+          - **Imbalance**: always balance tubes or loads by weight; imbalance can destroy the machine.
+          - Never open the lid until the rotor stops.
+          - Solvent vapours in industrial centrifuges → nitrogen inerting to prevent explosion.
+          - Poor separation → increase speed or time, check density difference, reduce viscosity by warming.
+    build:
+      title: Centrifuge calculator and stability test
+      brief: Calculate RCF for three centrifuges, perform a centrifugal stability test on an emulsion or suspension, and report separation results with RCF and time.
+    misconceptions:
+      - Speed in rpm alone describes centrifugal force
+      - Doubling speed doubles the force
+    evidence:
+      look_for: [calculates RCF with units, matches centrifuge type to job, states safety rules]
+
+- n: 3
+  title: Unit operations associated with heat transfer
+  hours: 12
+  topics:
+  - title: Heat transfer - mechanisms and heat exchangers
+    type: [T5, T4]
+    learn:
+      estimate:
+        title: Three ways heat moves
+        body: |
+          - **Conduction**: through solids (the wall of a steam-jacketed vessel).
+          - **Convection**: by fluid movement (stirred liquid inside the vessel; natural or forced).
+          - **Radiation**: by electromagnetic waves (infrared lamps, sunlight).
+
+          Estimate which material transfers heat faster through a vessel wall: stainless steel, glass or a layer of scale (mineral deposit)?
+      calculate-with-units:
+        title: Fourier's law
+        body: |
+          **Conduction**: Q = k × A × ΔT ÷ x
+
+          Example: stainless steel (k about 16 W/m·K), area 1 m², temperature difference 50 K, wall 5 mm (0.005 m):
+          Q = 16 × 1 × 50 ÷ 0.005 = **160 000 W (160 kW)**.
+
+          **Convection**: Q = h × A × ΔT (h is the film coefficient). In practice, an **overall coefficient U** combines all resistances (films, wall, fouling): Q = U × A × ΔT(mean).
+
+          Typical k: copper about 400, stainless steel about 16, glass about 1, scale about 1–2 W/m·K.
+      plausibility-check:
+        title: Fouling and steam
+        body: |
+          A thin layer of scale or burnt product (low k) adds a large resistance and cuts heat transfer sharply: regular cleaning matters.
+
+          **Steam** is the preferred heating medium: it gives up a large amount of **latent heat** at constant temperature when it condenses. Use **saturated (dry) steam**; air in steam lowers the temperature, and **condensate** must be removed by **steam traps**, otherwise it blankets the surface.
+      plot-first:
+        title: Heat exchangers
+        body: |
+          | Exchanger | Description | Use |
+          |---|---|---|
+          | **Double pipe** | One pipe inside another | Small duties |
+          | **Shell and tube** | Many tubes inside a shell; robust | Large-scale heating and cooling |
+          | **Plate** | Thin corrugated plates; high efficiency; easy to clean | Liquids, purified water systems |
+
+          Sketch temperature profiles for **co-current** and **counter-current** flow: counter-current keeps a larger temperature difference along the length and transfers more heat. Insulate hot lines to save energy and protect workers.
+    build:
+      title: Heat transfer worksheet
+      brief: Calculate heat flow through three wall materials with and without a scale layer, sketch co-current and counter-current profiles, and choose a heat exchanger for two pharmacy plant duties.
+    misconceptions:
+      - Thin scale layers have no effect on heating
+      - Superheated steam is always better for heating than saturated steam
+    evidence:
+      look_for: [applies Fourier law with units, explains fouling and steam traps]
+
+  - title: Evaporation - factors and evaporators
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Concentrating without destroying
+        body: |
+          **Evaporation** removes solvent (usually water) to concentrate a solution, such as plant extracts, fermentation broths or sugar syrups. The challenge is to remove water without damaging **heat-sensitive** components.
+      design-with-reasons:
+        title: Factors affecting evaporation
+        body: |
+          - **Temperature** and **pressure**: lowering pressure (vacuum) lowers the boiling point: essential for thermolabile drugs.
+          - **Heat transfer area** and **film thickness**: thin films evaporate fast.
+          - **Time of exposure**: short contact protects heat-sensitive compounds.
+          - **Concentration**: as the solution concentrates, viscosity and boiling point rise.
+          - **Foaming**, **scale formation**, **solute crystallisation**.
+      make:
+        title: Evaporators
+        body: |
+          | Evaporator | Features | Use |
+          |---|---|---|
+          | **Evaporating pan** (steam-jacketed) | Open, simple, long exposure | Small-scale, heat-stable liquids |
+          | **Short-tube (calandria)** | Natural circulation through tubes | General use |
+          | **Climbing (rising) film** | Liquid forms a film rising up long tubes | Foaming, moderately heat-sensitive liquids |
+          | **Falling film** | Film flows down tubes; very short contact | **Heat-sensitive** extracts |
+          | **Forced circulation** | Pump drives fast flow | Viscous or scale-forming liquids |
+          | **Multiple effect** | Vapour from one effect heats the next | Large scale; saves steam |
+      test:
+        title: Steam economy
+        body: |
+          **Steam economy** = kg of water evaporated ÷ kg of steam used. A single-effect evaporator gives about 1 (slightly less); a **triple-effect** system can give about 2.5 or more.
+
+          For an extract plant, compare the cost of steam for single and triple effect for evaporating 1000 kg of water, given a steam price.
+      fix:
+        title: Problems
+        body: |
+          - Product browning or loss of activity → lower temperature (more vacuum), shorter contact (falling film).
+          - Foaming → antifoam, climbing film design, reduce feed rate.
+          - Scale on tubes → forced circulation, regular cleaning.
+          - Loss of volatile actives with vapour → condense and recover, or use lower temperature.
+    build:
+      title: Evaporator selection memo
+      brief: Choose an evaporator for three liquids (heat-sensitive herbal extract, viscous syrup, large-volume dilute broth), justify each, and calculate steam use for single versus triple effect.
+    misconceptions:
+      - Evaporation always needs boiling at 100 degrees Celsius
+      - All evaporators are equally suitable for heat-sensitive products
+    evidence:
+      look_for: [links vacuum to boiling point, matches evaporator to product, calculates steam economy]
+
+  - title: Drying - theory, drying rate curve and dryers
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Remove water, keep quality
+        body: |
+          **Drying** removes liquid (usually water) from solids by evaporation. Wet granules must be dried to the right moisture: too wet → sticking and poor stability; too dry → capping and brittle tablets. Injections and vaccines may be freeze-dried for stability.
+      design-with-reasons:
+        title: Moisture and the drying rate curve
+        body: |
+          - **Moisture content (dry basis)** = mass of water ÷ mass of dry solid.
+          - **Loss on drying (LOD, wet basis)** = mass of water ÷ mass of wet material × 100.
+          - **Equilibrium moisture content (EMC)**: the moisture a material settles at in air of a given humidity: it cannot be dried below this in that air.
+
+          **Drying rate curve**: initial adjustment → **constant-rate period** (surface evaporation, like a wet surface) → **critical moisture content** → **falling-rate period** (water must diffuse from inside; slows down).
+      make:
+        title: Drying calculation
+        body: |
+          500 g of wet granules has LOD 20% (wet basis): water = **100 g**, dry solid = **400 g**.
+
+          To dry to 2% LOD: final mass = 400 ÷ 0.98 = **408.2 g**, so water to remove = 500 − 408.2 = **91.8 g**.
+
+          Check: final mass must be more than the dry solid mass; a result below 400 g is impossible.
+      test:
+        title: Dryers
+        body: |
+          | Dryer | Features | Use |
+          |---|---|---|
+          | **Tray dryer** | Batch; static bed; hot air over trays | Small batches, slow |
+          | **Fluid bed dryer** | Hot air fluidises particles; fast, uniform | Granules |
+          | **Spray dryer** | Liquid atomised into hot air; dries in seconds | Heat-sensitive solutions, extracts, milk powder |
+          | **Freeze dryer (lyophiliser)** | Freeze → sublime ice under vacuum (primary drying) → remove bound water (secondary drying) | Injections, vaccines, biologics |
+          | **Vacuum dryer** | Low temperature under vacuum | Heat-sensitive, solvent-wet materials |
+          | **Drum dryer** | Thin film on heated drum | Pastes, slurries |
+      fix:
+        title: Drying problems
+        body: |
+          - **Case hardening**: surface dries and seals too fast, trapping moisture → lower temperature, slower drying.
+          - **Migration** of soluble drug or dye to the surface of granules during tray drying → mottling and uneven content: use fluid bed drying or stir trays.
+          - Electrostatic charge and fines in fluid beds → control airflow, humidity.
+          - Freeze-dried cake collapse → keep product below its collapse temperature during primary drying.
+    build:
+      title: Drying study
+      brief: Dry a batch of wet granules, measure LOD at intervals, plot the drying rate curve marking constant and falling rate periods, and calculate the water removed to reach target moisture.
+    misconceptions:
+      - Drying at the highest possible temperature is always best
+      - Loss on drying and dry-basis moisture content are the same number
+    evidence:
+      look_for: [calculates water to remove, identifies rate periods, matches dryer to product]
+
+  - title: Distillation - principles and methods
+    type: [T4, T5]
+    learn:
+      patient-need:
+        title: Separating by boiling point
+        body: |
+          **Distillation** separates liquids by differences in **volatility**: the more volatile component vaporises first, is condensed and collected. Uses: purifying solvents and recovering them for reuse, making **Water for Injections**, isolating **volatile oils**, and purifying heat-sensitive vitamins.
+      design-with-reasons:
+        title: Choosing the method
+        body: |
+          | Method | When to use | Example |
+          |---|---|---|
+          | **Simple distillation** | Boiling points far apart; one volatile component | Distilled water, removing solvent |
+          | **Fractional distillation** | Close boiling points; column with many vapour-liquid contacts and reflux | Separating solvent mixtures |
+          | **Steam distillation** | Volatile, water-immiscible substances that decompose near their own boiling point; distil below 100 °C | **Volatile oils** (clove, lemongrass) |
+          | **Vacuum distillation** | High-boiling or heat-sensitive liquids | Some solvents, oils |
+          | **Molecular (short-path) distillation** | Very low pressure, very short path | Vitamins A and E, fish oils |
+      make:
+        title: Why steam distillation works below 100 °C
+        body: |
+          For two **immiscible** liquids, each exerts its own vapour pressure independently (Dalton's law). The mixture boils when the **sum** of vapour pressures equals atmospheric pressure, so it boils **below** the boiling point of either liquid alone (below 100 °C for water + oil).
+
+          In BP210P-11 you isolated a volatile oil this way using a Clevenger apparatus.
+      test:
+        title: Raoult's law and azeotropes
+        body: |
+          For ideal miscible liquids, Raoult's law (BP206T) predicts vapour composition, and fractional distillation can separate them. Some mixtures form **azeotropes**, which boil at constant composition: **ethanol-water** forms an azeotrope at about **95.6% w/w ethanol** (boiling about 78.2 °C), so simple distillation cannot give absolute ethanol.
+
+          Absolute ethanol requires other methods (molecular sieves, entrainers).
+      fix:
+        title: Safety and problems
+        body: |
+          - **Bumping** (sudden violent boiling) → boiling chips, stirring.
+          - **Flammable solvents** → no open flames, explosion-proof equipment, good ventilation.
+          - Thermal degradation → vacuum or molecular distillation.
+          - Poor separation in a column → increase reflux ratio or column efficiency.
+    build:
+      title: Distillation method selector
+      brief: Choose and justify a distillation method for five tasks (recovering ethanol, isolating clove oil, purifying vitamin E, making distilled water, separating two close-boiling solvents), noting one safety point each.
+    misconceptions:
+      - Simple distillation can produce absolute ethanol
+      - Steam distillation heats oils to their own boiling points
+    evidence:
+      lab: [BP210P-11]
+      look_for: [matches method to volatility and stability, explains steam distillation, names azeotrope]
+
+- n: 4
+  title: Materials and material handling
+  hours: 5
+  topics:
+  - title: Material handling equipment, storage systems and safety
+    type: [T4, T9]
+    learn:
+      patient-need:
+        title: Moving materials without harming people or products
+        body: |
+          A pharmaceutical plant moves tonnes of raw materials, intermediates and finished packs every day. **Material handling** must protect workers (injuries, exposure to potent drugs), protect products (contamination, mix-ups, segregation), and keep production flowing.
+      design-with-reasons:
+        title: Equipment and storage
+        body: |
+          - **Conveyors**: belt (packs, cartons), screw (powders), **pneumatic** (powders through closed pipes, reduces dust exposure), vibratory, bucket elevators.
+          - **Hoists** and lifts: raise drums and bins to charge equipment.
+          - **Automated guided vehicles (AGVs)**: driverless carriers moving pallets in warehouses.
+          - **Storage**: bins, **intermediate bulk containers (IBCs)**, **silos** for bulk powders, racked warehouses.
+
+          **Powder flow in bins**: **mass flow** (all material moves together, first-in-first-out, less segregation) is preferred over **funnel flow** (central channel, stagnant zones, rat-holing and bridging).
+      make:
+        title: Map a material flow
+        body: |
+          Draw the flow of materials for a tablet line: receipt and quarantine → sampling and release → dispensing → granulation → compression → coating → packing → finished goods store.
+
+          Mark where each handling method is used, where materials could be mixed up, and where dust could escape. Good layouts are **one-directional** to prevent cross-contamination.
+      test:
+        title: Safety considerations
+        body: |
+          - **Manual handling**: lifting limits, trolleys and lifts, ergonomics.
+          - **Dust explosions**: fine organic powders in air can explode; earthing, inerting and dust collection.
+          - **Containment** for potent drugs (hormones, cytotoxics): isolators, closed transfers, PPE.
+          - **Lockout-tagout** before maintenance on conveyors and mixers.
+          - **Waste**: segregate process waste, used filters, packaging and hazardous residues for authorised disposal (BP302T).
+      fix:
+        title: Problems and fixes
+        body: |
+          - Powder bridging in a hopper → steeper cone angle, smoother walls, flow aids.
+          - Segregation during pneumatic transfer → lower velocity, granulate the blend.
+          - Pallet mix-ups in the warehouse → barcode or RFID tracking, status labels.
+          - Worker back injuries → mechanical aids and training.
+    build:
+      title: Material flow and safety map
+      brief: Draw a material flow map for a tablet plant marking handling equipment, storage types, mix-up risks and safety controls at each step.
+    misconceptions:
+      - Material handling has no effect on product quality
+      - Funnel flow and mass flow bins behave the same
+    evidence:
+      look_for: [maps one-directional flow, identifies dust and mix-up risks]
+
+  - title: Corrosion - types, impact and prevention
+    type: [T4, T1]
+    learn:
+      patient-need:
+        title: Why corrosion is a quality problem
+        body: |
+          **Corrosion** is the destruction of a material, usually a metal, by chemical or electrochemical reaction with its environment. In pharmacy it can **contaminate products** with metal ions (which may also catalyse drug degradation), cause **leaks** and equipment failure, create **microbial hiding places** in pitted surfaces, and harm the **environment** through spills.
+      design-with-reasons:
+        title: Types of corrosion
+        body: |
+          | Type | Description |
+          |---|---|
+          | **Uniform (general)** | Even loss over the surface |
+          | **Galvanic** | Two different metals in contact in an electrolyte; the less noble corrodes |
+          | **Pitting** | Small deep pits, often from **chlorides** on stainless steel |
+          | **Crevice** | Inside gaps, gaskets and joints where fluid stagnates |
+          | **Intergranular** | Along grain boundaries, after poor welding or heat treatment |
+          | **Stress corrosion cracking** | Cracks under stress in a corrosive environment |
+          | **Erosion-corrosion** | Fast-moving fluids or particles wear away protective layers |
+          | **Microbiologically influenced** | Biofilms create corrosive conditions |
+      make:
+        title: Materials of construction
+        body: |
+          - **Stainless steel 316L** is the standard for product-contact surfaces: molybdenum improves resistance to chlorides; low carbon (L) reduces weld-related corrosion.
+          - **Passivation** (acid treatment) restores the protective chromium oxide layer; **electropolishing** smooths surfaces and resists pitting and biofilm.
+          - **Glass-lined** vessels for strong acids; **Hastelloy** and other alloys for harsh chemistry; **PTFE** linings and gaskets.
+
+          Avoid mixing metals, design without crevices, and drain lines completely.
+      test:
+        title: Spotting corrosion
+        body: |
+          Look for: **rouge** (reddish-brown iron oxide film) inside purified water and steam systems, rust stains near welds, pitting under gaskets, and discoloured product.
+
+          Plants monitor through visual inspection, swab tests, metal impurity tests on products, and periodic descaling and passivation of water systems.
+      fix:
+        title: Preventing corrosion
+        body: |
+          - Use the right alloy for the chemicals and temperature.
+          - Avoid chloride-containing cleaning agents on stainless steel, or rinse thoroughly.
+          - Insulate dissimilar metals from each other.
+          - Keep surfaces dry when idle; control water chemistry.
+          - Cathodic protection and coatings for external structures and tanks.
+    build:
+      title: Corrosion inspection checklist
+      brief: Create an inspection checklist for a stainless steel purified water system and a granulation suite listing the corrosion types to look for, where they occur, and the preventive action for each.
+    misconceptions:
+      - Stainless steel never corrodes
+      - Corrosion only affects equipment, not products
+    evidence:
+      look_for: [matches corrosion type to cause, explains 316L choice and passivation]
+
+- n: 5
+  title: Flow of fluids
+  hours: 4
+  topics:
+  - title: Types of flow, Reynolds number and manometers
+    type: [T5, null]
+    learn:
+      estimate:
+        title: Smooth or chaotic?
+        body: |
+          Open a tap slightly: water flows in a smooth, clear stream. Open it fully: the stream becomes rough and chaotic. These are **laminar (streamline)** and **turbulent** flow.
+
+          Estimate whether purified water moving at 1 m/s through a 25 mm pipe is laminar or turbulent.
+      calculate-with-units:
+        title: Reynolds number
+        body: |
+          **Re = ρ × v × D ÷ η** (dimensionless)
+
+          - Re below about **2000**: laminar
+          - about **2000–4000**: transitional
+          - above about **4000**: turbulent
+
+          Water: ρ = 1000 kg/m³, v = 1 m/s, D = 0.025 m, η = 0.001 Pa·s → Re = 1000 × 1 × 0.025 ÷ 0.001 = **25 000**: **turbulent**.
+
+          Purified water loops are designed with turbulent flow (often above about 1 m/s) to discourage biofilm formation on pipe walls.
+      plausibility-check:
+        title: Manometers measure pressure
+        body: |
+          A **manometer** measures pressure difference from the height of a liquid column: ΔP = (ρ manometer fluid − ρ process fluid) × g × h.
+
+          Mercury (13 600 kg/m³) under water (1000 kg/m³), height difference 0.10 m:
+          ΔP = (13 600 − 1000) × 9.81 × 0.10 ≈ **12 360 Pa (12.4 kPa)**.
+
+          Types: **simple U-tube**, **differential** manometer, **inclined** manometer (magnifies small pressure differences, used for clean-room pressure differentials). Check: a heavier manometer fluid gives a smaller height for the same pressure.
+      plot-first:
+        title: Velocity profiles
+        body: |
+          Sketch the velocity across a pipe: **laminar** flow has a **parabolic** profile (fastest at the centre, zero at the wall); **turbulent** flow has a flatter profile.
+
+          In clean rooms, **unidirectional (laminar) airflow** in filling zones sweeps particles away from open products (BP308T), while pressure differences between rooms (shown on inclined manometers or gauges) keep air flowing from clean to less clean areas.
+    build:
+      title: Flow calculation sheet
+      brief: Calculate Reynolds numbers for four pharmacy situations (purified water loop, syrup transfer, air in a duct, a slow viscous transfer), classify each, and calculate pressure differences from two manometer readings.
+    misconceptions:
+      - Faster flow is always laminar in smooth pipes
+      - Reynolds number has units of velocity
+    evidence:
+      look_for: [calculates Re correctly, interprets flow regime, computes manometer pressure]
+
+  - title: Bernoulli's theorem and flow meters
+    type: [T5, T4]
+    learn:
+      estimate:
+        title: Speed up, pressure down
+        body: |
+          Squeeze the end of a garden hose and the water speeds up. **Bernoulli's theorem** says that for an ideal fluid in steady flow, the total energy per unit weight is constant:
+
+          P/(ρg) + v²/(2g) + z = constant (pressure head + velocity head + elevation head)
+
+          Estimate: when a pipe narrows, does the pressure in the narrow section rise or fall?
+      calculate-with-units:
+        title: Pitot tube velocity
+        body: |
+          It **falls**: velocity rises, so pressure head must drop. Flow meters use this pressure difference.
+
+          A **Pitot tube** measures the difference between stagnation and static pressure at a point: v = √(2ΔP ÷ ρ).
+
+          Air (ρ = 1.2 kg/m³) with ΔP = 200 Pa → v = √(400 ÷ 1.2) ≈ **18.3 m/s**.
+      plausibility-check:
+        title: Comparing flow meters
+        body: |
+          | Meter | Principle | Advantages | Disadvantages |
+          |---|---|---|---|
+          | **Orifice meter** | Thin plate with a hole; pressure drop across it | Simple, cheap | High permanent pressure loss |
+          | **Venturi meter** | Gradual narrowing and widening | Accurate, low pressure loss | Expensive, long |
+          | **Pitot tube** | Measures point velocity | Cheap, simple; ducts and stacks | Point reading only; sensitive to alignment |
+          | **Rotameter** | Float rises in a tapered tube until forces balance (variable area) | Direct visual reading | Must be vertical; tube must be transparent; fluid-specific calibration |
+
+          Check: if a calculated velocity seems extreme (hundreds of m/s for room air), recheck ΔP units (Pa versus mm of water).
+      plot-first:
+        title: Pressure along a venturi
+        body: |
+          Sketch pressure along a venturi meter: it falls in the throat as velocity rises, then **mostly recovers** downstream. Compare with an orifice meter, where much less pressure recovers (energy lost as turbulence).
+
+          Rotameters are common on nitrogen and compressed-air lines and in laboratory gas supplies; read the float at the mark specified by the manufacturer.
+    build:
+      title: Flow meter choice memo
+      brief: Choose a flow meter for four pharmacy plant lines (air duct velocity, purified water flow, nitrogen to a reactor, large steam line), justify each using Bernoulli's principle and practical factors, and calculate one Pitot velocity.
+    misconceptions:
+      - Pressure is always highest where the fluid moves fastest
+      - All flow meters waste the same energy
+    evidence:
+      look_for: [applies Bernoulli qualitatively and quantitatively, compares meters]

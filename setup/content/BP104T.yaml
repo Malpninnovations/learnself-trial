@@ -1,0 +1,1195 @@
+# BP104T Human Anatomy, Physiology and Pathophysiology I (PCI 2026, Sem I)
+# DRAFT for faculty review. Learn blocks are keyed by step; the app assembles
+# them in the order of the hidden method. Patients are fictional.
+# Recurring patients (continue into later subjects):
+#   Selvam, 56, auto driver from Madurai  - hypertension, later angina
+#   Lakshmi, 19, hostel student           - iron-deficiency anaemia
+#   Ravi, 8                               - haemophilia A
+#   Kamala, 62, retired teacher           - osteoarthritis / osteoporosis, glaucoma
+code: BP104T
+syllabus: PCI-2026
+units:
+- n: 1
+  title: Introduction to the human body
+  hours: 12
+  topics:
+  - title: Levels of organisation, anatomical terms and homeostasis
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: How the body is organised and kept steady
+        body: |
+          The body is built in levels: chemicals → cells → tissues → organs → organ systems → organism. Each level has properties the level below does not have on its own.
+
+          Anatomists describe position from the **anatomical position** (standing, facing forward, palms forward). Terms always come in pairs: superior/inferior, anterior/posterior, medial/lateral, proximal/distal, superficial/deep. Planes (sagittal, frontal, transverse) describe how a body part is cut.
+
+          **Homeostasis** keeps internal conditions inside a range, not at one fixed number. Every control loop has three parts: a **receptor** that senses a change, a **control centre** that compares it with a set point, and an **effector** that responds. In **negative feedback**, the response cancels the change (body temperature, blood glucose, blood pressure). In **positive feedback**, the response amplifies the change until an event ends it (labour contractions, clotting).
+      break-point:
+        title: When control fails
+        body: |
+          Disease often begins when one part of a loop stops working.
+
+          - **Receptor fails:** the change is not sensed. In diabetic neuropathy, damaged nerves stop reporting pain from the foot.
+          - **Control centre fails:** the set point itself moves. Fever is a raised hypothalamic set point, which is why a feverish person shivers even when warm.
+          - **Effector fails:** the signal arrives but nothing responds. In type 2 diabetes, insulin is released but cells respond poorly.
+
+          When negative feedback fails, a variable drifts out of range. When positive feedback is not switched off, it runs away (for example, uncontrolled clotting).
+      patient-thread:
+        title: Selvam on a hot afternoon
+        body: |
+          Selvam, 56, drives an auto in Madurai. On a 39 °C afternoon he sweats heavily and drinks little water.
+
+          His thermoregulation loop works: skin and hypothalamic receptors sense heat, the hypothalamus signals sweat glands and skin vessels, and sweating cools him. But sweating costs water and salt. Blood volume falls, so a second loop (blood pressure control) has to work harder.
+
+          By evening he feels dizzy when he stands up quickly. One loop defending temperature has strained another loop defending blood pressure. You will meet Selvam again: his blood pressure becomes the main story in Unit V and in pharmacology.
+      lab-value-link:
+        title: Reading body values against a range
+        body: |
+          Body values are read against **reference ranges**, not single numbers:
+
+          | Variable | Usual adult range |
+          |---|---|
+          | Core temperature | 36.5–37.5 °C |
+          | Fasting blood glucose | 70–100 mg/dL |
+          | Resting heart rate | 60–100 beats/min |
+          | Blood pressure | below 120/80 mmHg is optimal |
+
+          A value just outside the range is not automatically disease; repeat it, and check the context (exercise, food, time of day). A value far outside the range, or one that keeps drifting, means a control loop is not coping. In your physiology practicals, record each value with its unit and compare it with the range before you interpret it.
+    build:
+      title: Homeostasis loop explainer
+      brief: Draw one negative-feedback loop from daily life (heat, thirst, or blood sugar after lunch) with receptor, control centre and effector labelled, in Tamil and English, and show what happens if one part fails.
+    misconceptions:
+      - Homeostasis keeps a variable at one fixed value
+      - Positive feedback is good and negative feedback is bad
+      - Left and right refer to the viewer's left and right
+    evidence:
+      look_for: [names all three loop parts, explains failure at a specific part, reads a value against its range]
+
+  - title: Cell structure, membrane transport and cell division
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: How a cell works and moves materials
+        body: |
+          A cell has a **plasma membrane** (phospholipid bilayer with proteins), **cytoplasm** with organelles, and a **nucleus** holding DNA. Mitochondria make ATP; ribosomes and rough ER make proteins; Golgi packages them; lysosomes digest.
+
+          Materials cross the membrane in two ways:
+
+          - **Passive (no ATP):** simple diffusion (O₂, CO₂), facilitated diffusion through carriers or channels (glucose by GLUT), and **osmosis** of water toward the side with more solute.
+          - **Active (uses ATP):** primary active transport (Na⁺/K⁺-ATPase pumps 3 Na⁺ out, 2 K⁺ in), secondary active transport using the Na⁺ gradient (sodium–glucose co-transport in the gut), and vesicular transport (endocytosis, exocytosis).
+
+          Cells divide by **mitosis** (two identical cells: prophase, metaphase, anaphase, telophase) and, for gametes, by **meiosis** (four cells with half the chromosomes).
+      break-point:
+        title: When transport goes wrong
+        body: |
+          - **Cholera:** the toxin keeps intestinal chloride channels open, water follows the salt into the gut, and the patient loses litres of fluid.
+          - **Cystic fibrosis:** a faulty chloride channel (CFTR) makes secretions thick and sticky.
+          - **Uncontrolled division:** when the checks on the cell cycle fail, cells divide without stopping, which is the basis of cancer.
+
+          Notice the pattern: the same transport process that keeps you alive causes disease when it runs too fast, too slow, or without control.
+      patient-thread:
+        title: Why ORS works
+        body: |
+          During the hot season a classmate develops watery diarrhoea and becomes weak. Plain water alone does not fix it quickly. **Oral rehydration solution (ORS)** works because of secondary active transport: the sodium–glucose co-transporter (SGLT1) in the gut wall carries sodium and glucose in together, and water follows by osmosis. This pathway keeps working even in cholera.
+
+          That is why the WHO ORS recipe has a fixed ratio of salt and glucose. Too much sugar draws water into the gut and makes diarrhoea worse. You will prepare ORS powder in your General Pharmacy practical: the same physiology explains the formula.
+      lab-value-link:
+        title: Tonicity in numbers
+        body: |
+          Normal plasma osmolality is about **275–295 mOsm/kg**. Solutions are compared with it:
+
+          - **Isotonic** (0.9% NaCl, 5% dextrose initially): cells keep their shape.
+          - **Hypotonic** (water alone): water enters red cells and they swell and burst (haemolysis).
+          - **Hypertonic** (3% NaCl): water leaves cells and they shrink (crenation).
+
+          When you look at red cells under the microscope in a haematology practical, wrong saline strength shows up as swollen or crenated cells. Record which you see and connect it to tonicity.
+    build:
+      title: ORS explainer
+      brief: Make a one-page Tamil/English explainer for hostel students on why ORS works better than plain water, using the sodium–glucose co-transport idea. Educational only; no dosing advice.
+    misconceptions:
+      - Osmosis moves water toward lower solute concentration
+      - Diffusion needs energy
+      - Facilitated diffusion is a form of active transport
+    evidence:
+      look_for: [predicts water direction correctly, links ORS to co-transport, separates passive from active transport]
+
+  - title: Cell junctions and cell communication
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: How cells stick together and talk
+        body: |
+          **Junctions** hold cells together and control what passes between them:
+
+          - **Tight junctions** seal neighbouring cells (gut lining, blood–brain barrier).
+          - **Desmosomes** rivet cells together against stretch (skin, heart muscle).
+          - **Gap junctions** form channels so ions pass directly from cell to cell (heart muscle, so it contracts as one unit).
+
+          Cells signal in four main ways:
+
+          - **Contact-dependent:** a molecule on one cell binds a receptor on the next (immune cells).
+          - **Paracrine:** a signal acts on nearby cells (histamine in inflammation).
+          - **Synaptic:** a neurotransmitter crosses a narrow gap to one target.
+          - **Endocrine:** a hormone travels in blood to distant targets (insulin, thyroxine).
+
+          Every signal needs a **receptor** on or in the target cell. No receptor, no response.
+      break-point:
+        title: When signals fail
+        body: |
+          A message can fail at the signal, the receptor or the response:
+
+          - **Too little signal:** type 1 diabetes, where insulin is not produced.
+          - **Receptor problem:** type 2 diabetes (insulin receptors respond poorly), or myasthenia gravis (antibodies block acetylcholine receptors at the neuromuscular junction).
+          - **Leaky junctions:** when gut tight junctions loosen, substances that should stay out get through.
+
+          This is the foundation of pharmacology: most drugs work by acting on receptors or on the signals themselves.
+      patient-thread:
+        title: Lakshmi's allergic rash
+        body: |
+          Lakshmi, 19, gets an itchy, raised rash after a mosquito bite. Mast cells near the bite release **histamine**, a paracrine signal. Histamine binds H₁ receptors on nearby blood vessels, which dilate and leak fluid: redness and swelling. It also stimulates nerve endings: itching.
+
+          An antihistamine works not by removing histamine but by blocking its receptor. Keep this in mind for Semester III: knowing the signal type tells you where a drug can act.
+      lab-value-link:
+        title: Signals you can measure
+        body: |
+          Hormone signals are measured in blood, often in very small units:
+
+          - Fasting insulin: about 2–25 µIU/mL
+          - TSH (thyroid-stimulating hormone): about 0.4–4.0 mIU/L
+
+          A high hormone with a weak effect suggests a receptor or response problem (insulin resistance). A low hormone with a weak effect suggests the source is failing. Reading signal and response together, not one number alone, is the habit to build.
+    build:
+      title: Signal-type map
+      brief: Make a chart of the four signalling types with one body example and one disease example for each, showing where the message fails.
+    misconceptions:
+      - Hormones act on every cell they reach
+      - A drug that stops a symptom must remove the signal molecule
+    evidence:
+      look_for: [matches example to signal type, locates failure at signal/receptor/response]
+
+  - title: Tissues - epithelial, connective, muscular and nervous
+    type: [T6, T2]
+    learn:
+      observe-describe:
+        title: What each tissue looks like
+        body: |
+          Under the compound microscope, describe before you name:
+
+          - **Epithelial:** cells packed tightly with little space between them, sitting on a basement membrane. Name by layers (simple / stratified) and shape (squamous / cuboidal / columnar).
+          - **Connective:** cells scattered in a lot of matrix (fibres + ground substance). Includes loose connective tissue, adipose, cartilage, bone and blood.
+          - **Muscular:** long cells (fibres). Skeletal: striated, many peripheral nuclei. Cardiac: striated, branched, central nucleus, intercalated discs. Smooth: spindle-shaped, no striations.
+          - **Nervous:** neurons with a cell body and long processes, surrounded by smaller glial cells.
+
+          Draw what you see at low power first, then high power. Label only what you can actually see.
+      compare-lookalikes:
+        title: Easy to confuse
+        body: |
+          - **Stratified squamous vs transitional epithelium:** both are many layers thick. Transitional (bladder) has rounded, dome-shaped surface cells; stratified squamous (skin, oesophagus) has flat surface cells.
+          - **Cardiac vs skeletal muscle:** both are striated. Cardiac fibres branch and show intercalated discs with one central nucleus; skeletal fibres are long, unbranched, with many nuclei at the edge.
+          - **Smooth muscle vs dense connective tissue:** both look wavy and pink. Smooth muscle has a cigar-shaped nucleus in each cell; dense connective tissue has few, flattened nuclei between fibres.
+          - **Hyaline cartilage vs bone:** cartilage cells sit in lacunae in a smooth glassy matrix; bone shows concentric rings (osteons) around a central canal.
+      identify-by-key:
+        title: A simple key
+        body: |
+          1. Cells packed edge to edge with a free surface? → **Epithelium.** Count layers, then check surface cell shape.
+          2. Mostly matrix with scattered cells? → **Connective tissue.** Rings around canals = bone; glassy matrix with lacunae = cartilage; empty-looking fat cells = adipose; free cells in fluid = blood.
+          3. Elongated fibres? → **Muscle.** Striations? If no → smooth. If yes: branched with discs → cardiac; unbranched with peripheral nuclei → skeletal.
+          4. Large cells with long processes among small cells? → **Nervous tissue.**
+
+          Always state the features that led you to the name. A name without features is a guess.
+      confirm-test:
+        title: Confirming your identification
+        body: |
+          - Check the **magnification** and estimate cell size: a red cell is about 7–8 µm and is a handy ruler in many sections.
+          - Check the **stain**: in H&E, nuclei are purple-blue (haematoxylin) and cytoplasm and collagen are pink (eosin).
+          - Check the **location** on the slide label against your answer: a slide from the bladder should not show cardiac muscle.
+          - Compare with a second field of view. A feature seen in only one spot may be an artefact (fold, bubble, tear).
+
+          Record your identification together with the features and how you confirmed them.
+    build:
+      title: My tissue atlas
+      brief: Build a personal tissue atlas from your own microscope photos or drawings, each labelled with the identifying features and one sentence on why that structure suits its job.
+    misconceptions:
+      - Blood is not a connective tissue
+      - All striated muscle is voluntary
+      - Identifying by colour alone is reliable
+    evidence:
+      lab: [BP109P-1, BP109P-2, BP109P-3]
+      look_for: [names diagnostic features, separates look-alikes, links structure to function]
+
+  - title: Cell injury, adaptation and cell death
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: How cells cope with stress
+        body: |
+          Cells adapt when demand or conditions change, if the change is gradual and not too severe:
+
+          - **Hypertrophy:** cells get bigger (heart muscle in long-standing high blood pressure).
+          - **Hyperplasia:** cells increase in number (endometrium in the menstrual cycle).
+          - **Atrophy:** cells shrink from disuse, lost nerve supply or poor nutrition (a leg in a plaster cast).
+          - **Metaplasia:** one adult cell type is replaced by another that copes better (smoker's airway: columnar → squamous).
+          - **Dysplasia:** disordered growth with abnormal cells. It can come before cancer.
+      break-point:
+        title: Injury and death
+        body: |
+          When stress is too strong, cells are injured. **Reversible injury** shows cell swelling (the Na⁺/K⁺ pump fails without ATP, so water enters) and fatty change. **Intracellular accumulations** build up (fat in liver cells in alcohol use).
+
+          If the damage continues, the cell dies:
+
+          - **Necrosis:** uncontrolled death, the cell bursts and causes inflammation (heart muscle in a heart attack).
+          - **Apoptosis:** programmed, tidy death without inflammation (removing old or damaged cells).
+
+          The commonest cause of injury is **hypoxia** (too little oxygen), which is why blocked blood vessels damage tissue so fast.
+      patient-thread:
+        title: Selvam's thickening heart
+        body: |
+          Selvam's blood pressure has been high for years without treatment. His heart's left ventricle pushes against higher pressure with every beat, so its muscle cells adapt by **hypertrophy**: the wall thickens.
+
+          At first this helps. Over time, a thick wall needs more oxygen but gets relatively less blood supply. Some cells become hypoxic. If one of his coronary arteries narrows further (Unit V), the cells beyond it can move from adaptation to injury to necrosis. The same adaptation that protected him becomes a risk.
+      lab-value-link:
+        title: Markers of cell damage
+        body: |
+          When cells die, their contents leak into blood and can be measured:
+
+          - **Troponin** (heart muscle): normally almost undetectable; a rise suggests heart muscle injury.
+          - **ALT and AST** (liver): ALT roughly 7–56 U/L; a large rise suggests liver cell injury.
+          - **Creatine kinase (CK):** rises after skeletal muscle injury, and also after very heavy exercise.
+
+          Always ask which cells the marker comes from, and whether something harmless (exercise, a bruised muscle) could explain it.
+    build:
+      title: Adaptation ladder
+      brief: Make a visual ladder from normal cell → adaptation → reversible injury → necrosis or apoptosis, with one real example at each step.
+    misconceptions:
+      - Hypertrophy and hyperplasia are the same
+      - Metaplasia is cancer
+      - Apoptosis always means disease
+    evidence:
+      look_for: [distinguishes adaptation types, explains hypoxic injury, separates necrosis from apoptosis]
+
+- n: 2
+  title: Integumentary system, skeletal system and joints
+  hours: 12
+  topics:
+  - title: Skin - structure, functions and common skin diseases
+    type: [T2, T6]
+    learn:
+      normal-flow-map:
+        title: How skin works
+        body: |
+          Skin has three layers:
+
+          - **Epidermis:** stratified squamous epithelium. New cells form in the basal layer and move up over about four weeks, filling with keratin until they shed. Melanocytes make melanin.
+          - **Dermis:** connective tissue with collagen, blood vessels, nerves, sweat glands, sebaceous glands and hair follicles.
+          - **Hypodermis:** fat that insulates and stores energy.
+
+          Functions: a barrier against microbes and water loss, temperature control (sweat and blood flow), sensation, vitamin D synthesis in sunlight, and immune defence (Langerhans cells). Because the barrier works so well, only some drugs pass through it, which matters later for creams and patches.
+      break-point:
+        title: When skin goes wrong
+        body: |
+          - **Psoriasis:** an immune-driven disease in which keratinocytes divide far too fast (days instead of weeks). Thick, silvery-scaled plaques form, often on elbows, knees and scalp.
+          - **Dermatitis (eczema):** inflammation from an irritant, an allergen, or a weak skin barrier. Itchy, red, sometimes weeping skin.
+          - **Leprosy (Hansen's disease):** *Mycobacterium leprae* infects skin and peripheral nerves. Pale, numb patches appear; nerve damage leads to injuries the patient does not feel. India still reports many new cases, and early treatment (multidrug therapy) is free and curable.
+      patient-thread:
+        title: A numb patch that does not itch
+        body: |
+          A 34-year-old farm worker from a village near Karur notices a pale patch on his forearm. It does not itch or hurt. He only worries when he burns his hand on a cooking pot and feels nothing.
+
+          A patch that has **lost sensation** points toward nerve involvement, which is typical of leprosy and not of fungal infections or eczema. Mycobacterium leprae prefers cooler body parts and Schwann cells in peripheral nerves. The burn happened because the protective pain loop (Unit I) has lost its receptor. Early diagnosis prevents disability; stigma often delays it.
+      lab-value-link:
+        title: What the skin tells you
+        body: |
+          Skin findings are recorded carefully because they are your "lab values" here:
+
+          - **Size and shape** of a lesion (in cm), **colour**, **surface** (scaly, smooth, weeping) and **distribution** (where on the body, symmetric or not).
+          - **Sensation testing** with a wisp of cotton: a key bedside check in suspected leprosy.
+          - **Slit-skin smear** to look for acid-fast bacilli in leprosy.
+
+          A careful description lets two people agree on what they see. In practicals, describe first, then interpret.
+    build:
+      title: Skin-disease comparison card
+      brief: Make a bilingual comparison card for psoriasis, dermatitis and leprosy covering appearance, itching, sensation and cause, ending with "see a doctor early" advice. Educational only.
+    misconceptions:
+      - Leprosy is highly contagious and incurable
+      - Psoriasis is an infection
+      - Skin lets most substances through easily
+    evidence:
+      look_for: [links lost sensation to nerve involvement, describes lesions systematically]
+
+  - title: Wound healing
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: The four stages of healing
+        body: |
+          Wound healing overlaps in four stages:
+
+          1. **Haemostasis (minutes):** vessels constrict, platelets plug the gap, a fibrin clot forms.
+          2. **Inflammation (first days):** neutrophils, then macrophages, clean the wound. Redness, warmth and swelling are expected.
+          3. **Proliferation (days to weeks):** fibroblasts lay down collagen, new capillaries grow (pink, granular **granulation tissue**), and epithelium covers the surface.
+          4. **Remodelling (weeks to months):** collagen is reorganised and the scar strengthens, reaching about 80% of the original strength at best.
+
+          A clean cut with edges close together heals by **primary intention**; a gaping or infected wound fills from below by **secondary intention** and leaves a bigger scar.
+      break-point:
+        title: Why some wounds will not heal
+        body: |
+          Healing slows or stops when one stage is blocked:
+
+          - **Poor blood supply** (diabetes, smoking, old age): too little oxygen for fibroblasts.
+          - **Infection:** inflammation never settles.
+          - **High blood sugar:** impairs white cell function and collagen formation.
+          - **Malnutrition:** too little protein, vitamin C (needed for collagen) or zinc.
+          - **Steroid medicines:** dampen the inflammatory stage.
+
+          Overactive healing causes problems too: **keloids** are scars that grow beyond the wound edge.
+      patient-thread:
+        title: Selvam's foot wound
+        body: |
+          Years later, Selvam develops type 2 diabetes. A small blister on his foot from new sandals does not heal for three weeks. He did not feel it forming because diabetes has dulled the nerves in his feet (receptor failure, Unit I).
+
+          High glucose weakens his neutrophils, narrowed vessels bring less oxygen, and the wound stays stuck in the inflammatory stage. This is why people with diabetes are taught to check their feet daily. The pharmacist's counselling often catches these problems early.
+      lab-value-link:
+        title: Measuring a wound
+        body: |
+          Wounds are followed with numbers, not impressions:
+
+          - **Length × width × depth** in cm, measured the same way each time.
+          - **Wound bed colour:** red (granulation), yellow (slough), black (dead tissue).
+          - **Exudate:** none, light, moderate or heavy.
+          - Supporting blood tests: **HbA1c** (below 7% is the usual target in diabetes), white cell count, albumin (nutrition).
+
+          A wound that does not shrink by about half in four weeks needs a review of the cause.
+    build:
+      title: Healing timeline
+      brief: Draw a healing timeline for a simple cut and for a diabetic foot wound side by side, marking where healing stalls and why.
+    misconceptions:
+      - Inflammation in a wound is always a sign of infection
+      - Scars become as strong as the original skin
+    evidence:
+      look_for: [orders stages correctly, links a delay to a blocked stage]
+
+  - title: Skeletal system - bones, axial and appendicular skeleton
+    type: [T6, T2]
+    learn:
+      observe-describe:
+        title: Describing a bone
+        body: |
+          The adult skeleton has **206 bones** in two divisions:
+
+          - **Axial skeleton (80 bones):** skull, hyoid, vertebral column, ribs and sternum. It protects the brain, spinal cord and thoracic organs.
+          - **Appendicular skeleton (126 bones):** shoulder girdles, upper limbs, pelvic girdle and lower limbs. It allows movement.
+
+          Bones are grouped by shape: **long** (femur), **short** (carpals), **flat** (skull bones, sternum), **irregular** (vertebrae) and **sesamoid** (patella).
+
+          When you hold a bone, describe its shape, its surfaces, the ends that meet other bones, and its **landmarks**: processes (projections), foramina (holes), fossae (depressions) and condyles (rounded ends).
+      compare-lookalikes:
+        title: Bones that look alike
+        body: |
+          - **Cervical vs thoracic vs lumbar vertebrae:** cervical have a hole in each transverse process (foramen transversarium); thoracic have facets for ribs and a long, downward spine; lumbar have a large, kidney-shaped body.
+          - **Radius vs ulna:** the ulna has the hook-shaped olecranon at the elbow; the radius has the wide lower end at the wrist.
+          - **Tibia vs fibula:** the tibia is thick and weight-bearing, with the medial malleolus; the fibula is thin, with the lateral malleolus.
+          - **Humerus vs femur:** the femur has a neck angled to a round head and is the longest bone; the humerus is shorter, with the deltoid tuberosity.
+      identify-by-key:
+        title: Naming a bone step by step
+        body: |
+          1. Axial or appendicular? (Does it belong to the central axis or to a limb or girdle?)
+          2. Shape type: long, short, flat, irregular or sesamoid.
+          3. Upper or lower body? Weight-bearing bones are thicker.
+          4. Look for the **one landmark that only this bone has** (foramen transversarium, olecranon, medial malleolus, acetabulum).
+          5. Left or right: hold it in the anatomical position and see which way its landmarks face.
+
+          Write the landmark that decided your answer. In viva and in practice, the reason counts as much as the name.
+      confirm-test:
+        title: Checking your answer
+        body: |
+          - Fit it: does the bone articulate with its neighbours on the articulated skeleton (head of femur into acetabulum)?
+          - Count: there are 7 cervical, 12 thoracic and 5 lumbar vertebrae; 12 pairs of ribs.
+          - Compare with an X-ray image of the same region: real anatomy, not just models.
+          - Ask a classmate to identify it blind, then compare your features.
+    build:
+      title: Landmark key
+      brief: Make your own identification key (flowchart) for the bones in the practical, using one decisive landmark for each bone, with photos of the specimens.
+    misconceptions:
+      - Bone is dead, unchanging tissue
+      - Identifying a bone by its overall size is reliable
+    evidence:
+      lab: [BP109P-4, BP109P-5]
+      look_for: [names the decisive landmark, distinguishes vertebra types, correct side identification]
+
+  - title: Skeletal muscle and the neuromuscular junction
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: How a muscle contracts
+        body: |
+          A skeletal muscle fibre is packed with myofibrils made of repeating **sarcomeres**: thin **actin** filaments and thick **myosin** filaments.
+
+          Contraction step by step:
+
+          1. A motor neuron releases **acetylcholine (ACh)** at the **neuromuscular junction**.
+          2. ACh binds **nicotinic receptors** on the muscle membrane; sodium enters and an action potential spreads along the fibre and down the T-tubules.
+          3. The sarcoplasmic reticulum releases **calcium**.
+          4. Calcium binds **troponin**, which moves **tropomyosin** off the binding sites on actin.
+          5. Myosin heads bind actin and pull (the **sliding filament** mechanism), using **ATP**.
+          6. ACh is broken down by **acetylcholinesterase**; calcium is pumped back; the muscle relaxes.
+      break-point:
+        title: When the junction fails
+        body: |
+          Each step is a place where disease, poison or drug can act:
+
+          - **Myasthenia gravis:** antibodies destroy ACh receptors. Muscles weaken with use, often eyelids first.
+          - **Organophosphate poisoning** (pesticides): acetylcholinesterase is blocked, ACh builds up, muscles twitch and then become paralysed. This is a common emergency in agricultural districts of Tamil Nadu.
+          - **No ATP after death:** myosin cannot detach, so muscles stiffen (rigor mortis).
+          - **Low calcium in blood** makes nerves and muscles over-excitable (tetany).
+      patient-thread:
+        title: Drooping eyelids by evening
+        body: |
+          A 28-year-old teacher notices her eyelids droop and her speech slurs by evening, but she is fine in the morning. Her muscles tire with repeated use.
+
+          With fewer working ACh receptors, each nerve impulse produces a smaller response. After repeated firing, the ACh released per impulse falls a little, and the response drops below the level needed to contract. Rest lets the system recover. Drugs that block acetylcholinesterase (Semester III) help because more ACh stays in the junction to find the remaining receptors.
+      lab-value-link:
+        title: Measuring muscle and junction
+        body: |
+          - **Creatine kinase (CK):** about 30–200 U/L; high after muscle injury or heavy exercise.
+          - **Serum calcium:** about 8.5–10.5 mg/dL; low values cause tetany.
+          - **Plasma cholinesterase:** low in organophosphate poisoning; it helps confirm the diagnosis.
+          - Grip strength measured before and after repeated effort shows fatigable weakness.
+
+          Link each number to the step of contraction it reflects.
+    build:
+      title: Junction map
+      brief: Draw the neuromuscular junction step by step and mark where myasthenia gravis, organophosphates and low calcium act.
+    misconceptions:
+      - Calcium causes contraction by binding to myosin
+      - ATP is needed only for contraction, not relaxation
+    evidence:
+      look_for: [orders contraction steps, places disorders at the right step]
+
+  - title: Joints and diseases of bones and joints
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: How joints and bone stay healthy
+        body: |
+          Joints are classified by structure and movement:
+
+          - **Fibrous** (immovable, skull sutures), **cartilaginous** (slightly movable, intervertebral discs), **synovial** (freely movable, knee, shoulder).
+
+          A synovial joint has articular cartilage on the bone ends, a joint capsule lined by **synovial membrane**, and **synovial fluid** that lubricates and nourishes the cartilage. Types include hinge (elbow), ball-and-socket (hip), pivot (atlas–axis) and others.
+
+          Bone is living tissue that is constantly remodelled: **osteoblasts** build bone and **osteoclasts** resorb it. Calcium, vitamin D, oestrogen and weight-bearing exercise keep the balance.
+      break-point:
+        title: Three common joint and bone diseases
+        body: |
+          - **Rheumatoid arthritis:** an autoimmune disease. The synovium becomes inflamed and thickened, then erodes cartilage and bone. Small joints of the hands are affected symmetrically, with long morning stiffness.
+          - **Osteoporosis:** resorption outpaces formation, so bone becomes thin and porous. Common after menopause (less oestrogen). Fractures of the hip, spine and wrist follow minor falls.
+          - **Gout:** high uric acid forms needle-shaped crystals in a joint, triggering intense inflammation. Classic first attack: the big toe, suddenly red, hot and very painful, often at night.
+      patient-thread:
+        title: Kamala's wrist fracture
+        body: |
+          Kamala, 62, a retired teacher, slips at home and breaks her wrist when she puts out her hand. A fall from standing height should not usually break a healthy bone.
+
+          After menopause her oestrogen fell, osteoclasts became more active, and over years she lost bone mass without any symptoms. The fracture is the first sign. A bone density scan (DEXA) confirms osteoporosis. Calcium, vitamin D, exercise and medicines that slow resorption are part of care; pharmacists counsel on each.
+      lab-value-link:
+        title: Numbers for bones and joints
+        body: |
+          - **DEXA T-score:** −1.0 or above is normal; between −1.0 and −2.5 is low bone mass (osteopenia); −2.5 or below is osteoporosis.
+          - **Serum uric acid:** above about 6.8 mg/dL urate can crystallise; high values support, but do not prove, gout.
+          - **RA tests:** rheumatoid factor and anti-CCP antibodies; **ESR and CRP** show inflammation.
+          - Gout is confirmed by seeing urate crystals in joint fluid.
+
+          A single high value is a clue; the clinical picture decides.
+    build:
+      title: Joint pain explainer
+      brief: Make a comparison of rheumatoid arthritis, osteoporosis and gout for older family members, with one prevention tip each. Educational only.
+    misconceptions:
+      - A high uric acid level always means gout
+      - Osteoporosis causes pain before a fracture
+      - All arthritis is caused by ageing
+    evidence:
+      look_for: [links uric acid to crystals to inflammation, explains post-menopausal bone loss, interprets a T-score]
+- n: 3
+  title: Body fluids, blood, lymph, inflammation and haematological diseases
+  hours: 12
+  topics:
+  - title: Body fluids, blood composition, haemopoiesis and haemoglobin
+    type: [T2, T5]
+    learn:
+      normal-flow-map:
+        title: What blood is made of and where it comes from
+        body: |
+          About 60% of adult body weight is water: roughly two-thirds **inside cells** (intracellular fluid) and one-third **outside** (interstitial fluid and plasma).
+
+          Blood (about 5 L in an adult) is **plasma** (about 55%: water, proteins such as albumin, globulins and fibrinogen, electrolytes, nutrients) plus **formed elements** (about 45%): red cells, white cells and platelets.
+
+          **Haemopoiesis** happens in red bone marrow. Stem cells mature into each cell type. Red cell production is driven by **erythropoietin** from the kidney when oxygen delivery falls.
+
+          Each red cell carries about 270 million **haemoglobin** molecules: four globin chains, each with a haem group holding iron (Fe²⁺) that binds oxygen. Building haemoglobin needs iron, vitamin B₁₂, folic acid and protein. Old red cells (life span about 120 days) are removed by the spleen; iron is recycled.
+      break-point:
+        title: Where production can fail
+        body: |
+          Follow the production line and ask what is missing:
+
+          - **No iron:** small, pale red cells (microcytic, hypochromic).
+          - **No B₁₂ or folate:** DNA synthesis slows, so cells grow large but divide poorly (megaloblastic).
+          - **Faulty globin genes:** thalassaemia, sickle cell disease.
+          - **Kidney failure:** too little erythropoietin, so too few red cells.
+          - **Marrow failure:** all cell lines fall together.
+
+          Each failure leaves a fingerprint in the blood count.
+      patient-thread:
+        title: Lakshmi is always tired
+        body: |
+          Lakshmi, 19, lives in the hostel and skips breakfast. She has heavy periods, tires climbing stairs, and her classmates say she looks pale. Her diet is low in iron, and she loses iron every month.
+
+          Her marrow has the instruction to make red cells but not enough raw material. Haemoglobin per cell falls, and cells come out small and pale. This sets up her story in the next topics: we will read her blood count and see how the numbers point to iron deficiency.
+      lab-value-link:
+        title: The complete blood count
+        body: |
+          | Test | Usual adult range |
+          |---|---|
+          | Haemoglobin (Hb) | women 12–15.5 g/dL, men 13.5–17.5 g/dL |
+          | RBC count | 4.2–5.4 (women), 4.7–6.1 (men) million/mm³ |
+          | Packed cell volume (PCV) | about 36–46% (women), 40–52% (men) |
+          | MCV (mean cell volume) | 80–100 fL |
+          | WBC count | 4,000–11,000 /mm³ |
+          | Platelets | 1.5–4.5 lakh /mm³ |
+
+          **Red cell indices** are calculated: MCV (fL) = PCV (%) × 10 ÷ RBC (millions/mm³). In your haemocytometer practical, estimate the expected value first, then count, then check your answer against the range.
+    build:
+      title: Blood count reader
+      brief: Make a one-page guide to reading a CBC for students, with the normal ranges, what each index means, and a worked MCV calculation.
+    misconceptions:
+      - Haemoglobin and red cell count always change together
+      - Plasma and serum are the same thing
+    evidence:
+      lab: [BP109P-6, BP109P-7, BP109P-9, BP109P-11]
+      look_for: [calculates indices with units, interprets own values against range]
+
+  - title: Coagulation - how blood clots
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: Stopping bleeding in three steps
+        body: |
+          **Haemostasis** has three overlapping steps:
+
+          1. **Vascular spasm:** the injured vessel constricts.
+          2. **Platelet plug:** platelets stick to exposed collagen (via von Willebrand factor), change shape, release ADP and thromboxane A₂, and recruit more platelets.
+          3. **Coagulation cascade:** clotting factors activate each other in sequence. The **intrinsic** pathway (factors XII, XI, IX, VIII) and **extrinsic** pathway (tissue factor, factor VII) join at **factor X**, which converts prothrombin to **thrombin**. Thrombin turns soluble fibrinogen into **fibrin** threads that strengthen the plug.
+
+          Calcium and vitamin K are essential (vitamin K is needed to make factors II, VII, IX and X). Later, **plasmin** dissolves the clot (fibrinolysis).
+      break-point:
+        title: Too little or too much clotting
+        body: |
+          - **Platelet problems** (too few, or not working): bleeding from skin and gums, small spots (petechiae), prolonged bleeding time.
+          - **Factor problems** (haemophilia, vitamin K deficiency, liver disease): deep bleeding into joints and muscles, prolonged clotting time.
+          - **Too much clotting** (thrombosis): clots form inside vessels, as in deep vein thrombosis or a coronary thrombus.
+
+          A useful rule: platelet defects show up in **bleeding time**; factor defects show up in **clotting time**.
+      patient-thread:
+        title: Ravi's swollen knee
+        body: |
+          Ravi, 8, falls while playing cricket. The scrape on his knee stops oozing in a few minutes, but hours later his knee joint is swollen, hot and painful. His mother says his maternal uncle had "a bleeding problem".
+
+          Ravi has **haemophilia A**: low factor VIII. His platelets work, so the small surface cut stops quickly. But without factor VIII, the cascade cannot make enough fibrin to secure the plug in deeper tissue, so bleeding continues inside the joint. You will revisit Ravi in the haematological diseases topic.
+      lab-value-link:
+        title: Clotting tests
+        body: |
+          - **Bleeding time:** 2–7 min (platelet function and vessel wall).
+          - **Clotting time** (capillary method): about 4–9 min (cascade).
+          - **Prothrombin time (PT):** about 11–13.5 s; reported as **INR** (normal about 1.0). Tests the extrinsic pathway; long in vitamin K deficiency and liver disease.
+          - **aPTT:** about 25–35 s. Tests the intrinsic pathway; long in haemophilia.
+
+          In Ravi, expect normal bleeding time and platelet count but a prolonged clotting time and aPTT.
+    build:
+      title: Clotting test decoder
+      brief: Make a table that predicts bleeding time, clotting time, PT and aPTT for low platelets, haemophilia and vitamin K deficiency, with the reason for each.
+    misconceptions:
+      - Bleeding time and clotting time measure the same thing
+      - Haemophilia prolongs bleeding time
+    evidence:
+      lab: [BP109P-10, BP109P-17]
+      look_for: [predicts BT vs CT pattern, links vitamin K to specific factors]
+
+  - title: Blood groups, Rh factor and transfusion
+    type: [T2, T6]
+    learn:
+      normal-flow-map:
+        title: Why blood types matter
+        body: |
+          Red cells carry surface **antigens**. In the **ABO system**, A, B, both (AB) or neither (O) are present. Plasma naturally contains **antibodies** against the antigens a person lacks: group A has anti-B, group B has anti-A, group O has both, group AB has neither.
+
+          The **Rh (D) antigen** is either present (Rh-positive) or absent (Rh-negative). Anti-D antibodies form only after exposure, through transfusion or pregnancy.
+
+          For transfusion, the donor's red cell antigens must not meet matching antibodies in the recipient. Group O negative red cells carry none of A, B or D, so they are given in emergencies; AB positive patients can receive red cells of any ABO and Rh group.
+      break-point:
+        title: When the wrong blood is given
+        body: |
+          - **Acute haemolytic transfusion reaction:** recipient antibodies bind donor red cells, which burst inside vessels. Fever, chills, back pain, dark urine and shock can follow within minutes. Most cases come from clerical errors (wrong patient, wrong label).
+          - **Haemolytic disease of the newborn:** an Rh-negative mother carrying an Rh-positive baby can make anti-D after the first delivery. In the next Rh-positive pregnancy, her antibodies cross the placenta and destroy the baby's red cells. Anti-D injection after delivery prevents sensitisation.
+      patient-thread:
+        title: A blood donation camp
+        body: |
+          Your college runs a blood donation camp with the district blood bank. A classmate who is O-negative is asked to donate regularly because his blood suits emergencies. Another, who is AB-positive, learns he can receive red cells from anyone but can give red cells only to AB-positive people.
+
+          Before any unit is issued, the blood bank does **grouping and cross-matching** with the recipient's sample. Matching labels at the bedside is as important as the lab test.
+      lab-value-link:
+        title: Reading the slide test
+        body: |
+          In the practical, a drop of blood is mixed with anti-A, anti-B and anti-D sera:
+
+          | Anti-A | Anti-B | Group |
+          |---|---|---|
+          | clumps | no clumps | A |
+          | no clumps | clumps | B |
+          | clumps | clumps | AB |
+          | no clumps | no clumps | O |
+
+          Clumping with anti-D means Rh-positive. **Agglutination** is visible as granules within a minute; rocking the slide helps. Record what you saw in each well before you name the group.
+    build:
+      title: Blood donation awareness drive
+      brief: Plan a campus blood-group awareness drive, including a compatibility chart and myths and facts about donation. Educational only.
+    misconceptions:
+      - O-positive is the universal donor
+      - Rh antibodies are present from birth
+    evidence:
+      lab: [BP109P-12]
+      look_for: [reads agglutination pattern, explains Rh sensitisation]
+
+  - title: Lymphatic system
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: The body's drainage and defence network
+        body: |
+          Each day about 20 L of fluid filters out of capillaries into tissues; about 17 L returns to the capillaries. The remaining **2–3 L is collected by lymphatic capillaries** as **lymph**.
+
+          Lymph flows through larger vessels and **lymph nodes**, where macrophages and lymphocytes filter it, and returns to the blood through the **thoracic duct** and right lymphatic duct near the neck veins. Lymphatics in the gut (lacteals) also absorb dietary fat.
+
+          Lymphoid organs include **primary** organs (bone marrow, thymus, where lymphocytes mature) and **secondary** organs (lymph nodes, spleen, tonsils, gut-associated tissue, where immune responses start).
+      break-point:
+        title: When drainage fails
+        body: |
+          - **Lymphoedema:** blocked or damaged lymph vessels cause swelling. In parts of India, **lymphatic filariasis** (elephantiasis), spread by mosquitoes, blocks lymphatics with worms. Mass drug administration programmes target it.
+          - **Swollen lymph nodes** usually mean nodes are responding to infection nearby; hard, painless, enlarging nodes need investigation for cancer.
+          - Cancer can spread through lymphatics, which is why surgeons check nearby nodes.
+      patient-thread:
+        title: A swollen leg in a coastal village
+        body: |
+          A 45-year-old fisherman from a coastal district has had one leg slowly swelling for years. The skin has become thick and folded. Years ago he had repeated episodes of fever with a painful, red leg.
+
+          Filarial worms in his lymph vessels damaged them, so lymph cannot drain. Fluid and protein pile up in the tissue, and the skin thickens. Annual community drug programmes aim to stop transmission; for him, limb hygiene and care of the skin prevent infections.
+      lab-value-link:
+        title: Clues from tests
+        body: |
+          - **Lymphocyte count:** about 20–40% of white cells (1,000–4,000 /mm³).
+          - **Night blood smear** for microfilariae (they circulate at night) or antigen tests for filariasis.
+          - **Lymph node size:** nodes under about 1 cm are usually normal; size, tenderness and texture are recorded.
+
+          Note how timing matters: a smear taken at noon can miss microfilariae entirely.
+    build:
+      title: Lymph flow diagram
+      brief: Draw how fluid leaves capillaries, enters lymphatics, passes nodes and returns to blood, and mark where filariasis and cancer spread interfere.
+    misconceptions:
+      - Lymph nodes swell only in cancer
+      - Lymph is pumped by the heart
+    evidence:
+      look_for: [explains fluid balance, links blocked lymphatics to oedema]
+
+  - title: Inflammation and repair
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: The body's response to injury
+        body: |
+          **Inflammation** is the body's protective response to injury or infection. Its five cardinal signs each have a cause:
+
+          - **Redness (rubor)** and **heat (calor):** arterioles dilate, bringing more blood.
+          - **Swelling (tumor):** vessels become leaky, so protein-rich fluid enters tissue.
+          - **Pain (dolor):** mediators such as bradykinin and prostaglandins sensitise nerve endings.
+          - **Loss of function (functio laesa):** from pain and swelling.
+
+          Key mediators: **histamine** (from mast cells), **prostaglandins** (made by cyclo-oxygenase, COX), **leukotrienes**, **bradykinin**, and **cytokines** (IL-1, TNF-α). Neutrophils arrive first, then macrophages.
+
+          **Acute** inflammation lasts days; **chronic** inflammation lasts weeks or longer, with lymphocytes, macrophages and fibrosis. Repair is by regeneration or by scar formation.
+      break-point:
+        title: When inflammation harms
+        body: |
+          Inflammation is helpful when it is short and targeted. It harms when it:
+
+          - **does not stop:** chronic inflammation in rheumatoid arthritis or tuberculosis damages tissue;
+          - **is too strong:** severe allergic reactions and sepsis;
+          - **targets the wrong thing:** autoimmune diseases.
+
+          Many common medicines act on mediators: NSAIDs block COX and reduce prostaglandins; antihistamines block histamine receptors; steroids switch off many inflammatory genes.
+      patient-thread:
+        title: Lakshmi's sprained ankle
+        body: |
+          Lakshmi twists her ankle in a volleyball match. Within an hour it is red, warm, swollen and painful, and she cannot put weight on it.
+
+          Each sign maps to a mechanism: dilated vessels (red, warm), leaky capillaries (swollen), prostaglandins and bradykinin (painful). Rest, ice, compression and elevation reduce the vascular part; a painkiller that blocks prostaglandins reduces the pain. Swelling that keeps worsening, fever or inability to walk after days needs a doctor.
+      lab-value-link:
+        title: Measuring inflammation
+        body: |
+          - **ESR:** women up to about 20 mm/h, men up to about 15 mm/h (rises with age). It rises in inflammation but is **non-specific**.
+          - **CRP:** usually below 10 mg/L; rises within hours of acute inflammation and falls quickly when it settles.
+          - **WBC count** with **neutrophilia** suggests bacterial infection; **eosinophilia** suggests allergy or worms.
+
+          In your ESR practical, read the plasma column at exactly 60 minutes and keep the tube vertical; tilting it speeds sedimentation and gives a false high value.
+    build:
+      title: Five signs explainer
+      brief: Make a diagram linking each cardinal sign to its mediator, and show which common medicine acts at which point.
+    misconceptions:
+      - Inflammation always means infection
+      - A high ESR identifies a specific disease
+    evidence:
+      lab: [BP109P-8, BP109P-13]
+      look_for: [maps each sign to a mechanism, explains ESR technique errors]
+
+  - title: Haematological diseases - anaemias, thalassaemia and haemophilia
+    type: [T2, T5]
+    learn:
+      normal-flow-map:
+        title: Sorting anaemias by cause
+        body: |
+          **Anaemia** means low haemoglobin for age and sex. Sort it by the production line from the first topic of this unit:
+
+          - **Not enough raw material:** iron deficiency (microcytic), vitamin B₁₂ or folate deficiency (megaloblastic, macrocytic).
+          - **Faulty haemoglobin genes:** **thalassaemia** (too little globin, microcytic) and **sickle cell anaemia** (abnormal HbS that makes cells sickle when oxygen is low).
+          - **Red cells destroyed too early:** haemolytic anaemias.
+          - **Blood lost:** heavy periods, ulcers, hookworm.
+
+          **Haemophilia** is not an anaemia but a clotting-factor disorder (A: factor VIII, B: factor IX). It is X-linked, so it affects mainly boys and is carried by mothers.
+      break-point:
+        title: How each disease breaks the system
+        body: |
+          - **Iron deficiency:** too little haem, so small pale cells. The commonest anaemia in Indian women and children.
+          - **Megaloblastic anaemia:** B₁₂ (strict vegetarian diet, poor absorption) or folate deficiency slows DNA synthesis; B₁₂ deficiency can also damage nerves.
+          - **Thalassaemia:** reduced α- or β-globin chains. Thalassaemia major needs regular transfusions, which cause iron overload.
+          - **Sickle cell anaemia:** found in some tribal communities of central and southern India; sickled cells block small vessels and cause painful crises.
+          - **Haemophilia:** bleeding into joints destroys them over time unless the factor is replaced.
+      patient-thread:
+        title: Lakshmi's report and Ravi's follow-up
+        body: |
+          Lakshmi's report: Hb 9.2 g/dL, MCV 68 fL, low ferritin. The small cells and low iron stores fit **iron-deficiency anaemia**. A friend with a similar MCV but normal ferritin and a family history might instead have **thalassaemia trait**; giving iron to her would not help and could harm.
+
+          Ravi now has factor VIII infusions before procedures and after injuries. His family learns joint protection, avoids aspirin-type painkillers, and keeps a medical card. Two patients with "blood problems" need completely different care, which is why the cause matters more than the label.
+      lab-value-link:
+        title: Reading the numbers
+        body: |
+          | Finding | Iron deficiency | Thalassaemia trait | B₁₂/folate deficiency |
+          |---|---|---|---|
+          | MCV | low | low (often very low) | high (above 100 fL) |
+          | Ferritin | low (below about 15 ng/mL) | normal | normal |
+          | RBC count | low | normal or high | low |
+          | Smear | small pale cells | target cells | large oval cells, hypersegmented neutrophils |
+
+          The **Mentzer index** (MCV ÷ RBC in millions) is a quick screen: below about 13 suggests thalassaemia trait, above about 13 suggests iron deficiency. Confirm with ferritin and Hb electrophoresis.
+    build:
+      title: Anaemia awareness explainer
+      brief: Create a Tamil/English explainer on iron-rich foods and why anaemia needs a proper test before iron tablets. Educational only, no diagnosis or dosing.
+    misconceptions:
+      - All anaemia is due to iron deficiency
+      - Anyone with low MCV should take iron
+      - Haemophilia is a type of anaemia
+    evidence:
+      lab: [BP109P-11, BP109P-17]
+      look_for: [uses MCV and ferritin together, computes Mentzer index, separates anaemia from clotting disorder]
+- n: 4
+  title: Peripheral nervous system and special senses
+  hours: 12
+  topics:
+  - title: Autonomic nervous system - sympathetic and parasympathetic
+    type: [T2, T3]
+    learn:
+      normal-flow-map:
+        title: Two systems, opposite jobs
+        body: |
+          The **autonomic nervous system** controls organs without conscious effort. Each pathway uses two neurons: a **preganglionic** neuron from the CNS to a ganglion, and a **postganglionic** neuron to the organ.
+
+          - **Sympathetic** ("fight or flight"): from thoracic and lumbar spinal cord (T1–L2). Preganglionic neurons release **acetylcholine (ACh)** on nicotinic receptors; most postganglionic neurons release **noradrenaline** on **α and β adrenergic receptors**. The adrenal medulla releases adrenaline into blood.
+          - **Parasympathetic** ("rest and digest"): from brainstem cranial nerves (III, VII, IX, **X vagus**) and sacral cord (S2–S4). Both neurons release **ACh**; the organ has **muscarinic** receptors.
+
+          | Organ | Sympathetic | Parasympathetic |
+          |---|---|---|
+          | Heart | rate and force up (β₁) | rate down |
+          | Pupil | dilates | constricts |
+          | Airways | widen (β₂) | narrow, more mucus |
+          | Gut | motility down | motility and secretion up |
+          | Bladder | holds urine | empties |
+      break-point:
+        title: When the balance tips
+        body: |
+          Most organs receive both systems, and their balance sets the activity:
+
+          - **Too much sympathetic drive:** racing heart, high blood pressure, anxiety, tremor (also seen with excess thyroid hormone).
+          - **Too much parasympathetic effect:** slow heart, sweating, salivation, diarrhoea, narrow airways (typical of organophosphate pesticide poisoning, which blocks acetylcholinesterase).
+          - **Autonomic damage** (long-standing diabetes): dizziness on standing because blood pressure is not maintained (postural hypotension).
+
+          Almost a third of pharmacology in Semester III acts on these receptors, so learn the receptor names well now.
+      patient-thread:
+        title: Exam morning versus after lunch
+        body: |
+          On exam morning your heart pounds, your mouth is dry, your pupils are wide and you have little appetite. That is sympathetic dominance: β₁ in the heart, reduced salivation, pupil dilation, gut slowing.
+
+          After a heavy lunch you feel calm and sleepy, saliva flows and your gut is busy. That is parasympathetic dominance through the vagus nerve.
+
+          Keep a simple table of your own body's responses in both situations. In General Pharmacology you will add one more column: which drugs copy or block each response.
+      lab-value-link:
+        title: Reading autonomic signs
+        body: |
+          - **Heart rate:** resting 60–100 beats/min; it rises with sympathetic activity and falls with vagal activity.
+          - **Postural change in BP:** a fall of 20 mmHg systolic or more within 3 minutes of standing suggests autonomic failure.
+          - **Pupil size** in bright and dim light.
+          - **Plasma cholinesterase:** low in organophosphate poisoning.
+
+          In practicals, measure heart rate lying and standing and record the difference with units.
+    build:
+      title: Autonomic response map
+      brief: Make a poster of organ responses to sympathetic and parasympathetic activity with the receptor at each organ; you will extend it with drugs in Semester III.
+    misconceptions:
+      - The sympathetic system speeds up everything, including the gut
+      - All postganglionic neurons release noradrenaline
+      - The two systems never act on the same organ
+    evidence:
+      look_for: [predicts organ responses, names correct receptor, reuses map in later subjects]
+
+  - title: Spinal and cranial nerves
+    type: [T2, T6]
+    learn:
+      normal-flow-map:
+        title: How nerves are wired
+        body: |
+          **31 pairs of spinal nerves** (8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal) leave the spinal cord. Each has a **dorsal (sensory)** root and a **ventral (motor)** root. Spinal nerves form plexuses (cervical, brachial, lumbar, sacral) that supply the limbs; each skin area supplied by one spinal nerve is a **dermatome**.
+
+          A **reflex arc** is receptor → sensory neuron → integration in the cord → motor neuron → effector, as in the knee-jerk.
+
+          **12 pairs of cranial nerves** arise from the brain: I olfactory, II optic, III oculomotor, IV trochlear, V trigeminal, VI abducens, VII facial, VIII vestibulocochlear, IX glossopharyngeal, X vagus, XI accessory, XII hypoglossal. Some are sensory, some motor, some mixed.
+      break-point:
+        title: What damage looks like
+        body: |
+          - **Sensory root damage:** numbness in one dermatome (shingles follows a dermatome).
+          - **Motor nerve damage:** weakness and muscle wasting.
+          - **Facial nerve (VII) palsy (Bell's palsy):** one side of the face droops; the person cannot close that eye.
+          - **Peripheral neuropathy** (diabetes, leprosy, B₁₂ deficiency): "glove and stocking" numbness, starting in the feet.
+          - **Sciatica:** compression of lumbar/sacral roots causes pain down the back of the leg.
+      patient-thread:
+        title: Selvam's burning feet
+        body: |
+          Ten years into his diabetes, Selvam describes burning feet at night and says his chappals slip off without him noticing. Testing shows reduced sensation to a light filament over both soles, in a stocking pattern.
+
+          Long nerves are affected first because they have the most length to damage. This links back to his foot wound in Unit II: he could not feel the blister. Foot checks are part of every diabetes counselling session.
+      lab-value-link:
+        title: Bedside nerve checks
+        body: |
+          - **Monofilament test** (10 g): inability to feel it at several sites on the sole means loss of protective sensation.
+          - **Reflexes** graded 0 (absent) to 4 (very brisk); 2 is normal.
+          - **Nerve conduction studies** measure the speed of signals (normally about 50–60 m/s in arm motor nerves); slowing suggests demyelination.
+
+          Record the side, the site and the result for each test, not just "normal".
+    build:
+      title: Cranial nerve memory card
+      brief: Make a memory card for the 12 cranial nerves with function type and one simple bedside test each.
+    misconceptions:
+      - All cranial nerves carry both sensory and motor fibres
+      - A reflex must involve the brain
+    evidence:
+      look_for: [maps damage to nerve or dermatome, names cranial nerve functions]
+
+  - title: The eye and its disorders
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: How we see
+        body: |
+          Light passes through the **cornea** (most of the focusing), the **aqueous humour**, the **pupil** (size set by the iris), the **lens** (fine focus by changing shape), and the **vitreous humour** to the **retina**.
+
+          The retina has **rods** (dim light, no colour) and **cones** (bright light, colour, sharp detail in the fovea). Signals travel through the **optic nerve (II)** to the visual cortex.
+
+          The **ciliary body** makes aqueous humour, which drains through the **trabecular meshwork** into the canal of Schlemm. This flow keeps the pressure inside the eye (intraocular pressure) at about 10–21 mmHg.
+      break-point:
+        title: Three common eye problems
+        body: |
+          - **Myopia (short-sightedness):** the eyeball is too long or the cornea too curved, so distant images focus in front of the retina. Corrected with concave lenses. Increasingly common in school children who spend long hours on screens and little time outdoors.
+          - **Cataract:** the lens becomes cloudy with age, diabetes, UV light or steroid use. Vision becomes blurred and glary. Treated by replacing the lens surgically.
+          - **Glaucoma:** usually raised eye pressure damages the optic nerve, slowly narrowing side vision without pain. The loss is permanent, so early screening matters.
+      patient-thread:
+        title: Kamala's narrowing view
+        body: |
+          Kamala, now 64, keeps bumping into door frames on her left side. She reads well, so she thinks her eyes are fine. An eye check shows raised pressure (28 mmHg) and a cupped optic disc: **open-angle glaucoma**.
+
+          Her drainage meshwork has become less efficient, pressure has risen, and the optic nerve fibres serving her side vision are slowly dying. Eye drops that reduce aqueous production or improve drainage are used daily. A pharmacist teaches correct drop technique and stresses that missing doses causes silent damage.
+      lab-value-link:
+        title: Eye measurements
+        body: |
+          - **Visual acuity:** 6/6 is normal (what a normal eye sees at 6 m). 6/18 means seeing at 6 m what a normal eye sees at 18 m.
+          - **Intraocular pressure:** about 10–21 mmHg.
+          - **Refractive error** in dioptres: negative for myopia, positive for hypermetropia.
+          - **Visual fields** map side vision; glaucoma shows characteristic defects.
+
+          Always record which eye (right / left) with each value.
+    build:
+      title: Eye health explainer
+      brief: Make an explainer comparing myopia, cataract and glaucoma (what you notice, why it happens, why early checks matter), for school or family use.
+    misconceptions:
+      - Glaucoma always causes eye pain
+      - The lens does most of the eye's focusing
+    evidence:
+      look_for: [explains aqueous flow and pressure, links each disorder to its structure]
+
+  - title: Ear, nose and tongue and their disorders
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: Hearing, balance, smell and taste
+        body: |
+          **Ear:** sound passes through the external ear canal to the **tympanic membrane**, then the three **ossicles** (malleus, incus, stapes) in the middle ear, to the oval window of the **cochlea**. Hair cells in the cochlea convert vibration into nerve signals (cranial nerve VIII). The **vestibular apparatus** (semicircular canals, utricle, saccule) senses head movement and position for balance. The **Eustachian tube** equalises middle-ear pressure.
+
+          **Nose:** olfactory receptors high in the nasal cavity send signals through cranial nerve I. Much of what we call "taste" is actually smell.
+
+          **Tongue:** taste buds detect sweet, salty, sour, bitter and umami (cranial nerves VII, IX, X).
+      break-point:
+        title: Common disorders
+        body: |
+          - **Otitis externa:** infection of the ear canal, often after swimming or ear cleaning with sticks. Pain on pulling the ear.
+          - **Otitis media:** middle-ear infection, common in young children because their Eustachian tubes are short and horizontal. Earache, fever, sometimes discharge.
+          - **Vertigo:** a false sense of spinning. A common cause is loose crystals in a semicircular canal (BPPV), triggered by turning in bed.
+          - **Anosmia:** loss of smell from colds, sinus disease, head injury or viral infections such as COVID-19.
+      patient-thread:
+        title: A child's night-time earache
+        body: |
+          A 3-year-old neighbour wakes crying, tugging his ear, with fever after a cold. His short, horizontal Eustachian tube let infection spread from the throat to the middle ear, and fluid trapped behind the eardrum causes pressure and pain.
+
+          Most cases settle; some need antibiotics after a doctor's assessment. Putting oil or drops into an ear that may have a perforated drum can cause harm, which is why pharmacists ask about discharge before recommending ear drops.
+      lab-value-link:
+        title: Ear and smell checks
+        body: |
+          - **Tuning fork tests (Rinne and Weber)** separate conductive hearing loss (outer/middle ear) from sensorineural loss (cochlea/nerve).
+          - **Audiometry** records hearing thresholds in decibels; up to about 25 dB is normal.
+          - **Smell identification tests** use common odours (coffee, clove, camphor).
+          - Otoscopy describes the eardrum: colour, bulging, perforation.
+    build:
+      title: Ear-care leaflet
+      brief: Make a bilingual leaflet on ear care (no sticks, when to see a doctor, why not to put oil in a discharging ear). Educational only.
+    misconceptions:
+      - Taste and smell are completely separate senses
+      - All vertigo comes from the brain
+    evidence:
+      look_for: [traces sound pathway, explains child otitis media risk]
+
+- n: 5
+  title: Cardiovascular system
+  hours: 12
+  topics:
+  - title: The heart, circulation and blood vessels
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: The heart as two pumps
+        body: |
+          The heart is two pumps side by side:
+
+          - **Right side:** receives deoxygenated blood from the body (venae cavae → right atrium → tricuspid valve → right ventricle) and pumps it through the **pulmonary valve** to the lungs (**pulmonary circulation**).
+          - **Left side:** receives oxygenated blood from the lungs (pulmonary veins → left atrium → mitral valve → left ventricle) and pumps it through the **aortic valve** to the body (**systemic circulation**).
+
+          The heart wall has the **pericardium**, **myocardium** and **endocardium**. The left ventricle wall is thickest because it pumps against the highest pressure. Heart muscle gets its own blood from the **coronary arteries**, which fill mainly during relaxation (diastole).
+
+          **Arteries** have thick, elastic, muscular walls and carry blood away from the heart; **arterioles** set resistance; **capillaries** are one cell thick for exchange; **veins** have thin walls and valves and hold most of the blood volume.
+      break-point:
+        title: Where the system can fail
+        body: |
+          - **Valves:** a narrowed valve (stenosis) makes the heart push harder; a leaky valve (regurgitation) lets blood flow back. Rheumatic heart disease, after untreated streptococcal throat infection, still damages valves in young Indians.
+          - **Coronary arteries:** narrowing starves the heart muscle (Unit V, ischaemic heart disease).
+          - **Veins:** weak valves in leg veins cause varicose veins; slow flow can lead to clots.
+          - **Shunts:** congenital holes between the chambers mix oxygenated and deoxygenated blood.
+      patient-thread:
+        title: Selvam's breathlessness on the stairs
+        body: |
+          At 60, Selvam is breathless climbing to his first-floor home. Years of high blood pressure thickened his left ventricle (Unit I, hypertrophy) and stiffened it. It no longer relaxes and fills well, so pressure backs up into the left atrium and the lungs.
+
+          Tracing the circuit (left ventricle → left atrium → pulmonary veins → lungs) explains why a problem in the left heart shows up as a breathing symptom.
+      lab-value-link:
+        title: Numbers of the circulation
+        body: |
+          - **Resting heart rate:** 60–100 beats/min.
+          - **Stroke volume:** about 70 mL per beat.
+          - **Cardiac output** = heart rate × stroke volume, about 5 L/min at rest.
+          - **Ejection fraction** (on echocardiography): about 55–70% of blood in the left ventricle is ejected per beat; below about 40% shows a weak pump.
+
+          Practise: if heart rate is 75/min and stroke volume is 70 mL, cardiac output is 5,250 mL/min (5.25 L/min).
+    build:
+      title: Circulation map
+      brief: Draw blood's full route through both circulations with valves and oxygen state labelled, and mark where a valve problem or blocked coronary artery would act.
+    misconceptions:
+      - Arteries always carry oxygenated blood
+      - The heart muscle gets oxygen from the blood inside its chambers
+    evidence:
+      look_for: [traces route correctly including pulmonary vessels, calculates cardiac output]
+
+  - title: Conduction system, cardiac cycle and cardiac output
+    type: [T2, T5]
+    learn:
+      normal-flow-map:
+        title: How each heartbeat is timed
+        body: |
+          The heart starts its own beat. The **sinoatrial (SA) node** in the right atrium fires about 60–100 times a minute (the pacemaker). The impulse spreads across the atria, pauses at the **atrioventricular (AV) node** (so the atria finish emptying), then races down the **bundle of His**, the **bundle branches** and the **Purkinje fibres** to make the ventricles contract from the apex upward.
+
+          **Cardiac cycle** (about 0.8 s at 75 beats/min): atrial systole → ventricular systole (AV valves close: first heart sound, "lub") → ventricular diastole (semilunar valves close: second heart sound, "dub") → filling.
+
+          **Autonomic control:** sympathetic nerves (β₁) raise rate and force; the vagus slows the SA node. **Cardiac output** = heart rate × stroke volume; stroke volume rises with more filling (Frank–Starling law) and with sympathetic stimulation.
+      break-point:
+        title: Timing errors
+        body: |
+          - **SA node too slow or fast:** sinus bradycardia or sinus tachycardia.
+          - **AV block:** the pause at the AV node becomes too long, or impulses are dropped.
+          - **Extra pacemaker sites:** irritable cells fire early (ectopic beats).
+          - **Chaotic atrial activity:** **atrial fibrillation**, an irregularly irregular pulse; blood stagnates in the atria and can clot, causing stroke.
+      patient-thread:
+        title: An irregular pulse at the pharmacy
+        body: |
+          During a free BP check at a community pharmacy, a 70-year-old man has an irregularly irregular pulse of about 110/min. He has no idea anything is wrong.
+
+          His atria are not contracting in an organised way; the AV node lets through impulses at random. The pharmacist does not diagnose, but refers him to a doctor the same day, because atrial fibrillation raises stroke risk and is treatable. Feeling the pulse for a full minute is a simple skill that catches it.
+      lab-value-link:
+        title: Calculating with the heart
+        body: |
+          - **Cardiac output (CO)** = HR × SV. At HR 72/min and SV 70 mL, CO = 5,040 mL/min ≈ 5 L/min.
+          - **Cardiac index** = CO ÷ body surface area; normal about 2.5–4 L/min/m².
+          - Heart rate from an ECG strip: at standard speed (25 mm/s), HR ≈ 300 ÷ number of large squares between two R waves.
+
+          Estimate first (is the answer near 5 L/min?), then calculate with units at every step.
+    build:
+      title: Heartbeat timing animation
+      brief: Make a simple animation or slide sequence showing impulse spread from SA node to Purkinje fibres, matched to the heart sounds.
+    misconceptions:
+      - The brain starts each heartbeat
+      - The AV node delay is a defect
+    evidence:
+      look_for: [orders conduction pathway, computes cardiac output and ECG rate with units]
+
+  - title: Blood pressure, pulse and ECG
+    type: [T2, T5]
+    learn:
+      normal-flow-map:
+        title: What sets blood pressure
+        body: |
+          **Blood pressure = cardiac output × peripheral resistance.** Resistance is set mainly by the diameter of arterioles.
+
+          - **Systolic** pressure: peak pressure during ventricular contraction.
+          - **Diastolic** pressure: lowest pressure during relaxation.
+          - **Mean arterial pressure (MAP)** ≈ diastolic + ⅓ (systolic − diastolic).
+
+          Control loops: **baroreceptors** in the carotid sinus and aortic arch sense pressure and adjust heart rate and vessel tone within seconds; the **renin–angiotensin–aldosterone system** and kidneys adjust blood volume over hours to days.
+
+          The **pulse** is the pressure wave felt in an artery (radial at the wrist). The **ECG** records the heart's electrical activity: **P wave** (atrial depolarisation), **QRS complex** (ventricular depolarisation), **T wave** (ventricular repolarisation).
+      break-point:
+        title: When the numbers drift
+        body: |
+          - Pressure rises when cardiac output rises (more volume, more salt retention) or when resistance rises (narrowed, stiff arterioles).
+          - If baroreceptors "reset" to a higher level over years, the body defends the high pressure as if it were normal.
+          - On the ECG: a long **PR interval** means slow AV conduction; a wide **QRS** means slow ventricular conduction; **ST elevation** suggests acute heart muscle injury.
+      patient-thread:
+        title: Selvam's first BP reading
+        body: |
+          At a camp, Selvam's BP is 162/100 mmHg. He feels fine. Repeated after 5 minutes of rest it is 158/98 mmHg, and at a second visit a week later 160/96 mmHg.
+
+          MAP ≈ 98 + (160 − 98) ÷ 3 ≈ 119 mmHg. His salty diet adds volume, and years of high pressure have made his arteries stiffer and narrower. This is **hypertension**, and it explains the heart changes we have followed since Unit I.
+      lab-value-link:
+        title: Measuring correctly
+        body: |
+          - **BP categories (adults):** normal below 120/80; elevated or high-normal 120–139 / 80–89; hypertension 140/90 or more on repeated readings.
+          - Technique: sit quietly for 5 minutes, back supported, arm at heart level, correct cuff size, no tea, coffee or smoking for 30 minutes, take two readings 1–2 minutes apart.
+          - **ECG intervals:** PR 0.12–0.20 s; QRS under 0.12 s; one small square = 0.04 s.
+
+          In the practical, record each reading with time, posture and arm, then average.
+    build:
+      title: Family BP log
+      brief: With consent, record BP readings of willing family members using correct technique, analyse them as a class dataset (anonymised), and make a bilingual BP-awareness card. Educational only.
+    misconceptions:
+      - A high pulse rate means high blood pressure
+      - One high reading means hypertension
+      - The ECG shows how strongly the heart pumps
+    evidence:
+      lab: [BP109P-14, BP109P-15]
+      look_for: [consistent repeated readings, computes MAP, links ECG waves to conduction]
+
+  - title: Hypertension, arrhythmias and heart failure
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: The heart under long-term strain
+        body: |
+          The circulation has reserves: the heart can beat faster and stronger, vessels can narrow or widen, and the kidneys can keep or lose salt and water. Disease develops when these compensations run for years.
+
+          **Hypertension** is mostly **primary** (no single cause; linked to age, salt, obesity, family history, stress). **Secondary** hypertension has a cause, such as kidney disease or hormone excess.
+
+          **Heart failure** means the heart cannot pump enough blood for the body's needs, or can only do so at high filling pressure.
+      break-point:
+        title: How each condition develops
+        body: |
+          - **Hypertension** damages arteries, heart, kidneys, eyes and brain silently. It is a major cause of stroke and heart attack.
+          - **Arrhythmias:** abnormal rhythms from disturbed pacemaking or conduction. Too fast reduces filling; too slow reduces output; atrial fibrillation risks clots.
+          - **Congestive heart failure:** the pump weakens (after heart attacks) or stiffens (long hypertension). The kidneys sense low output and keep salt and water, which raises volume and worsens congestion. Left failure causes breathlessness; right failure causes leg swelling and a swollen liver.
+      patient-thread:
+        title: Selvam's swollen ankles
+        body: |
+          At 63, Selvam has swollen ankles by evening, needs two pillows to sleep, and wakes up breathless. His weakened, stiff left ventricle cannot keep up; fluid backs up into the lungs; his kidneys retain salt and water; then his right heart struggles too.
+
+          Each compensation (faster heart, salt retention, narrowed vessels) once helped him and now worsens the failure. Later, in Systemic Pharmacology, you will see that many heart-failure medicines work by blocking exactly these compensations.
+      lab-value-link:
+        title: Tracking heart failure
+        body: |
+          - **Daily body weight:** a gain of more than 2 kg in 3 days suggests fluid build-up.
+          - **BNP / NT-proBNP:** hormones released by stretched ventricles; high levels support heart failure.
+          - **Ejection fraction:** below about 40% = reduced (weak pump); 50% or more with symptoms = preserved (stiff pump).
+          - **Serum sodium, potassium and creatinine** are monitored because kidneys and heart medicines interact.
+    build:
+      title: Heart failure daily-check card
+      brief: Make a simple daily self-check card (weight, breathlessness, ankle swelling, when to seek help) in Tamil and English. Educational only.
+    misconceptions:
+      - Hypertension always causes headaches
+      - Heart failure means the heart has stopped
+    evidence:
+      look_for: [explains compensation becoming harmful, separates left and right failure signs]
+
+  - title: Ischaemic heart disease - atherosclerosis, angina and myocardial infarction
+    type: [T2, null]
+    learn:
+      normal-flow-map:
+        title: Supply and demand in heart muscle
+        body: |
+          Heart muscle needs a steady oxygen supply through the coronary arteries, and demand rises with heart rate, force and wall tension. At rest, the heart already extracts most of the oxygen from coronary blood, so it can only meet higher demand by **increasing blood flow**.
+
+          Healthy coronary arteries widen during exercise to match demand. **Ischaemia** occurs when supply cannot meet demand.
+      break-point:
+        title: From plaque to heart attack
+        body: |
+          - **Atherosclerosis:** LDL cholesterol enters the damaged artery wall, macrophages take it up (foam cells), and a fatty **plaque** with a fibrous cap grows. Risk factors: smoking, high LDL, diabetes, hypertension, obesity, inactivity, family history. South Asians tend to develop coronary disease younger.
+          - **Stable angina:** a fixed narrowing limits flow during exertion: chest pain on exertion, relieved by rest.
+          - **Acute coronary syndrome / myocardial infarction (MI):** a plaque ruptures, a clot forms and blocks the artery. Heart muscle beyond it becomes necrotic within hours (Unit I).
+          - **Coronary artery disease (CAD)** is the overall term for this narrowing.
+      patient-thread:
+        title: Selvam's chest pain
+        body: |
+          At 58, before his heart failure developed, Selvam felt a tight, heavy chest pain when climbing the stairs with shopping bags. It eased after a few minutes of rest. Months later, the same pain came at rest, did not go away, spread to his left arm and jaw, and he was sweating.
+
+          The first story is **stable angina**; the second is a **myocardial infarction**: a plaque ruptured and a clot blocked the artery. "Time is muscle": the faster the artery is reopened, the more heart muscle survives. Recognising and acting on these symptoms saves lives.
+      lab-value-link:
+        title: Confirming a heart attack
+        body: |
+          - **Troponin I or T:** rises within 3–6 hours of heart muscle injury; repeated tests show the rise and fall.
+          - **ECG:** ST elevation, new Q waves or T-wave changes in leads facing the damaged wall.
+          - **Lipid profile** (risk): LDL below 100 mg/dL is a common target; HDL above 40 mg/dL (men) or 50 mg/dL (women); triglycerides below 150 mg/dL.
+
+          A normal first troponin does not rule out MI if the pain started very recently; that is why it is repeated.
+    build:
+      title: Heart attack warning card
+      brief: Make a bilingual warning-signs card (chest pain at rest, spreading pain, sweating, breathlessness) with "call 108 immediately" for display in a community pharmacy.
+    misconceptions:
+      - Heart attacks only happen to older people
+      - Chest pain that eases with rest is never serious
+      - A single normal troponin rules out a heart attack
+    evidence:
+      lab: [BP109P-15, BP109P-17]
+      look_for: [explains supply-demand mismatch, separates stable angina from MI]
